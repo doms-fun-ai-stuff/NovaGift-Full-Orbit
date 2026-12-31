@@ -1,0 +1,193 @@
+{
+  "version": 1,
+  "kind": "novagift-rehearsal-snapshot-supplement",
+  "supplements": "snapshot.json",
+  "writtenAfterRun": {
+    "at": "2026-12-21T03:52:16.144Z",
+    "by": "scripts/rehearsal/audit.mjs --snapshot-supplement",
+    "from": "the audit's read-only Horizon reads (https://horizon-testnet.stellar.org)",
+    "auditReport": "audit-report-2026-12-21T03-52-16-144Z.json",
+    "note": "Written after the run from the ledger. The snapshot was taken before the first transaction and holds only the accounts named then; these accounts were created during the session, or never. Each proof comes from the account's whole ledger history as Horizon returned it to the audit."
+  },
+  "mode": "testnet",
+  "networkPassphrase": "Test SDF Network ; September 2015",
+  "horizonUrl": "https://horizon-testnet.stellar.org",
+  "snapshotLedger": 6360067,
+  "inSnapshot": [
+    "host",
+    "distribution",
+    "guestA",
+    "guestB",
+    "webAuth",
+    "guestC",
+    "roundTripA",
+    "roundTripB"
+  ],
+  "proofRule": "An account that existed at the snapshot ledger was created at or before that ledger, and its creation is in its ledger history. Each account here has either no history at all (Horizon answers 404) or a whole history whose first successful transaction is its own creation, in a ledger after the snapshot ledger; when it exists now, its sequence number starts at that creation ledger (Stellar sets it to the creation ledger times 2^32).",
+  "accounts": {
+    "open-and-track.recipient1": {
+      "publicKey": "GBKE2UPAQDSWBIWPPOGENPNADSKCO2YKHLJZW45NSEUCIEEGFJEINZIZ",
+      "alsoCalled": [],
+      "atSnapshotLedger": "no account",
+      "proof": {
+        "kind": "created-in-session",
+        "text": "its whole history begins with its creation in ledger 6360161 (87db1399c4dc..., 3 XLM from distribution), and its sequence number starts at that ledger",
+        "creationHash": "87db1399c4dc41cba861bf253239974747e684fd53bc2ca203a9f1e4fc358865",
+        "creationLedger": 6360161,
+        "createdBy": "distribution",
+        "startingBalanceStroops": "30000000",
+        "sequenceNow": "27316683492294656",
+        "sequenceStartsAtLedger": 6360161
+      },
+      "now": {
+        "exists": true,
+        "balanceStroops": "30000000",
+        "sequence": "27316683492294656",
+        "trustlines": {}
+      }
+    },
+    "open-and-track.recipient2": {
+      "publicKey": "GBUMTCV5SWNB2DHVHHZSUF4GJJKJOVY42FUJB2AVXGEDMHDN6EMUAL3J",
+      "alsoCalled": [],
+      "atSnapshotLedger": "no account",
+      "proof": {
+        "kind": "never-created",
+        "text": "Horizon has no account and no history for it (HTTP 404)",
+        "horizonHistoryStatus": 404
+      },
+      "now": {
+        "exists": false,
+        "balanceStroops": null,
+        "sequence": null,
+        "trustlines": {}
+      }
+    },
+    "persona.guestC (...3VZP)": {
+      "publicKey": "GBX7JQLNFABJ7GNP6R3FN2VMWUMKJR46O4K7INT7HCAVIBRDDB363VZP",
+      "alsoCalled": [
+        {
+          "name": "persona.guestC",
+          "file": "persona-testnet.json"
+        }
+      ],
+      "atSnapshotLedger": "no account",
+      "proof": {
+        "kind": "never-created",
+        "text": "Horizon has no account and no history for it (HTTP 404)",
+        "horizonHistoryStatus": 404
+      },
+      "now": {
+        "exists": false,
+        "balanceStroops": null,
+        "sequence": null,
+        "trustlines": {}
+      }
+    },
+    "front-door-gift.recipient": {
+      "publicKey": "GCGNM6RIODS3NO7KU33R3UUXEY2TVHTV5GYJQ2WDVTB47DORKXKGPPDB",
+      "alsoCalled": [
+        {
+          "name": "recipient",
+          "file": "rig-testnet-front-door.json"
+        }
+      ],
+      "atSnapshotLedger": "no account",
+      "proof": {
+        "kind": "created-in-session",
+        "text": "its whole history begins with its creation in ledger 6360282 (36b76fa8ba6c..., 5 XLM from distribution), and its sequence number starts at that ledger",
+        "creationHash": "36b76fa8ba6caaee5dcff510203efa419c7a0272a21c073b32a45d3644fd341c",
+        "creationLedger": 6360282,
+        "createdBy": "distribution",
+        "startingBalanceStroops": "50000000",
+        "sequenceNow": "27317203183337472",
+        "sequenceStartsAtLedger": 6360282
+      },
+      "now": {
+        "exists": true,
+        "balanceStroops": "50000000",
+        "sequence": "27317203183337472",
+        "trustlines": {}
+      }
+    },
+    "standard-gifts.newAccount": {
+      "publicKey": "GBRSTUJWSAQUG3UTE27IIZXMWEUPDA7JBDMUMS3OKIQ53YDBUNRPWAM2",
+      "alsoCalled": [
+        {
+          "name": "newAccount",
+          "file": "rig-testnet-standard.json"
+        }
+      ],
+      "atSnapshotLedger": "no account",
+      "proof": {
+        "kind": "created-in-session",
+        "text": "its whole history begins with its creation in ledger 6360246 (29b0fbdaeab4..., 3 XLM from distribution), and its sequence number starts at that ledger",
+        "creationHash": "29b0fbdaeab4b030b181d79a5c7f41306415b9efc6e89bbaef6ede2531c5b3fd",
+        "creationLedger": 6360246,
+        "createdBy": "distribution",
+        "startingBalanceStroops": "30000000",
+        "sequenceNow": "27317048564514816",
+        "sequenceStartsAtLedger": 6360246
+      },
+      "now": {
+        "exists": true,
+        "balanceStroops": "30000000",
+        "sequence": "27317048564514816",
+        "trustlines": {}
+      }
+    },
+    "volunteer-night.guestB (...E37H)": {
+      "publicKey": "GBO7BU7J2AIXIMPS2ECMUA7W36JAOAANIYPVQE2BLWX3ERH75BI4E37H",
+      "alsoCalled": [
+        {
+          "name": "guestB",
+          "file": "rig-testnet.json"
+        }
+      ],
+      "atSnapshotLedger": "no account",
+      "proof": {
+        "kind": "created-in-session",
+        "text": "its whole history begins with its creation in ledger 6360237 (63122d1da284..., 3 XLM from distribution), and its sequence number starts at that ledger",
+        "creationHash": "63122d1da28490d77edce354dcec0130a16f141dc2664f5e39e853fd70d89952",
+        "creationLedger": 6360237,
+        "createdBy": "distribution",
+        "startingBalanceStroops": "30000000",
+        "sequenceNow": "27317009909809152",
+        "sequenceStartsAtLedger": 6360237
+      },
+      "now": {
+        "exists": true,
+        "balanceStroops": "30000000",
+        "sequence": "27317009909809152",
+        "trustlines": {}
+      }
+    },
+    "volunteer-night.usdcGuest": {
+      "publicKey": "GAXVU2KE3Z4B2TX3VQC6BDOGUCYZDPFFXPWMURCQMKCUGOOC42VVOMCK",
+      "alsoCalled": [
+        {
+          "name": "usdcGuest",
+          "file": "rig-testnet.json"
+        }
+      ],
+      "atSnapshotLedger": "no account",
+      "proof": {
+        "kind": "created-in-session",
+        "text": "its whole history begins with its creation in ledger 6360209 (67e0bf9cafc3..., 10000 XLM from Friendbot (operation source GAIH...ZNSR)), and its sequence number starts at that ledger",
+        "creationHash": "67e0bf9cafc315d3e008555cb1a5651ac4e4adbdec1a84132d2674e6d4fa47f2",
+        "creationLedger": 6360209,
+        "createdBy": "Friendbot (operation source GAIH...ZNSR)",
+        "startingBalanceStroops": "100000000000",
+        "sequenceNow": "27316889650724865",
+        "sequenceStartsAtLedger": 6360209
+      },
+      "now": {
+        "exists": true,
+        "balanceStroops": "99999999900",
+        "sequence": "27316889650724865",
+        "trustlines": {
+          "USDC:GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5": "65733272"
+        }
+      }
+    }
+  }
+}

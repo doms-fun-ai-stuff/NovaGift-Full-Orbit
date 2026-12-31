@@ -1,0 +1,1129 @@
+generator client {
+  provider        = "prisma-client-js"
+  previewFeatures = ["driverAdapters"]
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+model Envelope {
+  id              String         @id
+  status          EnvelopeStatus
+  asset           Asset          @default(XLM)
+  decimals        Int
+  amount          Decimal
+  sender          String
+  hash            String
+  expiryTs        Int
+  message         String?
+  fundedTxId      String?
+  openedTxId      String?
+  canceledTxId    String?
+  recipient       String?
+  assetDelivered  Asset?
+  amountDelivered Decimal?
+  createdAt       DateTime       @default(now())
+  canceledAt      DateTime?
+  fundedAt        DateTime?
+  openedAt        DateTime?
+  contractId      String?        @unique
+  assetCode       String?
+  assetIssuer     String?
+  claimedAt       DateTime?
+  emailInviteId   String?
+  projectId       String?
+
+  // New fields for schema alignment
+  claimedBy    String?
+  cancelReason String?
+  attachNft    Boolean  @default(false)
+  metadata     Json?
+  updatedAt    DateTime @updatedAt
+
+  @@index([status])
+  @@index([sender])
+}
+
+model EmailInvite {
+  id         String            @id @default(cuid())
+  envelopeId String            @unique
+  email      String
+  inviteJwt  String
+  sentAt     DateTime
+  acceptedAt DateTime?
+  status     EmailInviteStatus @default(PENDING)
+}
+
+model Jti {
+  jti        String    @id
+  envelopeId String
+  usedAt     DateTime?
+  createdAt  DateTime  @default(now())
+
+  @@index([envelopeId])
+}
+
+model Profile {
+  wallet             String    @id
+  km                 Int       @default(0)
+  usdEarned          Decimal   @default(0)
+  language           String    @default("en")
+  consentGiven       Boolean   @default(false)
+  consentTimestamp   DateTime?
+  dataRetentionUntil DateTime?
+  createdAt          DateTime  @default(now())
+}
+
+model EventLog {
+  id        String   @id @default(cuid())
+  type      String
+  payload   Json
+  createdAt DateTime @default(now())
+
+  @@index([type])
+  @@map("events")
+}
+
+model SwapReceipt {
+  id         String   @id @default(cuid())
+  envelopeId String
+  route      String
+  price      Decimal
+  txId       String?
+  createdAt  DateTime @default(now())
+
+  @@index([envelopeId])
+}
+
+model User {
+  id        String     @id @default(cuid())
+  publicKey String     @unique
+  credits   Int        @default(0)
+  skins     UserSkin[]
+  wallets   Wallet[]
+}
+
+model UserSkin {
+  id        String   @id @default(cuid())
+  userId    String
+  skinId    String
+  source    String
+  createdAt DateTime @default(now())
+  User      User     @relation(fields: [userId], references: [id])
+
+  @@unique([userId, skinId])
+}
+
+model Wallet {
+  id        String     @id @default(cuid())
+  userId    String     @map("user_id")
+  publicKey String     @unique
+  type      WalletType @default(HOT)
+  createdAt DateTime   @default(now())
+  user      User       @relation(fields: [userId], references: [id])
+}
+
+// Immutable except for lookup consent. The migration checks the spelling and normalized key.
+model VerifiedName {
+  network      String
+  wallet       String
+  name         String
+  normalized   String
+  discoverable Boolean @default(false)
+
+  @@id([network, wallet])
+  @@unique([network, normalized])
+  @@index([network, discoverable, name])
+}
+
+model Contact {
+  id          String    @id @default(cuid())
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+  displayName String
+  email       String?
+  wallet      String?
+  tags        Json?     @default("[]")
+  lastUsedAt  DateTime?
+  // Host who owns this contact. A contact is private to its owner; rows with no
+  // owner predate ownership and are visible to administrators only.
+  ownerWallet String?
+  network     String    @default("Test SDF Network ; September 2015")
+  sourceName  String?
+
+  @@unique([ownerWallet, email])
+  @@unique([ownerWallet, wallet])
+  @@index([displayName])
+  @@index([wallet])
+  @@index([ownerWallet])
+}
+
+model Project {
+  id          String        @id @default(cuid())
+  kind        ProjectKind   @default(STANDARD)
+  name        String
+  assetCode   String
+  budget      Decimal
+  status      ProjectStatus @default(DRAFT)
+  issueAt     DateTime?
+  ownerWallet String?       // Nullable - owner's Stellar wallet address, null = admin-only
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+  /// What a draft made by Run it again starts from: the look, a reusable message and its signature, and a suggested
+  /// gift amount and count. server/src/lib/run-again.ts gives it its one shape; NULL on every other project.
+  /// A note for the Studio page: nothing that funds, sends or pays reads it.
+  startsFrom  Json?
+  qrEvent     QrEvent?
+  recipients  Recipient[]
+  claimPasses ClaimPass[]
+  createKey   ProjectCreateKey?
+
+  @@index([status])
+  @@index([ownerWallet])
+}
+
+/// The Idempotency-Key that created a project, written with it in one statement, so a
+/// retried POST /api/qr/projects, or a retried Run it again, that reaches another API
+/// process, or one restarted since, returns the same project. A key is honoured for as
+/// long as its project exists; its row is removed with the project, and by nothing else.
+model ProjectCreateKey {
+  slot        String   @id // "<owner wallet>:<Idempotency-Key>"
+  projectId   String   @unique
+  project     Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  fingerprint String
+  createdAt   DateTime @default(now())
+}
+
+/// A SEP-10 challenge already exchanged for a session, kept until a minute after it
+/// expires, so it signs in once whichever API process receives it, across restarts.
+model UsedChallenge {
+  hash      String   @id
+  expiresAt DateTime
+
+  @@index([expiresAt])
+}
+
+model Recipient {
+  id         String           @id @default(cuid())
+  projectId  String
+  contactId  String?
+  name       String
+  email      String?
+  wallet     String?
+  amount     Decimal
+  assetCode  String
+  status     RecipientStatus  @default(DRAFT)
+  channel    RecipientChannel @default(EMAIL)
+  envelopeId String?
+  claimPassId String?         @unique // Emailed gift link issued to this recipient when the project is sent
+  metadata   Json?
+  createdAt  DateTime         @default(now())
+  updatedAt  DateTime         @updatedAt
+  claimPass  ClaimPass?       @relation(fields: [claimPassId], references: [id])
+  project    Project          @relation(fields: [projectId], references: [id], onDelete: Cascade)
+
+  @@index([projectId, status])
+  @@index([contactId])
+}
+
+model QrEvent {
+  id               String         @id @default(cuid())
+  projectId        String         @unique
+  startAt          DateTime
+  endAt            DateTime
+  eventType        QrEventType
+  poolSize         Int
+  amountAtomic     BigInt
+  generated        Int            @default(0)
+  redeemed         Int            @default(0)
+  spentAtomic      BigInt         @default(0)
+  metadata         Json?
+  // Phase 1: Event window fields
+  graceMinutes     Int?           // Grace period after endAt for in-flight claims
+  redemptionEndsAt DateTime?      // Deadline for ClaimPass redemption (endAt + redemptionDays)
+  redemptionMode   RedemptionMode @default(AFTER_EVENT) // When redemption is allowed
+  // Phase 2: Local time + timezone (stores user input for UI rendering)
+  startDateLocal   String?        // Local date (YYYY-MM-DD) in event timezone
+  startTimeLocal   String?        // Local time (HH:mm) in event timezone
+  endDateLocal     String?        // Local date (YYYY-MM-DD) in event timezone
+  endTimeLocal     String?        // Local time (HH:mm) in event timezone
+  timeZone         String?        // IANA timezone (e.g., America/New_York)
+  // Phase 2: Automated reminders
+  remindersEnabled      Boolean   @default(true) // Enable/disable automated reminder emails
+  reminderOpenSentAt    DateTime? // When "redemption now open" reminder was sent
+  reminderLastDaySentAt DateTime? // When "last day" reminder was sent
+  // Full Orbit: per-event funding ledger, in stroops
+  fundedAtomic     BigInt         @default(0) // Sum of verified deposits attributed to this event
+  paidAtomic       BigInt         @default(0) // Sum of payouts confirmed on the ledger
+  refundedAtomic   BigInt         @default(0) // Unspent funds returned to the host, counted from the moment the refund is queued
+  depositMemo      String?        @unique     // MEMO_TEXT the host attaches to this event's deposit
+  deposits         EventDeposit[]
+  depositAttempts  EventDepositAttempt[]
+  depositCursor    EventDepositCursor?
+  conversions      StudioConversion[]
+  quoteReplies     StudioQuoteReply[]
+  codes            QrCode[]
+  project          Project        @relation(fields: [projectId], references: [id])
+
+  @@index([startAt, endAt])
+}
+
+model QrCode {
+  id              String       @id @default(cuid())
+  eventId         String
+  code            String       @unique
+  status          QrCodeStatus @default(ACTIVE)
+  assignedContact String?
+  claimedAt       DateTime?
+  claimTxHash     String?
+  expiresAt       DateTime?
+  // When Studio first handed the ticket out as a file (PNG, CSV or link); an invite then needs allowExported.
+  exportedAt      DateTime?
+  metadata        Json?
+  updatedAt       DateTime     @updatedAt
+  qrEvent         QrEvent      @relation(fields: [eventId], references: [id])
+  claimPass       ClaimPass?   // Save My Spot pass holding this ticket, if any
+  thankYou        EventThankYou?
+
+  @@index([eventId, status])
+  @@index([assignedContact])
+}
+
+// Full Orbit: a host deposit verified on the ledger and attributed to exactly one event.
+// txHash is unique across all events, so one deposit can never fund two events.
+// The event_deposit_attempt migration also creates the trigger "EventDeposit_settles_attempt": an insert here
+// marks this event's PREPARED (or EXPIRED) EventDepositAttempt with the same txHash VERIFIED, in the same transaction.
+model EventDeposit {
+  id           String   @id @default(cuid())
+  eventId      String
+  txHash       String   @unique // Inner transaction hash when the deposit was fee-bumped
+  source       String   // Account that paid (must be the project owner)
+  amountAtomic BigInt   // Stroops
+  ledger       Int      // Ledger sequence the deposit closed in
+  createdAt    DateTime @default(now())
+  qrEvent      QrEvent  @relation(fields: [eventId], references: [id])
+
+  @@index([eventId])
+}
+
+/// One released deposit transaction for one project. The reservation of rule F1.
+// The event_deposit_attempt migration also creates, beyond what is declared here:
+//   - the partial unique indexes "EventDepositAttempt_pending_event" (eventId) and
+//     "EventDepositAttempt_pending_wallet" (ownerWallet), both WHERE state = 'PREPARED': one released
+//     transaction per project and per wallet at a time;
+//   - the CHECK "EventDepositAttempt_positive" (amountAtomic, feeAtomic and sequence above zero);
+//   - the trigger "EventDeposit_settles_attempt" (AFTER INSERT ON "EventDeposit"): a recorded deposit marks
+//     its event's PREPARED attempt with the same txHash VERIFIED, in the recording transaction (an EXPIRED
+//     one too: a payment seen after its attempt was called over). Since 20261224120000_studio_usdc_funding
+//     it settles rows of kind DEPOSIT only: a conversion is never settled by a deposit.
+// That migration adds kind and conversionId, the CHECK "EventDepositAttempt_kind" and the partial unique
+// index "EventDepositAttempt_conversion_tx". The two pending_* indexes cover both kinds: a prepared
+// conversion and a prepared deposit can never coexist for one project or one wallet.
+model EventDepositAttempt {
+  id               String                   @id @default(cuid())
+  eventId          String
+  event            QrEvent                  @relation(fields: [eventId], references: [id], onDelete: Restrict)
+  ownerWallet      String
+  network          String                   // Network passphrase the transaction was built for
+  route            String                   @default("XLM") // "XLM", or "USDC": a conversion, or the deposit that follows one
+  kind             EventDepositAttemptKind  @default(DEPOSIT) // What the transaction is: the deposit itself, or a USDC conversion into the owner's own wallet
+  conversionId     String?                  // CONVERSION: the conversion this is the transaction of. DEPOSIT: the converted attempt it funds from, if any
+  conversion       StudioConversion?        @relation(fields: [conversionId], references: [id], onDelete: Restrict)
+  keyHash          String                   // SHA-256 (hex) of the preparing window's key
+  txHash           String                   @unique // Hash of the unsigned transaction
+  unsignedXdr      String                   // The exact transaction released (never a signed one)
+  sequence         BigInt
+  amountAtomic     BigInt
+  feeAtomic        BigInt
+  validUntil       DateTime                 // The transaction's maxTime
+  state            EventDepositAttemptState @default(PREPARED)
+  resultCode       String?
+  feeChargedAtomic BigInt?
+  ledger           Int?
+  slotCursor       String?                  // While PREPARED: the Horizon paging token below which the next walk to this sequence number goes on; null: from the top
+  createdAt        DateTime                 @default(now())
+  resolvedAt       DateTime?
+
+  @@index([eventId, state])
+  @@index([ownerWallet, state])
+  @@index([conversionId])
+}
+
+enum EventDepositAttemptKind {
+  DEPOSIT
+  CONVERSION
+}
+
+enum StudioConversionState {
+  QUOTED
+  PREPARED
+  CONVERTED
+  FAILED
+  EXPIRED
+  COMPLETE
+  CLOSED
+}
+
+/// Funding a Studio event from USDC (local simulation only): the terms of one quote and the result of
+/// its conversion. Its transactions are not kept here: the conversion is the EventDepositAttempt row of
+/// kind CONVERSION with this conversionId, and the deposits that follow are DEPOSIT rows with it.
+/// Migration 20261224120000_studio_usdc_funding also creates what Prisma's schema language cannot say:
+///   - the partial unique indexes "StudioConversion_quoted_event" (eventId) and "StudioConversion_quoted_wallet"
+///     (ownerWallet), both WHERE state = 'QUOTED': one live quote per project and per wallet;
+///   - "EventDepositAttempt_conversion_tx" (conversionId) WHERE kind = 'CONVERSION': one transaction per conversion;
+///   - the CHECKs "StudioConversion_amounts" and "EventDepositAttempt_kind";
+///   - the trigger "StudioConversion_unique_keys" (a request key or alias is used once per wallet);
+///   - the new body of the trigger function "EventDeposit_settle_attempt": it settles DEPOSIT rows only, and a
+///     verified deposit that carries a conversionId marks that conversion COMPLETE when it is CONVERTED.
+model StudioConversion {
+  id                      String                @id @default(cuid())
+  eventId                 String
+  event                   QrEvent               @relation(fields: [eventId], references: [id], onDelete: Restrict)
+  ownerWallet             String
+  requestHash             String                // SHA-256 (hex) of the quote's own Idempotency-Key
+  requestAliases          String[]              @default([])
+  acknowledgeConversionId String?
+  revision                String                // SHA-256 over what the host can change about the project
+  network                 String
+  issuer                  String
+  state                   StudioConversionState @default(QUOTED)
+  destAtomic              BigInt                // XLM bought: the amount due when the quote was made
+  estimatedSourceAtomic   BigInt
+  sendMaxAtomic           BigInt
+  toleranceBps            Int
+  networkFeeAtomic        BigInt                // Fee of the conversion transaction
+  depositFeeAtomic        BigInt                // Fee the deposit after it would pay, from the same fee read
+  lookSequence            BigInt                // The owner's sequence number in the account answer read before the quote's look
+  lookLedger              Int                   // The ledger that account answer named; 0: prepare never skips its look
+  quotedAt                DateTime
+  expiresAt               DateTime
+  actualSourceAtomic      BigInt?
+  feeChargedAtomic        BigInt?
+  ledger                  Int?
+  failureCode             String?
+  resolvedAt              DateTime?
+  createdAt               DateTime              @default(now())
+  attempts                EventDepositAttempt[]
+
+  @@unique([ownerWallet, requestHash])
+  @@index([eventId, state, createdAt])
+  @@index([ownerWallet, state])
+}
+
+/// The stored answer to a quote request, by the request's key: the same key is answered again without a read.
+model StudioQuoteReply {
+  ownerWallet String
+  requestHash String
+  fingerprint String
+  eventId     String
+  event       QrEvent  @relation(fields: [eventId], references: [id], onDelete: Restrict)
+  issuedAt    DateTime
+  expiresAt   DateTime
+  errorCode   String?
+  answer      Json
+
+  @@id([ownerWallet, requestHash])
+  @@index([eventId, errorCode])
+}
+
+/// How far the owner's payment history has been read for this project.
+model EventDepositCursor {
+  eventId        String   @id
+  event          QrEvent  @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  ownerWallet    String
+  cursor         String   // Horizon paging token the forward reading has reached. Once backfillCursor is null, every transaction of ownerWallet at or before it has been examined for this project
+  backfillCursor String?  // Set while the first look (newest first, back to the project's creation) is unfinished: the paging token to continue backward from
+  updatedAt      DateTime @updatedAt
+}
+
+// Phase 1: ClaimPass for "Save My Spot" functionality
+model ClaimPass {
+  id             String            @id @default(cuid())
+  projectId      String
+  email          String?           // Set on every pass but a bound gift, which may have none (CHECK in the bound_gift migration)
+  tokenHash      String            @unique // sha256(raw token) - raw token sent via email; "bound:<locator>" on a bound gift (no token exists)
+  replyKeyHash   String?           @unique // SHA-256 of the reply key issued at personal gift redemption
+  status         ClaimPassStatus   @default(ISSUED)
+  reservedAmount Decimal           // Amount reserved from pool on issuance
+  issuedAt       DateTime          @default(now())
+  expiresAt      DateTime          // = QrEvent.redemptionEndsAt
+  redeemedAt     DateTime?
+  claimTxHash    String?           // Transaction hash when redeemed
+  walletAddress  String?           // Wallet used for redemption
+  qrCodeId       String?           @unique // Ticket this pass holds (one pass per ticket)
+  // Bound gift: all three are set when the gift is stored and never change (CHECK and trigger in the bound_gift
+  // migration); NULL on every other pass. A pass with boundWallet set is a bound gift whatever any setting says.
+  boundWallet    String?           // The one wallet this gift can be paid to
+  boundNetwork   String?           // Network passphrase that wallet was confirmed on
+  boundLocator   String?           @unique // What the gift's link holds: it finds the gift and grants nothing
+
+  qrCode         QrCode?           @relation(fields: [qrCodeId], references: [id])
+  recipient      Recipient?        // Set when this pass is a STANDARD project's gift to one recipient
+  project        Project           @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  tokens         ClaimPassToken[]  // Reminder tokens
+  thankYou       GiftThankYou?
+
+  @@unique([projectId, email]) // One pass per email per project
+  @@index([projectId, status])
+  @@index([expiresAt])
+  @@index([tokenHash])
+}
+
+// Bundle 3: ClaimPassToken for secure reminder emails
+// Allows rotating tokens without exposing the original ClaimPass token
+model ClaimPassToken {
+  id           String    @id @default(cuid())
+  claimPassId  String
+  tokenHash    String    @unique // sha256(raw token) - raw token sent in reminder email
+  purpose      String    // e.g., 'REMINDER', 'INITIAL'
+  expiresAt    DateTime? // Optional expiry (use redemptionEndsAt or graceEnd)
+  usedAt       DateTime? // When token was used
+  createdAt    DateTime  @default(now())
+
+  claimPass    ClaimPass @relation(fields: [claimPassId], references: [id], onDelete: Cascade)
+
+  @@index([tokenHash])
+  @@index([claimPassId])
+}
+
+model Outbox {
+  id          String    @id @default(cuid())
+  type        String
+  payload     Json
+  runAfter    DateTime  @default(now())
+  attempts    Int       @default(0)
+  lockedBy    String?
+  lockedAt    DateTime?
+  processedAt DateTime?
+  failedAt    DateTime?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+  // Phase 2: Idempotency and error tracking
+  dedupeKey   String?   @unique // Optional deduplication key (nullable for existing rows)
+  lastError   String?   // Last error message from failed processing
+  // Bundle 2: Ledger idempotency for QR payouts
+  txXdr       String?   // Signed transaction XDR (stored before submit)
+  txHash      String?   // Transaction hash (computed from signed tx)
+  submittedAt DateTime? // When transaction was submitted to network
+  confirmedAt DateTime? // When transaction was confirmed on-chain
+
+  @@index([type, runAfter])
+  // The unique_payout_hash migration also enforces a partial unique index for QR_PAYOUT.
+  @@index([txHash])
+}
+
+model FeatureFlag {
+  id          String   @id @default(cuid())
+  key         String   @unique
+  name        String
+  description String?
+  enabled     Boolean  @default(false)
+  rollout     Int      @default(0)
+  metadata    Json?
+  conditions  Json?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([key, enabled])
+}
+
+model FeatureFlagLog {
+  id        String   @id @default(cuid())
+  flagKey   String
+  userId    String?
+  evaluated Boolean
+  reason    String?
+  metadata  Json?
+  createdAt DateTime @default(now())
+
+  @@index([flagKey, createdAt])
+  @@index([userId, createdAt])
+}
+
+model Notification {
+  id          String           @id @default(cuid())
+  type        NotificationType
+  title       String
+  message     String
+  walletAddress String
+  read        Boolean          @default(false)
+  readAt      DateTime?
+  envelopeId  String?
+  amountUsd   Decimal?
+  asset       String?
+  actionUrl   String?
+  metadata    Json?
+  createdAt   DateTime         @default(now())
+  updatedAt   DateTime         @updatedAt
+  thankYou    GiftThankYou?
+  eventThankYou EventThankYou?
+
+  @@index([walletAddress, read])
+  @@index([walletAddress, createdAt])
+  @@index([envelopeId])
+}
+
+/// Private reply to one paid gift. Only the associated notification carries read state.
+model GiftThankYou {
+  claimPassId    String       @id
+  notificationId String       @unique
+  text           String       @db.VarChar(240)
+  createdAt      DateTime     @default(now())
+  claimPass      ClaimPass    @relation(fields: [claimPassId], references: [id], onDelete: Cascade)
+  notification   Notification @relation(fields: [notificationId], references: [id], onDelete: Restrict)
+}
+
+/// Private thank-you of a guest to the host of an event, for one paid ticket (scanned, or collected from a saved spot).
+/// Only the associated notification carries read state.
+model EventThankYou {
+  qrCodeId       String       @id
+  payoutId       String       @unique // Outbox.id of the ticket's payment; no relation, because old Outbox rows are archived
+  notificationId String       @unique
+  text           String       @db.VarChar(240)
+  createdAt      DateTime     @default(now())
+  qrCode         QrCode       @relation(fields: [qrCodeId], references: [id], onDelete: Cascade)
+  notification   Notification @relation(fields: [notificationId], references: [id], onDelete: Restrict)
+}
+
+enum NotificationType {
+  ENVELOPE_RECEIVED
+  ENVELOPE_OPENED
+  ENVELOPE_EXPIRED
+  SYSTEM
+  THANK_YOU
+}
+
+enum EnvelopeStatus {
+  PENDING // New - pre-funding state
+  CREATED // Existing - keep for backward compat
+  FUNDED
+  OPENED
+  CANCELED
+  CLAIMED // New - terminal success state
+}
+
+enum Asset {
+  USDC
+  XLM
+}
+
+enum ProjectKind {
+  STANDARD
+  QR_EVENT
+}
+
+enum ProjectStatus {
+  DRAFT
+  FUNDED
+  ACTIVE
+  ENDED
+}
+
+enum QrEventType {
+  POOL
+  ASSIGNED
+  CHECKIN
+  POOL_ENVELOPE_CREATED // New - for tracking pool envelope creation
+  DIRECT // Ledger row of a STANDARD project: no tickets, one emailed gift per recipient
+}
+
+enum QrCodeStatus {
+  ACTIVE
+  RESERVED // Held by a Save My Spot pass; only that pass can claim it
+  USED
+  EXPIRED
+}
+
+enum EventDepositAttemptState {
+  PREPARED
+  VERIFIED
+  FAILED
+  EXPIRED
+}
+
+enum ClaimPassStatus {
+  ISSUED   // Pass issued, awaiting redemption
+  REDEEMED // Successfully claimed with wallet
+  EXPIRED  // Past expiresAt without redemption
+}
+
+enum RedemptionMode {
+  AFTER_EVENT           // Redemption only after event ends (default)
+  DURING_EVENT_AND_AFTER // Redemption allowed during event and after
+}
+
+enum WalletType {
+  HOT
+  HARDWARE
+  CONTRACT
+}
+
+enum EmailInviteStatus {
+  PENDING
+  SENT
+  CLAIMED
+  FAILED
+}
+
+enum RecipientStatus {
+  DRAFT
+  ISSUED
+  OPENED
+  EXPIRED
+  CANCELED
+}
+
+enum RecipientChannel {
+  EMAIL
+  QR
+  LINK
+}
+
+// ---------------------------------------------------------------------------
+// Ticket only events (Studio Projects > Ticket only). Kept apart from Project,
+// QrEvent and ClaimPass on purpose: no asset, budget, funding or payout. Guest
+// links, sessions and entry codes are stored only as SHA-256 hashes.
+// ---------------------------------------------------------------------------
+
+/// One Ticket only event, owned by the signed-in wallet that created it.
+model TicketEvent {
+  passArtwork   Int?
+  entrance      String?
+  accessLabel   String?
+  passPerk      String?
+  id            String            @id @default(cuid())
+  ownerWallet   String
+  /// The client's stable UUID for POST /api/tickets/events, unique per owner.
+  requestId     String
+  /// Hash of the create body, so a reused requestId with different details is refused.
+  fingerprint   String
+  name          String
+  venue         String
+  timeZone      String
+  startsAt      DateTime
+  endsAt        DateTime
+  rsvpUntil     DateTime
+  capacity      Int
+  identityCheck Boolean           @default(false)
+  status        TicketEventStatus @default(OPEN)
+  cancelReason  String?
+  cancelledAt   DateTime?
+  /// When the organizer closed registration and entry (Phase 2); status is then CLOSED.
+  closedAt      DateTime?
+  createdAt     DateTime          @default(now())
+  updatedAt     DateTime          @updatedAt
+  guests        TicketGuest[]
+  audits        TicketAudit[]
+  devices       TicketDevice[]
+  attempts      TicketAttempt[]
+  admissions    TicketAdmission[]
+  disputes      TicketDispute[]
+
+  @@unique([ownerWallet, requestId])
+  @@index([ownerWallet, createdAt])
+}
+
+/// One guest of a Ticket only event. The record is never deleted: a cancelled
+/// guest keeps their row, original email and history.
+model TicketGuest {
+  passArtOverride Int?
+  /// Public collectible edition, independent of the private credential.
+  edition       String           @unique @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  id            String            @id @default(cuid())
+  eventId       String
+  name          String
+  /// Trimmed and lower-cased; the only address any link for this guest is sent to.
+  email         String
+  status        TicketGuestStatus @default(INVITED)
+  delivery      TicketDelivery    @default(PENDING)
+  checkedInAt   DateTime?
+  /// Random per-ticket value the entry code is derived from; replaced on reissue, cleared on revoke.
+  entrySalt     String?
+  /// SHA-256 of the current entry code, for lookup at the door (Phase 2).
+  entryCodeHash String?           @unique
+  respondedAt   DateTime?
+  cancelledAt   DateTime?
+  createdAt     DateTime          @default(now())
+  updatedAt     DateTime          @updatedAt
+  event         TicketEvent       @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  invites       TicketInvite[]
+  sessions      TicketSession[]
+  attempts      TicketAttempt[]
+  admission     TicketAdmission?
+
+  @@unique([eventId, email])
+  @@index([eventId, status])
+}
+
+/// A one-time guest link (/ticket#<invite>), exchanged once for a guest session.
+model TicketInvite {
+  id        String              @id @default(cuid())
+  guestId   String
+  tokenHash String              @unique
+  purpose   TicketInvitePurpose
+  expiresAt DateTime
+  usedAt    DateTime?
+  revokedAt DateTime?
+  createdAt DateTime            @default(now())
+  guest     TicketGuest         @relation(fields: [guestId], references: [id], onDelete: Cascade)
+
+  @@index([guestId, purpose, createdAt])
+}
+
+/// Non-authorizing appearance preference shared across one holder's invitations.
+model TicketWalletPreference {
+  holder  String @id
+  leather Int
+}
+
+/// A private guest session, sent by the guest page only in POST bodies.
+model TicketSession {
+  /// Opt-in device collection. Subject to the original session expiry and revocation.
+  walletHash String?
+  id        String      @id @default(cuid())
+  guestId   String
+  tokenHash String      @unique
+  expiresAt DateTime
+  revokedAt DateTime?
+  createdAt DateTime    @default(now())
+  guest     TicketGuest @relation(fields: [guestId], references: [id], onDelete: Cascade)
+
+  @@index([walletHash])
+  @@index([guestId])
+}
+
+/// History of a Ticket only event. Never holds names, addresses, links or codes.
+model TicketAudit {
+  id        String      @id @default(cuid())
+  eventId   String
+  guestId   String?
+  action    String
+  actor     String
+  detail    Json?
+  createdAt DateTime    @default(now())
+  event     TicketEvent @relation(fields: [eventId], references: [id], onDelete: Cascade)
+
+  @@index([eventId, createdAt])
+}
+
+/// A one-event staff grant for one door device. The setup secret pairs exactly
+/// one device once; the device session works until expiresAt (business time,
+/// at most a shift and never past the event end) or revocation. Only hashes of
+/// the setup and session secrets are stored.
+model TicketDevice {
+  id             String            @id @default(cuid())
+  eventId        String
+  gate           String
+  operator       String
+  /// Wallet of the organizer who created the grant.
+  createdBy      String
+  /// SHA-256 of the one-time setup secret; cleared when paired or revoked.
+  setupHash      String?           @unique
+  /// Real time; an unpaired setup stops working after this.
+  setupExpiresAt DateTime
+  /// SHA-256 of the device session; set once, at pairing.
+  sessionHash    String?           @unique
+  pairedAt       DateTime?
+  expiresAt      DateTime
+  revokedAt      DateTime?
+  /// Shared limit on guest lookups (start of the current window, lookups in it).
+  lookupWindowAt DateTime          @default(now())
+  lookupCount    Int               @default(0)
+  createdAt      DateTime          @default(now())
+  updatedAt      DateTime          @updatedAt
+  event          TicketEvent       @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  attempts       TicketAttempt[]
+  admissions     TicketAdmission[]
+
+  @@index([eventId, createdAt])
+}
+
+/// One scan or manual entry attempt, keyed by the device's random attempt id.
+/// Durable idempotency: a repeat of the attempt returns its stored decision.
+/// A recovery of an unknown attempt stores a fenced NO_ENTRY row, so a late
+/// request with that id can never admit.
+model TicketAttempt {
+  id                 String             @id @default(cuid())
+  eventId            String
+  deviceId           String
+  /// Client UUID, unique per device.
+  attemptId          String
+  /// Hash of what was asked (entry code hash or guest id); null for a fenced attempt.
+  requestKey         String?
+  method             TicketEntryMethod?
+  guestId            String?
+  outcome            TicketDecision
+  reason             String?
+  /// SHA-256 of the one-time identity challenge while outcome is CONFIRM_IDENTITY.
+  challengeHash      String?            @unique
+  /// Entry code hash of the ticket the challenge was issued for (ticket version).
+  challengeVersion   String?
+  challengeExpiresAt DateTime?
+  createdAt          DateTime           @default(now())
+  updatedAt          DateTime           @updatedAt
+  event              TicketEvent        @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  device             TicketDevice       @relation(fields: [deviceId], references: [id], onDelete: NoAction)
+  guest              TicketGuest?       @relation(fields: [guestId], references: [id], onDelete: NoAction)
+  admission          TicketAdmission?
+
+  @@unique([deviceId, attemptId])
+  @@index([deviceId, outcome, createdAt])
+  @@index([eventId, createdAt])
+}
+
+/// The single collectible granted by a committed admission.
+model TicketKeepsake {
+  admissionId String @id
+  version     Int    @default(1)
+  admission   TicketAdmission @relation(fields: [admissionId], references: [id], onDelete: Cascade)
+}
+
+/// The one admission of a guest. Never updated or removed by the app; gate,
+/// operator and time are copied at commit so history survives device changes.
+model TicketAdmission {
+  keepsake          TicketKeepsake?
+  id                String            @id @default(cuid())
+  eventId           String
+  guestId           String            @unique
+  deviceId          String
+  attemptRowId      String            @unique
+  gate              String
+  operator          String
+  method            TicketEntryMethod
+  identityConfirmed Boolean           @default(false)
+  checkedInAt       DateTime
+  createdAt         DateTime          @default(now())
+  event             TicketEvent       @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  guest             TicketGuest       @relation(fields: [guestId], references: [id], onDelete: NoAction)
+  device            TicketDevice      @relation(fields: [deviceId], references: [id], onDelete: NoAction)
+  attempt           TicketAttempt     @relation(fields: [attemptRowId], references: [id], onDelete: NoAction)
+  dispute           TicketDispute?
+  nftMints          TicketNftMint[]
+
+  @@index([eventId, checkedInAt])
+}
+
+/// The organizer's supervised decision about an admission. HOLD may later
+/// become HONOR or DENY; those two are final.
+model TicketDispute {
+  id          String           @id @default(cuid())
+  eventId     String
+  admissionId String           @unique
+  state       TicketResolution
+  /// The organizer's note; shown only to the organizer, never logged or audited.
+  reason      String
+  decidedBy   String
+  decidedAt   DateTime
+  createdAt   DateTime         @default(now())
+  updatedAt   DateTime         @updatedAt
+  event       TicketEvent      @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  admission   TicketAdmission  @relation(fields: [admissionId], references: [id], onDelete: NoAction)
+
+  @@index([eventId])
+}
+
+enum TicketEntryMethod {
+  QR
+  MANUAL
+}
+
+enum TicketDecision {
+  ADMITTED
+  DUPLICATE
+  CONFIRM_IDENTITY
+  INVALID
+  CLOSED
+  FULL
+  NO_ENTRY
+}
+
+enum TicketResolution {
+  HOLD
+  HONOR
+  DENY
+}
+
+enum TicketEventStatus {
+  OPEN
+  CANCELLED
+  CLOSED
+}
+
+enum TicketGuestStatus {
+  INVITED
+  CONFIRMED
+  DECLINED
+  CANCELLED
+}
+
+enum TicketDelivery {
+  PENDING
+  SENT
+  FAILED
+}
+
+enum TicketInvitePurpose {
+  INVITE
+  RESEND
+  REISSUE
+  RECOVERY
+}
+
+// ---------------------------------------------------------------------------
+// Save as NFT (NG-PASS-001, private pilot, off unless PASS_NFT=1). These tables
+// reference the admission only, never the event or the guest, so nothing here
+// can wait on the door's event lock. Migration 20261227210000_pass_nft adds
+// what Prisma cannot express: value checks on TicketNftDeployment,
+// TicketNftPilot and TicketNftMint (one of them, TicketNftMint_tx_whole_check,
+// keeps "txXdr", "txHash" and "txMaxTime" all set or all null), the partial
+// unique index TicketNftMint_one_live_tx (one mint at a time per issuer account
+// of one kind of ledger: "txHash" is set and "issuedAt" is not, whatever the
+// status), and the trigger TicketNftAttempt_immutable (see that model).
+// ---------------------------------------------------------------------------
+
+/// One keepsake contract on one network, or the stand-in. Requests are labelled from here.
+model TicketNftDeployment {
+  id                String          @id @default(cuid())
+  /// simulated | local | testnet
+  ledger            String
+  networkPassphrase String
+  collection        String
+  issuer            String
+  baseUri           String
+  /// ACTIVE | LOST | OUT_OF_STEP
+  state             String          @default("ACTIVE")
+  stateAt           DateTime        @default(now())
+  createdAt         DateTime        @default(now())
+  mints             TicketNftMint[]
+
+  @@unique([ledger, networkPassphrase, collection])
+}
+
+/// The pilot: the one event, named by its id, and its one pilot guest, switched on by the event's organizer.
+/// One row at most (SQL check: id = 1). No relation to the event or guest rows on purpose.
+model TicketNftPilot {
+  id        Int      @id @default(1)
+  eventId   String
+  guestId   String
+  enabledBy String
+  enabledAt DateTime @default(now())
+}
+
+/// A guest's one request to save the keepsake of one admission as an NFT.
+/// Token number, destination and consent are fixed when the row is created.
+model TicketNftMint {
+  id             String              @id @default(cuid())
+  admissionId    String
+  /// simulation | real. One real request per admission across ALL real ledgers, for ever.
+  realm          String
+  /// simulated | local | testnet (copied from the deployment).
+  ledger         String
+  deploymentId   String
+  /// SHA-256 hex over the kind of ledger, the network passphrase and the issuer: one mint at a time per issuer
+  /// account, and a simulated request never holds the turn of a real one.
+  issuerScope    String
+  /// Plain column, no relation: the door's event lock must never wait on these tables.
+  eventId        String
+  /// Public edition number, 1 to 4294967295. Never changed, never replaced.
+  tokenNumber    BigInt
+  destination    String
+  consentVersion String
+  consentAt      DateTime
+  status         TicketNftStatus     @default(REQUESTED)
+  /// Every update is a compare-and-set on this counter.
+  version        Int                 @default(0)
+  /// Reserved attempts so far (at most 3).
+  attempts       Int                 @default(0)
+  /// The one reserved transaction that may still land: the exact UNSIGNED bytes, their hash, latest valid time.
+  /// Working copies of its TicketNftAttempt row, which decides. All three are set or all three are null (SQL check).
+  /// Cleared only when that transaction is proven dead, whatever the status. A signed transaction is never stored.
+  txXdr          String?
+  txHash         String?
+  txMaxTime      DateTime?
+  lastSentAt     DateTime?
+  /// Issuance evidence: the reserved transaction the ledger reported successful. Never cleared.
+  issuedTxHash   String?
+  issuedLedger   Int?
+  issuedAt       DateTime?
+  /// The ownership observation (state saved or moved): the ledger it was read at and when.
+  observedLedger Int?
+  savedAt        DateTime?
+  /// Outcome code. Never free text from a ledger.
+  failure        String?
+  leaseUntil     DateTime?
+  leaseToken     String?
+  createdAt      DateTime            @default(now())
+  updatedAt      DateTime            @updatedAt
+  admission      TicketAdmission     @relation(fields: [admissionId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  deployment     TicketNftDeployment @relation(fields: [deploymentId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  tries          TicketNftAttempt[]
+
+  @@unique([admissionId, realm])
+  @@unique([deploymentId, tokenNumber])
+  @@index([deploymentId, status, createdAt])
+}
+
+/// Every transaction ever reserved for a request. Never deleted.
+/// The SQL trigger TicketNftAttempt_immutable refuses every update that changes id, mintId, number, txHash,
+/// unsignedXdr, txMaxTime or createdAt. The outcome can be changed.
+model TicketNftAttempt {
+  id          String        @id @default(cuid())
+  mintId      String
+  number      Int
+  /// The exact unsigned transaction, committed before any signature exists.
+  unsignedXdr String
+  txHash      String        @unique
+  txMaxTime   DateTime
+  /// reserved | sent | rejected_at_submission | succeeded | failed_on_ledger | expired_unissued, and expired
+  /// where the transaction is past its time but nothing says that the number is unissued: for a request that is
+  /// only looked up (suspended, blocked, or of a deployment no longer configured), and when the number reads issued
+  /// expired_unseen: past its time, and the node no longer remembers whether it landed.
+  outcome     String        @default("reserved")
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+  mint        TicketNftMint @relation(fields: [mintId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+
+  @@unique([mintId, number])
+}
+
+/// A one-time proof-of-control challenge. Only the hash of the challenge transaction is stored.
+model TicketNftChallenge {
+  id           String    @id @default(cuid())
+  admissionId  String
+  /// The TicketSession (its id, not its token) that asked for it.
+  sessionId    String
+  deploymentId String
+  destination  String
+  txHash       String    @unique
+  expiresAt    DateTime
+  usedAt       DateTime?
+  createdAt    DateTime  @default(now())
+
+  @@index([admissionId, createdAt])
+}
+
+/// The NFT code's own log: ids and outcome codes only. No address, no edition number, no name.
+model TicketNftLog {
+  id           String   @id @default(cuid())
+  at           DateTime @default(now())
+  code         String
+  mintId       String?
+  admissionId  String?
+  deploymentId String?
+  detail       Json?
+
+  @@index([at])
+}
+
+enum TicketNftStatus {
+  REQUESTED
+  SUBMITTED
+  SAVED
+  MOVED
+  FAILED
+  BLOCKED
+  SUSPENDED
+}

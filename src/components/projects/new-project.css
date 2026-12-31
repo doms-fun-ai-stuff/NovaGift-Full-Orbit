@@ -1,0 +1,460 @@
+/* The project wizard and the Add recipients dialog in the new look, on the verified markup.
+   The frame is the shared dialog frame (ui/modal.css); the two-card choice, the summary and the mode tabs follow
+   the design reference's projects/new-project.css (d81cee9). The reference rebuilds both dialogs on
+   react-aria-components; here the verified markup stays as it is, with a class on a few elements and rules that
+   reach the rest by element, so the two component files keep nearly all of their lines (other work is in them).
+   Where a rule and an old utility class on the same element disagree, the rule wins: utilities are in a layer.
+   The native date, time and number fields and the native selects are restyled, not replaced. Venue search and
+   the map are not here. */
+@import '../untitled-ui/fields.css';
+@import '../ui/modal.css';
+
+/* Both dialogs stay on the layer they had (50): the privacy banner and the notices keep their place over or
+   under them exactly as before. */
+.np-overlay:has(> :is(.np-wizard, .np-recipients)) {
+  z-index: 50;
+}
+.np-wizard,
+.np-recipients {
+  --np-accent: var(--nv-ink);
+}
+.light :is(.np-wizard, .np-recipients) {
+  --np-accent: var(--nv-logo-blue, #0500f1);
+}
+
+/* ---------- fields of both dialogs (native) ---------- */
+:is(.np-wizard, .np-recipients) :is(input:not([type='radio'], [type='checkbox'], [type='file']), select, textarea) {
+  min-height: 42px;
+  border: 1px solid color-mix(in srgb, var(--nv-line) 80%, var(--nv-muted));
+  border-radius: 11px;
+  padding: 9px 12px;
+  background: var(--nv-panel);
+  color: var(--nv-text);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 440;
+  box-shadow: 0 1px 2px #1018280c;
+  outline: none;
+  transition:
+    border-color 0.14s,
+    box-shadow 0.14s;
+}
+:is(.np-wizard, .np-recipients) :is(input, select, textarea)::placeholder {
+  color: var(--nv-faint);
+  font-weight: 400;
+}
+:is(.np-wizard, .np-recipients) :is(input:not([type='radio'], [type='checkbox'], [type='file']), select, textarea):hover {
+  border-color: var(--nv-faint);
+}
+:is(.np-wizard, .np-recipients) :is(input:not([type='radio'], [type='checkbox'], [type='file']), select, textarea):focus {
+  border-color: var(--nv-action);
+  outline: none;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--nv-action) 14%, transparent);
+}
+:is(.np-wizard, .np-recipients) :is(input, select, textarea)[aria-invalid='true'] {
+  border-color: #e95267;
+}
+:is(.np-wizard, .np-recipients) input:is([type='radio'], [type='checkbox']) {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--nv-logo-blue, #0500f1);
+}
+/* The browser's own date and time pickers follow the theme. */
+.dark :is(.np-wizard, .np-recipients) :is(input, select, textarea) {
+  color-scheme: dark;
+}
+:is(.np-wizard, .np-recipients) select option {
+  color: var(--nv-text);
+  background: var(--nv-panel);
+}
+:is(.np-wizard, .np-recipients) [role='alert']:is(p, span) {
+  color: color-mix(in srgb, #ec3851 70%, var(--nv-text));
+}
+
+/* ---------- the wizard ---------- */
+/* Two classes: the frame's own width (ui/modal.css) must lose to this one whichever stylesheet the browser gets last. */
+.np-modal.np-wizard {
+  width: min(100%, 640px);
+  max-width: none;
+  margin: 0;
+  padding: 22px var(--np-pad) var(--np-pad);
+  max-height: calc(100dvh - 36px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.np-wizard > h2 {
+  margin: 0 0 16px;
+  color: inherit;
+  font: inherit;
+  font-weight: 700;
+  font-size: 24px;
+  line-height: 1.18;
+  letter-spacing: -0.04em;
+  outline: 0;
+}
+/* The title takes the focus when the wizard opens and at each step, as in the shared frame; it shows no ring. */
+.np-wizard > h2:focus-visible {
+  box-shadow: none;
+}
+.np-wizard :is(h3, h4) {
+  font-family: inherit;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  color: var(--nv-text);
+}
+.np-wizard p {
+  color: var(--nv-muted);
+}
+.np-wizard label,
+.np-wizard .np-label {
+  font-size: 13px;
+  font-weight: 610;
+  color: var(--nv-text);
+}
+.np-wizard label span {
+  font-weight: 500;
+  color: var(--nv-text);
+}
+.np-wizard p.np-warning {
+  color: color-mix(in srgb, #d79321 72%, var(--nv-text));
+}
+/* What went wrong, and the note about a kept draft: the two boxes directly under the heading. */
+.np-wizard > [role='alert'] {
+  border: 1px solid color-mix(in srgb, #e95267 40%, var(--nv-line));
+  border-radius: 12px;
+  background: color-mix(in srgb, #e95267 9%, var(--nv-panel));
+  color: color-mix(in srgb, #ec3851 70%, var(--nv-text));
+}
+.np-wizard > p {
+  border: 1px solid var(--nv-line);
+  border-radius: 12px;
+  background: var(--nv-fill);
+  color: var(--nv-text);
+}
+.np-progress > div {
+  height: 4px;
+  border-radius: 99px;
+  background: var(--nv-line);
+}
+.np-progress > .np-bar-done {
+  background: color-mix(in srgb, var(--np-accent) 34%, var(--nv-panel));
+}
+.np-progress > .np-bar-now {
+  background: var(--np-accent);
+}
+/* The two-card choice (the kind of project; recipients now or later). */
+.np-choice {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  align-items: stretch;
+}
+.np-card {
+  position: relative;
+  cursor: pointer;
+  padding: 18px;
+  border: 1px solid var(--nv-line);
+  border-radius: 16px;
+  transition:
+    border-color 0.14s,
+    background-color 0.14s;
+}
+.np-card:hover {
+  border-color: var(--nv-action);
+}
+.np-card-on {
+  border-color: var(--nv-action);
+  background: color-mix(in srgb, var(--nv-tint) 65%, var(--nv-panel));
+}
+.np-card[aria-disabled='true'] {
+  cursor: default;
+}
+.np-card[aria-disabled='true']:not(.np-card-on) {
+  opacity: 0.55;
+  border-color: var(--nv-line);
+}
+.np-card > div {
+  display: block;
+}
+/* The card's real radio button: unseen, over the circle the card draws. The card shows where the keyboard is. */
+.np-card > input {
+  position: absolute;
+  top: 17px;
+  right: 16px;
+  margin: 0;
+  opacity: 0;
+  cursor: inherit;
+}
+.np-card:has(> input:focus-visible) {
+  outline: 2px solid #668aff;
+  outline-offset: 2px;
+}
+.np-dot {
+  position: absolute;
+  top: 17px;
+  right: 16px;
+  width: 16px;
+  height: 16px;
+  border: 1px solid var(--nv-faint);
+  border-radius: 50%;
+}
+.np-dot-on {
+  border: 5px solid var(--nv-action);
+  background: var(--nv-panel);
+}
+.np-card h3 {
+  padding-right: 26px;
+  font-size: 15px;
+  line-height: 1.3;
+}
+.np-card-on h3 {
+  color: var(--nv-ink);
+}
+.np-card p {
+  margin-top: 4px;
+  font-size: 13px;
+  font-weight: 430;
+}
+.np-asset {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 0 12px;
+  border: 1px solid var(--nv-line);
+  border-radius: 11px;
+  background: var(--nv-fill);
+}
+.np-asset-chip {
+  padding: 3px 10px;
+  border-radius: 99px;
+  background: var(--nv-action-fill, linear-gradient(112deg, #3159ff, #142bfa 38%, var(--nv-logo-blue, #0500f1) 82%));
+  color: #fff;
+  font-size: 12px;
+  font-weight: 650;
+}
+.np-review {
+  padding: 16px 18px;
+  border: 1px solid var(--nv-line);
+  border-radius: 14px;
+  background: var(--nv-fill);
+  overflow-wrap: anywhere;
+}
+.np-review ul {
+  color: var(--nv-text);
+  font-size: 13px;
+}
+/* The wizard has no separate scrolling body: its buttons close the frame, on its edge, and stay there while the step
+   scrolls behind them. The frame's own padding would hold them that much higher, so they stick below it. */
+.np-wizard .np-footer {
+  position: sticky;
+  z-index: 1;
+  bottom: calc(-1 * var(--np-pad));
+  margin: 24px calc(-1 * var(--np-pad)) calc(-1 * var(--np-pad));
+  background: var(--nv-panel);
+}
+/* A field reached with Tab stops above the buttons, not under them. */
+.np-wizard {
+  scroll-padding-bottom: 84px;
+}
+.np-footer button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+@media (max-width: 540px) {
+  .np-wizard {
+    padding-top: 15px;
+  }
+  .np-wizard > h2 {
+    font-size: 20px;
+  }
+  .np-choice {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+  .np-card {
+    padding: 14px 12px;
+  }
+  .np-card h3 {
+    font-size: 14px;
+  }
+  .np-card p {
+    font-size: 12px;
+  }
+  /* 16px keeps a phone from zooming the page when a field is focused. */
+  :is(.np-wizard, .np-recipients) :is(input:not([type='radio'], [type='checkbox'], [type='file']), select, textarea) {
+    font-size: 16px;
+    padding-inline: 9px;
+  }
+}
+
+/* ---------- Add recipients ---------- */
+/* The dialog's three parts are named (np-recipients-head, np-recipients-body, np-footer) and its two footer buttons
+   too (np-cancel, st-btn st-primary): nothing here counts children. One way of adding ("To a wallet") has its own
+   button in the body and leaves Cancel alone in the footer. */
+.np-modal.np-recipients {
+  display: flex;
+  flex-direction: column;
+  width: min(100%, 768px);
+  max-width: none;
+  max-height: calc(100dvh - 36px);
+}
+.np-recipients-head {
+  padding: 22px var(--np-pad) 16px;
+  border-bottom: 1px solid var(--nv-line);
+}
+.np-recipients-head h2 {
+  color: inherit;
+  font: inherit;
+  font-weight: 700;
+  font-size: 24px;
+  line-height: 1.18;
+  letter-spacing: -0.04em;
+}
+.np-recipients-head p {
+  color: var(--nv-muted);
+  font-size: 13px;
+}
+.np-recipients-body {
+  padding: 22px var(--np-pad);
+  overflow: auto;
+  overscroll-behavior: contain;
+  min-height: 0;
+}
+/* A heading inside the body (the check before a wallet is added) is smaller than the dialog's own. */
+.np-recipients-body h2 {
+  color: inherit;
+  font: inherit;
+  font-weight: 680;
+  font-size: 18px;
+  line-height: 1.25;
+  letter-spacing: -0.03em;
+}
+.np-recipients .np-footer {
+  padding: 16px var(--np-pad);
+  border-top: 1px solid var(--nv-line);
+  gap: 12px;
+}
+.np-recipients .np-footer button {
+  min-height: 40px;
+  padding: 9px 18px;
+  border-radius: 999px;
+  font-size: 14px;
+}
+.np-recipients .np-footer .np-cancel {
+  margin-left: 0;
+  border: 0;
+  background: transparent;
+  color: var(--nv-text);
+  font-weight: 550;
+}
+.np-recipients .np-footer .np-cancel:enabled:hover {
+  background: var(--nv-fill);
+}
+.np-recipients .np-footer .st-primary {
+  padding-inline: 21px;
+}
+.np-recipients .np-footer button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+/* Buttons that stand in the body: "Review this recipient", and the two of the check before a wallet is added. */
+.np-recipients-body .st-btn {
+  min-height: 40px;
+  font-size: 14px;
+}
+.np-recipients-body .nv-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 4px;
+  padding-top: 0;
+}
+/* How to add them: the tabs, as the reference's segmented choice. */
+.np-recipients [role='tablist'] {
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 16px;
+  background: var(--nv-fill);
+}
+/* Each way takes at least 140px: three or four stand in one row in the wide dialog, two to a row on a phone. */
+.np-recipients [role='tab'] {
+  flex: 1 1 140px;
+  min-width: 0;
+  border: 0;
+  border-radius: 12px;
+  padding: 9px 12px;
+  background: transparent;
+  color: var(--nv-muted);
+}
+.np-recipients [role='tab']:hover {
+  background: transparent;
+  color: var(--nv-text);
+}
+.np-recipients [role='tab'][aria-selected='true'] {
+  background: var(--nv-panel);
+  color: var(--np-accent);
+  box-shadow:
+    0 1px 5px #152e5c1f,
+    0 0 0 1px #152e5c05;
+}
+/* The chosen tab's shadow would hide the page's default focus ring. */
+.np-recipients [role='tab'][aria-selected='true']:focus-visible {
+  outline: 2px solid #668aff;
+}
+.np-recipients .np-tab-name {
+  font-weight: 620;
+  letter-spacing: -0.02em;
+}
+.np-recipients .np-tab-hint {
+  color: var(--nv-muted);
+}
+.np-recipients :is(ul, table, tbody, thead, tr, li, div) {
+  border-color: var(--nv-line);
+}
+/* A long address in the list of typed recipients wraps instead of pushing "Remove" out of the row. */
+.np-recipients li > span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.np-recipients li > button {
+  flex: none;
+}
+.np-recipients thead {
+  background: var(--nv-fill);
+  color: var(--nv-muted);
+}
+.np-recipients button[data-testid='manual-add'] {
+  border-radius: 999px;
+  border-color: color-mix(in srgb, var(--nv-line) 85%, var(--nv-muted));
+  background: var(--nv-panel);
+  color: var(--nv-text);
+  font-weight: 560;
+}
+@media (max-width: 540px) {
+  .np-recipients-head h2 {
+    font-size: 20px;
+  }
+  .np-recipients-head {
+    padding-top: 15px;
+  }
+  .np-recipients-body {
+    padding-block: 16px;
+  }
+  .np-recipients [role='tab'] {
+    padding: 8px 10px;
+  }
+  .np-recipients .np-footer button {
+    padding: 8px 14px;
+    font-size: 13px;
+  }
+  /* The check of a pasted CSV has five columns: tighter cells keep an address on fewer lines. */
+  .np-recipients table {
+    font-size: 12px;
+  }
+  .np-recipients :is(th, td) {
+    padding: 6px;
+  }
+}

@@ -1,0 +1,120 @@
+# NovaGift Studio: everything a judge runs from the README, on every push and pull request.
+# Needs no secrets: the QA simulation and the browser journey run against a simulated
+# Stellar ledger and a local mail sink, with PostgreSQL in Docker (preinstalled on the runner).
+name: Studio
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: studio-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: Typecheck, lint, tests, QA simulation and browser journey
+    runs-on: ubuntu-latest
+    # A step that takes longer than its limit is stopped. GitHub's machines differ much in speed, so the limits are wide.
+    timeout-minutes: 180
+    env:
+      NO_COLOR: '1'
+    steps:
+      # Both actions by their exact commit, so that nobody can change what runs here by moving a tag.
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Generate the Prisma client
+        id: ready
+        run: npx prisma generate
+
+      # From here on each step runs whether or not the one before it passed, so that one run names everything that is wrong.
+
+      - name: Typecheck
+        if: ${{ !cancelled() && steps.ready.outcome == 'success' }}
+        run: npm run typecheck
+
+      - name: Typecheck of the server
+        if: ${{ !cancelled() && steps.ready.outcome == 'success' }}
+        run: npm run typecheck:server
+
+      - name: Lint
+        if: ${{ !cancelled() && steps.ready.outcome == 'success' }}
+        run: npm run lint
+
+      - name: Frontend tests
+        if: ${{ !cancelled() && steps.ready.outcome == 'success' }}
+        run: npm test
+        timeout-minutes: 35
+
+      - name: Server tests
+        if: ${{ !cancelled() && steps.ready.outcome == 'success' }}
+        run: npm run test:server
+        timeout-minutes: 35
+
+      - name: QA unit tests
+        if: ${{ !cancelled() && steps.ready.outcome == 'success' }}
+        run: npm run qa:studio:unit
+
+      # Asks no network: Horizon's answers, with the signed transactions in them, are kept in the repository.
+      - name: Our page of the Testnet runs against Horizon's records of them, and the trials of that check
+        if: ${{ !cancelled() && steps.ready.outcome == 'success' }}
+        run: |
+          node docs/evidence/archive/2026-12-28/check.mjs
+          node docs/evidence/archive/2026-12-29/check.mjs
+          node docs/evidence/archive/2026-12-30/check.mjs
+          node --test docs/evidence/archive/2026-12-28/check.test.mjs docs/evidence/archive/2026-12-29/check.test.mjs docs/evidence/archive/2026-12-30/check.test.mjs
+
+      - name: Our page of the crowd of 500 against the record of every guest, and the trials of that check
+        if: ${{ !cancelled() && steps.ready.outcome == 'success' }}
+        run: |
+          node docs/evidence/crowd-2026-12-30/check.mjs
+          node --test docs/evidence/crowd-2026-12-30/check.test.mjs
+
+      - name: Pull the PostgreSQL image the QA run, the rig and its tests use
+        if: ${{ !cancelled() && steps.ready.outcome == 'success' }}
+        run: docker pull postgres:16-alpine
+
+      - name: QA simulation (temporary PostgreSQL container, simulated ledger)
+        if: ${{ !cancelled() && steps.ready.outcome == 'success' }}
+        run: npm run qa:studio
+        timeout-minutes: 20
+
+      - name: Server tests on a real database (temporary PostgreSQL container)
+        if: ${{ !cancelled() && steps.ready.outcome == 'success' }}
+        run: node scripts/rehearsal/db-suites.mjs
+        timeout-minutes: 15
+
+      - name: Rig unit tests (includes the ledger check against a temporary database)
+        if: ${{ !cancelled() && steps.ready.outcome == 'success' }}
+        run: npm run test:rig
+        timeout-minutes: 30
+        env:
+          # The tests with a real tmux and with the rig's own containers run only when they are asked for: here they always are.
+          RIG_TEST_REAL_TMUX: '1'
+          RIG_TEST_REAL_DOCKER: '1'
+
+      - name: Install Playwright Chromium and its system libraries
+        if: ${{ !cancelled() && steps.ready.outcome == 'success' }}
+        run: npx playwright install --with-deps chromium
+
+      - name: Browser journey on the simulated rig
+        if: ${{ !cancelled() && steps.ready.outcome == 'success' }}
+        run: npm run demo:verify
+        timeout-minutes: 40
+
+      # The command as the README gives it: a simulation of its own, which it starts, checks for its money and wipes.
+      - name: The first walk of the README, from USDC to the refund
+        if: ${{ !cancelled() && steps.ready.outcome == 'success' }}
+        run: RIG_PORT_OFFSET=3000 npm run test:usdc:judge
+        timeout-minutes: 20

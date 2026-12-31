@@ -1,0 +1,26 @@
+{
+  "completedAt": "2026-12-19T19:51:44.470Z",
+  "mode": "simulation",
+  "result": "PASS",
+  "passed": [
+    "isolated PostgreSQL schema and Prisma",
+    "load NovaGift routers and worker",
+    "three funded wallets and two new destinations",
+    "owner signs the NovaGift login challenge",
+    "Aura Points count only confirmed gift payouts from the wallet's own projects",
+    "operator float opens the shared distribution account",
+    "USDC: a wallet with the USDC trustline is offered USDC; one without is not",
+    "USDC: an event funded in XLM like any other",
+    "USDC: switched off, nothing offers or accepts USDC and nothing is consumed",
+    "USDC: a QR ticket paid in USDC, at least the promised minimum, once; an XLM claim beside it",
+    "USDC: a Save My Spot redemption paid in USDC",
+    "USDC: no route at claim time is refused and consumes nothing",
+    "USDC: a market that falls under the promise is re-quoted twice, then paid once in XLM",
+    "USDC: a trustline removed after the claim is paid in XLM",
+    "USDC: a STANDARD gift redeemed in USDC",
+    "USDC: the event was debited exactly the gifts' XLM, and each delivered gift earns Aura Points"
+  ],
+  "capturedEmails": 2,
+  "receipts": [],
+  "externalEmail": false
+}

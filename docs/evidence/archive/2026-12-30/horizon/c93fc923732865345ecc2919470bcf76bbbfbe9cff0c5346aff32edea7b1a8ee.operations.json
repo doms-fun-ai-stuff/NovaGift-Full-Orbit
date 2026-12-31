@@ -1,0 +1,47 @@
+{
+  "_links": {
+    "self": {
+      "href": "https://horizon-testnet.stellar.org/transactions/c93fc923732865345ecc2919470bcf76bbbfbe9cff0c5346aff32edea7b1a8ee/operations?cursor=&limit=200&order=asc"
+    },
+    "next": {
+      "href": "https://horizon-testnet.stellar.org/transactions/c93fc923732865345ecc2919470bcf76bbbfbe9cff0c5346aff32edea7b1a8ee/operations?cursor=28028106170187777&limit=200&order=asc"
+    },
+    "prev": {
+      "href": "https://horizon-testnet.stellar.org/transactions/c93fc923732865345ecc2919470bcf76bbbfbe9cff0c5346aff32edea7b1a8ee/operations?cursor=28028106170187777&limit=200&order=desc"
+    }
+  },
+  "_embedded": {
+    "records": [
+      {
+        "_links": {
+          "self": {
+            "href": "https://horizon-testnet.stellar.org/operations/28028106170187777"
+          },
+          "transaction": {
+            "href": "https://horizon-testnet.stellar.org/transactions/c93fc923732865345ecc2919470bcf76bbbfbe9cff0c5346aff32edea7b1a8ee"
+          },
+          "effects": {
+            "href": "https://horizon-testnet.stellar.org/operations/28028106170187777/effects"
+          },
+          "succeeds": {
+            "href": "https://horizon-testnet.stellar.org/effects?order=desc&cursor=28028106170187777"
+          },
+          "precedes": {
+            "href": "https://horizon-testnet.stellar.org/effects?order=asc&cursor=28028106170187777"
+          }
+        },
+        "id": "28028106170187777",
+        "paging_token": "28028106170187777",
+        "transaction_successful": true,
+        "source_account": "GD7OZ4BOPKJCWALR2LROWNX3LKXKAKCXNF5KYH7PFXXDV2SIBURH55V4",
+        "type": "create_account",
+        "type_i": 0,
+        "created_at": "2026-12-30T17:44:32Z",
+        "transaction_hash": "c93fc923732865345ecc2919470bcf76bbbfbe9cff0c5346aff32edea7b1a8ee",
+        "starting_balance": "3.0000000",
+        "funder": "GD7OZ4BOPKJCWALR2LROWNX3LKXKAKCXNF5KYH7PFXXDV2SIBURH55V4",
+        "account": "GBHQASJO2YBFZDF7SLWSD5IYUZCGHXXOWCKXSKL65NCCOSQNENHGIZVG"
+      }
+    ]
+  }
+}

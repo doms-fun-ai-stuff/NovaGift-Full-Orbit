@@ -1,0 +1,20 @@
+node_modules
+**/node_modules
+dist
+build
+coverage
+test-results
+playwright-report
+archive
+recovery_attempt1
+*.zip
+*.zip:Zone.Identifier
+prisma/*.db*
+.env
+.env.*
+!.env.example
+**/*.log
+docs/studio-review
+# Generated rig settings, disposable wallets and captured mail hold secrets: never in an image.
+.rig
+.git

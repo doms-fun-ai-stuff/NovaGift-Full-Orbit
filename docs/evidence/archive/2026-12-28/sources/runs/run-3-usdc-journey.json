@@ -1,0 +1,227 @@
+{
+ "version": 1,
+ "kind": "novagift-rehearsal-run",
+ "label": "run 3: A whole USDC journey",
+ "mode": "testnet",
+ "networkPassphrase": "Test SDF Network ; September 2015",
+ "writtenAfterRun": {
+  "at": "2026-12-29",
+  "by": "a reading program of this project, after the run",
+  "from": "public answers of the Testnet services, asked without a key",
+  "note": "The reading program kept these facts and the SHA-256 of each envelope, not the envelopes themselves."
+ },
+ "firstTransactionAt": "2026-12-29T04:15:11Z",
+ "lastTransactionAt": "2026-12-29T04:19:21Z",
+ "accounts": {
+  "host": "GBGEXDQUCMOU5FXBCJNNHO6TOK2IVS2MYRCUTNIJXEJG2XMFLQ5BIRC3",
+  "organizer": "GDOEFDBG6Q6IHDMNTGCXWSP6NY3TLGRHF7O3QIZ635QUNLFUCK4HO7BM",
+  "guest": "GDNAWB2KZOEMW6FCVOIEMIW535SVVC4NGKFXL4MKQUOA5HMTY3BMK5YC",
+  "payout account": "GCYW37WH5XHXBAOUNUMUCGABNCEO2DLS4WEIP53GFKU5VDY3MDGU3KRM",
+  "issuer of the Testnet USDC": "GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5"
+ },
+ "contracts": {
+  "swap contract (its own events call it `SoroswapRouter`)": "CCJUD55AG6W5HAI5LRVNKAE5WDP5XGZBUDS5WNTIVDU7O264UZZE7BRD"
+ },
+ "transactions": [
+  {
+   "no": 1,
+   "label": "run 3, 1: The faucet opens the host account",
+   "kind": "friendbot",
+   "hash": "7512848244ea7339be41d042eaab869a97c1e050ee303ad017e3629177199173",
+   "ledger": 6498810,
+   "envelopeSha256": "38540d3a132615f0205203a10b90e3b995dcce7f5fe040f9c9681c7542493e32",
+   "feeChargedStroops": 100,
+   "resultCode": 0,
+   "source": "GDZH5BQE36ZBCXICFXHDMEKY3PSPWOEDCIS42XNYQ3DWWOPLBJRADXAP",
+   "sequence": "25793194167894414",
+   "feeMaxStroops": 1000000,
+   "at": "2026-12-29T04:15:11Z"
+  },
+  {
+   "no": 2,
+   "label": "run 3, 2: The host opens the payout account",
+   "kind": "transaction",
+   "hash": "a098804eefef1e303f58f4b43e17a97f1d8d6a9f8acdf757c038f829a544b9ec",
+   "ledger": 6498811,
+   "envelopeSha256": "49747d9db1a88e707f54f268c3473793f1ff9c72c70e281378ffe88a5a0cba47",
+   "feeChargedStroops": 100,
+   "resultCode": 0,
+   "source": "GBGEXDQUCMOU5FXBCJNNHO6TOK2IVS2MYRCUTNIJXEJG2XMFLQ5BIRC3",
+   "sequence": "27912176412917761",
+   "feeMaxStroops": 100,
+   "at": "2026-12-29T04:15:16Z"
+  },
+  {
+   "no": 3,
+   "label": "run 3, 3: The faucet opens the organizer account",
+   "kind": "friendbot",
+   "hash": "176d3e9839135c27baa1cbf4293a0e599acb689a2ed19ceed72365904f6cc339",
+   "ledger": 6498839,
+   "envelopeSha256": "f97b8b29041289ea5c0e850f8b0f8b43b1da4f166f24e055714c1727135a6cd4",
+   "feeChargedStroops": 100,
+   "resultCode": 0,
+   "source": "GC5XTB753SXEMA2FC6HK2A2BG7A5ZQFFO3TE5OE7OY24F3H7ADP2YV6Z",
+   "sequence": "25000480644006374",
+   "feeMaxStroops": 1000000,
+   "at": "2026-12-29T04:17:36Z"
+  },
+  {
+   "no": 4,
+   "label": "run 3, 4: The organizer allows its account to hold USDC",
+   "kind": "transaction",
+   "hash": "d3dbdef8e1365b5fb76dc1a25f1e14b3e411c0ccc854f3ed2bfc1b3dae0fcbc3",
+   "ledger": 6498840,
+   "envelopeSha256": "829a4dc0ace97a8e1f9a5bad478d1fd606cbdc847377c6cbcef8d17846ba463e",
+   "feeChargedStroops": 100,
+   "resultCode": 0,
+   "source": "GDOEFDBG6Q6IHDMNTGCXWSP6NY3TLGRHF7O3QIZ635QUNLFUCK4HO7BM",
+   "sequence": "27912300966969345",
+   "feeMaxStroops": 1000,
+   "at": "2026-12-29T04:17:41Z"
+  },
+  {
+   "no": 5,
+   "label": "run 3, 5: The organizer swaps XLM for USDC through the swap contract",
+   "kind": "transaction",
+   "hash": "851edaa2859bf660d4c0c2ea528c1d4991b347b300b8abf8a99f4c53a0a19722",
+   "ledger": 6498842,
+   "envelopeSha256": "b7c8f59af5f6bb026205d86a291c43ce712142e821ef47fd188fb2641b25b411",
+   "feeChargedStroops": 16328,
+   "resultCode": 0,
+   "source": "GDOEFDBG6Q6IHDMNTGCXWSP6NY3TLGRHF7O3QIZ635QUNLFUCK4HO7BM",
+   "sequence": "27912300966969346",
+   "feeMaxStroops": 44022,
+   "at": "2026-12-29T04:17:51Z"
+  },
+  {
+   "no": 6,
+   "label": "run 3, 6: The organizer swaps USDC for XLM through the swap contract",
+   "kind": "transaction",
+   "hash": "c4c0571f790200f6a4f517d4aad121e6241f791c763cbb7a18c5531e9defeb29",
+   "ledger": 6498844,
+   "envelopeSha256": "90d508e5711bd3710178ca31d772399e5d8c58387ab82700aecd0f8195e7bc4f",
+   "feeChargedStroops": 16329,
+   "resultCode": 0,
+   "source": "GDOEFDBG6Q6IHDMNTGCXWSP6NY3TLGRHF7O3QIZ635QUNLFUCK4HO7BM",
+   "sequence": "27912300966969347",
+   "feeMaxStroops": 44024,
+   "at": "2026-12-29T04:18:01Z"
+  },
+  {
+   "no": 7,
+   "label": "run 3, 7: The organizer changes USDC into an exact amount of XLM through a liquidity pool of the ledger",
+   "kind": "transaction",
+   "hash": "c0719296c34ad877a4cdacccd1ea22c86b0a2a2a118deec8db9a5f563f837b3b",
+   "ledger": 6498847,
+   "envelopeSha256": "0adac4a333afe43d26918d3ff632e129a8145d15eebbe791919173ac96f1c3c1",
+   "feeChargedStroops": 100,
+   "resultCode": 0,
+   "source": "GDOEFDBG6Q6IHDMNTGCXWSP6NY3TLGRHF7O3QIZ635QUNLFUCK4HO7BM",
+   "sequence": "27912300966969348",
+   "feeMaxStroops": 100,
+   "at": "2026-12-29T04:18:16Z"
+  },
+  {
+   "no": 8,
+   "label": "run 3, 8: The organizer pays the deposit for the event, with a memo that carries the event's reference",
+   "kind": "transaction",
+   "hash": "44d303a1bbff4751d1a2a4f33e1f3a1a15b2851dcf82d88b38a4a4ddbb89eff9",
+   "ledger": 6498849,
+   "envelopeSha256": "eed2086cf18a68eba717c667df29dd3589cc993d031963ae59fc9c4ce5f96415",
+   "feeChargedStroops": 100,
+   "resultCode": 0,
+   "source": "GDOEFDBG6Q6IHDMNTGCXWSP6NY3TLGRHF7O3QIZ635QUNLFUCK4HO7BM",
+   "sequence": "27912300966969349",
+   "feeMaxStroops": 100,
+   "at": "2026-12-29T04:18:26Z"
+  },
+  {
+   "no": 9,
+   "label": "run 3, 9: The faucet opens the guest account",
+   "kind": "friendbot",
+   "hash": "d51d4a848fcf2aebf8d6a5568c976a3360ec647474cb75291c4e68771664f503",
+   "ledger": 6498852,
+   "envelopeSha256": "2d8282b3b09e0fc95828f2be87501752d223b29ee7ccf1625914126454e87dd1",
+   "feeChargedStroops": 100,
+   "resultCode": 0,
+   "source": "GBVDNNBK742X5VFISYZRECXOSXFIOAYKYCSJCY4RHPGPWPU4TJ4WFVHW",
+   "sequence": "25000484938973667",
+   "feeMaxStroops": 1000000,
+   "at": "2026-12-29T04:18:41Z"
+  },
+  {
+   "no": 10,
+   "label": "run 3, 10: The guest allows its account to hold USDC",
+   "kind": "transaction",
+   "hash": "6dce9da896198ea52df4ef340e98d2e5861600af36e4f7f42ce7fc008f6723af",
+   "ledger": 6498853,
+   "envelopeSha256": "a6a6dcd50afe9f1627a6a915ee06d4130fbfffd4ce8e8a759c82cf5938d8b9ce",
+   "feeChargedStroops": 100,
+   "resultCode": 0,
+   "source": "GDNAWB2KZOEMW6FCVOIEMIW535SVVC4NGKFXL4MKQUOA5HMTY3BMK5YC",
+   "sequence": "27912356801544193",
+   "feeMaxStroops": 1000,
+   "at": "2026-12-29T04:18:46Z"
+  },
+  {
+   "no": 11,
+   "label": "run 3, 11: The payout account pays the guest: it sends XLM, and the ledger delivers USDC",
+   "kind": "transaction",
+   "hash": "3253cf98331def6402d245aaeace79db3175fd2de43cea2f98f3d170ce4bde82",
+   "ledger": 6498855,
+   "envelopeSha256": "6359b7630a7fb60f5c66537a4dfae643b33ac4c14968ef95f017bfeeb8d2f803",
+   "feeChargedStroops": 100,
+   "resultCode": 0,
+   "source": "GCYW37WH5XHXBAOUNUMUCGABNCEO2DLS4WEIP53GFKU5VDY3MDGU3KRM",
+   "sequence": "27912180707885057",
+   "feeMaxStroops": 10000,
+   "at": "2026-12-29T04:18:56Z"
+  },
+  {
+   "no": 12,
+   "label": "run 3, 12: The payout account pays XLM back to the organizer",
+   "kind": "transaction",
+   "hash": "2f4ac6d91752c0e6d5f106023dd1f7c636b7b9af77504f8eea885e894b5a01cc",
+   "ledger": 6498860,
+   "envelopeSha256": "c6f76f8a0c0ad9d8c4fb0f7939ad78f1eb7b5b647f895c5c0dd7b30facd342b8",
+   "feeChargedStroops": 100,
+   "resultCode": 0,
+   "source": "GCYW37WH5XHXBAOUNUMUCGABNCEO2DLS4WEIP53GFKU5VDY3MDGU3KRM",
+   "sequence": "27912180707885058",
+   "feeMaxStroops": 10000,
+   "at": "2026-12-29T04:19:21Z"
+  }
+ ],
+ "balancesReadAfterTheRun": {
+  "GBGEXDQUCMOU5FXBCJNNHO6TOK2IVS2MYRCUTNIJXEJG2XMFLQ5BIRC3": {
+   "role": "host",
+   "readAtLedger": 6498949,
+   "exists": true,
+   "xlmStroops": "99988999900",
+   "sequence": "27912176412917761"
+  },
+  "GDOEFDBG6Q6IHDMNTGCXWSP6NY3TLGRHF7O3QIZ635QUNLFUCK4HO7BM": {
+   "role": "organizer",
+   "readAtLedger": 6498949,
+   "exists": true,
+   "xlmStroops": "99163225331",
+   "sequence": "27912300966969349",
+   "usdcStroops": "228641595"
+  },
+  "GDNAWB2KZOEMW6FCVOIEMIW535SVVC4NGKFXL4MKQUOA5HMTY3BMK5YC": {
+   "role": "guest",
+   "readAtLedger": 6498950,
+   "exists": true,
+   "xlmStroops": "99999999900",
+   "sequence": "27912356801544193",
+   "usdcStroops": "46885933"
+  },
+  "GCYW37WH5XHXBAOUNUMUCGABNCEO2DLS4WEIP53GFKU5VDY3MDGU3KRM": {
+   "role": "payout account",
+   "readAtLedger": 6498949,
+   "exists": true,
+   "xlmStroops": "10999800",
+   "sequence": "27912180707885058"
+  }
+ }
+}

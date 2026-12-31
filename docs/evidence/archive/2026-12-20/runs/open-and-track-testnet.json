@@ -1,0 +1,96 @@
+{
+  "version": 1,
+  "kind": "novagift-rehearsal-run",
+  "startedAt": "2026-12-20T05:59:15.121Z",
+  "finishedAt": "2026-12-20T06:02:46.923Z",
+  "accounts": {
+    "open-and-track.host": "GDPFEKGEQLDUKSREAFJGVJ4KS2BW2TSPAHPBWJHZK3CCWXB5NRTFSJFI",
+    "open-and-track.recipient1": "GAZ536DL5Q7XY7H6X357WYQ7SF6XB4HZYLPW7WWAAZAPUCSI4MX3DU3W",
+    "open-and-track.recipient2": "GBAXQHVNSHRFGHYAB4JYOAEPSGKZVHLQB44VP6GXSQF7ERQBCA5SFFVQ"
+  },
+  "balancesStart": {
+    "GDPFEKGEQLDUKSREAFJGVJ4KS2BW2TSPAHPBWJHZK3CCWXB5NRTFSJFI": "99689999200",
+    "GAZ536DL5Q7XY7H6X357WYQ7SF6XB4HZYLPW7WWAAZAPUCSI4MX3DU3W": null,
+    "GBAXQHVNSHRFGHYAB4JYOAEPSGKZVHLQB44VP6GXSQF7ERQBCA5SFFVQ": null
+  },
+  "balancesEnd": {
+    "GDPFEKGEQLDUKSREAFJGVJ4KS2BW2TSPAHPBWJHZK3CCWXB5NRTFSJFI": "99659999100",
+    "GAZ536DL5Q7XY7H6X357WYQ7SF6XB4HZYLPW7WWAAZAPUCSI4MX3DU3W": "30000000",
+    "GBAXQHVNSHRFGHYAB4JYOAEPSGKZVHLQB44VP6GXSQF7ERQBCA5SFFVQ": null
+  },
+  "transactions": [
+    {
+      "label": "open-and-track: host funds two 3 XLM emailed gifts, with the project memo",
+      "kind": "gift-funding",
+      "hash": "c00c1f2fd16f0d8fe2773532c517be41eea9ba1a81851cc469232abe9cc48ddf",
+      "status": "confirmed",
+      "ledger": 6344542,
+      "source": "GDPFEKGEQLDUKSREAFJGVJ4KS2BW2TSPAHPBWJHZK3CCWXB5NRTFSJFI",
+      "destination": "GD247GT4AXBZMOSTT75TM6QAIZNGBYY2UMSPEVEYLKTLQZZ66GMKE4QR",
+      "operation": "payment",
+      "amountStroops": "60000000",
+      "feeCharged": "100",
+      "opIndex": 0,
+      "memo": "NG-4K4NQPY7LA",
+      "signedByRunner": false,
+      "spec": "open-and-track"
+    },
+    {
+      "label": "open-and-track: payout of recipient 1's gift (creates the account)",
+      "kind": "gift-payout",
+      "hash": "bab54d745f5b77e4bfefad85daf46d173930d52c3bc8a8c1b7427f0cfe2c26e7",
+      "status": "confirmed",
+      "ledger": 6344544,
+      "source": "GD247GT4AXBZMOSTT75TM6QAIZNGBYY2UMSPEVEYLKTLQZZ66GMKE4QR",
+      "destination": "GAZ536DL5Q7XY7H6X357WYQ7SF6XB4HZYLPW7WWAAZAPUCSI4MX3DU3W",
+      "operation": "create_account",
+      "amountStroops": "30000000",
+      "feeCharged": "100",
+      "opIndex": 0,
+      "giftId": "open-and-track-mxvfrh79-recipient-1",
+      "signedByRunner": false,
+      "spec": "open-and-track"
+    },
+    {
+      "label": "open-and-track: refund of recipient 2's expired gift to the host",
+      "kind": "refund",
+      "hash": "02f1558bc4c3cb0ca4a5f097fc8662a6ee227eefc579ca1bbdb56c8330f3fd4b",
+      "status": "confirmed",
+      "ledger": 6344580,
+      "source": "GD247GT4AXBZMOSTT75TM6QAIZNGBYY2UMSPEVEYLKTLQZZ66GMKE4QR",
+      "destination": "GDPFEKGEQLDUKSREAFJGVJ4KS2BW2TSPAHPBWJHZK3CCWXB5NRTFSJFI",
+      "operation": "payment",
+      "amountStroops": "30000000",
+      "feeCharged": "100",
+      "opIndex": 0,
+      "signedByRunner": false,
+      "spec": "open-and-track"
+    }
+  ],
+  "gifts": [
+    {
+      "id": "open-and-track-mxvfrh79-recipient-1",
+      "label": "emailed gift to recipient 1, a brand-new wallet",
+      "amountStroops": "30000000",
+      "recipient": "GAZ536DL5Q7XY7H6X357WYQ7SF6XB4HZYLPW7WWAAZAPUCSI4MX3DU3W",
+      "spec": "open-and-track"
+    },
+    {
+      "id": "open-and-track-mxvfrh79-recipient-2-expires",
+      "label": "emailed gift to recipient 2, left to expire and taken back: never paid",
+      "amountStroops": "30000000",
+      "recipient": "GBAXQHVNSHRFGHYAB4JYOAEPSGKZVHLQB44VP6GXSQF7ERQBCA5SFFVQ",
+      "expectedPayouts": 0,
+      "spec": "open-and-track"
+    }
+  ],
+  "runId": "rehearsal-browser-2026-12-20T05-59-15-120Z",
+  "label": "browser persona rehearsal (testnet)",
+  "mode": "testnet",
+  "network": "Test SDF Network ; September 2015",
+  "horizonUrl": "https://horizon-testnet.stellar.org",
+  "startLedger": 6344539,
+  "specs": [
+    "open-and-track"
+  ]
+}

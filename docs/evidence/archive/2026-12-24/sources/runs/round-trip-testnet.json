@@ -1,0 +1,81 @@
+{
+  "version": 1,
+  "kind": "novagift-rehearsal-run",
+  "startedAt": "2026-12-24T23:33:03.801Z",
+  "finishedAt": "2026-12-24T23:33:16.488Z",
+  "accounts": {
+    "roundTripA": "GAGFN7CD767YUALXW6RRPCNDZBK3AOPGPET25TLBOSCXIBA3FRSHJ7QN",
+    "roundTripB": "GAZN6IBPOL35QU3ASJKEGJ2DPF4ASMZQ2ZHH2J5524R4ZRXNJU6F3CC6"
+  },
+  "balancesStart": {
+    "GAGFN7CD767YUALXW6RRPCNDZBK3AOPGPET25TLBOSCXIBA3FRSHJ7QN": "100000000000",
+    "GAZN6IBPOL35QU3ASJKEGJ2DPF4ASMZQ2ZHH2J5524R4ZRXNJU6F3CC6": "100000000000"
+  },
+  "balancesEnd": {
+    "GAZN6IBPOL35QU3ASJKEGJ2DPF4ASMZQ2ZHH2J5524R4ZRXNJU6F3CC6": "99999999900",
+    "GAGFN7CD767YUALXW6RRPCNDZBK3AOPGPET25TLBOSCXIBA3FRSHJ7QN": "99999999900"
+  },
+  "transactions": [
+    {
+      "label": "round trip 1: A sends 1 XLM to B",
+      "kind": "transfer",
+      "signedByRunner": true,
+      "hash": "fdb5ceee3bbdcc4b0c6841b5b72b6550e3102f6c956e39877fb2f7b94053bb11",
+      "source": "GAGFN7CD767YUALXW6RRPCNDZBK3AOPGPET25TLBOSCXIBA3FRSHJ7QN",
+      "sourceRole": "roundTripA",
+      "sourceSequence": "27600752629252097",
+      "destination": "GAZN6IBPOL35QU3ASJKEGJ2DPF4ASMZQ2ZHH2J5524R4ZRXNJU6F3CC6",
+      "destinationRole": "roundTripB",
+      "operation": "payment",
+      "asset": "native",
+      "amountStroops": "10000000",
+      "maxFee": "100",
+      "maxTime": 1798155305,
+      "status": "confirmed",
+      "signedAt": "2026-12-24T23:33:05.806Z",
+      "ledger": 6426306,
+      "feeCharged": "100",
+      "successful": true,
+      "settledAt": "2026-12-24T23:33:09.951Z"
+    },
+    {
+      "label": "round trip 2: B sends 1 XLM back to A",
+      "kind": "return",
+      "signedByRunner": true,
+      "hash": "f8b4fbe6fca5a6f203ee5a07e94f9be76b9970d7f3f3a5a5e4aa0d9ffd5ef28e",
+      "source": "GAZN6IBPOL35QU3ASJKEGJ2DPF4ASMZQ2ZHH2J5524R4ZRXNJU6F3CC6",
+      "sourceRole": "roundTripB",
+      "sourceSequence": "27600756924219393",
+      "destination": "GAGFN7CD767YUALXW6RRPCNDZBK3AOPGPET25TLBOSCXIBA3FRSHJ7QN",
+      "destinationRole": "roundTripA",
+      "operation": "payment",
+      "asset": "native",
+      "amountStroops": "10000000",
+      "maxFee": "100",
+      "maxTime": 1798155311,
+      "status": "confirmed",
+      "signedAt": "2026-12-24T23:33:11.982Z",
+      "ledger": 6426307,
+      "feeCharged": "100",
+      "successful": true,
+      "settledAt": "2026-12-24T23:33:14.950Z"
+    }
+  ],
+  "gifts": [],
+  "runId": "round-trip-testnet-2026-12-24T23-33-02-882Z",
+  "label": "SDK control: wallet round trip (NovaGift has no direct wallet-to-wallet send)",
+  "mode": "testnet",
+  "networkPassphrase": "Test SDF Network ; September 2015",
+  "horizonUrl": "https://horizon-testnet.stellar.org",
+  "startLedger": 6426304,
+  "limits": {
+    "allowedAmountsStroops": [
+      "10000000",
+      "20000000",
+      "30000000"
+    ],
+    "maxFeeStroops": "10000",
+    "maxRunTotalStroops": "400000000"
+  },
+  "horizonRequests": 18
+}

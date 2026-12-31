@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#01030a" />
+    <link rel="icon" type="image/jpeg" href="/assets/images/novagift-logo.jpg" />
+    <title>NovaGift</title>
+    <!-- The way in needs nothing but this page: its styles are here and not in a file that could be late, no script is needed
+         to see it or to go in, and nothing of the application is loaded. The script only adds the moving sky (entrance.ts).
+         data-view is set by it: "still" or "live"; until then the page waits in the dark for a moment and then shows the
+         still picture by itself. -->
+    <style>
+      body {
+        margin: 0;
+        background: #01030a;
+        color: white;
+        color-scheme: dark;
+        font-family: 'Helvetica Neue', Arial, sans-serif;
+      }
+      h1 {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        margin: 0;
+        overflow: hidden;
+        clip-path: inset(50%);
+      }
+      /* The way in, and under it the foot. The way in stands a little above the middle of the window, as large as the window
+         allows; where a low window leaves too little room above the foot, it is smaller and higher. Nothing lies over it. */
+      main {
+        --center: 46dvh;
+        --wish: max(min(30vw, 44vh), 200px);
+        --gap: clamp(52px, 8vh, 92px);
+        display: flex;
+        flex-direction: column;
+      }
+      #stage {
+        position: relative;
+        flex: 1;
+        min-height: 0;
+        container-type: size;
+      }
+      main,
+      canvas,
+      .sky {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+      }
+
+      /* The still picture: the sky, and the oval as the scene draws it, rendered against black. */
+      .sky {
+        background: url('./src/arrival/deep-field.webp') center / cover;
+      }
+      .mark {
+        position: absolute;
+        left: -28.5%;
+        width: 157%;
+        aspect-ratio: 4 / 3;
+        top: calc(-0.13 * var(--size));
+        background: url('./src/arrival/afterglow.webp') center / contain no-repeat;
+        mix-blend-mode: screen;
+        pointer-events: none;
+        mask-image: radial-gradient(ellipse, #000 51%, transparent 72%);
+      }
+      /* 1.2 s is GRACE_MS in entrance.ts: after it the page no longer waits for the moving sky. */
+      main:not([data-view]) :is(.sky, .mark) {
+        animation: appear 0.5s 1.2s backwards;
+      }
+      main:not([data-view])::before {
+        content: '';
+        position: absolute;
+        left: 50%;
+        top: var(--center);
+        width: 4px;
+        height: 4px;
+        border-radius: 50%;
+        background: white;
+        box-shadow:
+          0 0 6px 2px white,
+          0 0 26px 8px #88baff,
+          0 0 68px 16px #325aff;
+      }
+      @keyframes appear {
+        from {
+          opacity: 0;
+        }
+      }
+      canvas {
+        visibility: hidden;
+      }
+      [data-view='live'] canvas {
+        visibility: visible;
+        animation: appear 0.35s;
+      }
+      /* Under the canvas, and gone only once the canvas covers them. */
+      [data-view='live'] :is(.sky, .mark) {
+        visibility: hidden;
+        transition: visibility 0s 0.35s;
+      }
+
+      #enter {
+        --size: min(var(--wish), (100cqh - var(--gap) - 22px) / 0.71);
+        --height: calc(0.71 * var(--size) + var(--gap) + 22px);
+        position: absolute;
+        top: min(var(--center) - var(--size) * 0.41, 100cqh - var(--height));
+        left: calc(50% - var(--size) / 2);
+        width: var(--size);
+        height: var(--height);
+        border-radius: 47% 47% 30% 30%;
+        color: inherit;
+        text-decoration: none;
+        touch-action: manipulation;
+        -webkit-tap-highlight-color: transparent;
+      }
+      #prompt {
+        position: absolute;
+        bottom: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        height: 44px;
+        padding: 0 14px 0 calc(14px + 0.31em);
+        border-radius: 22px;
+        /* Not seen on the dark sky; the introduction begins with a flash, and the words stay readable in it. */
+        background: radial-gradient(closest-side, #01030ac7 58%, #01030a00);
+        white-space: nowrap;
+        font-size: clamp(13px, 0.9vw, 15px);
+        font-weight: 500;
+        letter-spacing: 0.28em;
+        text-transform: uppercase;
+        color: #edf2ff;
+        text-shadow:
+          0 2px 6px #000,
+          0 0 14px #9bbbff85;
+      }
+      #prompt i {
+        position: relative;
+        display: block;
+        width: clamp(24px, 5vw, 90px);
+        height: 1px;
+        background: linear-gradient(90deg, #c2daff00, #d7e6ffab);
+      }
+      #prompt i:last-child {
+        transform: scaleX(-1);
+      }
+      #prompt i::before {
+        content: '';
+        position: absolute;
+        right: -3px;
+        top: -4px;
+        width: 9px;
+        height: 9px;
+        background: #e4eeff;
+        clip-path: polygon(50% 0, 62% 36%, 100% 50%, 62% 64%, 50% 100%, 38% 64%, 0 50%, 38% 36%);
+      }
+      #enter:is(:hover, :focus-visible) #prompt {
+        color: #fff;
+      }
+      #enter:focus-visible {
+        outline: none;
+      }
+      #enter:focus-visible #prompt {
+        outline: 2px solid #fff;
+        outline-offset: 5px;
+        background: #01030ab8;
+      }
+
+      #foot {
+        position: relative;
+        display: grid;
+        grid-template-columns: 1fr auto 1fr;
+        align-items: center;
+        gap: 12px;
+        min-height: 44px;
+        padding: 26px max(18px, env(safe-area-inset-right)) max(14px, env(safe-area-inset-bottom)) max(18px, env(safe-area-inset-left));
+        /* The sky is bright in places: this keeps the sentence readable on all of it. */
+        background: linear-gradient(transparent, #01030ad9 46%);
+      }
+      #foot p {
+        grid-column: 2;
+        margin: 0;
+        font-size: 13px;
+        line-height: 1.45;
+        color: #ced9f0;
+      }
+      #foot noscript {
+        grid-column: 1 / -1;
+        text-align: center;
+      }
+      #foot noscript p {
+        font-size: 15px;
+        font-weight: 600;
+        color: white;
+      }
+      #controls {
+        grid-column: 3;
+        justify-self: end;
+        display: flex;
+      }
+      #controls[hidden],
+      #controls [hidden] {
+        display: none;
+      }
+      button {
+        display: grid;
+        place-items: center;
+        width: 44px;
+        height: 44px;
+        padding: 0;
+        border: 0;
+        border-radius: 50%;
+        background: transparent;
+        color: #ced9f0;
+        cursor: pointer;
+        touch-action: manipulation;
+      }
+      button:hover {
+        background: #a2c3ff22;
+        color: white;
+      }
+      button:focus-visible {
+        outline: 2px solid #fff;
+        outline-offset: -3px;
+        color: white;
+      }
+      button[aria-busy='true'] {
+        opacity: 0.5;
+      }
+      svg {
+        width: 18px;
+        height: 18px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.65;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+
+      @media (max-aspect-ratio: 1/1) {
+        main {
+          --center: 48dvh;
+          --wish: max(min(62vw, 41vh), 180px);
+          --gap: clamp(34px, 6vh, 64px);
+        }
+        .sky {
+          background-image: url('./src/arrival/deep-field-portrait.webp');
+        }
+      }
+      @media (max-width: 720px) {
+        #foot {
+          grid-template-columns: 1fr auto;
+        }
+        #foot p {
+          grid-column: 1;
+        }
+        #controls {
+          grid-column: 2;
+        }
+      }
+      @media (max-height: 450px) {
+        main {
+          --center: 40dvh;
+          --gap: 26px;
+        }
+        #foot {
+          padding-top: 6px;
+          padding-bottom: 4px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        main:not([data-view])::before {
+          display: none;
+        }
+        main:not([data-view]) :is(.sky, .mark) {
+          animation: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>NovaGift</h1>
+      <div class="sky"></div>
+      <canvas aria-hidden="true"></canvas>
+      <div id="stage">
+        <a id="enter" href="/">
+          <span class="mark"></span>
+          <span id="prompt"><i></i><span>Enter NovaGift</span><i></i></span>
+        </a>
+      </div>
+      <div id="foot">
+        <noscript><p>NovaGift needs JavaScript. Switch it on in your browser and reload this page.</p></noscript>
+        <p>A demonstration with test money, which has no value.</p>
+        <div id="controls" hidden>
+          <button type="button" id="replay" aria-label="Replay introduction" title="Replay introduction" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5v6h6M3.6 10a8.5 8.5 0 1 1 .6 6" /></svg>
+          </button>
+          <button type="button" id="motion" aria-label="Play motion" title="Play motion">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path id="transport" d="M7 4l12 8-12 8z" /></svg>
+          </button>
+        </div>
+      </div>
+    </main>
+    <script type="module" src="/src/arrival/main.ts"></script>
+  </body>
+</html>

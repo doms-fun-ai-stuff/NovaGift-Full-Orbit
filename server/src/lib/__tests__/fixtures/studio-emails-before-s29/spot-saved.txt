@@ -1,0 +1,19 @@
+NovaGift
+
+Your spot is saved
+Volunteer Night
+
+Your gift is reserved for you. You can collect it from the opening time below.
+
+Gift: 3 XLM
+Opens: Saturday, December 19, 2026 at 9:00 PM EST
+Collect by: Thursday, December 24, 2026 at 9:00 PM EST
+Time zone: America/New York
+
+Collect your gift: http://127.0.0.1:25173/claim-pass/1a2b3c4d5e6f70811a2b3c4d5e6f70811a2b3c4d5e6f70811a2b3c4d5e6f7081
+
+You will need a Stellar wallet address when you collect. If the gift is not collected by Thursday, December 24, 2026 at 9:00 PM EST, the reservation is released. This link is personal: anyone who has it can collect your gift, so please do not forward it.
+
+--
+You asked NovaGift to save your spot with this address.
+This gift was sent on a local simulation of Stellar. No real money moved.

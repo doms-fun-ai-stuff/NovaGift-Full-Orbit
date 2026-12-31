@@ -1,0 +1,230 @@
+/* Shared form pieces of the new look, as classes for native controls: no new package.
+   Adapted from Untitled UI React (MIT, see LICENSE in this directory) by way of the design reference
+   (untitled-ui/fields.css, the switch and the pill buttons of studio/dashboard.css, the primary pill of
+   styles/showroom.css). The reference's popover, list box and calendar rules are left out: they style
+   react-aria-components elements, which this app does not have.
+
+   New tokens are read with the reference's value as fallback, so this file looks the same before and after
+   src/styles/tokens.css gains them: --nv-logo-blue, --nv-action-fill, --nv-action-shadow. */
+
+/* A labelled field: <div class="u-field"><label>…</label><div class="u-control"><input /></div><p class="u-hint">…</p></div> */
+.u-field {
+  font:
+    500 14px/1.45 'Inter Variable',
+    sans-serif;
+  color: var(--nv-text);
+  font-variant-numeric: tabular-nums;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+.u-field label {
+  font-size: 13px;
+  font-weight: 570;
+}
+.u-field label span {
+  font-weight: 440;
+  color: var(--nv-muted);
+}
+.u-control {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--nv-text);
+  width: 100%;
+  min-height: 42px;
+  min-width: 0;
+  border: 1px solid color-mix(in srgb, var(--nv-line) 80%, var(--nv-muted));
+  border-radius: 11px;
+  padding: 0 12px;
+  background: var(--nv-panel);
+  box-shadow: 0 1px 2px #1018280c;
+  font: inherit;
+  transition:
+    border-color 0.14s,
+    box-shadow 0.14s;
+}
+.u-control :is(input, select, textarea) {
+  flex: 1;
+  min-width: 0;
+  width: 100%;
+  font: inherit;
+  font-weight: 440;
+  background: transparent;
+  color: inherit;
+  padding: 9px 0;
+  border: 0;
+  outline: none !important;
+  box-shadow: none;
+}
+.u-control select {
+  appearance: none;
+  cursor: pointer;
+}
+.u-control select option {
+  color: var(--nv-text);
+  background: var(--nv-panel);
+}
+.u-control textarea {
+  min-height: 84px;
+  resize: vertical;
+}
+.u-control :is(input, textarea)::placeholder {
+  color: var(--nv-faint);
+  font-weight: 400;
+}
+.u-control svg {
+  flex: none;
+  color: var(--nv-muted);
+}
+.u-chevron {
+  margin-left: auto;
+  pointer-events: none;
+}
+.u-suffix,
+.u-hint {
+  font-size: 12px;
+  color: var(--nv-muted);
+  font-weight: 460;
+}
+.u-suffix {
+  font-weight: 550;
+}
+.u-control:hover {
+  border-color: var(--nv-faint);
+}
+.u-control:focus-within {
+  border-color: var(--nv-action);
+  outline: none;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--nv-action) 14%, transparent);
+}
+.u-control:has(:disabled) {
+  opacity: 0.6;
+}
+.u-field:is([data-invalid], :has([aria-invalid='true'])) .u-control {
+  border-color: #e95267;
+}
+.u-field:is([data-invalid], :has([aria-invalid='true'])) .u-hint,
+.st-form-error {
+  color: color-mix(in srgb, #ec3851 70%, var(--nv-text));
+}
+.st-form-error {
+  font-size: 13px;
+}
+.u-compact {
+  flex: none;
+}
+.u-compact .u-control {
+  min-height: 38px;
+  font-size: 13px;
+  font-weight: 550;
+  border-radius: 999px;
+  gap: 8px;
+}
+@media (max-width: 520px) {
+  .u-control {
+    gap: 6px;
+    padding-inline: 9px;
+    font-size: 13px;
+  }
+  .u-compact .u-control {
+    font-size: 12px;
+  }
+  /* 16px keeps a phone from zooming the page when the field is focused. */
+  .u-control :is(input, select, textarea) {
+    font-size: 16px;
+  }
+}
+
+/* The switch (StudioControls.tsx: a plain button with role "switch"). */
+.studio-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  white-space: nowrap;
+  padding: 6px 0;
+  font-size: 12px;
+  font-weight: 520;
+  color: var(--nv-muted);
+}
+.studio-toggle > span {
+  background: color-mix(in srgb, var(--nv-line) 70%, var(--nv-muted));
+}
+.studio-toggle[aria-checked='true'] > span {
+  background: var(--nv-action);
+}
+.studio-toggle:disabled {
+  opacity: 0.63;
+  cursor: default;
+}
+
+/* Pill buttons: .st-btn is the neutral one, .st-btn.st-primary the logo-blue one. */
+.st-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  white-space: nowrap;
+  min-height: 38px;
+  padding: 9px 16px;
+  border: 1px solid color-mix(in srgb, var(--nv-line) 85%, var(--nv-muted));
+  border-radius: 99px;
+  background: var(--nv-panel);
+  color: var(--nv-text);
+  box-shadow: 0 1px 2px #1018280e;
+  font-size: 13px;
+  font-weight: 560;
+  transition:
+    background-color 0.16s,
+    border-color 0.16s;
+}
+.st-btn svg {
+  color: var(--nv-muted);
+  flex-shrink: 0;
+}
+.st-btn:not(.st-primary):enabled:hover,
+a.st-btn:not(.st-primary):hover {
+  background: var(--nv-fill);
+  border-color: var(--nv-faint);
+}
+.st-btn:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+/* Where the keyboard is. A dialog hangs outside the shell, whose own ring does not reach it, and the pill's shadow
+   takes the place of the page's default ring. Light on purpose (one class): inside the shell the shell's ring wins. */
+:where(.st-btn):focus-visible {
+  outline: 2px solid #668aff;
+  outline-offset: 2px;
+}
+.st-btn.st-primary {
+  border: 0;
+  border-radius: 999px;
+  background: var(--nv-action-fill, linear-gradient(112deg, #3159ff, #142bfa 38%, var(--nv-logo-blue, #0500f1) 82%))
+    65% center / 120% 100% var(--nv-logo-blue, #0500f1);
+  box-shadow: var(--nv-action-shadow, inset 0 1px 0 #ffffff40, 0 3px 8px #0500f129);
+  color: #fff;
+  font-weight: 650;
+  transition:
+    background-position 0.3s ease,
+    box-shadow 0.2s,
+    transform 0.2s,
+    scale 0.2s;
+}
+.st-btn.st-primary svg {
+  color: inherit;
+}
+.st-btn.st-primary:focus-visible {
+  outline: 2px solid #668aff;
+  outline-offset: 3px;
+}
+@media (hover: hover) {
+  .st-btn.st-primary:not(:disabled):hover {
+    background-position: 0% center;
+    box-shadow:
+      inset 0 1px 0 #ffffff59,
+      0 5px 14px #0500f13b;
+  }
+}

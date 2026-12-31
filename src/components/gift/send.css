@@ -1,0 +1,134 @@
+/* A started gift: its two steps (pay, then email), the payment, and what became of it, in the builder's panel. */
+.nv-gift-steps {
+  display: grid;
+  gap: 11px;
+  margin: 0;
+  padding: 14px 16px;
+  list-style: none;
+  border-radius: 16px;
+  background: var(--nv-fill);
+}
+.nv-gift-step {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--nv-muted);
+}
+.nv-gift-step > span:last-child {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.nv-gift-step > span:first-child {
+  display: inline-grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--nv-panel);
+  box-shadow: inset 0 0 0 1px var(--nv-line);
+}
+.nv-gift-step[data-state='active'] {
+  color: var(--nv-text);
+  font-weight: 600;
+}
+.nv-gift-step[data-state='active'] > span:first-child {
+  background: var(--nv-action-fill);
+  box-shadow: none;
+  color: #fff;
+}
+.nv-gift-step[data-state='done'] > span:first-child {
+  background: var(--nv-tint);
+  box-shadow: none;
+  color: var(--nv-ink);
+}
+
+/* The payment: one box around its sentences and its buttons. A transaction is one long word: it breaks inside the
+   box (it pushed the page sideways on a phone). */
+.nv-gift-pay {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  padding: 16px;
+  border: 1px solid var(--nv-line);
+  border-radius: 16px;
+  font-size: 14px;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+.nv-gift-pay .nv-mono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12px;
+}
+
+/* The sign-in ended: signing in again is the way on, so Approve steps back until there is a session. */
+.nv-create .nv-gift-pay:has([data-testid='gift-pay-sign-in']) .nv-button[data-testid='gift-pay'] {
+  background: var(--nv-panel);
+  color: var(--nv-text);
+  box-shadow: inset 0 0 0 1px var(--nv-line);
+}
+
+.nv-form[data-testid='gift-progress'] > .nv-actions {
+  margin-top: 0;
+}
+
+/* The sentences of a started gift. What went wrong, what changed and where the money is stand in a box of their
+   own; none of them is small print. */
+.nv-form:is(
+    [data-testid='gift-progress'],
+    [data-testid='gift-send-unknown'],
+    [data-testid='gift-sent'],
+    [data-testid='gift-changed']
+  ) {
+  font-size: 14px;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+.nv-form:is(
+    [data-testid='gift-progress'],
+    [data-testid='gift-send-unknown'],
+    [data-testid='gift-sent'],
+    [data-testid='gift-changed']
+  )
+  .nv-muted {
+  font-size: 13px;
+}
+:is([data-testid='gift-progress'], [data-testid='gift-send-unknown'], [data-testid='gift-changed']) [role='alert'] {
+  padding: 11px 14px;
+  border-radius: 13px;
+  background: #a8273d12;
+}
+.dark
+  :is([data-testid='gift-progress'], [data-testid='gift-send-unknown'], [data-testid='gift-changed'])
+  [role='alert'] {
+  background: #ffa4b11a;
+}
+:is(
+    [data-testid='gift-pay-notice'],
+    [data-testid='gift-paid-unsent'],
+    [data-testid='gift-taken-back'],
+    [data-testid='gift-review-words']
+  ) {
+  padding: 11px 14px;
+  border-radius: 13px;
+  background: var(--nv-tint);
+  color: var(--nv-text);
+}
+[data-testid='gift-review-words'] {
+  background: var(--nv-fill);
+}
+[data-testid='gift-send-unknown'] > p:first-child {
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.45;
+  letter-spacing: -0.02em;
+}
+:is([data-testid='gift-status'], [data-testid='gift-pay-status']) {
+  color: var(--nv-ink);
+  font-weight: 560;
+}
+[data-testid='gift-changed'] > .nv-actions:empty {
+  display: none;
+}

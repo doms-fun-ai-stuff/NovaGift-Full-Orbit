@@ -1,0 +1,47 @@
+{
+  "_links": {
+    "self": {
+      "href": "https://horizon-testnet.stellar.org/transactions/76795fd450fc3b6eef9d6a8b8a71c1c4f533e19833d6dd1d82988c56e208941e/operations?cursor=&limit=200&order=asc"
+    },
+    "next": {
+      "href": "https://horizon-testnet.stellar.org/transactions/76795fd450fc3b6eef9d6a8b8a71c1c4f533e19833d6dd1d82988c56e208941e/operations?cursor=28022475468050433&limit=200&order=asc"
+    },
+    "prev": {
+      "href": "https://horizon-testnet.stellar.org/transactions/76795fd450fc3b6eef9d6a8b8a71c1c4f533e19833d6dd1d82988c56e208941e/operations?cursor=28022475468050433&limit=200&order=desc"
+    }
+  },
+  "_embedded": {
+    "records": [
+      {
+        "_links": {
+          "self": {
+            "href": "https://horizon-testnet.stellar.org/operations/28022475468050433"
+          },
+          "transaction": {
+            "href": "https://horizon-testnet.stellar.org/transactions/76795fd450fc3b6eef9d6a8b8a71c1c4f533e19833d6dd1d82988c56e208941e"
+          },
+          "effects": {
+            "href": "https://horizon-testnet.stellar.org/operations/28022475468050433/effects"
+          },
+          "succeeds": {
+            "href": "https://horizon-testnet.stellar.org/effects?order=desc&cursor=28022475468050433"
+          },
+          "precedes": {
+            "href": "https://horizon-testnet.stellar.org/effects?order=asc&cursor=28022475468050433"
+          }
+        },
+        "id": "28022475468050433",
+        "paging_token": "28022475468050433",
+        "transaction_successful": true,
+        "source_account": "GABGJWKYQTVP7WSAT3YWL5FRXUBWO2UE2QRXP7JH6UGH64D5NW46FZDB",
+        "type": "create_account",
+        "type_i": 0,
+        "created_at": "2026-12-30T15:55:17Z",
+        "transaction_hash": "76795fd450fc3b6eef9d6a8b8a71c1c4f533e19833d6dd1d82988c56e208941e",
+        "starting_balance": "3.0000000",
+        "funder": "GABGJWKYQTVP7WSAT3YWL5FRXUBWO2UE2QRXP7JH6UGH64D5NW46FZDB",
+        "account": "GBAVWW5TOUNZ5LJVMPEQNXGVRGDQ3BX6QO57CJRISELNF45J3YZEQ2VG"
+      }
+    ]
+  }
+}

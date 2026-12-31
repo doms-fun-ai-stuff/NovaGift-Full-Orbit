@@ -1,0 +1,70 @@
+{
+  "mode": "testnet",
+  "journey": "standard-gifts",
+  "network": "Test SDF Network ; September 2015",
+  "horizon": "https://horizon-testnet.stellar.org",
+  "startedAt": "2026-12-19T22:47:41.780Z",
+  "finishedAt": "2026-12-19T22:51:01.089Z",
+  "durationSeconds": 199,
+  "project": {
+    "name": "Thank-you gifts",
+    "recipients": 3,
+    "giftXlm": 3,
+    "expiresAt": "2026-12-19T22:50:47.442Z",
+    "expiryMinutes": 3
+  },
+  "accounts": {
+    "host": "GBAEFTWH5YQQ6B5PUD4KZS365BRLXUJGZC7GLMFCSAL7O6FU2ZCR4OK7",
+    "distribution": "GA6OOONP3MUXNJOQ53XY5R35WEGSELNPOG6KSHX44UYQGSCK5QTVGEOO",
+    "existingAccount": "GCZYNWCVAJE2ESOKW766ICBIKC7E5KM6IXJKRIPTUUDOEDRXRSUB346A",
+    "newAccount": "GC6A7SUA65KUI5SYKFT24NO43WS6VJ3SH4V66A4VJ4BFPBAFGDQ2M4SU"
+  },
+  "deposits": [
+    {
+      "label": "Fund with wallet",
+      "hash": "b0d678b2bd793d169b73e64e17a845cd3f059eb0ead9acfaef1e48ef31ed66ba",
+      "ledger": 6339362,
+      "source": "GBAEFTWH5YQQ6B5PUD4KZS365BRLXUJGZC7GLMFCSAL7O6FU2ZCR4OK7",
+      "operation": "payment",
+      "destination": "GA6OOONP3MUXNJOQ53XY5R35WEGSELNPOG6KSHX44UYQGSCK5QTVGEOO",
+      "amount": "9 XLM",
+      "memo": "NG-DAT6KV3SS4",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/b0d678b2bd793d169b73e64e17a845cd3f059eb0ead9acfaef1e48ef31ed66ba"
+    }
+  ],
+  "payouts": [
+    {
+      "label": "recipient 1, existing account",
+      "hash": "da22d274692866fa21bcb79aae6a92085839260e06d7308535ee31e0763595d4",
+      "ledger": 6339364,
+      "source": "GA6OOONP3MUXNJOQ53XY5R35WEGSELNPOG6KSHX44UYQGSCK5QTVGEOO",
+      "operation": "payment",
+      "destination": "GCZYNWCVAJE2ESOKW766ICBIKC7E5KM6IXJKRIPTUUDOEDRXRSUB346A",
+      "amount": "3 XLM",
+      "memo": null,
+      "explorer": "https://stellar.expert/explorer/testnet/tx/da22d274692866fa21bcb79aae6a92085839260e06d7308535ee31e0763595d4"
+    },
+    {
+      "label": "recipient 2, account created by the payout",
+      "hash": "d02a18f8070ab4b4632acf5e3ecf8da1bf36d68767b7a2fae29366a473dc6a19",
+      "ledger": 6339367,
+      "source": "GA6OOONP3MUXNJOQ53XY5R35WEGSELNPOG6KSHX44UYQGSCK5QTVGEOO",
+      "operation": "create_account",
+      "destination": "GC6A7SUA65KUI5SYKFT24NO43WS6VJ3SH4V66A4VJ4BFPBAFGDQ2M4SU",
+      "amount": "3 XLM",
+      "memo": null,
+      "explorer": "https://stellar.expert/explorer/testnet/tx/d02a18f8070ab4b4632acf5e3ecf8da1bf36d68767b7a2fae29366a473dc6a19"
+    }
+  ],
+  "refund": {
+    "label": "unspent 3 XLM of the expired gift, back to the host",
+    "hash": "b32bde243a04cd2b68e3306f0f58f407b6e26daad320dcc33b46a36efe746c77",
+    "ledger": 6339400,
+    "source": "GA6OOONP3MUXNJOQ53XY5R35WEGSELNPOG6KSHX44UYQGSCK5QTVGEOO",
+    "operation": "payment",
+    "destination": "GBAEFTWH5YQQ6B5PUD4KZS365BRLXUJGZC7GLMFCSAL7O6FU2ZCR4OK7",
+    "amount": "3 XLM",
+    "memo": null,
+    "explorer": "https://stellar.expert/explorer/testnet/tx/b32bde243a04cd2b68e3306f0f58f407b6e26daad320dcc33b46a36efe746c77"
+  }
+}

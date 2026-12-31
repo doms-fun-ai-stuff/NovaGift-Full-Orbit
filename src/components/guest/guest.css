@@ -1,0 +1,557 @@
+/* Guest pages in the new look: the ticket (/qr-claim), the emailed gift or saved spot (/claim-pass/:token), the
+   receipt and the full-screen notices. Class names only: the pages and their logic are the verified ones.
+   Another guest page (the wallet-bound gift) takes the same look by using the same classes; nothing here depends
+   on which page it is. The colours are the shell's tokens (src/styles/showroom.css), so light and dark follow
+   the theme class without rules of their own, except for the three tones below.
+
+   New tokens are read with the reference's value as fallback, so this file looks the same before and after
+   src/styles/tokens.css gains them: --nv-logo-blue, --nv-action-fill, --nv-action-shadow.
+
+   Classes:
+     nv-guest-page, nv-guest-card, nv-guest-tag, nv-guest-title, nv-guest-loading, nv-guest-spinner   a notice page
+     nv-guest-step, nv-guest-stack (is-tight)                                                         vertical flow
+     nv-guest-lead, nv-guest-text, nv-guest-hint, nv-guest-small, nv-guest-strong, nv-guest-amount,
+     nv-guest-note, nv-guest-link                                                                     text
+     nv-guest-box (is-info | is-ok | is-warn | is-bad | is-plain, is-row), nv-guest-box-title;
+     nv-guest-tag takes is-info | is-pass | is-warn | is-muted                                        a message box
+     nv-guest-field, nv-guest-label, nv-guest-input                                                   a labelled field
+     nv-guest-choice, nv-guest-option, nv-guest-option-name, nv-guest-option-hint                     radio cards
+     nv-guest-help                                                                                    a details block
+     nv-guest-spot, nv-guest-spot-btn, nv-guest-overlay, nv-guest-dialog, nv-guest-dialog-head,
+     nv-guest-actions                                                                                 Save My Spot
+   Buttons are the gift pages' own: nv-button and nv-button secondary (src/styles/gift.css). */
+@import '../ui/modal.css';
+
+/* Tones: a box or a tag names one with is-ok, is-warn, is-bad or is-muted; without one it takes the brand's ink.
+   A note under a field is amber unless it says is-bad. */
+:where(.nv-guest-box, .nv-guest-tag) {
+  --tone: var(--nv-ink);
+}
+:where(.nv-guest-note) {
+  --tone: #f5b64c;
+}
+:where(.nv-guest-box, .nv-guest-tag).is-muted {
+  --tone: var(--nv-muted);
+}
+:where(.nv-guest-box, .nv-guest-tag).is-ok {
+  --tone: #5fd6ad;
+}
+:where(.nv-guest-box, .nv-guest-tag).is-warn {
+  --tone: #f5b64c;
+}
+:where(.nv-guest-box, .nv-guest-tag, .nv-guest-note).is-bad {
+  --tone: #ffa4b1;
+}
+.light :where(.nv-guest-note) {
+  --tone: #9a5706;
+}
+.light :where(.nv-guest-box, .nv-guest-tag).is-ok {
+  --tone: #067647;
+}
+.light :where(.nv-guest-box, .nv-guest-tag).is-warn {
+  --tone: #9a5706;
+}
+.light :where(.nv-guest-box, .nv-guest-tag, .nv-guest-note).is-bad {
+  --tone: #a8273d;
+}
+
+/* A notice page: one centred card on the page colour. */
+.nv-guest-page {
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: 32px 16px;
+  background: var(--nv-page);
+  color: var(--nv-text);
+  font-family: 'Inter Variable', sans-serif;
+}
+.nv-guest-card {
+  width: min(100%, 448px);
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: clamp(22px, 5vw, 32px);
+  text-align: center;
+  overflow-wrap: anywhere;
+  background: var(--nv-panel);
+  border: 1px solid var(--nv-line);
+  border-radius: 22px;
+  box-shadow: 0 18px 48px #0d0b4114;
+}
+.nv-guest-card > * {
+  margin: 0;
+}
+.nv-guest-card > .nova-brand {
+  align-self: center;
+  width: 104px;
+}
+.nv-guest-card > p:not([class]) {
+  color: var(--nv-muted);
+  font-size: 15px;
+  line-height: 1.55;
+}
+.nv-guest-tag {
+  align-self: center;
+  display: inline-flex;
+  align-items: center;
+  min-height: 26px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 650;
+  line-height: 1.3;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--tone);
+  background: color-mix(in srgb, var(--tone) 12%, var(--nv-panel));
+  border: 1px solid color-mix(in srgb, var(--tone) 34%, var(--nv-line));
+}
+.nv-guest-title {
+  font-family: 'Inter Variable', sans-serif;
+  font-size: clamp(22px, 5.6vw, 26px);
+  font-weight: 660;
+  line-height: 1.2;
+  letter-spacing: -0.035em;
+  color: var(--nv-text);
+  text-wrap: balance;
+}
+.nv-guest-loading {
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  text-align: center;
+}
+.nv-guest-spinner {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 3px solid var(--nv-line);
+  border-top-color: var(--nv-logo-blue, #0500f1);
+  animation: nv-guest-spin 0.9s linear infinite;
+}
+:root:not(.light) .nv-guest-spinner {
+  border-top-color: var(--nv-ink);
+}
+@keyframes nv-guest-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nv-guest-spinner {
+    animation-duration: 2.4s;
+  }
+}
+
+/* Vertical flow. */
+.nv-guest-step,
+.nv-guest-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+.nv-guest-step {
+  gap: 14px;
+  text-align: left;
+}
+.nv-guest-stack.is-tight {
+  gap: 12px;
+}
+:is(.nv-guest-step, .nv-guest-stack) > * {
+  margin: 0;
+}
+
+/* Text. */
+.nv-guest-lead {
+  text-align: center;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--nv-muted);
+  overflow-wrap: anywhere;
+}
+.nv-guest-text {
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--nv-muted);
+  overflow-wrap: anywhere;
+}
+.nv-guest-card > .nv-guest-text {
+  font-size: 15px;
+}
+.nv-guest-hint {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--nv-muted);
+}
+.nv-guest-small {
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--nv-faint);
+}
+.nv-guest-strong,
+:is(.nv-guest-lead, .nv-guest-text, .nv-guest-hint) strong {
+  color: var(--nv-text);
+  font-weight: 620;
+}
+.nv-guest-amount {
+  font-size: 19px;
+  font-weight: 650;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+  color: var(--nv-text);
+  font-variant-numeric: tabular-nums;
+}
+.nv-guest-note {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--tone);
+}
+.nv-guest-link {
+  color: var(--nv-ink);
+  font-weight: 560;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+}
+.nv-guest-link:hover {
+  text-decoration-color: currentColor;
+}
+
+/* A message box: what was paid, what is waited for, what went wrong. */
+.nv-guest-box {
+  /* No display here: a box may carry a class that hides it at some widths, and that class must keep working. */
+  min-width: 0;
+  padding: 14px 16px;
+  text-align: left;
+  font-size: 14px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  color: var(--nv-text);
+  background: color-mix(in srgb, var(--tone) 9%, var(--nv-panel));
+  border: 1px solid color-mix(in srgb, var(--tone) 30%, var(--nv-line));
+  border-radius: 14px;
+}
+.nv-guest-box > * {
+  margin: 0;
+}
+.nv-guest-box > * + * {
+  margin-top: 6px;
+}
+:root:not(.light) .nv-guest-box:not(.is-plain) {
+  background: color-mix(in srgb, var(--tone) 12%, var(--nv-panel));
+  border-color: color-mix(in srgb, var(--tone) 40%, var(--nv-line));
+}
+.nv-guest-box.is-plain {
+  background: var(--nv-fill);
+  border-color: var(--nv-line);
+  color: var(--nv-muted);
+  text-align: center;
+}
+.nv-guest-box.is-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+.nv-guest-box.is-row > * + * {
+  margin-top: 0;
+}
+.nv-guest-box.is-row > svg {
+  color: var(--tone);
+}
+.nv-guest-box-title {
+  font-size: 15px;
+  font-weight: 640;
+  line-height: 1.35;
+  color: var(--tone);
+}
+.nv-guest-box :is(.nv-guest-text, .nv-guest-hint) {
+  color: color-mix(in srgb, var(--nv-text) 82%, var(--nv-muted));
+}
+.nv-guest-box.is-bad[role='alert'] {
+  color: var(--tone);
+}
+.nv-guest-box .font-mono {
+  font-size: 12.5px;
+  color: var(--nv-text);
+}
+.nv-guest-box .nv-guest-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 14px;
+}
+
+/* A labelled field. The selectors carry the wrapper so that they outweigh the gift panel's own input rules. */
+.nv-guest-field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+  text-align: left;
+}
+.nv-guest-field > * {
+  margin: 0;
+}
+:is(.nv-guest-field, .nv-guest-choice) .nv-guest-label {
+  display: block;
+  padding: 0;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--nv-text);
+  text-align: left;
+}
+.nv-guest-field .nv-guest-input {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  min-height: 48px;
+  margin: 0;
+  padding: 11px 14px;
+  font-size: 16px;
+  font-weight: 460;
+  line-height: 1.35;
+  color: var(--nv-text);
+  background: var(--nv-panel);
+  border: 1px solid color-mix(in srgb, var(--nv-line) 80%, var(--nv-muted));
+  border-radius: 12px;
+  box-shadow: 0 1px 2px #1018280c;
+  transition:
+    border-color 0.14s,
+    box-shadow 0.14s;
+}
+.nv-guest-field .nv-guest-input::placeholder {
+  color: var(--nv-faint);
+}
+.nv-guest-field .nv-guest-input:hover:enabled {
+  border-color: color-mix(in srgb, var(--nv-line) 45%, var(--nv-muted));
+}
+.nv-guest-field .nv-guest-input:focus-visible {
+  outline: none;
+  border-color: var(--nv-action);
+  box-shadow:
+    0 0 0 4px color-mix(in srgb, var(--nv-action) 22%, transparent),
+    0 1px 2px #1018280c;
+}
+.nv-guest-field .nv-guest-input[aria-invalid='true'] {
+  border-color: #e54960;
+}
+.nv-guest-field .nv-guest-input:disabled {
+  opacity: 0.6;
+}
+
+/* Radio cards: receive as XLM or USDC. */
+.nv-guest-choice {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  text-align: left;
+}
+.nv-guest-choice > * {
+  margin: 0;
+}
+.nv-guest-choice .nv-guest-option {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  min-height: 48px;
+  padding: 12px 14px;
+  cursor: pointer;
+  font-weight: 500;
+  background: var(--nv-panel);
+  border: 1px solid var(--nv-line);
+  border-radius: 12px;
+  transition:
+    border-color 0.14s,
+    background 0.14s;
+}
+.nv-guest-choice .nv-guest-option:has(:checked) {
+  background: var(--nv-tint);
+  border-color: var(--nv-action);
+  box-shadow: inset 0 0 0 0.5px var(--nv-action);
+}
+.nv-guest-choice:disabled .nv-guest-option {
+  cursor: default;
+  opacity: 0.6;
+}
+.nv-guest-choice .nv-guest-option input[type='radio'] {
+  flex: none;
+  display: inline-block;
+  width: 18px;
+  height: 18px;
+  min-height: 0;
+  margin: 2px 0 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  accent-color: var(--nv-logo-blue, #0500f1);
+}
+:root:not(.light) .nv-guest-choice .nv-guest-option input[type='radio'] {
+  accent-color: var(--nv-action);
+}
+.nv-guest-option-name {
+  display: block;
+  font-size: 14px;
+  font-weight: 620;
+  line-height: 1.35;
+  color: var(--nv-text);
+}
+.nv-guest-option-hint {
+  display: block;
+  font-size: 13px;
+  font-weight: 450;
+  line-height: 1.45;
+  color: var(--nv-muted);
+}
+
+/* "No Stellar wallet yet?" */
+.nv-guest-help {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--nv-muted);
+}
+.nv-guest-help summary {
+  min-height: 40px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 560;
+  color: var(--nv-text);
+}
+.nv-guest-help summary::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(-45deg);
+  transition: transform 0.14s;
+}
+.nv-guest-help[open] summary::before {
+  transform: rotate(45deg);
+}
+.nv-guest-help summary::-webkit-details-marker {
+  display: none;
+}
+
+/* Save My Spot: the offer under the claim step and its dialog. */
+.nv-guest-spot {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-top: 16px;
+  border-top: 1px solid var(--nv-line);
+}
+.nv-guest-spot > * {
+  margin: 0;
+}
+.nv-guest-spot > .nv-guest-hint,
+.nv-guest-dialog > .nv-guest-small {
+  text-align: center;
+}
+.nv-guest-spot-btn {
+  width: 100%;
+  min-height: 48px;
+  padding: 14px 16px;
+  text-align: center;
+  background: var(--nv-fill);
+  border: 1.5px dashed color-mix(in srgb, var(--nv-action) 46%, var(--nv-line));
+  border-radius: 14px;
+  transition:
+    border-color 0.14s,
+    background 0.14s;
+}
+.nv-guest-spot-btn:hover {
+  background: var(--nv-tint);
+  border-color: var(--nv-action);
+}
+.nv-guest-spot-btn .nv-guest-option-name {
+  color: var(--nv-ink);
+}
+/* The dialog keeps the layer it had (50): the frame's own default is higher. */
+.np-overlay.nv-guest-overlay {
+  z-index: 50;
+}
+.np-modal.nv-guest-dialog {
+  width: min(100%, 448px);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: clamp(20px, 5vw, 28px);
+  overflow-wrap: anywhere;
+}
+.nv-guest-dialog > *,
+.nv-guest-dialog-head > * {
+  margin: 0;
+}
+.nv-guest-dialog-head {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  text-align: center;
+}
+.nv-guest-dialog .nv-guest-title {
+  font-size: 21px;
+}
+.nv-guest-actions {
+  display: flex;
+  gap: 10px;
+}
+.nv-guest-actions > * {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+/* Buttons on guest pages: the gift pages' nv-button with the new look's pill and blue fill. The declarations are
+   the reference's own (styles/showroom.css, "Shared pill controls"), so they agree with the shell's once it has them. */
+:is(.nv-public, .nv-guest-page, .nv-guest-dialog) .nv-button {
+  min-height: 48px;
+  padding: 11px 18px;
+  border-radius: 999px;
+  font-family: 'Inter Variable', sans-serif;
+  line-height: 1.35;
+}
+:is(.nv-public, .nv-guest-page, .nv-guest-dialog) .nv-button:not(.secondary) {
+  border: 0;
+  background: var(--nv-action-fill, linear-gradient(112deg, #3159ff, #142bfa 38%, var(--nv-logo-blue, #0500f1) 82%)) 65% center / 120% 100%
+    var(--nv-logo-blue, #0500f1);
+  box-shadow: var(--nv-action-shadow, inset 0 1px 0 #ffffff40, 0 3px 8px #0500f129);
+  color: #fff;
+  font-weight: 650;
+  transition:
+    background-position 0.3s ease,
+    box-shadow 0.2s;
+}
+:is(.nv-public, .nv-guest-page, .nv-guest-dialog) .nv-button:not(.secondary):focus-visible {
+  outline: 2px solid #668aff;
+  outline-offset: 3px;
+}
+:is(.nv-public, .nv-guest-page, .nv-guest-dialog) .nv-button.secondary {
+  font-size: 14px;
+}
+/* A button that cannot be pressed yet still says something ("Try again in 45 seconds"): it is paler, not see-through,
+   so its words stay readable on the dark page too. */
+:is(.nv-public, .nv-guest-page, .nv-guest-dialog) .nv-button:not(.secondary):disabled {
+  opacity: 1;
+  color: #fff;
+  background: color-mix(in srgb, var(--nv-logo-blue, #0500f1) 52%, var(--nv-panel));
+  box-shadow: none;
+}
+:root:not(.light) :is(.nv-public, .nv-guest-page, .nv-guest-dialog) .nv-button:not(.secondary):disabled {
+  color: #ffffffd9;
+  background: color-mix(in srgb, var(--nv-logo-blue, #0500f1) 46%, var(--nv-panel));
+}
+@media (hover: hover) {
+  :is(.nv-public, .nv-guest-page, .nv-guest-dialog) .nv-button:not(.secondary):not(:disabled):hover {
+    background-position: 0% center;
+    box-shadow:
+      inset 0 1px 0 #ffffff59,
+      0 5px 14px #0500f13b;
+  }
+}

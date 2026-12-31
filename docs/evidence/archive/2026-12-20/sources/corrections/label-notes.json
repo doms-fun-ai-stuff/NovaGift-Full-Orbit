@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "kind": "novagift-label-notes",
+  "written": {
+    "at": "2026-12-20T15:04:47.685Z",
+    "by": "the evidence-labelling correction of 2026-12-20",
+    "note": "Notes on labels in the 2026-12-20 evidence, written after the run. The evidence files are unchanged; the corrected audit report and index show these notes where the term appears. Nothing here changes an amount, a hash or a result."
+  },
+  "notes": [
+    {
+      "term": "QR-001",
+      "note": "QR-001 is the ticket's on-screen numbering in the app, not its stored ticket code. The database stores a different code for this ticket (the database reconciliation of 2026-12-20 checked it). The gift id extension-test.QR-001 uses the on-screen numbering."
+    },
+    {
+      "term": "guest B",
+      "note": "Two different accounts. In persona-testnet.json, guest B is guestB (...3WWK), GCIZ...3WWK, the rig's guest B wallet. In rig-testnet.json (Volunteer Night), guest B is volunteer-night.guestB (...EOY7), GBPN...EOY7, a fresh wallet that journey made; its payout created the account."
+    },
+    {
+      "term": "guest C",
+      "note": "Two different accounts. In extension-testnet.json, guest C is guestC (...ASGJ), GDZP...ASGJ, the rehearsal's guest C wallet, which received ticket QR-001. In persona-testnet.json, guest C is persona.guestC (...6T2T), GAIG...6T2T, a wallet that only tried to claim other guests' gifts, was refused every time and never existed on the ledger."
+    }
+  ],
+  "relabel": [
+    {
+      "hash": "a4747c59203cca97af4ed18c00ee7db043bdc58117b3287d18ce70eecb2fc206",
+      "original": "Friendbot creates the extension wallet (funded by the lead)",
+      "label": "Friendbot creates the extension wallet",
+      "why": "'funded by the lead' was internal wording: the person running the session asked Friendbot for the wallet's test XLM. Friendbot funded the wallet; nothing else differs."
+    }
+  ]
+}

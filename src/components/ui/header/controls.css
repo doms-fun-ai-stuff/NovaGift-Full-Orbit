@@ -1,0 +1,280 @@
+/* NovaGift header kit (S09): the control group of the header and the frame of its panels, in the new look.
+   From the design reference's ui/header/controls.css: the palette, the group, the quiet icon buttons, the menu
+   card, its entrance and the sheet at 601 px. Not taken: the liquid wallet button and its menu, the Aura clover and
+   its panel, the profile button (later steps), and every rule for what is inside a panel.
+   The controls are the verified pill's own (.nova-price, .nova-aura, .nova-balance, .nova-alerts, .nova-connect),
+   in the order the pill renders them. This sheet restyles them inside .nh-controls. It does not decide which of
+   them a narrow screen shows (showroom.css does, as before), and it does not touch the power dot.
+   A panel renders in a portal, outside the app shell, so the palette is declared for .nh-menu too. */
+.nh-controls,
+.nh-menu {
+  --paper: #fff;
+  --ink: #14151a;
+  --sub: #585d69;
+  --muted: #626978;
+  --line: #e6e7ec;
+  --wash: #f2f4f8;
+  --blue: #244ff4;
+  --pale: #ebf1ff;
+  --badge: #fff;
+}
+.dark :is(.nh-controls, .nh-menu) {
+  --paper: #18191e;
+  --ink: #f8f9fe;
+  --sub: #c2c5d0;
+  --muted: #a0a6b5;
+  --line: #30323b;
+  --wash: #272931;
+  --blue: #91acff;
+  --pale: #253563;
+  --badge: #0b1020;
+}
+
+/* The group: the theme switch, then the pill, on the header itself. */
+.nova-header-actions.nh-controls {
+  position: relative;
+  gap: 4px;
+  color: var(--ink);
+  font:
+    500 14px/1.42 'Inter Variable',
+    Inter,
+    sans-serif;
+  letter-spacing: -0.02em;
+}
+.nh-controls :is(button, a) {
+  -webkit-tap-highlight-color: transparent;
+}
+.nh-controls :is(button, a):focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+.nh-controls svg {
+  flex-shrink: 0;
+  stroke-width: 1.65;
+}
+.nh-theme {
+  display: flex;
+}
+.nh-controls .nh-theme .nova-icon {
+  color: var(--sub);
+}
+.nh-controls .nh-theme .nova-icon:hover {
+  background: var(--wash);
+  color: var(--ink);
+}
+
+/* The pill is no longer a pill: no surface, no shadow, no dividers, no status dots. */
+.nh-controls .nova-wallet {
+  gap: 2px;
+  padding: 0;
+  background: none;
+  box-shadow: none;
+  border-radius: 0;
+  font: inherit;
+  letter-spacing: inherit;
+}
+.nh-controls .nova-wallet > * + *::before,
+.nh-controls .nova-wallet .nova-signal::before {
+  content: none;
+}
+.nh-controls .nova-wallet :is(.nova-price, .nova-aura, .nova-balance, .nova-alerts, .nova-connect) {
+  min-height: 44px;
+  min-width: 44px;
+  padding-inline: 12px;
+  gap: 7px;
+  border-radius: 99px;
+  color: var(--ink);
+}
+.nh-controls .nova-wallet :is(.nova-price, .nova-balance, .nova-alerts, button.nova-aura):hover {
+  background-color: var(--wash);
+}
+.nh-controls .nova-wallet :is(.nova-price, .nova-balance, .nova-alerts)[aria-expanded='true'] {
+  background-color: var(--pale);
+}
+
+/* Labels and figures: the label quiet, the figure in ink with even digits. */
+.nh-controls .nova-wallet .nova-signal {
+  gap: 0;
+  color: var(--sub);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+.nh-controls .nova-wallet .nova-price b,
+.nh-controls .nova-wallet .nova-aura > :not(.nova-signal) {
+  color: var(--ink);
+  font:
+    610 15px/1 'Inter Variable',
+    Inter,
+    sans-serif;
+  letter-spacing: -0.032em;
+  font-variant-numeric: tabular-nums;
+}
+.nh-controls .nova-wallet .nova-price small {
+  color: var(--muted);
+  font:
+    500 12px/1 'Inter Variable',
+    Inter,
+    sans-serif;
+  letter-spacing: -0.01em;
+}
+.nh-controls .nova-wallet .nova-aura > .nova-total {
+  color: var(--sub);
+  font-size: 13px;
+  font-weight: 500;
+}
+.nh-controls .nova-wallet button.nova-aura > :not(.nova-signal) {
+  color: var(--blue);
+}
+.nh-controls .nova-wallet .nova-balance {
+  color: var(--sub);
+}
+
+/* The bell: an icon button, its count a small badge. */
+.nh-controls .nova-wallet .nova-alerts {
+  padding-inline: 0;
+  color: var(--sub);
+  background-color: transparent;
+  box-shadow: none;
+}
+.nh-controls .nova-alerts svg {
+  width: 20px;
+  height: 20px;
+}
+.nh-controls .nova-alerts sup {
+  top: 4px;
+  right: 2px;
+  min-width: 17px;
+  height: 17px;
+  padding: 0 4px;
+  border-radius: 99px;
+  background: var(--blue);
+  color: var(--badge);
+  box-shadow: 0 0 0 2px var(--nv-panel);
+  font:
+    650 10.5px/17px 'Inter Variable',
+    Inter,
+    sans-serif;
+  letter-spacing: 0;
+  text-align: center;
+}
+.nh-controls .nova-alerts .nova-pending {
+  top: 9px;
+  right: 9px;
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  box-shadow: 0 0 0 2px var(--nv-panel);
+}
+
+/* One thin rule sets the wallet control apart, and its tip is a small card. The control itself is wallet.css's. */
+.nh-controls .nova-wallet > .nova-wallet-switch {
+  margin-left: 13px;
+}
+.nh-controls .nova-wallet > .nova-wallet-switch::before {
+  content: '';
+  left: -7px;
+  height: 24px;
+  background: var(--line);
+}
+.nh-controls .nova-wallet-tip {
+  color: var(--ink);
+  background-color: var(--paper);
+  border-color: var(--line);
+  border-radius: 12px;
+  box-shadow:
+    0 12px 32px -10px #08143224,
+    0 2px 6px #08143208;
+  font-weight: 530;
+  letter-spacing: -0.015em;
+}
+.nh-controls .nova-wallet-tip :is(a, button) {
+  color: var(--blue);
+}
+
+/* A panel's frame. Its place and width still come from the pill, which measures the header. */
+.nh-menu {
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  box-shadow:
+    0 12px 32px -10px #08143224,
+    0 2px 6px #08143208;
+  padding: 18px 20px 16px;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  overscroll-behavior: contain;
+  transform-origin: top right;
+}
+.dark .nh-menu {
+  box-shadow: 0 12px 36px #03061352;
+}
+/* The old amber glow behind a panel's content. */
+.nh-menu > div:first-child:empty {
+  display: none;
+}
+body:has(.nh-controls[data-motion='true']) .nh-menu {
+  animation: nh-in 0.23s cubic-bezier(0.2, 0.8, 0.23, 1) both;
+}
+@keyframes nh-in {
+  from {
+    opacity: 0;
+    transform: translateY(-5px) scale(0.974);
+  }
+}
+
+@media (max-width: 1250px) {
+  .nh-controls .nova-wallet :is(.nova-price, .nova-balance, .nova-aura) {
+    padding-inline: 9px;
+    gap: 6px;
+  }
+}
+@media (max-width: 725px) {
+  .nova-header-actions.nh-controls,
+  .nh-controls .nova-wallet {
+    gap: 0;
+  }
+  .nh-controls .nova-wallet :is(.nova-price, .nova-balance) {
+    padding-inline: 0;
+  }
+  .nh-controls .nova-wallet > .nova-wallet-switch {
+    margin-left: 0;
+  }
+}
+/* A sheet on a phone. The pill's own place for the panel is set aside; a press outside still closes it. */
+@media (max-width: 601px) {
+  .nh-menu {
+    top: auto !important;
+    left: 8px !important;
+    right: 8px;
+    bottom: max(8px, env(safe-area-inset-bottom));
+    width: auto !important;
+    max-height: calc(100dvh - 24px - env(safe-area-inset-bottom)) !important;
+    box-shadow:
+      0 -8px 40px -6px #08143240,
+      0 2px 6px #08143214;
+    transform-origin: bottom;
+  }
+  body:has(.nh-controls[data-motion='true']) .nh-menu {
+    animation-name: nh-sheet;
+  }
+  @keyframes nh-sheet {
+    from {
+      opacity: 0;
+      transform: translateY(22px);
+    }
+  }
+}
+@media (max-width: 340px) {
+  .nh-controls .nova-wallet :is(.nova-price, .nova-balance, .nova-alerts, .nova-connect) {
+    min-width: 41px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nh-controls *,
+  .nh-menu {
+    animation: none !important;
+    transition: none !important;
+  }
+}

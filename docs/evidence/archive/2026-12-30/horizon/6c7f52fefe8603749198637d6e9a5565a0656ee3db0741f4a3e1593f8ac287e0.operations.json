@@ -1,0 +1,47 @@
+{
+  "_links": {
+    "self": {
+      "href": "https://horizon-testnet.stellar.org/transactions/6c7f52fefe8603749198637d6e9a5565a0656ee3db0741f4a3e1593f8ac287e0/operations?cursor=&limit=200&order=asc"
+    },
+    "next": {
+      "href": "https://horizon-testnet.stellar.org/transactions/6c7f52fefe8603749198637d6e9a5565a0656ee3db0741f4a3e1593f8ac287e0/operations?cursor=28025507714981889&limit=200&order=asc"
+    },
+    "prev": {
+      "href": "https://horizon-testnet.stellar.org/transactions/6c7f52fefe8603749198637d6e9a5565a0656ee3db0741f4a3e1593f8ac287e0/operations?cursor=28025507714981889&limit=200&order=desc"
+    }
+  },
+  "_embedded": {
+    "records": [
+      {
+        "_links": {
+          "self": {
+            "href": "https://horizon-testnet.stellar.org/operations/28025507714981889"
+          },
+          "transaction": {
+            "href": "https://horizon-testnet.stellar.org/transactions/6c7f52fefe8603749198637d6e9a5565a0656ee3db0741f4a3e1593f8ac287e0"
+          },
+          "effects": {
+            "href": "https://horizon-testnet.stellar.org/operations/28025507714981889/effects"
+          },
+          "succeeds": {
+            "href": "https://horizon-testnet.stellar.org/effects?order=desc&cursor=28025507714981889"
+          },
+          "precedes": {
+            "href": "https://horizon-testnet.stellar.org/effects?order=asc&cursor=28025507714981889"
+          }
+        },
+        "id": "28025507714981889",
+        "paging_token": "28025507714981889",
+        "transaction_successful": true,
+        "source_account": "GAIH3ULLFQ4DGSECF2AR555KZ4KNDGEKN4AFI4SU2M7B43MGK3QJZNSR",
+        "type": "create_account",
+        "type_i": 0,
+        "created_at": "2026-12-30T16:54:07Z",
+        "transaction_hash": "6c7f52fefe8603749198637d6e9a5565a0656ee3db0741f4a3e1593f8ac287e0",
+        "starting_balance": "10000.0000000",
+        "funder": "GAIH3ULLFQ4DGSECF2AR555KZ4KNDGEKN4AFI4SU2M7B43MGK3QJZNSR",
+        "account": "GDGZXME7FXLNHYTB7IVHNL4YYRDRBUJJOYUTHTMUVMJIXOF5TZU5ONIG"
+      }
+    ]
+  }
+}

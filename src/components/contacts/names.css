@@ -1,0 +1,345 @@
+/* Verified usernames in the new look: the username section of Settings, the check of a wallet, the box that shows a
+   name with its network and whole address, the label of a contact, and the username picker. These parts stand on
+   Settings, on Contacts, in the gift form and in Add recipients, so every rule names its own class and none depends
+   on where it stands. Colours are the shell's tokens; the pill buttons are .st-btn (untitled-ui/fields.css). */
+@import '../untitled-ui/fields.css';
+
+.nn-panel,
+.nn-check {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  min-width: 0;
+  font:
+    450 14px/1.5 'Inter Variable',
+    sans-serif;
+  letter-spacing: -0.01em;
+  color: var(--nv-text);
+  background: var(--nv-panel);
+  border: 1px solid var(--nv-line);
+  border-radius: 21px;
+  padding: clamp(18px, 2.2vw, 28px);
+  box-shadow:
+    0 2px 4px #07153604,
+    0 1px 2px #07153604;
+}
+.nn-check {
+  gap: 9px;
+  margin-bottom: 16px;
+  padding: 15px 17px;
+  border-radius: 16px;
+}
+.nn-panel .nn-check {
+  width: 100%;
+  margin: 0;
+  background: var(--nv-fill);
+}
+.nn-panel p,
+.nn-check p {
+  margin: 0;
+  max-width: 78ch;
+  color: inherit;
+}
+.nn-title {
+  margin: 0;
+  font: inherit;
+  font-family: 'Inter Variable', sans-serif;
+  font-size: clamp(18px, 1.7vw, 22px);
+  font-weight: 655;
+  line-height: 1.2;
+  letter-spacing: -0.043em;
+  color: inherit;
+}
+.nn-text,
+.nn-panel .nn-text {
+  color: var(--nv-muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+.nn-problem,
+.nn-panel .nn-problem,
+.nn-check .nn-problem {
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: #ffa4b1;
+  overflow-wrap: anywhere;
+}
+.light .nn-problem {
+  color: #a8273d;
+}
+.nn-link {
+  font: inherit;
+  font-weight: 560;
+  color: var(--nv-ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.light .nn-link {
+  color: #182feb;
+}
+.nn-link:disabled {
+  opacity: 0.55;
+}
+
+/* Who this is: the name, the network and the whole address, together. */
+.nn-who,
+.nn-match {
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 13px 15px;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--nv-text);
+  background: var(--nv-fill);
+  border: 1px solid var(--nv-line);
+  border-radius: 14px;
+  overflow-wrap: anywhere;
+}
+.nn-name {
+  font-size: 18px;
+  font-weight: 680;
+  letter-spacing: -0.03em;
+}
+.nn-address {
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+/* The network's name for a wallet: beside the name people know, for the moment they compare it when they sign. */
+.nn-panel .nn-signed {
+  font-size: 12px;
+  color: var(--nv-muted);
+}
+.nn-match dt {
+  font-size: 12px;
+  color: var(--nv-muted);
+}
+.nn-match dd {
+  margin: 0 0 7px;
+}
+.nn-match dd:last-child {
+  margin: 0;
+}
+
+/* The form, and the setting of a reserved name. */
+.nn-rules {
+  display: grid;
+  gap: 8px;
+}
+.nn-form,
+.nn-setting {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 11px;
+  width: 100%;
+}
+.nn-field {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  max-width: 420px;
+  font-size: 13px;
+  font-weight: 570;
+  color: var(--nv-text);
+}
+.nn-input {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  min-height: 42px;
+  padding: 9px 12px;
+  font:
+    440 14px/1.4 'Inter Variable',
+    sans-serif;
+  color: var(--nv-text);
+  background: var(--nv-panel);
+  border: 1px solid color-mix(in srgb, var(--nv-line) 80%, var(--nv-muted));
+  border-radius: 11px;
+  box-shadow: 0 1px 2px #1018280c;
+}
+.nn-field > .nn-input,
+.nn-field + .nn-input {
+  margin-top: 6px;
+}
+.nn-input::placeholder {
+  color: var(--nv-faint);
+}
+.nn-input:focus-visible {
+  outline: none;
+  border-color: var(--nv-action);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--nv-action) 22%, transparent);
+}
+.nn-input:disabled {
+  opacity: 0.6;
+}
+@media (max-width: 520px) {
+  /* 16px keeps a phone from zooming the page when the field is focused. */
+  .nn-input {
+    font-size: 16px;
+  }
+}
+.nn-agree {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 13.5px;
+}
+.nn-agree input {
+  flex: none;
+  width: 17px;
+  height: 17px;
+  margin-top: 2px;
+  accent-color: var(--nv-logo-blue);
+}
+/* The browser draws the box: in the dark, disabled too, in its dark colours. */
+.dark .nn-agree input {
+  color-scheme: dark;
+}
+.nn-agree strong {
+  overflow-wrap: anywhere;
+}
+.nn-lookup {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-height: 38px;
+  font-weight: 565;
+}
+.nn-switch {
+  appearance: none;
+  flex: none;
+  width: 36px;
+  height: 20px;
+  margin: 0;
+  border: 0;
+  border-radius: 99px;
+  cursor: pointer;
+  background:
+    radial-gradient(circle at center, white 0 7.6px, transparent 8.2px) 0 0 / 20px 20px no-repeat,
+    color-mix(in srgb, var(--nv-line) 70%, var(--nv-muted));
+  transition: background-position 0.16s;
+}
+.nn-switch:checked {
+  background-position: 16px 0;
+  background-color: var(--nv-logo-blue);
+}
+.dark .nn-switch:checked {
+  background-color: #506eff;
+}
+.nn-switch:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.nn-switch:focus-visible {
+  outline: 2px solid #668aff;
+  outline-offset: 2px;
+}
+
+/* A contact's label and its age. */
+.nn-label {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 3px 8px;
+  margin-top: 4px;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--nv-muted);
+  overflow-wrap: anywhere;
+}
+.nn-tag {
+  padding: 1px 9px;
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1.6;
+  white-space: nowrap;
+  color: var(--nv-ink);
+  background: var(--nv-tint);
+  border-radius: 99px;
+}
+.nn-tag.is-verified {
+  color: #99b7ff;
+  background: color-mix(in srgb, #99b7ff 13%, transparent);
+}
+.nn-tag.is-active {
+  color: #6be5bd;
+  background: color-mix(in srgb, #6be5bd 12%, transparent);
+}
+.light .nn-tag.is-verified {
+  color: #194ada;
+  background: #194ada17;
+}
+.light .nn-tag.is-active {
+  color: #037452;
+  background: #03745217;
+}
+.nn-tag.is-other {
+  color: var(--nv-muted);
+  background: var(--nv-fill);
+}
+
+/* Add by name: the browser's own dialog element, in the shared dialog's frame (ui/modal.css). */
+.np-modal.nn-dialog {
+  width: min(100% - 32px, 520px);
+  max-height: calc(100dvh - 32px);
+  margin: auto;
+  padding: 0;
+  overflow: auto;
+}
+.nn-dialog::backdrop {
+  background: #0809255e;
+  backdrop-filter: blur(7px);
+}
+.nn-dialog-body {
+  display: grid;
+  gap: 14px;
+  padding: 24px var(--np-pad) 20px;
+}
+.nn-dialog-body p {
+  margin: 0;
+}
+.nn-dialog-body .nn-field {
+  max-width: none;
+}
+.nn-lookup-form {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+}
+.nn-lookup-form .nn-field {
+  flex: 1;
+}
+.nn-lookup-form .st-btn {
+  min-height: 42px;
+}
+.nn-dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+/* The username picker of the gift form and of Add recipients. In the gift form its label and field take that
+   form's own look (styles/gift.css), which weighs more than the classes here. */
+.nn-picker {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  grid-column: 1 / -1;
+  width: 100%;
+  min-width: 0;
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+.nn-picker > :is(label, input) {
+  width: 100%;
+  max-width: none;
+}
+.nn-picker p {
+  margin: 0;
+}
+.nn-picker .st-btn {
+  min-height: 40px;
+}

@@ -1,0 +1,54 @@
+{
+  "_links": {
+    "self": {
+      "href": "https://horizon-testnet.stellar.org/transactions/f94b855a3e834a239b5666a1bbd41afe664e927a927b4d221819074cc6e360d6/operations?cursor=&limit=200&order=asc"
+    },
+    "next": {
+      "href": "https://horizon-testnet.stellar.org/transactions/f94b855a3e834a239b5666a1bbd41afe664e927a927b4d221819074cc6e360d6/operations?cursor=28025782592888833&limit=200&order=asc"
+    },
+    "prev": {
+      "href": "https://horizon-testnet.stellar.org/transactions/f94b855a3e834a239b5666a1bbd41afe664e927a927b4d221819074cc6e360d6/operations?cursor=28025782592888833&limit=200&order=desc"
+    }
+  },
+  "_embedded": {
+    "records": [
+      {
+        "_links": {
+          "self": {
+            "href": "https://horizon-testnet.stellar.org/operations/28025782592888833"
+          },
+          "transaction": {
+            "href": "https://horizon-testnet.stellar.org/transactions/f94b855a3e834a239b5666a1bbd41afe664e927a927b4d221819074cc6e360d6"
+          },
+          "effects": {
+            "href": "https://horizon-testnet.stellar.org/operations/28025782592888833/effects"
+          },
+          "succeeds": {
+            "href": "https://horizon-testnet.stellar.org/effects?order=desc&cursor=28025782592888833"
+          },
+          "precedes": {
+            "href": "https://horizon-testnet.stellar.org/effects?order=asc&cursor=28025782592888833"
+          }
+        },
+        "id": "28025782592888833",
+        "paging_token": "28025782592888833",
+        "transaction_successful": true,
+        "source_account": "GBANOHWJDH25IZ3XS2W6JC67SHDWRSSMRKJUM5M75R5BF3CLUE442QBT",
+        "type": "path_payment_strict_send",
+        "type_i": 13,
+        "created_at": "2026-12-30T16:59:27Z",
+        "transaction_hash": "f94b855a3e834a239b5666a1bbd41afe664e927a927b4d221819074cc6e360d6",
+        "asset_type": "credit_alphanum4",
+        "asset_code": "USDC",
+        "asset_issuer": "GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5",
+        "from": "GBANOHWJDH25IZ3XS2W6JC67SHDWRSSMRKJUM5M75R5BF3CLUE442QBT",
+        "to": "GBLPLODYYKAL5JNXD3HMRMZTZK5T6GTD4SUSO7QU7GEM344HDYAPVDLE",
+        "amount": "4.1542011",
+        "path": [],
+        "source_amount": "3.0000000",
+        "destination_min": "4.1126590",
+        "source_asset_type": "native"
+      }
+    ]
+  }
+}

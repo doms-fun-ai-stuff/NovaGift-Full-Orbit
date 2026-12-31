@@ -1,0 +1,165 @@
+{
+  "version": 1,
+  "kind": "novagift-rehearsal-run",
+  "startedAt": "2026-12-25T00:07:07.600Z",
+  "finishedAt": "2026-12-25T00:09:11.156Z",
+  "accounts": {
+    "new-features.host": "GAKUDRBJXOUHAL5HNXIL4OUT7EFWVXDNWKVBA5MKNBXZQFZQQ2WDFKPU",
+    "new-features.guestA": "GDBI4OH6UKICICM7JV72HJORDXHVKFJULRNY7QMRHQ4Z6SKKDPEYJBLK",
+    "new-features.guestB": "GAXOREJNDI7XGDXQTQWF4IE4R46VHAG2J5FUPLHDVR2CRLCDFW4NTGAF"
+  },
+  "balancesStart": {
+    "GAKUDRBJXOUHAL5HNXIL4OUT7EFWVXDNWKVBA5MKNBXZQFZQQ2WDFKPU": "99659999100",
+    "GDBI4OH6UKICICM7JV72HJORDXHVKFJULRNY7QMRHQ4Z6SKKDPEYJBLK": "100079999800",
+    "GAXOREJNDI7XGDXQTQWF4IE4R46VHAG2J5FUPLHDVR2CRLCDFW4NTGAF": "30000000"
+  },
+  "balancesEnd": {
+    "GAKUDRBJXOUHAL5HNXIL4OUT7EFWVXDNWKVBA5MKNBXZQFZQQ2WDFKPU": "99629998800",
+    "GDBI4OH6UKICICM7JV72HJORDXHVKFJULRNY7QMRHQ4Z6SKKDPEYJBLK": "100109999800",
+    "GAXOREJNDI7XGDXQTQWF4IE4R46VHAG2J5FUPLHDVR2CRLCDFW4NTGAF": "30000000"
+  },
+  "transactions": [
+    {
+      "label": "new-features: host pays for a 1 XLM gift to a wallet",
+      "kind": "gift-funding",
+      "hash": "9defed21308fb3131c0ff283cc242e55c87357ce1059bcc32a8c449e69c86c43",
+      "status": "confirmed",
+      "ledger": 6426717,
+      "source": "GAKUDRBJXOUHAL5HNXIL4OUT7EFWVXDNWKVBA5MKNBXZQFZQQ2WDFKPU",
+      "destination": "GC7GF2QE6LWOGQV4ZWURPSBCRE35PPIKMNTM6M6ZGK276Q5SB3V6MIBQ",
+      "operation": "payment",
+      "amountStroops": "10000000",
+      "feeCharged": "100",
+      "opIndex": 0,
+      "memo": "NG-CZMQE89S8W",
+      "signedByRunner": false,
+      "spec": "new-features"
+    },
+    {
+      "label": "new-features: payout of the gift to guest A's wallet",
+      "kind": "gift-payout",
+      "hash": "788818ddd8398156e1c32980832901a4d48e0623e1ae15fdc0764467ae6847f5",
+      "status": "confirmed",
+      "ledger": 6426719,
+      "source": "GC7GF2QE6LWOGQV4ZWURPSBCRE35PPIKMNTM6M6ZGK276Q5SB3V6MIBQ",
+      "destination": "GDBI4OH6UKICICM7JV72HJORDXHVKFJULRNY7QMRHQ4Z6SKKDPEYJBLK",
+      "operation": "payment",
+      "amountStroops": "10000000",
+      "feeCharged": "100",
+      "opIndex": 0,
+      "giftId": "new-features-my28dotf-wallet",
+      "signedByRunner": false,
+      "spec": "new-features"
+    },
+    {
+      "label": "new-features: host funds an event with one 1 XLM ticket",
+      "kind": "gift-funding",
+      "hash": "1f4fd3cbcdfd64f6c91f5c57969e626e1efd3ccdeae40759cdb0c20d4f3f57ea",
+      "status": "confirmed",
+      "ledger": 6426721,
+      "source": "GAKUDRBJXOUHAL5HNXIL4OUT7EFWVXDNWKVBA5MKNBXZQFZQQ2WDFKPU",
+      "destination": "GC7GF2QE6LWOGQV4ZWURPSBCRE35PPIKMNTM6M6ZGK276Q5SB3V6MIBQ",
+      "operation": "payment",
+      "amountStroops": "10000000",
+      "feeCharged": "100",
+      "opIndex": 0,
+      "memo": "NG-95SLHEZSDX",
+      "signedByRunner": false,
+      "spec": "new-features"
+    },
+    {
+      "label": "new-features: payout of the event ticket to guest A",
+      "kind": "gift-payout",
+      "hash": "136fb359ce52f6059ae79b878c4331c8d200557bd6b0cbfdafa08103f4f306a9",
+      "status": "confirmed",
+      "ledger": 6426722,
+      "source": "GC7GF2QE6LWOGQV4ZWURPSBCRE35PPIKMNTM6M6ZGK276Q5SB3V6MIBQ",
+      "destination": "GDBI4OH6UKICICM7JV72HJORDXHVKFJULRNY7QMRHQ4Z6SKKDPEYJBLK",
+      "operation": "payment",
+      "amountStroops": "10000000",
+      "feeCharged": "100",
+      "opIndex": 0,
+      "giftId": "new-features-my28dotf-ticket",
+      "signedByRunner": false,
+      "spec": "new-features"
+    },
+    {
+      "label": "new-features: host pays for a 1 XLM emailed gift",
+      "kind": "gift-funding",
+      "hash": "28d8bbd0457125a0400dc8380d3d80e55eea43f65dfd6641030180dc5cd8e457",
+      "status": "confirmed",
+      "ledger": 6426726,
+      "source": "GAKUDRBJXOUHAL5HNXIL4OUT7EFWVXDNWKVBA5MKNBXZQFZQQ2WDFKPU",
+      "destination": "GC7GF2QE6LWOGQV4ZWURPSBCRE35PPIKMNTM6M6ZGK276Q5SB3V6MIBQ",
+      "operation": "payment",
+      "amountStroops": "10000000",
+      "feeCharged": "100",
+      "opIndex": 0,
+      "memo": "NG-VYDZZ5WA7X",
+      "signedByRunner": false,
+      "spec": "new-features"
+    },
+    {
+      "label": "new-features: payout of the emailed gift to guest A",
+      "kind": "gift-payout",
+      "hash": "e177f39d8dfe0524efa4a0c4d578d08f58e4dbddbd2eda9984ebd336b3e2ce72",
+      "status": "confirmed",
+      "ledger": 6426728,
+      "source": "GC7GF2QE6LWOGQV4ZWURPSBCRE35PPIKMNTM6M6ZGK276Q5SB3V6MIBQ",
+      "destination": "GDBI4OH6UKICICM7JV72HJORDXHVKFJULRNY7QMRHQ4Z6SKKDPEYJBLK",
+      "operation": "payment",
+      "amountStroops": "10000000",
+      "feeCharged": "100",
+      "opIndex": 0,
+      "giftId": "new-features-my28dotf-email",
+      "signedByRunner": false,
+      "spec": "new-features"
+    }
+  ],
+  "gifts": [
+    {
+      "id": "new-features-my28dotf-wallet",
+      "label": "a gift to guest A's wallet",
+      "amountStroops": "10000000",
+      "recipient": "GDBI4OH6UKICICM7JV72HJORDXHVKFJULRNY7QMRHQ4Z6SKKDPEYJBLK",
+      "refusedClaimants": [
+        "GAXOREJNDI7XGDXQTQWF4IE4R46VHAG2J5FUPLHDVR2CRLCDFW4NTGAF"
+      ],
+      "spec": "new-features"
+    },
+    {
+      "id": "new-features-my28dotf-wallet-refused",
+      "label": "guest B tries to collect the gift to guest A's wallet: refused, never paid",
+      "amountStroops": "10000000",
+      "recipient": "GAXOREJNDI7XGDXQTQWF4IE4R46VHAG2J5FUPLHDVR2CRLCDFW4NTGAF",
+      "expectedPayouts": 0,
+      "spec": "new-features"
+    },
+    {
+      "id": "new-features-my28dotf-ticket",
+      "label": "the event's one ticket (65R…), guest A's",
+      "amountStroops": "10000000",
+      "recipient": "GDBI4OH6UKICICM7JV72HJORDXHVKFJULRNY7QMRHQ4Z6SKKDPEYJBLK",
+      "spec": "new-features"
+    },
+    {
+      "id": "new-features-my28dotf-email",
+      "label": "an emailed gift, collected by guest A",
+      "amountStroops": "10000000",
+      "recipient": "GDBI4OH6UKICICM7JV72HJORDXHVKFJULRNY7QMRHQ4Z6SKKDPEYJBLK",
+      "refusedClaimants": [
+        "GAXOREJNDI7XGDXQTQWF4IE4R46VHAG2J5FUPLHDVR2CRLCDFW4NTGAF"
+      ],
+      "spec": "new-features"
+    }
+  ],
+  "runId": "rehearsal-browser-2026-12-25T00-07-07-600Z",
+  "label": "browser persona rehearsal (testnet)",
+  "mode": "testnet",
+  "network": "Test SDF Network ; September 2015",
+  "horizonUrl": "https://horizon-testnet.stellar.org",
+  "startLedger": 6426713,
+  "specs": [
+    "new-features"
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "_links": {
+    "self": {
+      "href": "https://horizon-testnet.stellar.org/transactions/0361eefaa5d85c83a16c8cd7f730f73fb7d61b9c16dfb1549dc51567cfe43cd4/operations?cursor=&limit=200&order=asc"
+    },
+    "next": {
+      "href": "https://horizon-testnet.stellar.org/transactions/0361eefaa5d85c83a16c8cd7f730f73fb7d61b9c16dfb1549dc51567cfe43cd4/operations?cursor=27248002670268417&limit=200&order=asc"
+    },
+    "prev": {
+      "href": "https://horizon-testnet.stellar.org/transactions/0361eefaa5d85c83a16c8cd7f730f73fb7d61b9c16dfb1549dc51567cfe43cd4/operations?cursor=27248002670268417&limit=200&order=desc"
+    }
+  },
+  "_embedded": {
+    "records": [
+      {
+        "_links": {
+          "self": {
+            "href": "https://horizon-testnet.stellar.org/operations/27248002670268417"
+          },
+          "transaction": {
+            "href": "https://horizon-testnet.stellar.org/transactions/0361eefaa5d85c83a16c8cd7f730f73fb7d61b9c16dfb1549dc51567cfe43cd4"
+          },
+          "effects": {
+            "href": "https://horizon-testnet.stellar.org/operations/27248002670268417/effects"
+          },
+          "succeeds": {
+            "href": "https://horizon-testnet.stellar.org/effects?order=desc&cursor=27248002670268417"
+          },
+          "precedes": {
+            "href": "https://horizon-testnet.stellar.org/effects?order=asc&cursor=27248002670268417"
+          }
+        },
+        "id": "27248002670268417",
+        "paging_token": "27248002670268417",
+        "transaction_successful": true,
+        "source_account": "GD247GT4AXBZMOSTT75TM6QAIZNGBYY2UMSPEVEYLKTLQZZ66GMKE4QR",
+        "type": "create_account",
+        "type_i": 0,
+        "created_at": "2026-12-20T05:28:26Z",
+        "transaction_hash": "0361eefaa5d85c83a16c8cd7f730f73fb7d61b9c16dfb1549dc51567cfe43cd4",
+        "starting_balance": "3.0000000",
+        "funder": "GD247GT4AXBZMOSTT75TM6QAIZNGBYY2UMSPEVEYLKTLQZZ66GMKE4QR",
+        "account": "GBPNGR6GTOQ5H36ZCSHAVKVM2VER5FPIEGHS2ME7HFMF2PRDBJZ4EOY7"
+      }
+    ]
+  }
+}

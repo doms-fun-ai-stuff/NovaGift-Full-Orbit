@@ -1,0 +1,437 @@
+/* Shared NovaGift shell. Keep the existing theme class and token system. */
+:root {
+  --nv-page: #0c101c;
+  --nv-panel: #141a29;
+  --nv-text: #f5f7ff;
+  --nv-muted: #aab5cb;
+  --nv-faint: #919cb8;
+  --nv-line: #2a3246;
+  --nv-fill: #1b2336;
+  --nv-action: #a8adff;
+  --nv-on: #0e1326;
+  --nv-ink: #bbbfff;
+  --nv-tint: #292d50;
+  /* The width the rail takes from the page: layout/rail.css. */
+  --rail: 0px;
+  --pad: clamp(22px, 3vw, 56px);
+}
+.light {
+  --nv-page: #f6f7fb;
+  --nv-panel: white;
+  --nv-text: #13182f;
+  --nv-muted: #58657b;
+  --nv-faint: #62708a;
+  --nv-line: #dfe3ed;
+  --nv-fill: #f3f5fa;
+  --nv-action: #4c48e5;
+  --nv-on: white;
+  --nv-ink: #443fde;
+  --nv-tint: #eeefff;
+}
+.nova-shell,
+.nv-public {
+  background: var(--nv-page);
+  color: var(--nv-text);
+  min-height: 100dvh;
+}
+.nova-content {
+  margin-left: var(--rail);
+}
+.nova-content main {
+  padding: 32px var(--pad) 60px;
+  max-width: 1690px;
+  margin: auto;
+}
+.nova-rail {
+  position: fixed;
+  inset: 0 auto 0 0;
+  width: var(--rail);
+  z-index: 31;
+}
+.nova-brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 72px;
+  min-width: 0;
+}
+.nova-brand img {
+  width: 104px;
+  height: auto;
+  max-height: 100%;
+  object-fit: contain;
+}
+.nova-icon:hover {
+  background: var(--nv-fill);
+  color: var(--nv-text);
+}
+.nova-header,
+.nova-header-actions,
+.nova-network,
+.nova-wallet,
+.nova-mobile,
+.nova-icon {
+  display: flex;
+  align-items: center;
+}
+.nova-header {
+  height: 72px;
+  padding: 0 var(--pad);
+  border-bottom: 1px solid var(--nv-line);
+  justify-content: space-between;
+  background: var(--nv-panel);
+}
+.nova-header-actions {
+  gap: 14px;
+}
+.nova-network {
+  font-size: 13px;
+  color: var(--nv-muted);
+  gap: 8px;
+  font-weight: 530;
+}
+.nova-network span {
+  height: 7px;
+  width: 7px;
+  border-radius: 100%;
+  background: #0cb69b;
+  box-shadow: 0 0 0 4px #11b79f18;
+  margin: 0 4px;
+}
+.nova-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  position: relative;
+  color: var(--nv-muted);
+  justify-content: center;
+  flex-shrink: 0;
+}
+.nova-wallet {
+  --ticker: #006a83;
+  --aura: #7040bc;
+  --money: #00754e;
+  --divider: #efb86555;
+  position: relative;
+  z-index: 22;
+  gap: clamp(12px, 2vw, 32px);
+  padding: 8px 14px 8px 24px;
+  background: linear-gradient(95deg, #fff, #f9fafb 50%, #fff);
+  border-radius: 999px;
+  box-shadow:
+    0 10px 18px -6px #17152e27,
+    0 2px 5px #17152e0c;
+  white-space: nowrap;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+.dark .nova-wallet {
+  --ticker: #70def2;
+  --aura: #c8adff;
+  --money: #78efbc;
+  background: linear-gradient(95deg, #1f2937, #111827 50%, #1f2937);
+  box-shadow:
+    inset 0 0 0 1px #ffffff0d,
+    0 8px 18px -4px #0006;
+}
+.nova-wallet > * {
+  position: relative;
+}
+.nova-wallet > * + *::before {
+  content: '';
+  position: absolute;
+  left: calc(clamp(12px, 2vw, 32px) / -2);
+  height: 26px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 1px;
+  background: linear-gradient(transparent, var(--divider), transparent);
+}
+.nova-wallet
+  :is(.nova-price, .nova-aura, .nova-balance, .nova-alerts, .nova-connect, .nova-signal) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  border-radius: 999px;
+}
+.nova-wallet :is(.nova-price, .nova-aura, .nova-balance, .nova-alerts, .nova-connect) {
+  min-height: 44px;
+  min-width: 44px;
+  padding-inline: 12px;
+}
+.nova-wallet :is(.nova-price, .nova-balance, .nova-alerts):is(:hover, [aria-expanded='true']) {
+  background-color: var(--nv-tint);
+}
+.nova-signal::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  background-color: var(--signal);
+  border-radius: 50%;
+}
+.nova-price {
+  --signal: #22c3de;
+  color: var(--ticker);
+}
+.nova-price b,
+.nova-aura > :not(.nova-signal) {
+  font:
+    500 14px ui-monospace,
+    monospace;
+  letter-spacing: -0.04em;
+}
+.nova-price b,
+.nova-total,
+.nova-balance {
+  color: var(--money);
+}
+.nova-price small {
+  font:
+    500 11px ui-monospace,
+    monospace;
+  color: var(--nv-muted);
+  letter-spacing: normal;
+}
+.nova-aura {
+  --signal: #aa78f6;
+  color: var(--aura);
+}
+.nova-total i {
+  color: #f59e0b;
+  font-style: normal;
+}
+.nova-balance {
+  --signal: #30cd9a;
+}
+.nova-balance svg {
+  display: none;
+}
+.nova-alerts {
+  color: var(--nv-muted);
+  box-shadow:
+    inset 0 0 0 1px var(--nv-line),
+    0 6px 10px -3px #0002;
+  background: var(--nv-panel);
+}
+.nova-alerts sup,
+.nova-pending {
+  position: absolute;
+  top: 0;
+  right: -2px;
+  border-radius: 50%;
+  background: #bd2446;
+  color: white;
+  padding: 8px 5px;
+}
+.nova-pending {
+  padding: 5px;
+  background: #10b981;
+}
+.nova-wallet-tip {
+  display: none;
+  position: absolute;
+  top: 100%;
+  right: -8px;
+  padding: 9px 13px;
+  font-weight: 600;
+  letter-spacing: normal;
+  background-color: var(--nv-panel);
+  border: 1px solid var(--nv-line);
+  border-radius: 10px;
+  box-shadow: 0 5px 13px #0002;
+}
+.nova-wallet-tip :is(a, button) {
+  color: var(--money);
+  text-decoration: underline;
+}
+.nova-wallet-switch:focus-within .nova-wallet-tip {
+  display: block;
+}
+@media (hover: hover) {
+  .nova-wallet-switch:hover .nova-wallet-tip {
+    display: block;
+  }
+}
+.nova-copy {
+  display: flex;
+  align-items: center;
+  color: var(--nv-text);
+  font-size: 13px;
+  font-weight: 600;
+  padding: 0 16px;
+  min-height: 40px;
+  border: 1px solid var(--nv-line);
+  border-radius: 11px;
+  background: var(--nv-panel);
+  justify-content: center;
+  gap: 9px;
+  margin-bottom: 12px;
+}
+.nova-copy:hover {
+  border-color: var(--nv-ink);
+}
+.nova-mobile {
+  display: none;
+}
+.nova-scrim {
+  position: fixed;
+  inset: 0;
+  background: #0007;
+  z-index: 80;
+}
+.nova-drawer {
+  position: fixed;
+  inset: 0 auto 0 0;
+  width: min(305px, 95vw);
+  z-index: 81;
+}
+.nova-drawer > button {
+  position: absolute;
+  top: 15px;
+  right: 14px;
+}
+.nova-skip {
+  position: absolute;
+  top: -90px;
+}
+.nova-skip:focus {
+  top: 10px;
+  left: 10px;
+  background: var(--nv-panel);
+  padding: 10px;
+  z-index: 33;
+}
+:is(.nova-shell, .nova-drawer, .nv-public) :focus-visible {
+  outline: 3px solid #7d86ff;
+  outline-offset: 2px;
+  box-shadow: none;
+}
+@media (max-width: 1180px) {
+  :root {
+    --pad: 24px;
+  }
+}
+@media (max-width: 990px) {
+  .nova-rail {
+    display: none;
+  }
+  /* The network's name on a line of its own under the controls, which leave it no room beside them. */
+  .nova-network {
+    grid-area: 2 / 1 / auto / -1;
+    justify-content: center;
+    padding-bottom: 7px;
+    font-size: 12px;
+    line-height: 16px;
+  }
+  .nova-mobile {
+    display: flex;
+    gap: 8px;
+    min-width: 0;
+    padding-right: 4px;
+  }
+  .nova-mobile .nova-brand {
+    height: 48px;
+  }
+  .nova-mobile .nova-brand img {
+    width: 80px;
+  }
+  .nova-header {
+    padding-left: 10px;
+  }
+  .nova-content .nova-header {
+    display: grid;
+    grid-template: 60px auto / auto auto;
+    height: auto;
+  }
+  .nova-content main {
+    padding-top: 24px;
+  }
+}
+@media (max-width: 680px) {
+  :root {
+    --pad: 16px;
+  }
+  .nova-content main {
+    padding-top: 18px;
+  }
+  .nova-header {
+    padding: 0 12px 0 6px;
+  }
+  .nova-mobile {
+    gap: 1px;
+  }
+}
+@media (max-width: 1250px), (max-height: 920px) {
+  .nova-wallet {
+    padding: 4px 9px 4px 16px;
+  }
+}
+@media (max-width: 1250px) {
+  .nova-wallet {
+    gap: 12px;
+  }
+  .nova-wallet > * + *::before {
+    left: -6px;
+  }
+  .nova-wallet :is(.nova-price, .nova-balance, .nova-aura) {
+    padding-inline: 7px;
+    gap: 6px;
+  }
+}
+/* Keep the wallet button visible even with a long rewards history.
+   The price panel carries the complete AP and XLM totals at every width. */
+@media (max-width: 900px), (width > 990px) and (max-width: 1100px) {
+  .nova-wallet .nova-total {
+    display: none;
+  }
+}
+@media (max-width: 900px) {
+  .nova-wallet .nova-balance span {
+    display: none;
+  }
+  .nova-wallet .nova-balance svg {
+    display: block;
+  }
+}
+@media (max-width: 725px) {
+  .nova-wallet,
+  .nova-header-actions {
+    gap: 0;
+  }
+  .nova-wallet {
+    padding: 2px 4px;
+  }
+  .nova-wallet > * + *::before,
+  .nova-wallet .nova-signal::before,
+  .nova-price b,
+  .nova-price small,
+  .nova-wallet .nova-aura {
+    display: none;
+  }
+  .nova-wallet .nova-price {
+    padding-inline: 0;
+  }
+  .nova-alerts {
+    box-shadow: none;
+    background: none;
+  }
+  .nova-icon {
+    width: 38px;
+  }
+}
+@media (max-width: 340px) {
+  .nova-wallet :is(.nova-price, .nova-balance, .nova-alerts, .nova-connect) {
+    min-width: 41px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nova-shell *,
+  .nv-public *,
+  .nova-drawer * {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

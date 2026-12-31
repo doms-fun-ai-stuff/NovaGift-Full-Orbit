@@ -1,0 +1,47 @@
+{
+  "_links": {
+    "self": {
+      "href": "https://horizon-testnet.stellar.org/transactions/58a16109d5cb04f3db5e67b4cd54dc721007c7b393f20241e1cd9967f59b9cd7/operations?cursor=&limit=200&order=asc"
+    },
+    "next": {
+      "href": "https://horizon-testnet.stellar.org/transactions/58a16109d5cb04f3db5e67b4cd54dc721007c7b393f20241e1cd9967f59b9cd7/operations?cursor=28028308033667073&limit=200&order=asc"
+    },
+    "prev": {
+      "href": "https://horizon-testnet.stellar.org/transactions/58a16109d5cb04f3db5e67b4cd54dc721007c7b393f20241e1cd9967f59b9cd7/operations?cursor=28028308033667073&limit=200&order=desc"
+    }
+  },
+  "_embedded": {
+    "records": [
+      {
+        "_links": {
+          "self": {
+            "href": "https://horizon-testnet.stellar.org/operations/28028308033667073"
+          },
+          "transaction": {
+            "href": "https://horizon-testnet.stellar.org/transactions/58a16109d5cb04f3db5e67b4cd54dc721007c7b393f20241e1cd9967f59b9cd7"
+          },
+          "effects": {
+            "href": "https://horizon-testnet.stellar.org/operations/28028308033667073/effects"
+          },
+          "succeeds": {
+            "href": "https://horizon-testnet.stellar.org/effects?order=desc&cursor=28028308033667073"
+          },
+          "precedes": {
+            "href": "https://horizon-testnet.stellar.org/effects?order=asc&cursor=28028308033667073"
+          }
+        },
+        "id": "28028308033667073",
+        "paging_token": "28028308033667073",
+        "transaction_successful": true,
+        "source_account": "GD7OZ4BOPKJCWALR2LROWNX3LKXKAKCXNF5KYH7PFXXDV2SIBURH55V4",
+        "type": "create_account",
+        "type_i": 0,
+        "created_at": "2026-12-30T17:48:27Z",
+        "transaction_hash": "58a16109d5cb04f3db5e67b4cd54dc721007c7b393f20241e1cd9967f59b9cd7",
+        "starting_balance": "3.0000000",
+        "funder": "GD7OZ4BOPKJCWALR2LROWNX3LKXKAKCXNF5KYH7PFXXDV2SIBURH55V4",
+        "account": "GCB7OG5EANZTHIHCLSS3ROE46Y7J5Y7OCMEZUXLSQD3EM7RVQGPEP5MB"
+      }
+    ]
+  }
+}

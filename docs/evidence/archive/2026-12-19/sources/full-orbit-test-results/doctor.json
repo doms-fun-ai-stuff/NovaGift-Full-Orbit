@@ -1,0 +1,164 @@
+{
+  "generatedAt": "2026-12-19T16:51:16.078Z",
+  "mode": "sim",
+  "online": true,
+  "node": "20.20.0",
+  "counts": {
+    "PASS": 24,
+    "WARN": 2,
+    "FAIL": 0,
+    "SKIP": 4
+  },
+  "checks": [
+    {
+      "id": "node",
+      "status": "PASS",
+      "detail": "Node 20.20.0 (the tested version)"
+    },
+    {
+      "id": "dependencies",
+      "status": "PASS",
+      "detail": "100 packages installed"
+    },
+    {
+      "id": "prisma-client",
+      "status": "PASS",
+      "detail": "generated and matches prisma/schema.prisma"
+    },
+    {
+      "id": "env",
+      "status": "WARN",
+      "detail": ".rig/sim.env not created yet; npm run demo writes it"
+    },
+    {
+      "id": "safety",
+      "status": "PASS",
+      "detail": "shell is not production"
+    },
+    {
+      "id": "rig-files",
+      "status": "PASS",
+      "detail": ".rig/ is gitignored and private; 1 files are 0600"
+    },
+    {
+      "id": "stray-env",
+      "status": "PASS",
+      "detail": "no root .env files to leak settings into the rig"
+    },
+    {
+      "id": "docker",
+      "status": "PASS",
+      "detail": "engine 29.1.4"
+    },
+    {
+      "id": "docker-image",
+      "status": "PASS",
+      "detail": "postgres:16-alpine present"
+    },
+    {
+      "id": "port-sim",
+      "status": "PASS",
+      "detail": "24080 free"
+    },
+    {
+      "id": "port-mail",
+      "status": "PASS",
+      "detail": "24025 free"
+    },
+    {
+      "id": "port-api",
+      "status": "PASS",
+      "detail": "24000 free"
+    },
+    {
+      "id": "port-worker",
+      "status": "PASS",
+      "detail": "24002 free"
+    },
+    {
+      "id": "port-sched",
+      "status": "PASS",
+      "detail": "24003 free"
+    },
+    {
+      "id": "port-web",
+      "status": "PASS",
+      "detail": "25173 free"
+    },
+    {
+      "id": "port-db",
+      "status": "PASS",
+      "detail": "25432 free"
+    },
+    {
+      "id": "heartbeat-worker",
+      "status": "SKIP",
+      "detail": "not running"
+    },
+    {
+      "id": "heartbeat-sched",
+      "status": "SKIP",
+      "detail": "not running"
+    },
+    {
+      "id": "mail-sink",
+      "status": "PASS",
+      "detail": ".rig/mail/sim is writable"
+    },
+    {
+      "id": "database",
+      "status": "SKIP",
+      "detail": "container not created yet; npm run demo creates it"
+    },
+    {
+      "id": "horizon",
+      "status": "PASS",
+      "detail": "Testnet Horizon reports the Testnet passphrase"
+    },
+    {
+      "id": "ledger",
+      "status": "PASS",
+      "detail": "latest ledger 6335083 closed 6s ago"
+    },
+    {
+      "id": "friendbot",
+      "status": "PASS",
+      "detail": "reachable (HTTP 400 without an address)"
+    },
+    {
+      "id": "testnet-reset",
+      "status": "PASS",
+      "detail": "no reset since the wallets were created (ledger 6335079)"
+    },
+    {
+      "id": "wallet-host",
+      "status": "PASS",
+      "detail": "GBAEFTWH5YQQ6B5PUD4KZS365BRLXUJGZC7GLMFCSAL7O6FU2ZCR4OK7 spendable 9999 XLM covers 6.1 XLM (event budget + fees) above its reserve"
+    },
+    {
+      "id": "wallet-distribution",
+      "status": "PASS",
+      "detail": "GA6OOONP3MUXNJOQ53XY5R35WEGSELNPOG6KSHX44UYQGSCK5QTVGEOO spendable 9999 XLM covers 0.1 XLM (liabilities 0 XLM (database not read) + fees) above its reserve"
+    },
+    {
+      "id": "wallet-guestA",
+      "status": "PASS",
+      "detail": "GCZYNWCVAJE2ESOKW766ICBIKC7E5KM6IXJKRIPTUUDOEDRXRSUB346A spendable 9999 XLM covers 0 XLM (an existing account) above its reserve"
+    },
+    {
+      "id": "wallet-guestB",
+      "status": "PASS",
+      "detail": "GBHDMWL6CRSNKT537EA2OGD6YC6RJS5Q3XTC3LNSLZJ62OYW26MN7F2Y absent, as intended (the payout creates it)"
+    },
+    {
+      "id": "wallet-webAuth",
+      "status": "SKIP",
+      "detail": "signing key only; needs no account"
+    },
+    {
+      "id": "stellar-cli",
+      "status": "WARN",
+      "detail": "Stellar CLI not installed (optional); stellar doctor skipped"
+    }
+  ]
+}

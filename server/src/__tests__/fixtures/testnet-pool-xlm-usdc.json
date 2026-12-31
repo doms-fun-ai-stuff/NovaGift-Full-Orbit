@@ -1,0 +1,50 @@
+{
+  "_links": {
+    "self": {
+      "href": "https://horizon-testnet.stellar.org/liquidity_pools?cursor=\u0026limit=20\u0026order=asc\u0026reserves=native%2CUSDC%3AGBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5"
+    },
+    "next": {
+      "href": "https://horizon-testnet.stellar.org/liquidity_pools?cursor=4cd1f6defba237eecbc5fefe259f89ebc4b5edd49116beb5536c4034fc48d63f\u0026limit=20\u0026order=asc\u0026reserves=native%2CUSDC%3AGBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5"
+    },
+    "prev": {
+      "href": "https://horizon-testnet.stellar.org/liquidity_pools?cursor=4cd1f6defba237eecbc5fefe259f89ebc4b5edd49116beb5536c4034fc48d63f\u0026limit=20\u0026order=desc\u0026reserves=native%2CUSDC%3AGBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5"
+    }
+  },
+  "_embedded": {
+    "records": [
+      {
+        "_links": {
+          "self": {
+            "href": "https://horizon-testnet.stellar.org/liquidity_pools/4cd1f6defba237eecbc5fefe259f89ebc4b5edd49116beb5536c4034fc48d63f"
+          },
+          "transactions": {
+            "href": "https://horizon-testnet.stellar.org/liquidity_pools/4cd1f6defba237eecbc5fefe259f89ebc4b5edd49116beb5536c4034fc48d63f/transactions{?cursor,limit,order}",
+            "templated": true
+          },
+          "operations": {
+            "href": "https://horizon-testnet.stellar.org/liquidity_pools/4cd1f6defba237eecbc5fefe259f89ebc4b5edd49116beb5536c4034fc48d63f/operations{?cursor,limit,order}",
+            "templated": true
+          }
+        },
+        "id": "4cd1f6defba237eecbc5fefe259f89ebc4b5edd49116beb5536c4034fc48d63f",
+        "paging_token": "4cd1f6defba237eecbc5fefe259f89ebc4b5edd49116beb5536c4034fc48d63f",
+        "fee_bp": 30,
+        "type": "constant_product",
+        "total_trustlines": "125",
+        "total_shares": "117703415.8274639",
+        "reserves": [
+          {
+            "asset": "native",
+            "amount": "96739973.5584876"
+          },
+          {
+            "asset": "USDC:GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5",
+            "amount": "152003449.4995204"
+          }
+        ],
+        "last_modified_ledger": 6497179,
+        "last_modified_time": "2026-12-29T01:59:16Z"
+      }
+    ]
+  }
+}

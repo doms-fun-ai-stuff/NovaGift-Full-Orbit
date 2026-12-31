@@ -1,0 +1,372 @@
+/* Contacts in the new look: from the design reference's pages/contacts-page.css (d81cee9), for the page this app has.
+   The banner, the figures, the panels and the table's base are in components/studio/dashboard.css, the username parts
+   in components/contacts/names.css, the pill buttons in components/untitled-ui/fields.css, the dialog's frame in
+   components/ui/modal.css. Left out: the contact card, the wallet search and the pages of the list (this app has no
+   such controls), and the art of the dialog's title. */
+.nv-contacts .st-banner {
+  background: #010e22;
+}
+/* The page's own little pictures: the new look has none. The words beside them stay. */
+.nc-emoji {
+  display: none;
+}
+
+/* ---------- messages ---------- */
+.nc-notice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin: 0;
+  padding: 12px 15px;
+  font:
+    480 13.5px/1.5 'Inter Variable',
+    sans-serif;
+  color: var(--nv-text);
+  background: color-mix(in srgb, #eda71f 9%, var(--nv-panel));
+  border: 1px solid #e9b22d60;
+  border-radius: 14px;
+  overflow-wrap: anywhere;
+}
+.nc-notice.is-error {
+  color: #ffa4b1;
+  background: color-mix(in srgb, #ec3851 9%, var(--nv-panel));
+  border-color: color-mix(in srgb, #ec3851 42%, var(--nv-line));
+}
+.light .nc-notice.is-error {
+  color: #a8273d;
+}
+.nc-notice:has(+ .nv-contacts) {
+  margin-bottom: 16px;
+}
+.nv-contacts .nn-check {
+  margin: 0;
+}
+
+/* ---------- figures ---------- */
+.nc-metric-name {
+  font-size: 14px;
+  font-weight: 520;
+  color: var(--nv-muted);
+}
+.nc-metrics .st-value {
+  margin: 5px 0 0;
+}
+
+/* ---------- search, tags, actions ---------- */
+.nc-tools {
+  padding: 16px var(--space);
+}
+.nc-bar,
+.nc-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 16px;
+}
+.nc-bar {
+  justify-content: space-between;
+}
+.nc-filters {
+  flex: 1 1 340px;
+  min-width: 0;
+}
+.nc-filters .st-search {
+  flex: 1 1 210px;
+  width: auto;
+  max-width: 345px;
+}
+.nc-filters .st-search input {
+  min-height: 36px;
+  color: inherit;
+}
+.nc-filters .st-row {
+  gap: 6px;
+}
+.nc-filters .st-btn {
+  padding-inline: 14px;
+}
+.st-btn.nc-delete {
+  color: color-mix(in srgb, #ee344d 75%, var(--nv-text));
+}
+.nc-bar > .nc-notice {
+  flex: 1 0 100%;
+}
+.st-btn.nc-delete-yes,
+.st-btn.nc-delete-yes:enabled:hover {
+  color: #fff;
+  background: #c42a41;
+  border-color: #c42a41;
+}
+
+/* ---------- the list ---------- */
+.nc-table input {
+  display: block;
+  width: 16px;
+  height: 16px;
+  accent-color: var(--nv-logo-blue);
+  cursor: pointer;
+}
+.dark .nc-table input {
+  color-scheme: dark;
+}
+.nc-table :is(th, td):first-child {
+  width: 4%;
+  padding-right: 0;
+}
+.nc-name {
+  font-size: 14px;
+  font-weight: 610;
+  color: var(--nv-text);
+  overflow-wrap: anywhere;
+}
+.nc-email {
+  font-size: 12.5px;
+}
+.nc-wallet {
+  max-width: 200px;
+  font-size: 12px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.nc-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.nc-tag {
+  max-width: 100%;
+  padding: 2px 9px;
+  font-size: 12px;
+  font-weight: 550;
+  color: var(--nv-ink);
+  background: var(--nv-tint);
+  border-radius: 99px;
+  overflow-wrap: anywhere;
+}
+.nc-tag.is-team {
+  color: color-mix(in srgb, #07a489 68%, var(--nv-text));
+  background: #16aa861a;
+}
+.nc-tag.is-vip {
+  color: color-mix(in srgb, #d38600 68%, var(--nv-text));
+  background: #eea3231f;
+}
+.st-table td.nc-empty {
+  padding: clamp(32px, 5cqi, 68px) 18px;
+  text-align: center;
+}
+.nc-empty h3 {
+  margin: 0;
+  font-size: 17px;
+  letter-spacing: -0.025em;
+}
+.nc-empty p {
+  margin: 6px 0 18px;
+}
+
+.nc-date {
+  white-space: nowrap;
+}
+.nc-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+}
+.nc-actions button {
+  min-height: 24px;
+  white-space: nowrap;
+}
+
+/* ---------- import ---------- */
+.nc-csv {
+  padding: 16px var(--space);
+}
+.nc-csv summary {
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: 620;
+  letter-spacing: -0.02em;
+}
+.nc-csv-body {
+  display: grid;
+  gap: 12px;
+  margin-top: 14px;
+}
+.nc-format,
+.nc-result {
+  padding: 11px 14px;
+  font-size: 13px;
+  background: var(--nv-fill);
+  border: 1px solid var(--nv-line);
+  border-radius: 13px;
+  overflow-wrap: anywhere;
+}
+.nc-format code {
+  padding: 2px 7px;
+  font-size: 12px;
+  background: var(--nv-panel);
+  border: 1px solid var(--nv-line);
+  border-radius: 7px;
+}
+.nc-format .nn-text {
+  margin-top: 5px;
+}
+.nc-result ul {
+  display: grid;
+  gap: 3px;
+  margin: 8px 0 0;
+  padding-left: 18px;
+  list-style: disc;
+}
+.nn-input.nc-csv-text {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.6;
+  resize: vertical;
+}
+.nc-csv-go {
+  display: flex;
+  justify-content: flex-end;
+}
+
+/* ---------- the contact form, in the shared dialog (ui/Modal) ---------- */
+.nc-fields {
+  display: grid;
+  gap: 15px;
+}
+.nc-fields .nn-field {
+  max-width: none;
+}
+.nc-fields .nn-input + :is(.nn-text, .nn-problem) {
+  margin: 6px 0 0;
+  font-size: 12.5px;
+}
+.nc-fields + .nc-notice {
+  margin-top: 18px;
+}
+.nc-warning {
+  margin: 7px 0 0;
+  font-size: 13.5px;
+  font-weight: 560;
+  line-height: 1.45;
+  color: #f5b64c;
+}
+.light .nc-warning {
+  color: #9a5706;
+}
+.nc-fields .nc-tags {
+  gap: 7px;
+  margin-top: 8px;
+}
+.st-btn.nc-pick {
+  min-height: 34px;
+  padding: 6px 13px;
+}
+.st-btn.nc-pick.is-on,
+.st-btn.nc-pick.is-on:enabled:hover {
+  color: var(--nv-ink);
+  background: var(--nv-tint);
+  border-color: var(--nv-ink);
+}
+.nc-chosen {
+  margin-top: 12px;
+}
+/* ---------- narrow: a contact is a card, not a row that runs out of the window ---------- */
+@container dashboard (max-width: 770px) {
+  .nc-table,
+  .nc-table tbody {
+    display: block;
+  }
+  .nc-table thead {
+    display: block;
+    padding: 10px var(--space);
+    background: var(--nv-fill);
+  }
+  .nc-table thead th:not(:first-child) {
+    display: none;
+  }
+  .st-table.nc-table thead th:first-child {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: auto;
+    padding: 0;
+    border: 0;
+    white-space: nowrap;
+  }
+  .nc-table thead th:first-child::after {
+    content: 'Select all shown';
+  }
+  .nc-table tbody tr {
+    display: grid;
+    grid-template-columns: 16px minmax(0, 1fr) auto;
+    align-items: start;
+    gap: 9px 12px;
+    padding: 16px var(--space);
+    border-top: 1px solid var(--nv-line);
+  }
+  .nc-table tbody tr:has(.nc-empty) {
+    display: block;
+    padding: 0;
+  }
+  .st-table.nc-table tbody td:not(.nc-empty) {
+    width: auto;
+    padding: 0;
+    border: 0;
+  }
+  .st-table.nc-table tbody td.nc-empty {
+    display: block;
+    width: auto;
+  }
+  .nc-table tbody td:is(:nth-child(3), :nth-child(4), :nth-child(5)) {
+    grid-column: 2 / -1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 12px;
+  }
+  .nc-table tbody td::before {
+    flex: none;
+  }
+  .nc-table .nc-wallet {
+    min-width: 0;
+  }
+  .nc-table tbody td:nth-child(3)::before {
+    content: 'Wallet';
+  }
+  .nc-table tbody td:nth-child(4)::before {
+    content: 'Tags';
+  }
+  .nc-table tbody td:nth-child(5)::before {
+    content: 'Updated';
+  }
+  .nc-table tbody td:nth-child(1) {
+    margin-top: 3px;
+  }
+  .nc-table tbody td:nth-child(6) {
+    grid-area: 1 / 3;
+  }
+}
+@container dashboard (max-width: 580px) {
+  /* No buttons stand in this banner, so it needs no room for them. */
+  .nv-contacts .st-banner {
+    min-height: 124px;
+  }
+  .nc-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .nc-metrics .st-metric:nth-child(3) {
+    border-left: 0;
+    padding-left: clamp(8px, 1.65cqi, 24px);
+  }
+  .nc-filters .st-search {
+    max-width: none;
+    flex-basis: 100%;
+  }
+  .nc-filters .st-search input {
+    font-size: 16px;
+  }
+}

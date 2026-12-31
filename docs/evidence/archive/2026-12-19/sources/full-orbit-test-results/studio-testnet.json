@@ -1,0 +1,173 @@
+{
+  "completedAt": "2026-12-19T22:53:42.516Z",
+  "mode": "testnet",
+  "result": "PASS",
+  "passed": [
+    "isolated PostgreSQL schema and Prisma",
+    "load NovaGift routers and worker",
+    "three funded wallets and two new destinations",
+    "owner signs the NovaGift login challenge",
+    "Aura Points count only confirmed gift payouts from the wallet's own projects",
+    "Studio draft, budget limit and two-slot event with its deposit memo",
+    "zero funding blocks activation",
+    "operator float opens the shared distribution account",
+    "second event for cross-event checks",
+    "another event's deposit is refused (memo mismatch)",
+    "partial funding blocks activation with the right shortfall",
+    "a replayed deposit hash is refused (already used)",
+    "one 6 XLM deposit with the event memo funds it; re-posting changes nothing",
+    "pool size and amount are locked once the event has funds",
+    "activate and decode both QR images",
+    "invitation email links the ticket and reserves nothing",
+    "a revoked saved spot hands its ticket back and cannot be resent",
+    "Save My Spot holds the scanned ticket, rotates its link and rejects early redemption",
+    "simultaneous QR scans, replay, a bad checksum and the held ticket",
+    "QR worker pays 3 XLM to the scanning guest",
+    "one delivered gift earns 10 Aura Points and unlocks the skin refused earlier",
+    "second event: a top-up completes its funding and it goes live",
+    "stored payout bytes hold the next sequence number for 240 seconds, then stop",
+    "two different codes claimed at the same moment are both paid exactly once",
+    "the second event exhausts its own budget while the account holds the first event's money",
+    "an expired saved spot cannot be resent and hands its ticket back",
+    "a live QR event cannot refund; once ended it has nothing left to refund",
+    "standard project: three recipients prepared; sending unfunded is refused",
+    "standard project: partial funding refused",
+    "standard project: funded but unsent, an edited recipient re-syncs the ledger and the shortfall follows",
+    "drafts: a retried create returns the same project, a draft is renamed, then deleted; live and funded ones are refused",
+    "drafts: a payment that reached the ledger but was never posted is found by the scan, and the draft cannot be deleted",
+    "standard project: topped up and sent with distinct links, carrying the look and the note",
+    "standard gifts are paid once each, to an existing wallet and to a new one",
+    "an unclaimed gift expires and its amount becomes available again",
+    "the host takes the unspent 3 XLM back exactly once",
+    "USDC: an event funded in XLM like any other",
+    "USDC: a wallet with the USDC trustline is offered USDC for its ticket's own amount; one without is not",
+    "USDC: switched off, nothing offers or accepts USDC and nothing is consumed",
+    "USDC: a QR ticket paid in USDC, at least the promised minimum, once; an XLM claim beside it",
+    "USDC: the event was debited exactly the gifts' XLM, and each delivered gift earns Aura Points",
+    "close test event, invoke reminder twice and capture one message",
+    "redeem the email link once; a refresh shows the receipt",
+    "Claim Pass worker creates new guest account with 3 XLM",
+    "receipts and Studio show the transaction hashes",
+    "funded-envelope fixture, one invite and signed email link",
+    "provider rejection is not reported as a successful email",
+    "Studio totals, the funding identity and an empty worker queue"
+  ],
+  "capturedEmails": 9,
+  "receipts": [
+    {
+      "label": "operator-float",
+      "hash": "2cce96c1d9288ef6ff49c0a89a329dfddd984e25919d2c613c525320126b41cf",
+      "ledger": 6339415,
+      "xlm": "5"
+    },
+    {
+      "label": "second-event-partial",
+      "hash": "bc3dd66627e33b4db339a70e55ca62e95a73b680d992d8fd326fda63e961a3a4",
+      "ledger": 6339416,
+      "xlm": "1"
+    },
+    {
+      "label": "event-deposit",
+      "hash": "e0c82877291e9a4f42c7cf53c099c3434c3aa838492cf4c2d46489d3b5e8f9c5",
+      "ledger": 6339417,
+      "xlm": "6"
+    },
+    {
+      "label": "qr",
+      "hash": "38fd87a2e7c449f65163a0dafc02ea65510a26574a0949407976c3582c25fc84",
+      "ledger": 6339418,
+      "xlm": "3"
+    },
+    {
+      "label": "second-event-top-up",
+      "hash": "679a357638097788cc819076c611abd98754ec97435802814b3dcc238818e48d",
+      "ledger": 6339419,
+      "xlm": "1"
+    },
+    {
+      "label": "checkin-1",
+      "hash": "df163f19f44be7fc301da687d6bb14ba64c81c361debb3929826661f64c39c2c",
+      "ledger": 6339420,
+      "xlm": "1"
+    },
+    {
+      "label": "checkin-2",
+      "hash": "7b4203ddf92b2b67a2473bb4ab72879e20d5a5824e2909cedc338a3e0de9917f",
+      "ledger": 6339421,
+      "xlm": "1"
+    },
+    {
+      "label": "standard-partial",
+      "hash": "06a8c0b8e6c809019bf201a70766e75c5f5c4a556558fa9e1042128526cbfad9",
+      "ledger": 6339422,
+      "xlm": "4"
+    },
+    {
+      "label": "draft-unposted",
+      "hash": "b521b11b9d5af71a1e0b4eb36e529ccb5b1600865b3acc5860bca475d9890cb2",
+      "ledger": 6339423,
+      "xlm": "3"
+    },
+    {
+      "label": "draft-unposted-refund",
+      "hash": "6e0a2ead02ecfcac704444f91d8f2c53273db5f99c394031b68e057fe8dda898",
+      "ledger": 6339424,
+      "xlm": "3"
+    },
+    {
+      "label": "standard-top-up",
+      "hash": "976b8689f758b4eeb13f5180dc1b91459619dcdfa857a30d500ccd8d2061dcf9",
+      "ledger": 6339425,
+      "xlm": "5"
+    },
+    {
+      "label": "gifts-1",
+      "hash": "95cb5e390db55ac4b251a7a708bf366729f7d209fa6ff51f006065b07b11d5c6",
+      "ledger": 6339426,
+      "xlm": "3"
+    },
+    {
+      "label": "gifts-2",
+      "hash": "0bb8fd2eb351c1be2748e2d5f4f6569e31a63f39a52d297b3aac53733c299de7",
+      "ledger": 6339427,
+      "xlm": "3"
+    },
+    {
+      "label": "standard-refund",
+      "hash": "b6b6a0469fdf6a995ebdb9cd661b21c860c57858ee4e2598bb4e2ef3d2ab32f6",
+      "ledger": 6339428,
+      "xlm": "3"
+    },
+    {
+      "label": "usdc-deposit",
+      "hash": "bd6b31a088421713c8465ba490c3e1f276d3d0d90fc27276b6278059c28c48d4",
+      "ledger": 6339429,
+      "xlm": "6"
+    },
+    {
+      "label": "usdc-trustline",
+      "hash": "6cbdb0a5ac7efd98b16e31867c04c46f4a18713a784b09b5482ee7613f90ed99",
+      "ledger": 6339430,
+      "xlm": "0"
+    },
+    {
+      "label": "usdc-qr",
+      "hash": "6678ef215104656cd2736b587ccc0fcddae6de514a3ae6781e7f8392857bfe09",
+      "ledger": 6339431,
+      "xlm": "3"
+    },
+    {
+      "label": "usdc-event-xlm",
+      "hash": "dd6f4cf7bb5c7d0d23f9ee0bc8e54f51ec876d0758e37cd84614e3a2a31cb897",
+      "ledger": 6339432,
+      "xlm": "3"
+    },
+    {
+      "label": "pass",
+      "hash": "24f1e3a1347fff46bfd86cc007364cffd34af5c5314c14a112880faae9efb990",
+      "ledger": 6339433,
+      "xlm": "3"
+    }
+  ],
+  "externalEmail": false
+}

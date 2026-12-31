@@ -1,0 +1,47 @@
+{
+  "_links": {
+    "self": {
+      "href": "https://horizon-testnet.stellar.org/transactions/e4997b6defe18ed4ac11f33984eb6d06211addc90b3b11ff7e484376653fca2c/operations?cursor=&limit=200&order=asc"
+    },
+    "next": {
+      "href": "https://horizon-testnet.stellar.org/transactions/e4997b6defe18ed4ac11f33984eb6d06211addc90b3b11ff7e484376653fca2c/operations?cursor=27973938042667009&limit=200&order=asc"
+    },
+    "prev": {
+      "href": "https://horizon-testnet.stellar.org/transactions/e4997b6defe18ed4ac11f33984eb6d06211addc90b3b11ff7e484376653fca2c/operations?cursor=27973938042667009&limit=200&order=desc"
+    }
+  },
+  "_embedded": {
+    "records": [
+      {
+        "_links": {
+          "self": {
+            "href": "https://horizon-testnet.stellar.org/operations/27973938042667009"
+          },
+          "transaction": {
+            "href": "https://horizon-testnet.stellar.org/transactions/e4997b6defe18ed4ac11f33984eb6d06211addc90b3b11ff7e484376653fca2c"
+          },
+          "effects": {
+            "href": "https://horizon-testnet.stellar.org/operations/27973938042667009/effects"
+          },
+          "succeeds": {
+            "href": "https://horizon-testnet.stellar.org/effects?order=desc&cursor=27973938042667009"
+          },
+          "precedes": {
+            "href": "https://horizon-testnet.stellar.org/effects?order=asc&cursor=27973938042667009"
+          }
+        },
+        "id": "27973938042667009",
+        "paging_token": "27973938042667009",
+        "transaction_successful": true,
+        "source_account": "GAIH3ULLFQ4DGSECF2AR555KZ4KNDGEKN4AFI4SU2M7B43MGK3QJZNSR",
+        "type": "create_account",
+        "type_i": 0,
+        "created_at": "2026-12-30T00:13:32Z",
+        "transaction_hash": "e4997b6defe18ed4ac11f33984eb6d06211addc90b3b11ff7e484376653fca2c",
+        "starting_balance": "10000.0000000",
+        "funder": "GAIH3ULLFQ4DGSECF2AR555KZ4KNDGEKN4AFI4SU2M7B43MGK3QJZNSR",
+        "account": "GAEVCVR25O6KILPOJ2MAKUSK4EJVTS65MLYHFYOAJWTJLAYD5WFQFLUV"
+      }
+    ]
+  }
+}

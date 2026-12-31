@@ -1,0 +1,262 @@
+{
+ "version": 1,
+ "kind": "novagift-rehearsal-run",
+ "label": "run 20: Four guests, and a payout program that is killed four times and started again, with the version of midday",
+ "mode": "testnet",
+ "networkPassphrase": "Test SDF Network ; September 2015",
+ "writtenAfterRun": {
+  "at": "2026-12-30",
+  "by": "a reading program of this project, after the run",
+  "from": "public answers of the Testnet services, asked without a key",
+  "note": "The reading program kept these facts and the SHA-256 of each envelope, not the envelopes themselves."
+ },
+ "firstTransactionAt": "2026-12-30T19:53:57Z",
+ "lastTransactionAt": "2026-12-30T20:04:57Z",
+ "accounts": {
+  "host": "GC4RMRP5MQNNRDI2HOBXI5ZHB4VRL5FBONH7QF7WPW5OE47GAIN7EXY6",
+  "guest 1": "GDOYSVZ5Z65HBJMQ6XGN4Y4ZTJJMM6BKR32UUO3O7D4JEONP35IWCYDJ",
+  "guest 2": "GA2R5YNMOL5SEOHUZFTNAYOK44CRYTRM2M2YFW62BTVNKPOVBPQL5PQV",
+  "guest 3": "GC7M2ENY5CMFEC2YYHOXKX7EFBIPESU3CBZ2QLAYCC6QPDC5TKPHJRGP",
+  "guest 4": "GBGUGHTKRU6VDJZTSNKEL6UJSE7A5SVKJINCJSEV2SW4S2Y5TLP4HZ7C",
+  "payout account": "GC5ZKSIGNU334TKXQ2EO6O7ZJLKJIDTKHSKLHUHVILUJIITCIQKTT332",
+  "funding account": "GBLNBM3FFOAYQQIANVWN7FRJNQSXAOQUTMXZU5UAXNO5KJ2VNPM6USS6",
+  "issuer of the Testnet USDC": "GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5"
+ },
+ "contracts": {},
+ "transactions": [
+  {
+   "no": 1,
+   "label": "run 20, 1: The faucet opens the funding account",
+   "kind": "friendbot",
+   "hash": "91331e6acacad53fade832cb98e88289e5318660d8b597561bca32754f05f88f",
+   "ledger": 6527355,
+   "envelopeSha256": "54b1f6a12d9267858c69a0bccbafebd2a72fdd31a9cb003a9ca3ee86f86cb7ba",
+   "feeChargedStroops": 100,
+   "resultCode": 0,
+   "source": "GAP6TJPBYHK2REBU24ERTHHRQGPOUEYMWYDDAPIU3KHRJYMBX2NO5GYU",
+   "sequence": "25793327311880649",
+   "feeMaxStroops": 1000000,
+   "at": "2026-12-30T19:53:57Z"
+  },
+  {
+   "no": 2,
+   "label": "run 20, 2: The funding account opens the payout account",
+   "kind": "transaction",
+   "hash": "9e1bec7306fd10892863cfc26f92759b10bd884a92112e8d662d66c1ee026ae0",
+   "ledger": 6527356,
+   "envelopeSha256": "0e9af38ea077046774de2aa32ed274f4e82d81e6a53ef88afa2bdf55ddce3b76",
+   "feeChargedStroops": 100,
+   "resultCode": 0,
+   "source": "GBLNBM3FFOAYQQIANVWN7FRJNQSXAOQUTMXZU5UAXNO5KJ2VNPM6USS6",
+   "sequence": "28034776254382081",
+   "feeMaxStroops": 100,
+   "at": "2026-12-30T19:54:02Z"
+  },
+  {
+   "no": 3,
+   "label": "run 20, 3: The faucet opens the host account",
+   "kind": "friendbot",
+   "hash": "cd6b57105d38728efa15f53ab86f636ff4ec8a9519f09ee483e82451baf4f4b1",
+   "ledger": 6527421,
+   "envelopeSha256": "e347c30fa08e07184644397ca3e9a07594eed094743a5e203e1a16bed6380025",
+   "feeChargedStroops": 100,
+   "resultCode": 0,
+   "source": "GA62CN6KVA4BJEZJO5POQQL3O2HY73WQFKA4BDQE7VZX6FTNBR2RCMD4",
+   "sequence": "25793348786717125",
+   "feeMaxStroops": 1000000,
+   "at": "2026-12-30T19:59:27Z"
+  },
+  {
+   "no": 4,
+   "label": "run 20, 4: The host pays the deposit for the event, five gifts of 3 XLM, with a memo that carries its reference",
+   "kind": "transaction",
+   "hash": "f53af2755810c7fb13527d934852523bbe473110d82b619002c5f9350068ebcd",
+   "ledger": 6527424,
+   "envelopeSha256": "75db2b1c7eaf714440da369161f7111013c7420454db1e20d914051425b2c639",
+   "feeChargedStroops": 100,
+   "resultCode": 0,
+   "source": "GC4RMRP5MQNNRDI2HOBXI5ZHB4VRL5FBONH7QF7WPW5OE47GAIN7EXY6",
+   "sequence": "28035059722223617",
+   "feeMaxStroops": 100,
+   "at": "2026-12-30T19:59:42Z"
+  },
+  {
+   "no": 5,
+   "label": "run 20, 5: The funding account opens the accounts of guests 2, 3 and 4",
+   "kind": "transaction",
+   "hash": "07650926bb6ed614e74bee527c165ead2406b43dca85d85ab9dd7b7323fbb9cc",
+   "ledger": 6527425,
+   "envelopeSha256": "9812001e7d4fb4efda2f75f8b17e2c9f39702f6f910dfc11dfdaeac32924f31e",
+   "feeChargedStroops": 300,
+   "resultCode": 0,
+   "source": "GBLNBM3FFOAYQQIANVWN7FRJNQSXAOQUTMXZU5UAXNO5KJ2VNPM6USS6",
+   "sequence": "28034776254382082",
+   "feeMaxStroops": 3000,
+   "at": "2026-12-30T19:59:47Z"
+  },
+  {
+   "no": 6,
+   "label": "run 20, 6: The payout account pays guest 1, and the payment opens the account. The program was killed before this payment left, and sent the same signed payment after its new start",
+   "kind": "transaction",
+   "hash": "3b37f9372eeb99e21d63965c55acdf1edcad3e8a9d43e34892b3f9aa77382bd1",
+   "ledger": 6527439,
+   "envelopeSha256": "0e50e2ccce019467d2d0a3e72a1df8ef86cfc688cf5460fc0e93a6d22ba38ceb",
+   "feeChargedStroops": 100,
+   "resultCode": 0,
+   "source": "GC5ZKSIGNU334TKXQ2EO6O7ZJLKJIDTKHSKLHUHVILUJIITCIQKTT332",
+   "sequence": "28034780549349377",
+   "feeMaxStroops": 10000,
+   "at": "2026-12-30T20:00:57Z"
+  },
+  {
+   "no": 7,
+   "label": "run 20, 7: The payout account pays guest 2. The program was killed right after it",
+   "kind": "transaction",
+   "hash": "aafde07b4c3e08492f76df8ac58ed452d8d77c4a44639918695efec01456a81b",
+   "ledger": 6527443,
+   "envelopeSha256": "4a1113a57238fa8e22aa515e159714b45b920913a382d4f77506f0309a5ef26f",
+   "feeChargedStroops": 100,
+   "resultCode": 0,
+   "source": "GC5ZKSIGNU334TKXQ2EO6O7ZJLKJIDTKHSKLHUHVILUJIITCIQKTT332",
+   "sequence": "28034780549349378",
+   "feeMaxStroops": 10000,
+   "at": "2026-12-30T20:01:17Z"
+  },
+  {
+   "no": 8,
+   "label": "run 20, 8: Guest 3 adds USDC to the wallet",
+   "kind": "transaction",
+   "hash": "460f5af3c7fc936bdfeb0469a84aed35c9036d5ad321a7a8ba92b1dbe44ba241",
+   "ledger": 6527461,
+   "envelopeSha256": "dd5e85e1b0d05164497a2a21a173fc90a81b0db04bfa8d4e39de8ef17f0b83c7",
+   "feeChargedStroops": 100,
+   "resultCode": 0,
+   "source": "GC7M2ENY5CMFEC2YYHOXKX7EFBIPESU3CBZ2QLAYCC6QPDC5TKPHJRGP",
+   "sequence": "28035076902092801",
+   "feeMaxStroops": 1000,
+   "at": "2026-12-30T20:02:47Z"
+  },
+  {
+   "no": 9,
+   "label": "run 20, 9: The payout account pays guest 3 in USDC. The program was killed right after it",
+   "kind": "transaction",
+   "hash": "59f00db0a6a29c194bb3809ef9639f6ebb8a1508d0b714ad2524e13d664b5e11",
+   "ledger": 6527463,
+   "envelopeSha256": "5b1294e6452ff26a13b038fd7b886bb394a5c3af425c571a126e3a3a2764b95c",
+   "feeChargedStroops": 100,
+   "resultCode": 0,
+   "source": "GC5ZKSIGNU334TKXQ2EO6O7ZJLKJIDTKHSKLHUHVILUJIITCIQKTT332",
+   "sequence": "28034780549349379",
+   "feeMaxStroops": 10000,
+   "at": "2026-12-30T20:02:57Z"
+  },
+  {
+   "no": 10,
+   "label": "run 20, 10: Guest 4 adds USDC to the wallet",
+   "kind": "transaction",
+   "hash": "4294c9460fd0865271aea674d207eaf02b2a36e5ee539d0b675def4ed4157db0",
+   "ledger": 6527481,
+   "envelopeSha256": "8428ad7b129f6801d19cf78757546b6ae125af0d87fc5ee966c59b42d6f27369",
+   "feeChargedStroops": 100,
+   "resultCode": 0,
+   "source": "GBGUGHTKRU6VDJZTSNKEL6UJSE7A5SVKJINCJSEV2SW4S2Y5TLP4HZ7C",
+   "sequence": "28035076902092801",
+   "feeMaxStroops": 1000,
+   "at": "2026-12-30T20:04:27Z"
+  },
+  {
+   "no": 11,
+   "label": "run 20, 11: Guest 4 takes USDC out of the wallet again, while the payout program is stopped",
+   "kind": "transaction",
+   "hash": "101e5d78aef1fae7e748257c7b6ef51d4934cf9115b2d06aaa96d692267b35c2",
+   "ledger": 6527483,
+   "envelopeSha256": "45d9b002a9c9bf3dee7a36c2cce6769dce376145b618928798bb4bf64b6633ba",
+   "feeChargedStroops": 100,
+   "resultCode": 0,
+   "source": "GBGUGHTKRU6VDJZTSNKEL6UJSE7A5SVKJINCJSEV2SW4S2Y5TLP4HZ7C",
+   "sequence": "28035076902092802",
+   "feeMaxStroops": 1000,
+   "at": "2026-12-30T20:04:37Z"
+  },
+  {
+   "no": 12,
+   "label": "run 20, 12: The payout account pays guest 4 in XLM, because the wallet no longer takes USDC. The program was killed before this payment and started again",
+   "kind": "transaction",
+   "hash": "345357c9495de3d272ca149c171ee65a7a32a454d161ba61753d8828900cc048",
+   "ledger": 6527484,
+   "envelopeSha256": "2f9098840bf94a223f6db711856d1596423ec82f15ec60532aba4a8042931024",
+   "feeChargedStroops": 100,
+   "resultCode": 0,
+   "source": "GC5ZKSIGNU334TKXQ2EO6O7ZJLKJIDTKHSKLHUHVILUJIITCIQKTT332",
+   "sequence": "28034780549349380",
+   "feeMaxStroops": 10000,
+   "at": "2026-12-30T20:04:42Z"
+  },
+  {
+   "no": 13,
+   "label": "run 20, 13: The payout account pays 3 XLM back to the host, for the gift that nobody collected",
+   "kind": "transaction",
+   "hash": "9652e5b5f4ee29e71b1662fe06f98f763be030a8d81998beb32980125d94344c",
+   "ledger": 6527487,
+   "envelopeSha256": "ad847519fd5819daa3df1032b3f3aeba19ab53cd96a5c4c93a0fa489530a8f62",
+   "feeChargedStroops": 100,
+   "resultCode": 0,
+   "source": "GC5ZKSIGNU334TKXQ2EO6O7ZJLKJIDTKHSKLHUHVILUJIITCIQKTT332",
+   "sequence": "28034780549349381",
+   "feeMaxStroops": 10000,
+   "at": "2026-12-30T20:04:57Z"
+  }
+ ],
+ "balancesReadAfterTheRun": {
+  "GC4RMRP5MQNNRDI2HOBXI5ZHB4VRL5FBONH7QF7WPW5OE47GAIN7EXY6": {
+   "role": "host",
+   "readAtLedger": 6527576,
+   "exists": true,
+   "xlmStroops": "99879999900",
+   "sequence": "28035059722223617"
+  },
+  "GDOYSVZ5Z65HBJMQ6XGN4Y4ZTJJMM6BKR32UUO3O7D4JEONP35IWCYDJ": {
+   "role": "guest 1",
+   "readAtLedger": 6527576,
+   "exists": true,
+   "xlmStroops": "30000000",
+   "sequence": "28035137031634944"
+  },
+  "GA2R5YNMOL5SEOHUZFTNAYOK44CRYTRM2M2YFW62BTVNKPOVBPQL5PQV": {
+   "role": "guest 2",
+   "readAtLedger": 6527576,
+   "exists": true,
+   "xlmStroops": "40000000",
+   "sequence": "28035076902092800"
+  },
+  "GC7M2ENY5CMFEC2YYHOXKX7EFBIPESU3CBZ2QLAYCC6QPDC5TKPHJRGP": {
+   "role": "guest 3",
+   "readAtLedger": 6527576,
+   "exists": true,
+   "xlmStroops": "15999900",
+   "sequence": "28035076902092801",
+   "usdcStroops": "41468266"
+  },
+  "GBGUGHTKRU6VDJZTSNKEL6UJSE7A5SVKJINCJSEV2SW4S2Y5TLP4HZ7C": {
+   "role": "guest 4",
+   "readAtLedger": 6527576,
+   "exists": true,
+   "xlmStroops": "45999800",
+   "sequence": "28035076902092802"
+  },
+  "GC5ZKSIGNU334TKXQ2EO6O7ZJLKJIDTKHSKLHUHVILUJIITCIQKTT332": {
+   "role": "payout account",
+   "readAtLedger": 6527576,
+   "exists": true,
+   "xlmStroops": "10999500",
+   "sequence": "28034780549349381"
+  },
+  "GBLNBM3FFOAYQQIANVWN7FRJNQSXAOQUTMXZU5UAXNO5KJ2VNPM6USS6": {
+   "role": "funding account",
+   "readAtLedger": 6527576,
+   "exists": true,
+   "xlmStroops": "99946999600",
+   "sequence": "28034776254382082"
+  }
+ }
+}

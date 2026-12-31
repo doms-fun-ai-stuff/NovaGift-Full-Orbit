@@ -1,0 +1,315 @@
+/* Gifts to a wallet in the new look: the check before sending, the link with its share actions, the sender's
+   record, and the few pieces of the gift's own page that the guest classes (components/guest/guest.css) do not have.
+   Class names only; the components and their logic are the verified ones. These pieces stand in three places (the
+   gift form's panel, the Add recipients dialog, the Studio project page), so every rule here names its own class
+   and none depends on where it stands. Colours are the shell's tokens; light and dark follow the theme class. */
+@import '../untitled-ui/fields.css';
+
+:where(.nv-bound-confirm, .nv-bound-share, .nv-bound-records) {
+  font-family: 'Inter Variable', sans-serif;
+  --bound-warn: #f5b64c;
+  --bound-bad: #ffa4b1;
+  --bound-ok: #5fd6ad;
+}
+.light :where(.nv-bound-confirm, .nv-bound-share, .nv-bound-records) {
+  --bound-warn: #9a5706;
+  --bound-bad: #a8273d;
+  --bound-ok: #067647;
+}
+
+/* ---------- shared text ---------- */
+.nv-bound-text {
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--nv-text);
+  overflow-wrap: anywhere;
+}
+.nv-bound-strong {
+  font-weight: 620;
+}
+.nv-bound-small {
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--nv-muted);
+}
+.nv-bound-muted {
+  color: var(--nv-muted);
+}
+.nv-bound-mono {
+  font-size: 12.5px;
+}
+.nv-bound-caution {
+  font-size: 14px;
+  line-height: 1.5;
+  font-weight: 560;
+  color: var(--bound-warn, #f5b64c);
+}
+.light .nv-bound-caution {
+  color: var(--bound-warn, #9a5706);
+}
+.nv-bound-problem {
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--bound-bad, #ffa4b1);
+  overflow-wrap: anywhere;
+}
+.light .nv-bound-problem {
+  color: var(--bound-bad, #a8273d);
+}
+.nv-bound-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.nv-bound-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.st-btn.nv-bound-action {
+  min-height: 40px;
+  font-family: 'Inter Variable', sans-serif;
+  font-size: 13.5px;
+  text-decoration: none;
+}
+
+/* ---------- the check before a gift is bound to a wallet ---------- */
+.nv-bound-confirm {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+  text-align: left;
+  color: var(--nv-text);
+}
+.nv-bound-confirm > * {
+  margin: 0;
+}
+.nv-bound-confirm .nv-bound-title {
+  font: inherit;
+  font-family: 'Inter Variable', sans-serif;
+  font-size: 19px;
+  font-weight: 680;
+  line-height: 1.25;
+  letter-spacing: -0.03em;
+  color: var(--nv-text);
+}
+.nv-bound-recipient {
+  padding: 12px 14px;
+  font-size: 14px;
+  line-height: 1.5;
+  text-align: left;
+  overflow-wrap: anywhere;
+  color: var(--nv-text);
+  background: var(--nv-fill);
+  border: 1px solid var(--nv-line);
+  border-radius: 14px;
+}
+.nv-bound-recipient > p {
+  margin: 0;
+}
+.nv-bound-recipient > p + p {
+  margin-top: 3px;
+}
+.nv-bound-recipient .nv-bound-address {
+  margin-block: 5px 6px;
+  padding: 8px 10px;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--nv-text);
+  background: var(--nv-panel);
+  border: 1px solid var(--nv-line);
+  border-radius: 10px;
+}
+
+/* ---------- the link and its share actions ---------- */
+.nv-bound-share {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  text-align: left;
+}
+.nv-bound-share > * {
+  margin: 0;
+}
+.nv-bound-link {
+  display: block;
+  padding: 9px 11px;
+  font-size: 12.5px;
+  line-height: 1.45;
+  text-align: left;
+  color: var(--nv-text);
+  background: var(--nv-fill);
+  border: 1px solid var(--nv-line);
+  border-radius: 11px;
+}
+.nv-bound-record .nv-bound-link {
+  background: var(--nv-panel);
+}
+.nv-bound-copy-failed > * + * {
+  margin-top: 8px;
+}
+
+/* ---------- the sender's record on the project page ---------- */
+.nv-bound-records {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+  padding: 18px 20px;
+  color: var(--nv-text);
+  background: var(--nv-panel);
+  border: 1px solid var(--nv-line);
+  border-radius: 18px;
+}
+.nv-bound-records > * {
+  margin: 0;
+}
+.nv-bound-records-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.nv-bound-eyebrow {
+  font-size: 11px;
+  font-weight: 650;
+  line-height: 1.4;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--nv-muted);
+}
+.nv-bound-refresh {
+  min-height: 32px;
+  padding: 4px 2px;
+  font-size: 13px;
+  font-weight: 560;
+  color: var(--nv-ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.nv-bound-refresh:disabled {
+  opacity: 0.5;
+}
+.nv-bound-record {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  padding: 14px 16px;
+  font-size: 14px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  color: var(--nv-text);
+  background: var(--nv-fill);
+  border: 1px solid var(--nv-line);
+  border-radius: 14px;
+}
+.nv-bound-record > * {
+  margin: 0;
+}
+.nv-bound-record > .st-btn {
+  align-self: flex-start;
+}
+.nv-bound-record-title {
+  font-size: 15px;
+  font-weight: 640;
+  color: var(--nv-text);
+}
+.nv-bound-status {
+  font-weight: 640;
+  color: var(--nv-ink);
+}
+.nv-bound-record[data-status='REDEEMED'] .nv-bound-status {
+  color: var(--bound-ok);
+}
+.nv-bound-record:is([data-status='EXPIRED'], [data-status='ENDED']) .nv-bound-status {
+  color: var(--bound-warn);
+}
+.nv-bound-hash {
+  color: var(--nv-ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.nv-bound-reply {
+  padding: 12px 14px;
+  background: var(--nv-tint);
+  border: 1px solid color-mix(in srgb, var(--nv-action) 30%, var(--nv-line));
+  border-radius: 12px;
+}
+.nv-bound-reply > p {
+  margin: 0;
+}
+.nv-bound-reply-text {
+  padding-top: 4px;
+  color: var(--nv-text);
+}
+.nv-bound-ask {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px 14px;
+  background: color-mix(in srgb, var(--bound-warn) 10%, var(--nv-panel));
+  border: 1px solid color-mix(in srgb, var(--bound-warn) 36%, var(--nv-line));
+  border-radius: 12px;
+}
+.nv-bound-ask > p {
+  margin: 0;
+}
+/* The one button that ends a gift: solid and neutral, not the blue of the main actions. */
+.st-btn.nv-bound-go {
+  color: var(--nv-panel);
+  background: var(--nv-text);
+  border-color: transparent;
+}
+.st-btn.nv-bound-go:enabled:hover {
+  background: color-mix(in srgb, var(--nv-text) 86%, var(--nv-panel));
+  border-color: transparent;
+}
+
+/* ---------- on the gift's own page ---------- */
+/* The wallet the gift is paid to, in full, on the recipient's page. */
+.nv-bound-wallet {
+  padding: 11px 13px;
+  font-size: 12.5px;
+  line-height: 1.5;
+  text-align: left;
+  color: var(--nv-text);
+  background: var(--nv-fill);
+  border: 1px solid var(--nv-line);
+  border-radius: 12px;
+}
+/* "On a phone?": a box of the notice card that only a small screen shows (its own sm:hidden class decides). */
+.nv-guest-box.is-plain.nv-bound-phone {
+  text-align: left;
+}
+.nv-guest-box.is-plain.nv-bound-phone > * + * {
+  margin-top: 10px;
+}
+/* The sign-in control on the notice card is the Studio's own (ConnectWalletPanel); here it takes the card's button. */
+.nv-guest-card .btn-granite-primary {
+  width: 100%;
+  min-height: 48px;
+  padding: 11px 18px;
+  border: 0;
+  border-radius: 999px;
+  font-family: 'Inter Variable', sans-serif;
+  font-size: 14px;
+  font-weight: 650;
+  color: #fff;
+  background: var(--nv-action-fill, linear-gradient(112deg, #3159ff, #142bfa 38%, var(--nv-logo-blue, #0500f1) 82%)) 65% center / 120% 100%
+    var(--nv-logo-blue, #0500f1);
+  box-shadow: var(--nv-action-shadow, inset 0 1px 0 #ffffff40, 0 3px 8px #0500f129);
+  animation: none;
+  transform: none;
+}
+.nv-guest-card .btn-granite-primary:hover {
+  background-position: 0% center;
+  background-size: 120% 100%;
+  transform: none;
+}

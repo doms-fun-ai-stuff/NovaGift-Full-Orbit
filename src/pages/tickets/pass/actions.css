@@ -1,0 +1,45 @@
+.pass-actions .pw-actions,
+.pass-info {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: 0.625rem;
+}
+.pass-info {
+  grid-template-columns: minmax(0, 1fr);
+  overflow-wrap: anywhere;
+}
+.pass-info h3 {
+  font-weight: 600;
+  font-size: 1.125rem;
+}
+.pass-info p,
+.pass-actions .pw-btn {
+  display: flex;
+  gap: 0.5rem;
+}
+.pass-actions svg {
+  flex-shrink: 0;
+  width: 1.2rem;
+  height: 1.2rem;
+}
+.pass-actions .pw-btn {
+  min-height: 3rem;
+  min-width: 0;
+  max-width: 100%;
+  align-items: center;
+  justify-content: center;
+  padding: 0.5rem 0.75rem;
+  font-weight: 600;
+  text-align: center;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  border-radius: 2rem;
+  background: color-mix(in srgb, currentColor 8%, transparent);
+}
+.pass-actions .pw-primary {
+  background: #2722ed;
+  color: white;
+}
+.pass-actions .pw-btn:hover {
+  box-shadow: 0 0 0 2px currentColor;
+}

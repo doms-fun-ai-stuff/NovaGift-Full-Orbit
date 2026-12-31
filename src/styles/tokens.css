@@ -1,0 +1,110 @@
+/* Dark theme (default) */
+:root {
+  /* Primary controls use the blue in src/brand/NovaGift-Signature.svg in both themes. */
+  --nv-logo-blue: #0500f1;
+  --nv-action-fill: linear-gradient(112deg, #3159ff, #142bfa 38%, var(--nv-logo-blue) 82%);
+  --nv-action-shadow: inset 0 1px 0 #ffffff40, 0 3px 8px #0500f129;
+
+  /* Brand Colors */
+  --brand-primary: #1d2bff;
+  --brand-bg: #0b1020;
+  --brand-surface: #0e1220;
+  --brand-text: #f8faff;
+  --brand-positive: #2ecc71;
+
+  /* Secondary Colors */
+  --brand-secondary: #4a5fff;
+  --brand-accent: #7b8cff;
+  --brand-muted: #a0abff;
+
+  /* Gradient Presets */
+  --gradient-start: #1d2bff;
+  --gradient-mid: #4a5fff;
+  --gradient-end: #7b8cff;
+
+  /* Semantic Colors */
+  --color-error: #ff4757;
+  --color-warning: #ffa502;
+  --color-success: var(--brand-positive);
+  --color-info: #54a0ff;
+
+  /* Surface Variants */
+  --surface-card: rgba(30, 35, 50, 0.8);
+  --surface-overlay: rgba(14, 18, 32, 0.95);
+  /* Softer border for dark mode to avoid visible lines */
+  --surface-border: rgba(255, 255, 255, 0.08);
+
+  /* Progress Indicators */
+  --progress-active: #f8faff;
+  --progress-inactive: rgba(248, 250, 255, 0.6);
+
+  /* Shadows */
+  --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.2);
+  --shadow-md: 0 4px 8px rgba(0, 0, 0, 0.3);
+  --shadow-lg: 0 8px 16px rgba(0, 0, 0, 0.4);
+  --shadow-glow: 0 0 20px rgba(29, 43, 255, 0.3);
+}
+/* Light theme */
+.light {
+  /* Brand Colors */
+  --brand-primary: #1d2bff;
+  --brand-bg: #FAF7F9;
+  --brand-surface: #ffffff;
+  --brand-text: #0b1020;
+  --brand-positive: #2ecc71;
+
+  /* Secondary Colors */
+  --brand-secondary: #4a5fff;
+  --brand-accent: #7b8cff;
+  --brand-muted: #6b7280;
+
+  /* Gradient Presets */
+  --gradient-start: #4a5fff;
+  --gradient-mid: #7b8cff;
+  --gradient-end: #a0abff;
+
+  /* Semantic Colors */
+  --color-error: #dc2626;
+  --color-warning: #f59e0b;
+  --color-success: var(--brand-positive);
+  --color-info: #3b82f6;
+
+  /* Surface Variants */
+  --surface-card: rgba(255, 255, 255, 0.9);
+  --surface-overlay: rgba(255, 255, 255, 0.95);
+  --surface-border: rgba(0, 0, 0, 0.1);
+
+  /* Progress Indicators */
+  --progress-active: #0b1020;
+  --progress-inactive: rgba(11, 16, 32, 0.7);
+
+  /* Shadows */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.07);
+  --shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.1);
+  --shadow-glow: 0 0 20px rgba(29, 43, 255, 0.2);
+}
+
+/* The logo-blue pill for primary actions (the preview's rule for its primary buttons, under a
+   name of its own). Nothing carries this class yet: the shell and page steps put it on their
+   primary controls. Its text is white in both themes, 5.25 to 1 at the lightest stop of the fill
+   and 9.22 to 1 on the logo blue (held by src/contexts/ThemeContext.test.tsx). */
+.nv-action-pill {
+  border: 0;
+  border-radius: 999px;
+  background: var(--nv-action-fill) 65% center / 120% 100% var(--nv-logo-blue);
+  box-shadow: var(--nv-action-shadow);
+  color: #fff;
+  font-weight: 650;
+  transition: background-position .3s ease, box-shadow .2s, transform .2s, scale .2s;
+}
+.nv-action-pill:focus-visible {
+  outline: 2px solid #668aff;
+  outline-offset: 3px;
+}
+@media (hover: hover) {
+  .nv-action-pill:not(:disabled):hover {
+    background-position: 0% center;
+    box-shadow: inset 0 1px 0 #ffffff59, 0 5px 14px #0500f13b;
+  }
+}

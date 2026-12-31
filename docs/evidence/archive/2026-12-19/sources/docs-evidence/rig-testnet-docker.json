@@ -1,0 +1,95 @@
+{
+  "mode": "testnet",
+  "network": "Test SDF Network ; September 2015",
+  "horizon": "https://horizon-testnet.stellar.org",
+  "startedAt": "2026-12-19T19:02:39.040Z",
+  "finishedAt": "2026-12-19T19:05:36.092Z",
+  "durationSeconds": 177,
+  "stepSeconds": {
+    "1. activation waits for this event's own verified 6 XLM": 17,
+    "2. an emailed invitation and two distinct QR tickets": 2,
+    "3. guest A scans on a phone and is paid exactly 3 XLM, once": 20,
+    "4. guest B saves a spot; the ticket is held for B alone": 1,
+    "5. after the event the scheduler reminds B once; B claims from the inbox": 135
+  },
+  "event": {
+    "name": "Volunteer Night",
+    "memo": "NG-JHB5B6DX8C",
+    "createdInWizardAt": "2026-12-19T19:02:39.310Z",
+    "endAt": "2026-12-19T19:05:00.000Z",
+    "minutesFromWizardToEnd": 2.3,
+    "graceMinutes": 0,
+    "reminderReceivedAt": "2026-12-19T19:05:02.391Z",
+    "reminderSecondsAfterEnd": 2
+  },
+  "accounts": {
+    "host": "GBAEFTWH5YQQ6B5PUD4KZS365BRLXUJGZC7GLMFCSAL7O6FU2ZCR4OK7",
+    "distribution": "GADNQYRJSREBTC6MPFVQG34FJKGGOHY4BFD5JE6UEQG4YHWFGYW5G3TC",
+    "guestA": "GCZYNWCVAJE2ESOKW766ICBIKC7E5KM6IXJKRIPTUUDOEDRXRSUB346A",
+    "guestB": "GBSIJN3DDDOMMZDAVYSNQ3Y3DPPB3BCUWSWX4L2P4ZRXIIKEZIEMH433"
+  },
+  "deposits": [
+    {
+      "label": "partial deposit, pasted hash",
+      "hash": "82989790c2060fda2678d8ce6439889b88033fb07eafaff0c77b404379d17e5a",
+      "ledger": 6336662,
+      "source": "GBAEFTWH5YQQ6B5PUD4KZS365BRLXUJGZC7GLMFCSAL7O6FU2ZCR4OK7",
+      "operation": "payment",
+      "destination": "GADNQYRJSREBTC6MPFVQG34FJKGGOHY4BFD5JE6UEQG4YHWFGYW5G3TC",
+      "amount": "2 XLM",
+      "memo": "NG-JHB5B6DX8C",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/82989790c2060fda2678d8ce6439889b88033fb07eafaff0c77b404379d17e5a"
+    },
+    {
+      "label": "Fund with wallet",
+      "hash": "90c1224c98da423198ffa9152d6a4aaecdda75fec3b9e2d2857af70f31435a93",
+      "ledger": 6336664,
+      "source": "GBAEFTWH5YQQ6B5PUD4KZS365BRLXUJGZC7GLMFCSAL7O6FU2ZCR4OK7",
+      "operation": "payment",
+      "destination": "GADNQYRJSREBTC6MPFVQG34FJKGGOHY4BFD5JE6UEQG4YHWFGYW5G3TC",
+      "amount": "4 XLM",
+      "memo": "NG-JHB5B6DX8C",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/90c1224c98da423198ffa9152d6a4aaecdda75fec3b9e2d2857af70f31435a93"
+    }
+  ],
+  "refusedDeposit": {
+    "label": "deposit made for another event, refused for Volunteer Night",
+    "hash": "8820ed7ef9f532bbce44ba499a625af3f9233d47c9878b42bb90d2ef059e0d92",
+    "ledger": 6336663,
+    "source": "GBAEFTWH5YQQ6B5PUD4KZS365BRLXUJGZC7GLMFCSAL7O6FU2ZCR4OK7",
+    "operation": "payment",
+    "destination": "GADNQYRJSREBTC6MPFVQG34FJKGGOHY4BFD5JE6UEQG4YHWFGYW5G3TC",
+    "amount": "4 XLM",
+    "memo": "NG-UKSFZ96FCD",
+    "explorer": "https://stellar.expert/explorer/testnet/tx/8820ed7ef9f532bbce44ba499a625af3f9233d47c9878b42bb90d2ef059e0d92"
+  },
+  "payouts": [
+    {
+      "label": "guest A, existing account",
+      "hash": "270f2d4c6f4764330dd08e040bff2e7f2181eba17cb60a1494f6c45952a5b3ca",
+      "ledger": 6336666,
+      "source": "GADNQYRJSREBTC6MPFVQG34FJKGGOHY4BFD5JE6UEQG4YHWFGYW5G3TC",
+      "operation": "payment",
+      "destination": "GCZYNWCVAJE2ESOKW766ICBIKC7E5KM6IXJKRIPTUUDOEDRXRSUB346A",
+      "amount": "3 XLM",
+      "memo": null,
+      "explorer": "https://stellar.expert/explorer/testnet/tx/270f2d4c6f4764330dd08e040bff2e7f2181eba17cb60a1494f6c45952a5b3ca"
+    },
+    {
+      "label": "guest B, account created by the payout",
+      "hash": "3a20d948bbd2f6c31d6cf35402879dadc2fd2191cd2b5676cf10e67d6efb98e6",
+      "ledger": 6336693,
+      "source": "GADNQYRJSREBTC6MPFVQG34FJKGGOHY4BFD5JE6UEQG4YHWFGYW5G3TC",
+      "operation": "create_account",
+      "destination": "GBSIJN3DDDOMMZDAVYSNQ3Y3DPPB3BCUWSWX4L2P4ZRXIIKEZIEMH433",
+      "amount": "3 XLM",
+      "memo": null,
+      "explorer": "https://stellar.expert/explorer/testnet/tx/3a20d948bbd2f6c31d6cf35402879dadc2fd2191cd2b5676cf10e67d6efb98e6"
+    }
+  ],
+  "balances": {
+    "guestABefore": "100060000000",
+    "guestAAfter": "100090000000",
+    "guestBAfter": "30000000"
+  }
+}

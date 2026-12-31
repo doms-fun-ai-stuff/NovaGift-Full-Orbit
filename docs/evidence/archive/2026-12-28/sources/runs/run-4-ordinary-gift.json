@@ -1,0 +1,116 @@
+{
+ "version": 1,
+ "kind": "novagift-rehearsal-run",
+ "label": "run 4: One ordinary gift in XLM",
+ "mode": "testnet",
+ "networkPassphrase": "Test SDF Network ; September 2015",
+ "writtenAfterRun": {
+  "at": "2026-12-29",
+  "by": "a reading program of this project, after the run",
+  "from": "public answers of the Testnet services, asked without a key",
+  "note": "The reading program kept these facts and the SHA-256 of each envelope, not the envelopes themselves."
+ },
+ "firstTransactionAt": "2026-12-29T04:35:21Z",
+ "lastTransactionAt": "2026-12-29T04:38:41Z",
+ "accounts": {
+  "sender": "GAIP5FOLXZQWVRFCRGK7C7IYT2MRQWUQE5TZ33EJGMNE2KTDULVNHKQX",
+  "recipient": "GBIRYMHFLQ2R6W5OZMKYHOSZB45DZEKVAX5ZS4PZPZQC555LBMHIRHXP",
+  "payout account": "GBLD52GMY2CCRDWCNQGKLQVHTVCO3TQLPGYRYBVQMNPJBFYY3USZLISL"
+ },
+ "contracts": {},
+ "transactions": [
+  {
+   "no": 1,
+   "label": "run 4, 1: The faucet opens the payout account",
+   "kind": "friendbot",
+   "hash": "9e1e6bb4daed2e77bc8afaf5a367c5b475047d569efec31a7baff0372d722720",
+   "ledger": 6499052,
+   "envelopeSha256": "d4493f6aa49ed17e9aa2c7e00c2f0ac2e726ea036e919fb6fc76166e28e661ec",
+   "feeChargedStroops": 100,
+   "resultCode": 0,
+   "source": "GBW3YFZICJETDB25ZXVZ6F2BGLX6H6XTGH3JWVMFBIRIC5VN25HTFCL2",
+   "sequence": "25793232822600087",
+   "feeMaxStroops": 1000000,
+   "at": "2026-12-29T04:35:21Z"
+  },
+  {
+   "no": 2,
+   "label": "run 4, 2: The faucet opens the sender account",
+   "kind": "friendbot",
+   "hash": "2355afe433ec23560243aa401e070c8082775931ed6afbc99082bdbb71c9846d",
+   "ledger": 6499068,
+   "envelopeSha256": "9975f0fb6d19d4c76256c440368d00c8b214d9aea8eaa2fb76554bbb319e3c59",
+   "feeChargedStroops": 100,
+   "resultCode": 0,
+   "source": "GB2I4IETSHQT46LSOVPACMFPH7JUMXWRCMZGO7OPMG4X47GJUUUOARA7",
+   "sequence": "25000519298712031",
+   "feeMaxStroops": 1000000,
+   "at": "2026-12-29T04:36:41Z"
+  },
+  {
+   "no": 3,
+   "label": "run 4, 3: The sender pays the gift's deposit, with a memo that carries the gift's reference",
+   "kind": "transaction",
+   "hash": "e73c38b4e3701c5d5a450a137b7c51256f0d96930cf98e6a568dceb75502d2dc",
+   "ledger": 6499077,
+   "envelopeSha256": "92a76fedfaa68b749996e72ee0d3e437f42f7053be7a3dc33878fca02fdd24f5",
+   "feeChargedStroops": 100,
+   "resultCode": 0,
+   "source": "GAIP5FOLXZQWVRFCRGK7C7IYT2MRQWUQE5TZ33EJGMNE2KTDULVNHKQX",
+   "sequence": "27913284514480129",
+   "feeMaxStroops": 100,
+   "at": "2026-12-29T04:37:26Z"
+  },
+  {
+   "no": 4,
+   "label": "run 4, 4: The faucet opens the recipient account",
+   "kind": "friendbot",
+   "hash": "b1f651b2231b4cbe33f74868587e9f8563038f27cd6f288d96afd3e3a91c2010",
+   "ledger": 6499082,
+   "envelopeSha256": "064877bbe7af3b8d4295cf4b830d0f73bcf748d9d8befc32a7a671e1d59972de",
+   "feeChargedStroops": 100,
+   "resultCode": 0,
+   "source": "GC5LY5HEJEDQP3LO2TTLM4LADK3BSEZ7P324MKJBIVSYXVMUGHBCTNDT",
+   "sequence": "25793241412534671",
+   "feeMaxStroops": 1000000,
+   "at": "2026-12-29T04:37:51Z"
+  },
+  {
+   "no": 5,
+   "label": "run 4, 5: The payout account pays the gift out",
+   "kind": "transaction",
+   "hash": "806420b243acea89173e553855524747f925912ce56109e9d74b5560cbd55ef3",
+   "ledger": 6499092,
+   "envelopeSha256": "28bc7fde588d8fdc83de60516ca3c63189e2bef2b3edc66e49c940e21fd0525e",
+   "feeChargedStroops": 100,
+   "resultCode": 0,
+   "source": "GBLD52GMY2CCRDWCNQGKLQVHTVCO3TQLPGYRYBVQMNPJBFYY3USZLISL",
+   "sequence": "27913215795003393",
+   "feeMaxStroops": 10000,
+   "at": "2026-12-29T04:38:41Z"
+  }
+ ],
+ "balancesReadAfterTheRun": {
+  "GAIP5FOLXZQWVRFCRGK7C7IYT2MRQWUQE5TZ33EJGMNE2KTDULVNHKQX": {
+   "role": "sender",
+   "readAtLedger": 6499174,
+   "exists": true,
+   "xlmStroops": "99949999900",
+   "sequence": "27913284514480129"
+  },
+  "GBIRYMHFLQ2R6W5OZMKYHOSZB45DZEKVAX5ZS4PZPZQC555LBMHIRHXP": {
+   "role": "recipient",
+   "readAtLedger": 6499174,
+   "exists": true,
+   "xlmStroops": "100050000000",
+   "sequence": "27913344644022272"
+  },
+  "GBLD52GMY2CCRDWCNQGKLQVHTVCO3TQLPGYRYBVQMNPJBFYY3USZLISL": {
+   "role": "payout account",
+   "readAtLedger": 6499174,
+   "exists": true,
+   "xlmStroops": "99999999900",
+   "sequence": "27913215795003393"
+  }
+ }
+}

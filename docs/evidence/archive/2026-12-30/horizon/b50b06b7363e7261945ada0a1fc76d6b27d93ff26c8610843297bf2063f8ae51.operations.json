@@ -1,0 +1,47 @@
+{
+  "_links": {
+    "self": {
+      "href": "https://horizon-testnet.stellar.org/transactions/b50b06b7363e7261945ada0a1fc76d6b27d93ff26c8610843297bf2063f8ae51/operations?cursor=&limit=200&order=asc"
+    },
+    "next": {
+      "href": "https://horizon-testnet.stellar.org/transactions/b50b06b7363e7261945ada0a1fc76d6b27d93ff26c8610843297bf2063f8ae51/operations?cursor=28025520599875585&limit=200&order=asc"
+    },
+    "prev": {
+      "href": "https://horizon-testnet.stellar.org/transactions/b50b06b7363e7261945ada0a1fc76d6b27d93ff26c8610843297bf2063f8ae51/operations?cursor=28025520599875585&limit=200&order=desc"
+    }
+  },
+  "_embedded": {
+    "records": [
+      {
+        "_links": {
+          "self": {
+            "href": "https://horizon-testnet.stellar.org/operations/28025520599875585"
+          },
+          "transaction": {
+            "href": "https://horizon-testnet.stellar.org/transactions/b50b06b7363e7261945ada0a1fc76d6b27d93ff26c8610843297bf2063f8ae51"
+          },
+          "effects": {
+            "href": "https://horizon-testnet.stellar.org/operations/28025520599875585/effects"
+          },
+          "succeeds": {
+            "href": "https://horizon-testnet.stellar.org/effects?order=desc&cursor=28025520599875585"
+          },
+          "precedes": {
+            "href": "https://horizon-testnet.stellar.org/effects?order=asc&cursor=28025520599875585"
+          }
+        },
+        "id": "28025520599875585",
+        "paging_token": "28025520599875585",
+        "transaction_successful": true,
+        "source_account": "GAIH3ULLFQ4DGSECF2AR555KZ4KNDGEKN4AFI4SU2M7B43MGK3QJZNSR",
+        "type": "create_account",
+        "type_i": 0,
+        "created_at": "2026-12-30T16:54:22Z",
+        "transaction_hash": "b50b06b7363e7261945ada0a1fc76d6b27d93ff26c8610843297bf2063f8ae51",
+        "starting_balance": "10000.0000000",
+        "funder": "GAIH3ULLFQ4DGSECF2AR555KZ4KNDGEKN4AFI4SU2M7B43MGK3QJZNSR",
+        "account": "GBVNEUA32GC6UL6L5W3MOX3CNSDF2JTTSIUAQ7SMH3KGBIEM6SYF4PMO"
+      }
+    ]
+  }
+}

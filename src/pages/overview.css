@@ -1,0 +1,453 @@
+/* The Overview (/overview), in the look of the design reference's gallery overview (d81cee9,
+   preview/navigation/experience.css). The page measures its own width, not the window's: the rail beside it may be
+   open or closed. Colours are the application's own (--nv-*, styles/showroom.css), light and dark. */
+.ov-page {
+  container: overview / inline-size;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+  font:
+    480 14px/1.45 'Inter Variable',
+    sans-serif;
+  letter-spacing: -0.018em;
+  color: var(--nv-text);
+}
+.ov-page :is(h1, h2, strong) {
+  margin: 0;
+  font-family: inherit;
+  font-weight: 660;
+  line-height: 1.15;
+  color: inherit;
+}
+.ov-page h1 {
+  font-size: clamp(29px, 3.6cqi, 40px);
+  letter-spacing: -0.048em;
+}
+.ov-page h2 {
+  font-size: clamp(21px, 2.2cqi, 26px);
+  letter-spacing: -0.04em;
+}
+.ov-page :is(ul, dl, dd) {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ov-page :is(a, button) {
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color 0.2s,
+    box-shadow 0.2s,
+    color 0.2s;
+}
+.ov-page svg {
+  flex: none;
+}
+.ov-line,
+.ov-actions,
+.ov-pill,
+.ov-cta,
+.ov-text {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.ov-line {
+  justify-content: space-between;
+}
+.ov-page .ov-text {
+  min-height: 34px;
+  gap: 6px;
+  font-weight: 570;
+  color: var(--nv-ink);
+}
+.ov-page .ov-text:hover {
+  text-decoration: underline;
+}
+.ov-section {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 15px;
+}
+
+/* The two pictures at the top. White on dark in both themes, as every banner of the application. */
+.ov-features {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+  gap: 18px;
+}
+.ov-feature {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  min-height: clamp(232px, 21cqi, 312px);
+  padding: clamp(22px, 2.7cqi, 38px);
+  border-radius: 23px;
+  color: #fff;
+  background: #040e24;
+  box-shadow: 0 5px 14px #01052b0d;
+}
+.ov-feature > div {
+  width: 100%;
+  min-width: 0;
+}
+.ov-feature::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: center / cover no-repeat;
+}
+/* The dark ground is as wide as the words on it, whatever the width of the card. */
+.ov-create::before {
+  background-image: linear-gradient(90deg, #020e25, #020e25f0 210px, #020e25b8 270px, #020e2561 calc(270px + 9%), #020e251f calc(270px + 19%), #020e2500 calc(270px + 30%)), url('/gifts/create-banner.webp');
+  background-position:
+    center,
+    56% center;
+}
+/* The picture has a pale border and words of its own at the left: it is drawn larger than the card and from its right. */
+.ov-projects::before {
+  background-image: linear-gradient(90deg, #040e24 210px, #040e24d9 280px, #040e2466 calc(280px + 18%), #040e2400 calc(280px + 42%)), url('/gifts/studio-banner.webp');
+  background-size:
+    cover,
+    auto 172%;
+  background-position:
+    center,
+    94% center;
+}
+.ov-projects:has(dl)::before {
+  background-image: linear-gradient(90deg, #040e24 26%, #040e24e6 60%, #040e24bf), url('/gifts/studio-banner.webp');
+}
+.ov-page .ov-feature h2 {
+  font-size: clamp(25px, 3cqi, 40px);
+  letter-spacing: -0.048em;
+}
+.ov-feature p {
+  max-width: 21ch;
+  margin: 10px 0 24px;
+  font-size: clamp(14px, 1.25cqi, 16px);
+  line-height: 1.45;
+  color: #ebefff;
+}
+.ov-projects p {
+  max-width: 28ch;
+}
+.ov-page .ov-cta {
+  justify-content: center;
+  width: max-content;
+  min-height: 42px;
+  padding: 0 18px;
+  border: 1px solid #ffffff28;
+  border-radius: 99px;
+  font-size: 13px;
+  font-weight: 630;
+  color: white;
+  background: linear-gradient(107deg, #244cff, #0800f5);
+  box-shadow: 0 3px 9px #0215ef20;
+}
+.ov-page .ov-outline {
+  background: #090e29b3;
+  border-color: #ffffff6b;
+  box-shadow: none;
+}
+.ov-page .ov-cta:hover {
+  box-shadow: 0 0 0 3px #96abff66;
+}
+/* On the dark pictures the ring of the page would not be seen in light. */
+.nova-shell .ov-feature :focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+.ov-projects dl {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px clamp(16px, 2.4cqi, 32px);
+  margin: 14px 0 12px;
+}
+.ov-projects dt {
+  font-size: 13px;
+  color: #cbd4f2;
+}
+.ov-projects dd {
+  font-size: clamp(22px, 2.2cqi, 28px);
+  font-weight: 660;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+.ov-projects .ov-read {
+  max-width: none;
+  min-height: 1.45em;
+  margin: 0 0 8px;
+  font-size: 13px;
+  color: #cbd4f2;
+}
+.ov-projects ul {
+  display: grid;
+  margin-bottom: 14px;
+}
+.ov-projects li + li {
+  border-top: 1px solid #ffffff1f;
+}
+.ov-page .ov-projects li a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2px 14px;
+  flex-wrap: wrap;
+  min-height: 34px;
+  padding: 5px 0;
+  color: #fff;
+}
+.ov-projects li strong {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.ov-projects li a:hover strong {
+  text-decoration: underline;
+}
+/* Under the name, also when the name is short: the states stand in one column. */
+.ov-projects li small {
+  flex-basis: 100%;
+  font-size: 13px;
+  color: #cbd4f2;
+}
+
+/* The fan at the left, the kinds of gift and the links at the right. */
+.ov-showcase {
+  --gap: clamp(10px, 1.25cqi, 18px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.22fr);
+  grid-template-rows: auto 1fr;
+  gap: var(--gap);
+}
+.ov-hand {
+  container: skins / inline-size;
+  grid-area: 1 / 1 / 3 / 2;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  align-content: center;
+  padding: 7px clamp(8px, 1.5cqi, 20px) 17px;
+  border: 1px solid var(--nv-line);
+  border-radius: 20px;
+  background:
+    radial-gradient(ellipse at 47% 33%, var(--nv-panel) 10%, transparent 80%),
+    linear-gradient(155deg, var(--nv-panel), color-mix(in srgb, var(--nv-tint) 70%, var(--nv-panel)));
+}
+.ov-hand .nv-deck {
+  --width: clamp(135px, 35cqi, 196px);
+  --height: max(183px, calc(var(--width) * 1.32));
+  width: 100%;
+  padding: 2px 0 13px;
+}
+.ov-page .ov-pill {
+  min-height: 38px;
+  gap: 7px;
+  padding: 0 15px;
+  border: 1px solid var(--nv-line);
+  border-radius: 99px;
+  font-size: 13px;
+  font-weight: 580;
+  color: var(--nv-text);
+  background: var(--nv-panel);
+}
+.ov-page .ov-pill:hover {
+  color: var(--nv-ink);
+  background: var(--nv-tint);
+}
+.ov-kinds {
+  grid-area: 1 / 2;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 4px;
+  padding: 5px;
+  border: 1px solid var(--nv-line);
+  border-radius: 18px;
+  background: var(--nv-panel);
+}
+.ov-page .ov-kinds button {
+  display: grid;
+  grid-template-rows: 38px auto;
+  justify-items: center;
+  align-content: start;
+  gap: 4px;
+  padding: 6px 1px;
+  border: 1px solid transparent;
+  border-radius: 13px;
+  font-size: clamp(12px, 1.12cqi, 14px);
+  font-weight: 560;
+  line-height: 1.2;
+  text-align: center;
+  color: var(--nv-muted);
+  background: transparent;
+}
+.ov-kinds button > :is(img, .nv-paper) {
+  width: 100%;
+  height: 38px;
+  object-fit: contain;
+  filter: drop-shadow(0 3px 3px #10163722);
+}
+.ov-kinds button > svg {
+  align-self: center;
+  color: var(--nv-ink);
+}
+.ov-page .ov-kinds button:hover {
+  background: var(--nv-fill);
+}
+.ov-page .ov-kinds button[aria-pressed='true'] {
+  border-color: color-mix(in srgb, var(--nv-ink) 50%, var(--nv-panel));
+  color: var(--nv-ink);
+  background: var(--nv-tint);
+}
+.ov-designs {
+  grid-area: 2 / 2;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-auto-rows: minmax(0, 1fr);
+  gap: var(--gap);
+}
+.ov-designs li {
+  display: grid;
+  grid-column: span 2;
+}
+.ov-designs[data-count='4'] li,
+.ov-designs[data-count='5'] li:nth-child(n + 4) {
+  grid-column: span 3;
+}
+.ov-page .ov-designs a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  padding: 10px 9px 14px;
+  border: 1px solid var(--nv-line);
+  border-radius: 17px;
+  text-align: center;
+  color: var(--nv-text);
+  background: var(--nv-panel);
+}
+.ov-designs a > span {
+  position: relative;
+  flex: 1;
+  width: 100%;
+  min-height: clamp(77px, 9.1cqi, 151px);
+}
+.ov-designs a > span > :is(img, .nv-paper) {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 6px 5px #04051a25);
+  transition: transform 0.42s cubic-bezier(0.22, 0.78, 0.28, 1);
+}
+.ov-designs strong {
+  font-size: clamp(13px, 1.2cqi, 14px);
+}
+.ov-page :is(.ov-designs, .ov-places) a:hover {
+  color: var(--nv-ink);
+  background: var(--nv-tint);
+}
+.ov-places {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border: 1px solid var(--nv-line);
+  border-radius: 18px;
+  overflow: clip;
+  background: var(--nv-panel);
+}
+.ov-page .ov-places a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  padding: 20px;
+  color: inherit;
+}
+.nova-shell .ov-places a:focus-visible {
+  outline-offset: -4px;
+  border-radius: 17px;
+}
+.ov-places i {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  color: var(--nv-ink);
+  background: var(--nv-tint);
+}
+.ov-places strong {
+  font-size: 16px;
+  letter-spacing: -0.025em;
+}
+.ov-places small {
+  display: block;
+  margin-top: 4px;
+  font-size: 13px;
+  color: var(--nv-muted);
+}
+.ov-places a + a {
+  box-shadow: -1px 0 var(--nv-line);
+}
+.ov-places a > svg {
+  margin-left: auto;
+  color: var(--nv-muted);
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .ov-designs a:hover :is(img, .nv-paper) {
+    transform: translateY(-3px) scale(1.05);
+  }
+}
+
+@container overview (max-width: 790px) {
+  .ov-showcase {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ov-showcase > * {
+    grid-area: auto;
+  }
+}
+@container overview (max-width: 760px) {
+  .ov-features,
+  .ov-places {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ov-places a + a {
+    box-shadow: 0 -1px var(--nv-line);
+  }
+  .ov-feature {
+    min-height: 200px;
+  }
+  .ov-page .ov-places a {
+    padding: 16px;
+  }
+}
+@container overview (max-width: 480px) {
+  .ov-page h1 {
+    font-size: 27px;
+  }
+  .ov-designs {
+    gap: 9px;
+  }
+  .ov-designs li,
+  .ov-designs[data-count='5'] li:nth-child(n + 4) {
+    grid-column: span 3;
+  }
+  .ov-designs[data-count='5'] li:last-child {
+    grid-column: 1 / -1;
+  }
+  .ov-projects dl {
+    justify-content: space-between;
+    gap: 8px 6px;
+  }
+  .ov-page .ov-kinds button {
+    font-size: 11px;
+    overflow-wrap: anywhere;
+  }
+}

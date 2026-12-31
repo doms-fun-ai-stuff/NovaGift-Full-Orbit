@@ -1,0 +1,7 @@
+/* The Activity page: the envelope list above (components/activity, styled by studio/dashboard.css) and the list of
+   thank-yous below, which brings its own look (components/thanks/thanks.css). */
+.nv-activity-page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 28px;
+}

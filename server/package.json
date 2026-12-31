@@ -1,0 +1,44 @@
+{
+  "name": "novagift-server",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "dist/src/server.js",
+  "scripts": {
+    "dev": "tsx watch src/server.ts",
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/src/server.js",
+    "lint": "eslint \"src/**/*.{ts,tsx}\"",
+    "test": "vitest run --config ../vitest.config.server.ts",
+    "retention": "tsx src/jobs/retention.ts",
+    "outbox-worker": "tsx src/jobs/outbox.ts"
+  },
+  "dependencies": {
+    "@aws-sdk/client-s3": "^3.693.0",
+    "@prisma/client": "6.19.0",
+    "@stellar/stellar-sdk": "^14.3.0",
+    "@types/jsonwebtoken": "^9.0.10",
+    "@types/react": "^19.1.12",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "jsonwebtoken": "^9.0.2",
+    "passkey-kit": "^0.3.0",
+    "prisma": "6.19.0",
+    "react": "^19.1.1",
+    "resend": "^4.0.0"
+  },
+  "devDependencies": {
+    "@types/cors": "^2.8.17",
+    "@types/express": "^4.17.21",
+    "@types/node-fetch": "^2.6.13",
+    "@types/supertest": "^6.0.3",
+    "@vitest/ui": "^3.2.4",
+    "supertest": "^7.1.4",
+    "ts-node": "^10.9.2",
+    "ts-node-dev": "^2.0.0",
+    "tsx": "^4.20.6",
+    "typescript": "^5.5.4",
+    "vitest": "^3.2.4"
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "_links": {
+    "self": {
+      "href": "https://horizon-testnet.stellar.org/transactions/5450e63ce6e42932bb70bb3fc857aad7586eda18d09055c90c217ecba645ff8d/operations?cursor=&limit=200&order=asc"
+    },
+    "next": {
+      "href": "https://horizon-testnet.stellar.org/transactions/5450e63ce6e42932bb70bb3fc857aad7586eda18d09055c90c217ecba645ff8d/operations?cursor=28028312328630273&limit=200&order=asc"
+    },
+    "prev": {
+      "href": "https://horizon-testnet.stellar.org/transactions/5450e63ce6e42932bb70bb3fc857aad7586eda18d09055c90c217ecba645ff8d/operations?cursor=28028312328630273&limit=200&order=desc"
+    }
+  },
+  "_embedded": {
+    "records": [
+      {
+        "_links": {
+          "self": {
+            "href": "https://horizon-testnet.stellar.org/operations/28028312328630273"
+          },
+          "transaction": {
+            "href": "https://horizon-testnet.stellar.org/transactions/5450e63ce6e42932bb70bb3fc857aad7586eda18d09055c90c217ecba645ff8d"
+          },
+          "effects": {
+            "href": "https://horizon-testnet.stellar.org/operations/28028312328630273/effects"
+          },
+          "succeeds": {
+            "href": "https://horizon-testnet.stellar.org/effects?order=desc&cursor=28028312328630273"
+          },
+          "precedes": {
+            "href": "https://horizon-testnet.stellar.org/effects?order=asc&cursor=28028312328630273"
+          }
+        },
+        "id": "28028312328630273",
+        "paging_token": "28028312328630273",
+        "transaction_successful": true,
+        "source_account": "GD7OZ4BOPKJCWALR2LROWNX3LKXKAKCXNF5KYH7PFXXDV2SIBURH55V4",
+        "type": "create_account",
+        "type_i": 0,
+        "created_at": "2026-12-30T17:48:32Z",
+        "transaction_hash": "5450e63ce6e42932bb70bb3fc857aad7586eda18d09055c90c217ecba645ff8d",
+        "starting_balance": "3.0000000",
+        "funder": "GD7OZ4BOPKJCWALR2LROWNX3LKXKAKCXNF5KYH7PFXXDV2SIBURH55V4",
+        "account": "GAZJ5DBGPT7YF6ZUQFRFY3GUKWLZBEGTSRXIKHTEGXYQTGPPPIQKXYK6"
+      }
+    ]
+  }
+}

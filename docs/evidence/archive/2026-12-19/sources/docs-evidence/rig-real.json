@@ -1,0 +1,108 @@
+{
+  "mode": "testnet",
+  "run": "real accounts (npm run demo:real)",
+  "startedAt": "2026-12-19T18:36:41.958Z",
+  "finishedAt": "2026-12-19T18:40:46.523Z",
+  "realWallet": true,
+  "realMail": {
+    "enabled": false,
+    "approvedInboxes": 0
+  },
+  "autoGuests": true,
+  "signIns": [
+    {
+      "account": "GAEO4E4OYQWKAFFYMHMRJS4CX5CZ2HQRWNWSRLL5BMOPZGKWKEAAP35M",
+      "at": "2026-12-19T18:37:08.945Z"
+    }
+  ],
+  "accounts": {
+    "host": "GAEO4E4OYQWKAFFYMHMRJS4CX5CZ2HQRWNWSRLL5BMOPZGKWKEAAP35M",
+    "distribution": "GA6OOONP3MUXNJOQ53XY5R35WEGSELNPOG6KSHX44UYQGSCK5QTVGEOO"
+  },
+  "event": {
+    "name": "Volunteer Night",
+    "budget": "6 XLM",
+    "gifts": 2,
+    "perGift": "3 XLM",
+    "memo": "NG-R59T6JK37R",
+    "endAt": "2026-12-19T18:40:07.900Z"
+  },
+  "milestones": [
+    {
+      "kind": "event-created",
+      "at": "2026-12-19T18:37:08.955Z"
+    },
+    {
+      "kind": "deposit",
+      "at": "2026-12-19T18:37:12.951Z"
+    },
+    {
+      "kind": "activated",
+      "at": "2026-12-19T18:37:12.951Z"
+    },
+    {
+      "kind": "spot-saved",
+      "at": "2026-12-19T18:37:14.960Z"
+    },
+    {
+      "kind": "claimed",
+      "at": "2026-12-19T18:37:14.960Z"
+    },
+    {
+      "kind": "paid",
+      "at": "2026-12-19T18:37:16.955Z"
+    },
+    {
+      "kind": "reminder",
+      "at": "2026-12-19T18:40:10.980Z"
+    },
+    {
+      "kind": "claimed",
+      "at": "2026-12-19T18:40:12.982Z"
+    },
+    {
+      "kind": "redeemed",
+      "at": "2026-12-19T18:40:12.982Z"
+    },
+    {
+      "kind": "paid",
+      "at": "2026-12-19T18:40:16.982Z"
+    }
+  ],
+  "deposits": [
+    {
+      "amount": "6 XLM",
+      "source": "GAEO4E4OYQWKAFFYMHMRJS4CX5CZ2HQRWNWSRLL5BMOPZGKWKEAAP35M",
+      "memo": "NG-R59T6JK37R",
+      "hash": "bd9e91c493b7839e8ad8ccad96844c3e5fec3912959b2640c0731b2dc09e28c7",
+      "ledger": 6336355,
+      "explorer": "https://stellar.expert/explorer/testnet/tx/bd9e91c493b7839e8ad8ccad96844c3e5fec3912959b2640c0731b2dc09e28c7"
+    }
+  ],
+  "payouts": [
+    {
+      "kind": "ticket",
+      "destination": "GCZYNWCVAJE2ESOKW766ICBIKC7E5KM6IXJKRIPTUUDOEDRXRSUB346A",
+      "amount": "3 XLM",
+      "status": "confirmed",
+      "hash": "b93d50aeea65c633a1132c441563d219a0c6755185f11ac3b2d6c2f3ad1d6c02",
+      "ledger": 6336356,
+      "explorer": "https://stellar.expert/explorer/testnet/tx/b93d50aeea65c633a1132c441563d219a0c6755185f11ac3b2d6c2f3ad1d6c02"
+    },
+    {
+      "kind": "pass",
+      "destination": "GDMF32JUBA4NB2UCWQ6W4SKDTUDCRNB2VHVZQRYAP5P72XKLOFYSFE53",
+      "amount": "3 XLM",
+      "status": "confirmed",
+      "hash": "12edea2ccfc38aaac88f275f8c8aff2465dc5402cdff7fb5e78bc5aa4fdbefea",
+      "ledger": 6336392,
+      "explorer": "https://stellar.expert/explorer/testnet/tx/12edea2ccfc38aaac88f275f8c8aff2465dc5402cdff7fb5e78bc5aa4fdbefea"
+    }
+  ],
+  "totals": {
+    "funded": "6 XLM",
+    "paid": "6 XLM",
+    "reserved": "0 XLM",
+    "available": "0 XLM"
+  }
+}

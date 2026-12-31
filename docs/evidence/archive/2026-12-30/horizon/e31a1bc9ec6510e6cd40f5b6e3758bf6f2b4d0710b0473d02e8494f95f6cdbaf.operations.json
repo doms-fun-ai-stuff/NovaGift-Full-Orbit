@@ -1,0 +1,47 @@
+{
+  "_links": {
+    "self": {
+      "href": "https://horizon-testnet.stellar.org/transactions/e31a1bc9ec6510e6cd40f5b6e3758bf6f2b4d0710b0473d02e8494f95f6cdbaf/operations?cursor=&limit=200&order=asc"
+    },
+    "next": {
+      "href": "https://horizon-testnet.stellar.org/transactions/e31a1bc9ec6510e6cd40f5b6e3758bf6f2b4d0710b0473d02e8494f95f6cdbaf/operations?cursor=28028136234962945&limit=200&order=asc"
+    },
+    "prev": {
+      "href": "https://horizon-testnet.stellar.org/transactions/e31a1bc9ec6510e6cd40f5b6e3758bf6f2b4d0710b0473d02e8494f95f6cdbaf/operations?cursor=28028136234962945&limit=200&order=desc"
+    }
+  },
+  "_embedded": {
+    "records": [
+      {
+        "_links": {
+          "self": {
+            "href": "https://horizon-testnet.stellar.org/operations/28028136234962945"
+          },
+          "transaction": {
+            "href": "https://horizon-testnet.stellar.org/transactions/e31a1bc9ec6510e6cd40f5b6e3758bf6f2b4d0710b0473d02e8494f95f6cdbaf"
+          },
+          "effects": {
+            "href": "https://horizon-testnet.stellar.org/operations/28028136234962945/effects"
+          },
+          "succeeds": {
+            "href": "https://horizon-testnet.stellar.org/effects?order=desc&cursor=28028136234962945"
+          },
+          "precedes": {
+            "href": "https://horizon-testnet.stellar.org/effects?order=asc&cursor=28028136234962945"
+          }
+        },
+        "id": "28028136234962945",
+        "paging_token": "28028136234962945",
+        "transaction_successful": true,
+        "source_account": "GD7OZ4BOPKJCWALR2LROWNX3LKXKAKCXNF5KYH7PFXXDV2SIBURH55V4",
+        "type": "create_account",
+        "type_i": 0,
+        "created_at": "2026-12-30T17:45:07Z",
+        "transaction_hash": "e31a1bc9ec6510e6cd40f5b6e3758bf6f2b4d0710b0473d02e8494f95f6cdbaf",
+        "starting_balance": "3.0000000",
+        "funder": "GD7OZ4BOPKJCWALR2LROWNX3LKXKAKCXNF5KYH7PFXXDV2SIBURH55V4",
+        "account": "GCRQXJBYYOJ7GM3FOSBXSTKUXD45RQ5N4BGVFYXAPVSDAT3B4UOJA42H"
+      }
+    ]
+  }
+}

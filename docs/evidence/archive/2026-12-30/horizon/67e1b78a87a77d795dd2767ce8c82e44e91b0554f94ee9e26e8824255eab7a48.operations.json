@@ -1,0 +1,47 @@
+{
+  "_links": {
+    "self": {
+      "href": "https://horizon-testnet.stellar.org/transactions/67e1b78a87a77d795dd2767ce8c82e44e91b0554f94ee9e26e8824255eab7a48/operations?cursor=&limit=200&order=asc"
+    },
+    "next": {
+      "href": "https://horizon-testnet.stellar.org/transactions/67e1b78a87a77d795dd2767ce8c82e44e91b0554f94ee9e26e8824255eab7a48/operations?cursor=28028114760118273&limit=200&order=asc"
+    },
+    "prev": {
+      "href": "https://horizon-testnet.stellar.org/transactions/67e1b78a87a77d795dd2767ce8c82e44e91b0554f94ee9e26e8824255eab7a48/operations?cursor=28028114760118273&limit=200&order=desc"
+    }
+  },
+  "_embedded": {
+    "records": [
+      {
+        "_links": {
+          "self": {
+            "href": "https://horizon-testnet.stellar.org/operations/28028114760118273"
+          },
+          "transaction": {
+            "href": "https://horizon-testnet.stellar.org/transactions/67e1b78a87a77d795dd2767ce8c82e44e91b0554f94ee9e26e8824255eab7a48"
+          },
+          "effects": {
+            "href": "https://horizon-testnet.stellar.org/operations/28028114760118273/effects"
+          },
+          "succeeds": {
+            "href": "https://horizon-testnet.stellar.org/effects?order=desc&cursor=28028114760118273"
+          },
+          "precedes": {
+            "href": "https://horizon-testnet.stellar.org/effects?order=asc&cursor=28028114760118273"
+          }
+        },
+        "id": "28028114760118273",
+        "paging_token": "28028114760118273",
+        "transaction_successful": true,
+        "source_account": "GD7OZ4BOPKJCWALR2LROWNX3LKXKAKCXNF5KYH7PFXXDV2SIBURH55V4",
+        "type": "create_account",
+        "type_i": 0,
+        "created_at": "2026-12-30T17:44:42Z",
+        "transaction_hash": "67e1b78a87a77d795dd2767ce8c82e44e91b0554f94ee9e26e8824255eab7a48",
+        "starting_balance": "3.0000000",
+        "funder": "GD7OZ4BOPKJCWALR2LROWNX3LKXKAKCXNF5KYH7PFXXDV2SIBURH55V4",
+        "account": "GDLSLMF7T5DQAV3MGSVSWXFYD5S2QB5RJCBCWN2KTBO5IB5QAXB624DG"
+      }
+    ]
+  }
+}

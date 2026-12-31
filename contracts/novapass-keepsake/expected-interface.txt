@@ -1,0 +1,15 @@
+__constructor(issuer: Address, base_uri: String, name: String, symbol: String)
+approve(approver: Address, approved: Address, token_id: u32, live_until_ledger: u32)
+approve_for_all(owner: Address, operator: Address, live_until_ledger: u32)
+balance(account: Address) -> u32
+get_approved(token_id: u32) -> Option<Address>
+is_approved_for_all(owner: Address, operator: Address) -> bool
+is_issued(token_id: u32) -> bool
+issuer() -> Address
+mint(to: Address, token_id: u32)
+name() -> String
+owner_of(token_id: u32) -> Address
+symbol() -> String
+token_uri(token_id: u32) -> String
+transfer(from: Address, to: Address, token_id: u32)
+transfer_from(spender: Address, from: Address, to: Address, token_id: u32)

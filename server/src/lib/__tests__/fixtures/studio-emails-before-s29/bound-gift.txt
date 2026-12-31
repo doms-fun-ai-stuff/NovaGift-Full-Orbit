@@ -1,0 +1,17 @@
+NovaGift
+
+A gift is waiting
+Sent with NovaGift
+
+A gift is waiting. Sign in with the wallet it was sent to.
+
+Collect by: Thursday, December 24, 2026 at 9:00 PM EST
+Time zone: America/New York
+
+Open the gift: http://127.0.0.1:25173/gift/9f8e7d6c5b4a39281706f5e4d3c2b1a0
+
+Open the link in a browser where that wallet is, or on a computer, and sign in with it. Only that wallet can see and collect the gift. If it is not collected by Thursday, December 24, 2026 at 9:00 PM EST, the sender can take it back.
+
+--
+Someone sent a gift through NovaGift and gave this address. If you did not expect it, you can ignore it.
+This gift was sent on a local simulation of Stellar. No real money moved.

@@ -1,0 +1,337 @@
+.nv-studio {
+  container: skin-studio / inline-size;
+}
+.nv-skin-banner {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: clamp(10px, 1.25cqi, 18px);
+  aspect-ratio: 5.65;
+  width: 100%;
+  border-radius: clamp(16px, 1.65cqi, 25px);
+  padding: 1.6cqi 4.1cqi;
+  margin-bottom: clamp(16px, 2cqi, 30px);
+  background:
+    radial-gradient(ellipse at 26% 69%, #3c6293, transparent 43%),
+    linear-gradient(135deg, #354f78, #253d62);
+  box-shadow:
+    inset 0 0 0 1px #badaff46,
+    0 6px 18px -12px #1e37605e;
+}
+/* The source includes a frame and a sample count. Show its artwork behind live controls. */
+.nv-skin-banner::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: url('/gifts/skin-studio-banner.webp') 103% center / 80% auto no-repeat;
+  mask-image: linear-gradient(90deg, transparent 43%, black 50%);
+  z-index: -1;
+  pointer-events: none;
+}
+.nv-skin-banner h1 {
+  color: white;
+  font-size: clamp(28px, 3.7cqi, 54px);
+  line-height: 1.05;
+  font-weight: 730;
+  letter-spacing: -0.05em;
+  text-shadow: 0 2px 6px #03152c26;
+}
+.nv-skin-banner .nv-progress summary {
+  border: 1px solid #ffffffdf;
+  background: #16294724;
+  color: white;
+  font-size: clamp(13px, 1.26cqi, 16px);
+  font-weight: 560;
+  border-radius: 999px;
+  padding: 0 clamp(13px, 1.55cqi, 24px);
+  min-height: clamp(36px, 3.3cqi, 44px);
+  gap: clamp(8px, 1cqi, 14px);
+  box-shadow: 0 2px 5px #0001;
+}
+.nv-skin-banner .nv-progress summary:hover {
+  background: #ffffff18;
+}
+.nv-skin-banner .nv-progress summary svg {
+  height: 1.18em;
+  width: 1.18em;
+  display: block;
+}
+.nv-skin-banner .nv-progress .nv-panel {
+  left: 0;
+  right: auto;
+  top: calc(100% + 9px);
+  width: min(314px, 90cqi);
+}
+.nv-skin-banner:has(.nv-progress[open]) {
+  z-index: 10;
+}
+@container skin-studio (max-width:800px) {
+  .nv-skin-banner {
+    aspect-ratio: 4.7;
+  }
+  .nv-skin-banner::before {
+    background-size: 97% auto;
+    background-position: right center;
+    mask-image: linear-gradient(90deg, transparent 31%, black 39%);
+  }
+}
+@container skin-studio (max-width:600px) {
+  .nv-skin-banner {
+    aspect-ratio: 3.45;
+  }
+  .nv-skin-banner::before {
+    background-size: 133% auto;
+    background-position: -10% center;
+    mask-image: linear-gradient(90deg, transparent 41%, black 53%);
+  }
+  .nv-skin-banner h1 {
+    font-size: clamp(24px, 6.9cqi, 36px);
+  }
+  .nv-skin-banner .nv-progress summary {
+    background: #162947b8;
+    min-height: 34px;
+    font-size: 12px;
+    padding-inline: 10px;
+    gap: 6px;
+  }
+}
+@container skin-studio (max-width:390px) {
+  .nv-skin-banner {
+    aspect-ratio: 3.06;
+  }
+  .nv-skin-banner::before {
+    background-size: 147% auto;
+    background-position: left center;
+    mask-image: linear-gradient(90deg, transparent 43%, black 53%);
+  }
+  .nv-skin-banner .nv-progress summary {
+    font-size: 11px;
+    gap: 5px;
+  }
+}
+.nv-families {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+  padding: 6px;
+  margin-bottom: 20px;
+  border: 1px solid var(--nv-line);
+  background: var(--nv-panel);
+  border-radius: 20px;
+}
+.nv-families button {
+  display: grid;
+  grid-template-rows: 58px auto;
+  place-items: center;
+  gap: 7px;
+  padding: 12px 2px;
+  border-radius: 14px;
+  font-size: 14px;
+  font-weight: 580;
+  color: var(--nv-muted);
+  border: 1px solid transparent;
+}
+.nv-families button[aria-pressed='false']:hover {
+  background: var(--nv-fill);
+  color: var(--nv-text);
+}
+.nv-families [aria-pressed='true'] {
+  color: var(--nv-ink);
+  background: linear-gradient(
+    155deg,
+    var(--nv-tint),
+    color-mix(in srgb, var(--nv-panel) 40%, var(--nv-tint))
+  );
+  border-color: color-mix(in srgb, var(--nv-action) 60%, var(--nv-line));
+  box-shadow: 0 2px 6px #2e3b9811;
+}
+.nv-originals {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  margin: -12px 0 20px;
+  border: 1px solid var(--nv-line);
+  border-radius: 14px;
+  background: var(--nv-panel);
+  color: var(--nv-muted);
+  font-size: 14px;
+  font-weight: 580;
+}
+.nv-originals:hover {
+  background: var(--nv-fill);
+  color: var(--nv-text);
+}
+.nv-originals[aria-pressed='true'] {
+  color: var(--nv-ink);
+  background: var(--nv-tint);
+  border-color: color-mix(in srgb, var(--nv-action) 60%, var(--nv-line));
+}
+.nv-families :is(img, .nv-paper),
+.nv-shop .nv-thumbnails .nv-thumb :is(img, .nv-paper) {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: contain;
+  filter: drop-shadow(0 4px 3px #10163725);
+  transform: none;
+}
+.nv-shop .nv-collection .nv-thumbnails {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.nv-shop .nv-thumbnails .nv-thumb {
+  display: grid;
+  align-content: start;
+  padding: 12px 10px 10px;
+}
+.nv-shop .nv-thumbnails .nv-thumb > span {
+  aspect-ratio: 1.48;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  padding: 4px 4px 9px;
+}
+.nv-shop .nv-thumbnails .nv-thumb b {
+  align-self: start;
+  line-height: 1.3;
+  white-space: normal;
+  font-weight: 560;
+  padding: 7px 3px 2px;
+}
+.nv-shop .nv-thumb .nv-saved-heart {
+  color: var(--nv-ink);
+  filter: drop-shadow(0 1px 2px var(--nv-panel));
+}
+@media (max-width: 1160px) and (min-width: 761px), (max-width: 565px) {
+  .nv-shop .nv-collection .nv-thumbnails {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+  }
+  .nv-families {
+    gap: 4px;
+    margin-bottom: 15px;
+  }
+  .nv-families button {
+    font-size: 12px;
+    grid-template-rows: 49px 30px;
+    line-height: 1.2;
+    padding: 7px 2px;
+    gap: 4px;
+    text-wrap: balance;
+  }
+  .nv-shop .nv-thumbnails .nv-thumb {
+    padding: 7px;
+  }
+  .nv-shop .nv-thumbnails .nv-thumb > span {
+    aspect-ratio: 1.77;
+  }
+  .nv-shop .nv-thumbnails .nv-thumb b {
+    font-size: 12px;
+  }
+}
+@media (max-width: 360px) {
+  .nv-families button {
+    font-size: 11px;
+    grid-template-rows: 42px 30px;
+  }
+}
+
+@media (max-width: 565px) {
+  .nv-shop .nv-collection .nv-thumbnails {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .nv-shop .nv-thumbnails .nv-thumb {
+    padding: 5px;
+    border-radius: 12px;
+  }
+  .nv-shop .nv-thumbnails .nv-thumb > span {
+    aspect-ratio: 1.46;
+    overflow: visible;
+    padding: 4px 1px;
+  }
+  .nv-shop .nv-thumbnails .nv-thumb b {
+    font-size: 12px;
+    padding: 5px 2px;
+    text-wrap: balance;
+  }
+  .nv-shop .nv-thumbnails .nv-thumb b svg {
+    width: 12px;
+  }
+  .nv-shop .nv-thumb small {
+    font-size: 9px;
+    padding: 2px 5px;
+    left: 0;
+    top: 0;
+  }
+  .nv-collection-header h2 {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  .nv-collection-header .nv-filter {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .nv-shop .nv-config .nv-finish {
+    gap: 7px;
+  }
+}
+
+/* Aura Points on a locked card: the server's threshold and the host's progress. */
+.nv-thumb .nv-thumb-lock {
+  display: grid;
+  gap: 5px;
+  padding: 2px 3px;
+  font-style: normal;
+  font-size: 11px;
+  line-height: 1.35;
+  color: var(--nv-muted);
+}
+.nv-meter {
+  display: block;
+  height: 4px;
+  border-radius: 4px;
+  background: var(--nv-line);
+  overflow: hidden;
+}
+.nv-meter i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--nv-action);
+}
+.nv-lock .nv-meter {
+  margin: 8px 0 4px;
+}
+/* Shown once when the server reports a newly unlocked skin. */
+.nv-unlocked {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 18px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--nv-tint);
+  color: var(--nv-ink);
+  font-size: 13px;
+  line-height: 1.5;
+}
+.nv-unlocked p {
+  flex: 1;
+  min-width: 0;
+  color: var(--nv-text);
+}
+/* .nv-link is full width elsewhere; here Dismiss keeps its own width so the message gets the row. */
+.nv-unlocked .nv-link {
+  flex: 0 0 auto;
+  width: auto;
+}
+.nv-unlocked b {
+  color: var(--nv-ink);
+  font-weight: 600;
+}

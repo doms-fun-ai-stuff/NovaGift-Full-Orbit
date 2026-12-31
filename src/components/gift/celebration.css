@@ -1,0 +1,80 @@
+.nv-burst {
+  position: absolute;
+  inset: 0;
+  container-type: size;
+  pointer-events: none;
+  z-index: 4;
+  overflow: hidden;
+}
+.nv-burst i {
+  display: block;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  opacity: 0;
+  background: currentColor;
+}
+.nv-burst.confetti i {
+  height: 12px;
+  width: 7px;
+  border-radius: 1px;
+  animation: nv-fall 1680ms both;
+}
+.nv-burst.confetti i:nth-child(3n) {
+  height: 9px;
+  width: 10px;
+}
+.nv-burst.confetti i:nth-child(4n) {
+  width: 5px;
+  height: 15px;
+}
+.nv-burst.starlight i {
+  width: 18px;
+  height: 18px;
+  clip-path: polygon(50% 0, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0 50%, 40% 40%);
+  animation: nv-twinkle 1360ms both;
+}
+.nv-burst.starlight {
+  filter: drop-shadow(0 0 5px #cef5ff);
+}
+@keyframes nv-twinkle {
+  0% {
+    opacity: 0;
+    transform: translate(calc(0.6 * var(--dx)), calc(0.6 * var(--dy))) scale(0);
+  }
+  45% {
+    opacity: 1;
+    transform: translate(var(--dx), var(--dy)) scale(var(--scale)) rotate(22deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(calc(1.2 * var(--dx)), calc(1.2 * var(--dy) - 25px)) scale(0) rotate(65deg);
+  }
+}
+@keyframes nv-fall {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) rotate(0);
+    animation-timing-function: cubic-bezier(0.14, 0.72, 0.36, 1);
+  }
+  7% {
+    opacity: 1;
+  }
+  42% {
+    transform: translate(var(--dx), calc(0.6 * var(--dy) - 24cqh)) rotate(var(--spin)) scaleX(0.68);
+    animation-timing-function: ease-in;
+  }
+  75% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(calc(1.25 * var(--dx)), calc(var(--dy) + 62cqh))
+      rotate(calc(2 * var(--spin)));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nv-burst {
+    display: none;
+  }
+}

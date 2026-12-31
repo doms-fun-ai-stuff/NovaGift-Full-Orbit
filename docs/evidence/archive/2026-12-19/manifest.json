@@ -1,0 +1,243 @@
+{
+  "generatedAt": "2026-12-20T02:07:48.680Z",
+  "horizon": "https://horizon-testnet.stellar.org",
+  "horizonRequests": 0,
+  "horizonRequestsTotal": 90,
+  "runs": [
+    {
+      "generatedAt": "2026-12-20T00:42:30.785Z",
+      "horizonRequests": 90
+    },
+    {
+      "generatedAt": "2026-12-20T02:07:48.680Z",
+      "horizonRequests": 0
+    }
+  ],
+  "hashes": [
+    "bd9e91c493b7839e8ad8ccad96844c3e5fec3912959b2640c0731b2dc09e28c7",
+    "b93d50aeea65c633a1132c441563d219a0c6755185f11ac3b2d6c2f3ad1d6c02",
+    "12edea2ccfc38aaac88f275f8c8aff2465dc5402cdff7fb5e78bc5aa4fdbefea",
+    "82989790c2060fda2678d8ce6439889b88033fb07eafaff0c77b404379d17e5a",
+    "90c1224c98da423198ffa9152d6a4aaecdda75fec3b9e2d2857af70f31435a93",
+    "8820ed7ef9f532bbce44ba499a625af3f9233d47c9878b42bb90d2ef059e0d92",
+    "270f2d4c6f4764330dd08e040bff2e7f2181eba17cb60a1494f6c45952a5b3ca",
+    "3a20d948bbd2f6c31d6cf35402879dadc2fd2191cd2b5676cf10e67d6efb98e6",
+    "64345111dfba0732d7d9612f26442921edaeb4d4d9a4a89ad2db46dc81bc3862",
+    "eceb91682750f49ef66bffa3f0cf26f1cfb9d43ef3e88bdaca2df598a88cce72",
+    "205d1d742c9505c0d89158eb745644f38fea5b71579db453d1bc78d9d9c1d511",
+    "b0d678b2bd793d169b73e64e17a845cd3f059eb0ead9acfaef1e48ef31ed66ba",
+    "da22d274692866fa21bcb79aae6a92085839260e06d7308535ee31e0763595d4",
+    "d02a18f8070ab4b4632acf5e3ecf8da1bf36d68767b7a2fae29366a473dc6a19",
+    "b32bde243a04cd2b68e3306f0f58f407b6e26daad320dcc33b46a36efe746c77",
+    "5ba4ae83f97998d0e15997453a03528a93eb54cfac76bfb10371a02f38fce15e",
+    "e147c35889d8379eacc401107571e485c20ab10f6182bd4a43c9b10fa2975221",
+    "f88621e787afc4c483b691dcdb7a30c24e946b56b2da806f5f54de9a9783d880",
+    "b6032ad6c595d5421ba42cb5f69290e684d407bc72a284cb16769e0e8f6f25bf",
+    "1a04973a9ffccb0b439ba3d3caac1d513bab00e5d05c7ec9bbca9becc9d9eabd",
+    "6b0ebc12caa59f13466463f23146445f8e1f0680c343e8ac01bf24edd4dc581f",
+    "562dc2e8054c15269d284e4ac1d9d97b35669f9c69bb7da81b512c08ce8c305e",
+    "4ed6bc520d86d8a3b4bce892cdd6218be87e921478b089425e04c3f6661a2f59",
+    "414c2a5670a71f5a70d4ffaf1eb142c463831ad01336de95ede6211d588d27dd",
+    "21876cf7affc778744463152540740b56ab9b1897b730848dddddfb8acec62dc",
+    "96f14b5f6cf67625e8106f32b783331ed0c27ddc90d46263db2bdee3440d9de0",
+    "2cce96c1d9288ef6ff49c0a89a329dfddd984e25919d2c613c525320126b41cf",
+    "bc3dd66627e33b4db339a70e55ca62e95a73b680d992d8fd326fda63e961a3a4",
+    "e0c82877291e9a4f42c7cf53c099c3434c3aa838492cf4c2d46489d3b5e8f9c5",
+    "38fd87a2e7c449f65163a0dafc02ea65510a26574a0949407976c3582c25fc84",
+    "679a357638097788cc819076c611abd98754ec97435802814b3dcc238818e48d",
+    "df163f19f44be7fc301da687d6bb14ba64c81c361debb3929826661f64c39c2c",
+    "7b4203ddf92b2b67a2473bb4ab72879e20d5a5824e2909cedc338a3e0de9917f",
+    "06a8c0b8e6c809019bf201a70766e75c5f5c4a556558fa9e1042128526cbfad9",
+    "b521b11b9d5af71a1e0b4eb36e529ccb5b1600865b3acc5860bca475d9890cb2",
+    "6e0a2ead02ecfcac704444f91d8f2c53273db5f99c394031b68e057fe8dda898",
+    "976b8689f758b4eeb13f5180dc1b91459619dcdfa857a30d500ccd8d2061dcf9",
+    "95cb5e390db55ac4b251a7a708bf366729f7d209fa6ff51f006065b07b11d5c6",
+    "0bb8fd2eb351c1be2748e2d5f4f6569e31a63f39a52d297b3aac53733c299de7",
+    "b6b6a0469fdf6a995ebdb9cd661b21c860c57858ee4e2598bb4e2ef3d2ab32f6",
+    "bd6b31a088421713c8465ba490c3e1f276d3d0d90fc27276b6278059c28c48d4",
+    "6cbdb0a5ac7efd98b16e31867c04c46f4a18713a784b09b5482ee7613f90ed99",
+    "6678ef215104656cd2736b587ccc0fcddae6de514a3ae6781e7f8392857bfe09",
+    "dd6f4cf7bb5c7d0d23f9ee0bc8e54f51ec876d0758e37cd84614e3a2a31cb897",
+    "24f1e3a1347fff46bfd86cc007364cffd34af5c5314c14a112880faae9efb990"
+  ],
+  "archived": 45,
+  "missing": [],
+  "sources": [
+    {
+      "file": "docs-evidence/ledger-check-testnet.json",
+      "network": "testnet",
+      "sha256": "23fbdc23c2a17316610d46d50baa6b9c86bcfbc1a0afde49eb7286ece0d1bfff",
+      "hashes": 0,
+      "copied": true,
+      "to": "sources/docs-evidence/ledger-check-testnet.json"
+    },
+    {
+      "file": "docs-evidence/rig-real.json",
+      "network": "testnet",
+      "sha256": "3025c814a107241ad1396cc87cc2b7f1f53cbee6d328640d8725648e7f1412ea",
+      "hashes": 3,
+      "copied": true,
+      "to": "sources/docs-evidence/rig-real.json"
+    },
+    {
+      "file": "docs-evidence/rig-testnet-docker.json",
+      "network": "testnet",
+      "sha256": "d8d0e904e016aa6cb09027b187105e6cb94b3de583df86b3f69700408ddb5cab",
+      "hashes": 5,
+      "copied": true,
+      "to": "sources/docs-evidence/rig-testnet-docker.json"
+    },
+    {
+      "file": "docs-evidence/rig-testnet-front-door.json",
+      "network": "testnet",
+      "sha256": "1ba96e65b9d8db5fcf9c6da68c27ccb57fa64b651036161b17a5d15447e967a4",
+      "hashes": 3,
+      "copied": true,
+      "to": "sources/docs-evidence/rig-testnet-front-door.json"
+    },
+    {
+      "file": "docs-evidence/rig-testnet-standard.json",
+      "network": "testnet",
+      "sha256": "3ee9d9eead3b1d959a55f3cae72528cc35701f05f2de13630223bdac7e20dd14",
+      "hashes": 4,
+      "copied": true,
+      "to": "sources/docs-evidence/rig-testnet-standard.json"
+    },
+    {
+      "file": "docs-evidence/rig-testnet.json",
+      "network": "testnet",
+      "sha256": "f95aac8820a2c8c013fb1da92ed274bf9e29933b5d89a4780b3df3da3169ee15",
+      "hashes": 6,
+      "copied": true,
+      "to": "sources/docs-evidence/rig-testnet.json"
+    },
+    {
+      "file": "docs-evidence/studio-testnet-usdc.json",
+      "network": "testnet",
+      "sha256": "bd9acecdb5a91357c4abd281e697a60551e0d41d3561208908c95898222f98a0",
+      "hashes": 5,
+      "copied": true,
+      "to": "sources/docs-evidence/studio-testnet-usdc.json"
+    },
+    {
+      "file": "full-orbit-test-results/doctor.json",
+      "network": "sim",
+      "sha256": "328bc10e861b8315aaaa8fa7eb7cabec6dc6e21223e78ea5fd32e7c8a1ff2ddf",
+      "hashes": 0,
+      "copied": true,
+      "to": "sources/full-orbit-test-results/doctor.json"
+    },
+    {
+      "file": "full-orbit-test-results/ledger-check.json",
+      "network": "testnet",
+      "sha256": "8e88736d5ac14bd32dd16eb2557bd650abc23eb0c4697282586b7ea4498e86a2",
+      "hashes": 0,
+      "copied": false,
+      "reason": "holds an email address"
+    },
+    {
+      "file": "full-orbit-test-results/rig-e2e-front-door-gift.json",
+      "network": "unknown",
+      "sha256": "149cd582613a323d8fd34844a84e63fbda1048aa5fa03ab241e5f903707aefed",
+      "hashes": 0,
+      "copied": false,
+      "reason": "holds an email address"
+    },
+    {
+      "file": "full-orbit-test-results/rig-e2e-standard-gifts.json",
+      "network": "unknown",
+      "sha256": "5c027a9e77de553c5b3b2f6c1c7de6cb5848fbb818296e1860f6fdcdf8d2cd15",
+      "hashes": 0,
+      "copied": false,
+      "reason": "holds an email address"
+    },
+    {
+      "file": "full-orbit-test-results/rig-e2e-volunteer-night.json",
+      "network": "unknown",
+      "sha256": "06dfd64fe1e706aa784fecb3d43641383b0a152bd830e6aaf273237e93225e3f",
+      "hashes": 0,
+      "copied": false,
+      "reason": "holds an email address"
+    },
+    {
+      "file": "full-orbit-test-results/rig-e2e.json",
+      "network": "unknown",
+      "sha256": "ed4a85a394974aef8da7866f948af85e0efdd719f7ad318d7877d5389d89eba2",
+      "hashes": 0,
+      "copied": false,
+      "reason": "holds a home-directory path"
+    },
+    {
+      "file": "full-orbit-test-results/rig-real.json",
+      "network": "testnet",
+      "sha256": "3025c814a107241ad1396cc87cc2b7f1f53cbee6d328640d8725648e7f1412ea",
+      "hashes": 3,
+      "copied": true,
+      "to": "sources/full-orbit-test-results/rig-real.json"
+    },
+    {
+      "file": "full-orbit-test-results/rig-testnet-docker.json",
+      "network": "testnet",
+      "sha256": "d8d0e904e016aa6cb09027b187105e6cb94b3de583df86b3f69700408ddb5cab",
+      "hashes": 5,
+      "copied": true,
+      "to": "sources/full-orbit-test-results/rig-testnet-docker.json"
+    },
+    {
+      "file": "full-orbit-test-results/rig-testnet-front-door.json",
+      "network": "testnet",
+      "sha256": "1ba96e65b9d8db5fcf9c6da68c27ccb57fa64b651036161b17a5d15447e967a4",
+      "hashes": 3,
+      "copied": true,
+      "to": "sources/full-orbit-test-results/rig-testnet-front-door.json"
+    },
+    {
+      "file": "full-orbit-test-results/rig-testnet-standard.json",
+      "network": "testnet",
+      "sha256": "3ee9d9eead3b1d959a55f3cae72528cc35701f05f2de13630223bdac7e20dd14",
+      "hashes": 4,
+      "copied": true,
+      "to": "sources/full-orbit-test-results/rig-testnet-standard.json"
+    },
+    {
+      "file": "full-orbit-test-results/rig-testnet.json",
+      "network": "testnet",
+      "sha256": "f95aac8820a2c8c013fb1da92ed274bf9e29933b5d89a4780b3df3da3169ee15",
+      "hashes": 6,
+      "copied": true,
+      "to": "sources/full-orbit-test-results/rig-testnet.json"
+    },
+    {
+      "file": "full-orbit-test-results/studio-simulation-usdc.json",
+      "network": "sim",
+      "sha256": "7e5d0ccec7b66d85f5b4458c217b847d72c431847e6b180d3045fc4921d9f839",
+      "hashes": 0,
+      "copied": true,
+      "to": "sources/full-orbit-test-results/studio-simulation-usdc.json"
+    },
+    {
+      "file": "full-orbit-test-results/studio-simulation.json",
+      "network": "sim",
+      "sha256": "f8252268ce5a08868bd59324c784eda656f0b8d9ddd3dcc0668e998fa7427091",
+      "hashes": 0,
+      "copied": true,
+      "to": "sources/full-orbit-test-results/studio-simulation.json"
+    },
+    {
+      "file": "full-orbit-test-results/studio-testnet-usdc.json",
+      "network": "testnet",
+      "sha256": "bd9acecdb5a91357c4abd281e697a60551e0d41d3561208908c95898222f98a0",
+      "hashes": 5,
+      "copied": true,
+      "to": "sources/full-orbit-test-results/studio-testnet-usdc.json"
+    },
+    {
+      "file": "full-orbit-test-results/studio-testnet.json",
+      "network": "testnet",
+      "sha256": "ecdf50524b7d46280cbbac1c1feb385e7d557c80d63932313c28f274c5ffe1d4",
+      "hashes": 19,
+      "copied": true,
+      "to": "sources/full-orbit-test-results/studio-testnet.json"
+    }
+  ]
+}

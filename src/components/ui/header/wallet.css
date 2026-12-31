@@ -1,0 +1,133 @@
+/* The wallet control at the end of the header (WalletControl.tsx), in the look of the design reference's wallet button:
+   a dark pill in the light theme, a light one in the dark theme. Not taken: its menu, its arrow and the profile picture.
+   The palette (--ink, --paper, --wash and the rest) is controls.css's. */
+.nh-controls .nova-wallet .nova-wallet-switch {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.nh-controls .nova-wallet .nova-wallet-switch .nova-connect {
+  padding: 0;
+  gap: 8px;
+  font: inherit;
+  font-weight: 570;
+  letter-spacing: -0.025em;
+}
+
+/* The disc that holds the icon. */
+.nova-power {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  flex-shrink: 0;
+  border-radius: 50%;
+}
+.nova-power svg {
+  stroke-width: 2.1;
+}
+
+/* The tip starts under the button's focus ring; the strip between them keeps it open while the pointer crosses. */
+.nh-controls .nova-wallet-tip {
+  top: calc(100% + 6px);
+}
+.nh-controls .nova-wallet-tip::before {
+  content: '';
+  position: absolute;
+  inset: -7px 0 auto;
+  height: 7px;
+}
+
+/* Nobody connected: a pill with the words, its disc in the green the button always had. */
+.nova-power[data-connected='false'] {
+  background-color: #10b981;
+  color: #04261a;
+}
+.nh-controls .nova-wallet .nova-wallet-switch .nova-connect:has([data-connected='false']) {
+  padding: 0 15px 0 8px;
+  background-color: var(--ink);
+  color: var(--paper);
+}
+.nh-controls
+  .nova-wallet
+  .nova-wallet-switch
+  .nova-connect:enabled:hover:has([data-connected='false']) {
+  background-color: color-mix(in srgb, var(--ink) 86%, var(--paper));
+}
+.nova-connect:enabled:hover .nova-power[data-connected='false'] {
+  background-color: #2fcb97;
+}
+.nova-connect:disabled {
+  cursor: progress;
+}
+.nh-controls[data-motion='true'] .nova-connect:disabled svg {
+  animation: nh-turn 850ms linear infinite;
+}
+@keyframes nh-turn {
+  to {
+    rotate: 1turn;
+  }
+}
+
+/* Connected: whose wallet it is, and a quiet button that ends it. */
+.nh-address {
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 560;
+  letter-spacing: -0.01em;
+}
+.nova-power[data-connected='true'] {
+  width: 34px;
+  height: 34px;
+  background-color: var(--wash);
+  color: var(--sub);
+}
+.nova-connect:hover .nova-power[data-connected='true'] {
+  background-color: var(--pale);
+  color: var(--ink);
+}
+
+/* What fits is a matter of the header's width, not the screen's: a side navigation takes its share of it. First the
+   gifts beside the points go, then the word Balance (as on a small screen), then this control's own words. */
+.nova-header {
+  container: nova-header / inline-size;
+  position: relative;
+  z-index: 22;
+}
+@container nova-header (max-width: 870px) {
+  .nova-wallet .nova-total {
+    display: none;
+  }
+}
+@container nova-header (max-width: 800px) {
+  .nova-wallet .nova-balance span {
+    display: none;
+  }
+  .nova-wallet .nova-balance svg {
+    display: block;
+  }
+}
+@container nova-header (max-width: 733px) {
+  .nh-controls
+    .nova-wallet
+    .nova-wallet-switch
+    .nova-connect:is(*, :enabled:hover):has([data-connected='false']) {
+    padding: 0;
+    background: none;
+  }
+  .nova-power[data-connected='false'] {
+    width: 36px;
+    height: 36px;
+  }
+  .nova-connect .nh-words {
+    display: none;
+  }
+  /* Out of sight, still said. */
+  .nh-address {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}

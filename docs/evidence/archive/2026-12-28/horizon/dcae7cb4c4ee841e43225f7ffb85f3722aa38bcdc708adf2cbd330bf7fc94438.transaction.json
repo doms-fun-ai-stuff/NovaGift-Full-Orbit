@@ -1,0 +1,55 @@
+{
+  "_links": {
+    "self": {
+      "href": "https://horizon-testnet.stellar.org/transactions/dcae7cb4c4ee841e43225f7ffb85f3722aa38bcdc708adf2cbd330bf7fc94438"
+    },
+    "account": {
+      "href": "https://horizon-testnet.stellar.org/accounts/GDAKSA3XYV4GE4NBQSPSO3UR266THUEGVQUI7VTLHVJWPLHYEH4BPL7X"
+    },
+    "ledger": {
+      "href": "https://horizon-testnet.stellar.org/ledgers/6500431"
+    },
+    "operations": {
+      "href": "https://horizon-testnet.stellar.org/transactions/dcae7cb4c4ee841e43225f7ffb85f3722aa38bcdc708adf2cbd330bf7fc94438/operations{?cursor,limit,order}",
+      "templated": true
+    },
+    "effects": {
+      "href": "https://horizon-testnet.stellar.org/transactions/dcae7cb4c4ee841e43225f7ffb85f3722aa38bcdc708adf2cbd330bf7fc94438/effects{?cursor,limit,order}",
+      "templated": true
+    },
+    "precedes": {
+      "href": "https://horizon-testnet.stellar.org/transactions?order=asc&cursor=27919138554908672"
+    },
+    "succeeds": {
+      "href": "https://horizon-testnet.stellar.org/transactions?order=desc&cursor=27919138554908672"
+    },
+    "transaction": {
+      "href": "https://horizon-testnet.stellar.org/transactions/dcae7cb4c4ee841e43225f7ffb85f3722aa38bcdc708adf2cbd330bf7fc94438"
+    }
+  },
+  "id": "dcae7cb4c4ee841e43225f7ffb85f3722aa38bcdc708adf2cbd330bf7fc94438",
+  "paging_token": "27919138554908672",
+  "successful": true,
+  "hash": "dcae7cb4c4ee841e43225f7ffb85f3722aa38bcdc708adf2cbd330bf7fc94438",
+  "ledger": 6500431,
+  "created_at": "2026-12-29T06:30:16Z",
+  "source_account": "GDAKSA3XYV4GE4NBQSPSO3UR266THUEGVQUI7VTLHVJWPLHYEH4BPL7X",
+  "source_account_sequence": "27918923806539778",
+  "fee_account": "GDAKSA3XYV4GE4NBQSPSO3UR266THUEGVQUI7VTLHVJWPLHYEH4BPL7X",
+  "fee_charged": "100",
+  "max_fee": "10000",
+  "operation_count": 1,
+  "envelope_xdr": "AAAAAgAAAADAqQN3xXhicaGEnydukde9M9CGrCiP1ms9U2es+CH4FwAAJxAAYzAdAAAAAgAAAAEAAAAAAAAAAAAAAABrM1QqAAAAAAAAAAEAAAAAAAAAAQAAAAC7z06DiRdNIo+cUegbU5HYLJLdKOfj740EX6NVJBZWEwAAAAAAAAAAAcnDgAAAAAAAAAAB+CH4FwAAAEAZJeSAOPRgveeg689M43c94/cEJUcbeWFopqh0pb/6xQg+qNEE/wA19ec2dSMGjzRTMq2Wq1FNprhjq0EcbREL",
+  "result_xdr": "AAAAAAAAAGQAAAAAAAAAAQAAAAAAAAABAAAAAAAAAAA=",
+  "fee_meta_xdr": "AAAAAgAAAAMAYzBKAAAAAAAAAADAqQN3xXhicaGEnydukde9M9CGrCiP1ms9U2es+CH4FwAAAAACcZvcAGMwHQAAAAEAAAAAAAAAAAAAAAAAAAAAAQAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAAAAAAADAAAAAABjMEoAAAAAazNTXwAAAAAAAAABAGMwTwAAAAAAAAAAwKkDd8V4YnGhhJ8nbpHXvTPQhqwoj9ZrPVNnrPgh+BcAAAAAAnGbeABjMB0AAAABAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAACAAAAAAAAAAAAAAAAAAAAAwAAAAAAYzBKAAAAAGszU18AAAAA",
+  "memo_type": "none",
+  "signatures": [
+    "GSXkgDj0YL3noOvPTON3PeP3BCVHG3lhaKaodKW/+sUIPqjRBP8ANfXnNnUjBo80UzKtlqtRTaa4Y6tBHG0RCw=="
+  ],
+  "preconditions": {
+    "timebounds": {
+      "min_time": "0",
+      "max_time": "1798525994"
+    }
+  }
+}

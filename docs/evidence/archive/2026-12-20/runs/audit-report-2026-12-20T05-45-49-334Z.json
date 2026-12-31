@@ -1,0 +1,1215 @@
+{
+  "generatedAt": "2026-12-20T05:45:49.334Z",
+  "snapshotName": "snapshot.json",
+  "evidenceNames": [
+    "extension-testnet.json",
+    "persona-testnet.json",
+    "rig-testnet-front-door.json",
+    "rig-testnet-standard.json",
+    "rig-testnet.json",
+    "round-trip-testnet.json"
+  ],
+  "requests": 90,
+  "control": "tampered amount fails, tampered hash fails",
+  "ok": true,
+  "checks": [
+    {
+      "status": "PASS",
+      "id": "tx",
+      "detail": "extension: Friendbot creates the extension wallet (funded by the lead): create_account 10000 XLM GAIH...ZNSR to extensionHost / extension.host, confirmed in ledger 6344237, fee 100 stroops"
+    },
+    {
+      "status": "PASS",
+      "id": "tx",
+      "detail": "extension: host funds event \"Extension Test\" through Fund with wallet, approved in the extension: payment 1 XLM extensionHost / extension.host to distribution, confirmed in ledger 6344305, fee 100 stroops"
+    },
+    {
+      "status": "PASS",
+      "id": "tx",
+      "detail": "extension: NovaGift pays ticket QR-001 to guest C: payment 1 XLM distribution to guestC, confirmed in ledger 6344331, fee 100 stroops"
+    },
+    {
+      "status": "PASS",
+      "id": "tx",
+      "detail": "persona: host funds Volunteer Night, 6 XLM with the event memo: payment 6 XLM host / persona.host / design-status.host / sender to distribution, confirmed in ledger 6344051, fee 100 stroops"
+    },
+    {
+      "status": "PASS",
+      "id": "tx",
+      "detail": "persona: payout of ticket 1 to guest A: payment 3 XLM distribution to guestA / persona.guestA / existingAccount, confirmed in ledger 6344053, fee 100 stroops"
+    },
+    {
+      "status": "PASS",
+      "id": "tx",
+      "detail": "persona: payout of ticket 2 to guest B (creates the account): create_account 3 XLM distribution to guestB / persona.guestB, confirmed in ledger 6344110, fee 100 stroops"
+    },
+    {
+      "status": "PASS",
+      "id": "tx",
+      "detail": "persona: guest A, now a host, funds a 1 XLM gift with its event memo: payment 1 XLM guestA / persona.guestA / existingAccount to distribution, confirmed in ledger 6344117, fee 100 stroops"
+    },
+    {
+      "status": "PASS",
+      "id": "tx",
+      "detail": "persona: payout of the role-swap ticket to guest B: payment 1 XLM distribution to guestB / persona.guestB, confirmed in ledger 6344119, fee 100 stroops"
+    },
+    {
+      "status": "PASS",
+      "id": "tx",
+      "detail": "persona: Guest A pays for a 1 XLM front-door gift (Red Seal): payment 1 XLM guestA / persona.guestA / existingAccount to distribution, confirmed in ledger 6344121, fee 100 stroops"
+    },
+    {
+      "status": "PASS",
+      "id": "tx",
+      "detail": "persona: payout of the front-door gift from Guest A: payment 1 XLM distribution to guestB / persona.guestB, confirmed in ledger 6344122, fee 100 stroops"
+    },
+    {
+      "status": "PASS",
+      "id": "tx",
+      "detail": "persona: Guest B pays for a 1 XLM front-door gift (Red Seal): payment 1 XLM guestB / persona.guestB to distribution, confirmed in ledger 6344127, fee 100 stroops"
+    },
+    {
+      "status": "PASS",
+      "id": "tx",
+      "detail": "persona: payout of the front-door gift from Guest B: payment 1 XLM distribution to guestA / persona.guestA / existingAccount, confirmed in ledger 6344129, fee 100 stroops"
+    },
+    {
+      "status": "PASS",
+      "id": "tx",
+      "detail": "design-status: host funds Design Night, 1 XLM with the event memo: payment 1 XLM host / persona.host / design-status.host / sender to distribution, confirmed in ledger 6344136, fee 100 stroops"
+    },
+    {
+      "status": "PASS",
+      "id": "tx",
+      "detail": "front-door-gift: first gift, 5 XLM, one payment after a double click: payment 5 XLM host / persona.host / design-status.host / sender to distribution, confirmed in ledger 6344213, fee 100 stroops"
+    },
+    {
+      "status": "PASS",
+      "id": "tx",
+      "detail": "front-door-gift: second gift, 3 XLM, one payment across a reload: payment 3 XLM host / persona.host / design-status.host / sender to distribution, confirmed in ledger 6344218, fee 100 stroops"
+    },
+    {
+      "status": "PASS",
+      "id": "tx",
+      "detail": "front-door-gift: first gift claimed to a new account: create_account 5 XLM distribution to recipient, confirmed in ledger 6344215, fee 100 stroops"
+    },
+    {
+      "status": "PASS",
+      "id": "tx",
+      "detail": "standard-gifts: Fund with wallet: payment 9 XLM host / persona.host / design-status.host / sender to distribution, confirmed in ledger 6344174, fee 100 stroops"
+    },
+    {
+      "status": "PASS",
+      "id": "tx",
+      "detail": "standard-gifts: recipient 1, existing account: payment 3 XLM distribution to guestA / persona.guestA / existingAccount, confirmed in ledger 6344175, fee 100 stroops"
+    },
+    {
+      "status": "PASS",
+      "id": "tx",
+      "detail": "standard-gifts: recipient 2, account created by the payout: create_account 3 XLM distribution to newAccount, confirmed in ledger 6344179, fee 100 stroops"
+    },
+    {
+      "status": "PASS",
+      "id": "tx",
+      "detail": "standard-gifts: unspent 3 XLM of the expired gift, back to the host: payment 3 XLM distribution to host / persona.host / design-status.host / sender, confirmed in ledger 6344211, fee 100 stroops"
+    },
+    {
+      "status": "PASS",
+      "id": "tx",
+      "detail": "volunteer-night: partial deposit, pasted hash: payment 2 XLM host / persona.host / design-status.host / sender to distribution, confirmed in ledger 6344139, fee 100 stroops"
+    },
+    {
+      "status": "PASS",
+      "id": "tx",
+      "detail": "volunteer-night: Fund with wallet: payment 4 XLM host / persona.host / design-status.host / sender to distribution, confirmed in ledger 6344141, fee 100 stroops"
+    },
+    {
+      "status": "PASS",
+      "id": "tx",
+      "detail": "volunteer-night: deposit made for another event, refused for Volunteer Night: payment 4 XLM host / persona.host / design-status.host / sender to distribution, confirmed in ledger 6344140, fee 100 stroops"
+    },
+    {
+      "status": "PASS",
+      "id": "tx",
+      "detail": "volunteer-night: guest A, existing account: payment 3 XLM distribution to guestA / persona.guestA / existingAccount, confirmed in ledger 6344143, fee 100 stroops"
+    },
+    {
+      "status": "PASS",
+      "id": "tx",
+      "detail": "volunteer-night: guest B, account created by the payout: create_account 3 XLM distribution to guestB, confirmed in ledger 6344170, fee 100 stroops"
+    },
+    {
+      "status": "PASS",
+      "id": "tx",
+      "detail": "volunteer-night: Other Night's ticket taken as USDC by a wallet with a USDC trustline: path_payment_strict_send 3 XLM -> 6.6240857 USDC distribution to usdcGuest, confirmed in ledger 6344149, fee 100 stroops"
+    },
+    {
+      "status": "PASS",
+      "id": "tx",
+      "detail": "round trip 1: A sends 1 XLM to B: payment 1 XLM roundTripA to roundTripB, confirmed in ledger 6344047, fee 100 stroops"
+    },
+    {
+      "status": "PASS",
+      "id": "tx",
+      "detail": "round trip 2: B sends 1 XLM back to A: payment 1 XLM roundTripB to roundTripA, confirmed in ledger 6344048, fee 100 stroops"
+    },
+    {
+      "status": "PASS",
+      "id": "setup",
+      "detail": "setup: usdcGuest adds a USDC trustline (found on the ledger, ledger 6344148, fee 100 stroops)"
+    },
+    {
+      "status": "PASS",
+      "id": "setup",
+      "detail": "setup: usdcGuest created with 10000 XLM by an outside funder (Friendbot) (found on the ledger, ledger 6344147, fee 100 stroops)"
+    },
+    {
+      "status": "PASS",
+      "id": "history",
+      "detail": "host / persona.host / design-status.host / sender: every transaction since ledger 6344044 is explained"
+    },
+    {
+      "status": "PASS",
+      "id": "history",
+      "detail": "distribution: every transaction since ledger 6344044 is explained"
+    },
+    {
+      "status": "PASS",
+      "id": "history",
+      "detail": "guestA / persona.guestA / existingAccount: every transaction since ledger 6344044 is explained"
+    },
+    {
+      "status": "PASS",
+      "id": "history",
+      "detail": "guestB / persona.guestB: every transaction since ledger 6344044 is explained"
+    },
+    {
+      "status": "PASS",
+      "id": "history",
+      "detail": "webAuth: every transaction since ledger 6344044 is explained"
+    },
+    {
+      "status": "PASS",
+      "id": "history",
+      "detail": "guestC: every transaction since ledger 6344044 is explained"
+    },
+    {
+      "status": "PASS",
+      "id": "history",
+      "detail": "roundTripA: every transaction since ledger 6344044 is explained"
+    },
+    {
+      "status": "PASS",
+      "id": "history",
+      "detail": "roundTripB: every transaction since ledger 6344044 is explained"
+    },
+    {
+      "status": "PASS",
+      "id": "history",
+      "detail": "extensionHost / extension.host: every transaction since ledger 6344044 is explained"
+    },
+    {
+      "status": "PASS",
+      "id": "history",
+      "detail": "persona.guestC: every transaction since ledger 6344044 is explained"
+    },
+    {
+      "status": "PASS",
+      "id": "history",
+      "detail": "recipient: every transaction since ledger 6344044 is explained"
+    },
+    {
+      "status": "PASS",
+      "id": "history",
+      "detail": "newAccount: every transaction since ledger 6344044 is explained"
+    },
+    {
+      "status": "PASS",
+      "id": "history",
+      "detail": "guestB: every transaction since ledger 6344044 is explained"
+    },
+    {
+      "status": "PASS",
+      "id": "history",
+      "detail": "usdcGuest: every transaction since ledger 6344044 is explained"
+    },
+    {
+      "status": "PASS",
+      "id": "balance",
+      "detail": "host / persona.host / design-status.host / sender: 9968.99992 XLM = start 10000 XLM - 31 XLM - fees 0.00008 XLM; reserve 1 XLM, spendable 9967.99992 XLM"
+    },
+    {
+      "status": "PASS",
+      "id": "sequence",
+      "detail": "host / persona.host / design-status.host / sender: sequence moved by 8, one per explained transaction it sent"
+    },
+    {
+      "status": "PASS",
+      "id": "balance",
+      "detail": "distribution: 10004.99987 XLM = start 10000 XLM + 5 XLM - fees 0.00013 XLM; reserve 1 XLM, spendable 10003.99987 XLM"
+    },
+    {
+      "status": "PASS",
+      "id": "sequence",
+      "detail": "distribution: sequence moved by 13, one per explained transaction it sent"
+    },
+    {
+      "status": "PASS",
+      "id": "balance",
+      "detail": "guestA / persona.guestA / existingAccount: 10007.99998 XLM = start 10000 XLM + 8 XLM - fees 0.00002 XLM; reserve 1 XLM, spendable 10006.99998 XLM"
+    },
+    {
+      "status": "PASS",
+      "id": "sequence",
+      "detail": "guestA / persona.guestA / existingAccount: sequence moved by 2, one per explained transaction it sent"
+    },
+    {
+      "status": "PASS",
+      "id": "balance",
+      "detail": "guestB / persona.guestB: 3.99999 XLM = start 0 (created in this session) + 4 XLM - fees 0.00001 XLM; reserve 1 XLM, spendable 2.99999 XLM"
+    },
+    {
+      "status": "PASS",
+      "id": "balance",
+      "detail": "webAuth: no account at the start or now, and nothing touched it"
+    },
+    {
+      "status": "PASS",
+      "id": "balance",
+      "detail": "guestC: 10001 XLM = start 10000 XLM + 1 XLM - fees 0 XLM; reserve 1 XLM, spendable 10000 XLM"
+    },
+    {
+      "status": "PASS",
+      "id": "balance",
+      "detail": "roundTripA: 9999.99999 XLM = start 10000 XLM + 0 XLM - fees 0.00001 XLM; reserve 1 XLM, spendable 9998.99999 XLM"
+    },
+    {
+      "status": "PASS",
+      "id": "sequence",
+      "detail": "roundTripA: sequence moved by 1, one per explained transaction it sent"
+    },
+    {
+      "status": "PASS",
+      "id": "balance",
+      "detail": "roundTripB: 9999.99999 XLM = start 10000 XLM + 0 XLM - fees 0.00001 XLM; reserve 1 XLM, spendable 9998.99999 XLM"
+    },
+    {
+      "status": "PASS",
+      "id": "sequence",
+      "detail": "roundTripB: sequence moved by 1, one per explained transaction it sent"
+    },
+    {
+      "status": "PASS",
+      "id": "balance",
+      "detail": "extensionHost / extension.host: 9998.99999 XLM = start 0 (created in this session) + 9999 XLM - fees 0.00001 XLM; reserve 1 XLM, spendable 9997.99999 XLM"
+    },
+    {
+      "status": "PASS",
+      "id": "balance",
+      "detail": "persona.guestC: no account at the start or now, and nothing touched it"
+    },
+    {
+      "status": "PASS",
+      "id": "balance",
+      "detail": "recipient: 5 XLM = start 0 (created in this session) + 5 XLM - fees 0 XLM; reserve 1 XLM, spendable 4 XLM"
+    },
+    {
+      "status": "PASS",
+      "id": "balance",
+      "detail": "newAccount: 3 XLM = start 0 (created in this session) + 3 XLM - fees 0 XLM; reserve 1 XLM, spendable 2 XLM"
+    },
+    {
+      "status": "PASS",
+      "id": "balance",
+      "detail": "guestB: 3 XLM = start 0 (created in this session) + 3 XLM - fees 0 XLM; reserve 1 XLM, spendable 2 XLM"
+    },
+    {
+      "status": "PASS",
+      "id": "balance",
+      "detail": "usdcGuest: 9999.99999 XLM = start 0 (created in this session) + 10000 XLM - fees 0.00001 XLM; reserve 1.5 XLM, spendable 9998.49999 XLM"
+    },
+    {
+      "status": "PASS",
+      "id": "balance",
+      "detail": "usdcGuest: 6.6240857 USDC = start 0 USDC + delivered 6.6240857 USDC"
+    },
+    {
+      "status": "PASS",
+      "id": "gift",
+      "detail": "gift extension-test.QR-001: exactly one confirmed payout of 1 XLM to guestC"
+    },
+    {
+      "status": "PASS",
+      "id": "gift",
+      "detail": "gift persona-mxveaybf-ticket-1: exactly one confirmed payout of 3 XLM to guestA / persona.guestA / existingAccount"
+    },
+    {
+      "status": "PASS",
+      "id": "gift",
+      "detail": "gift persona-mxveaybf-ticket-2: exactly one confirmed payout of 3 XLM to guestB / persona.guestB"
+    },
+    {
+      "status": "PASS",
+      "id": "gift",
+      "detail": "gift persona-mxveaybf-c-takes-held-ticket-2: unpaid, as it must be"
+    },
+    {
+      "status": "PASS",
+      "id": "gift",
+      "detail": "gift persona-mxveaybf-c-repeats-on-used-tickets: unpaid, as it must be"
+    },
+    {
+      "status": "PASS",
+      "id": "gift",
+      "detail": "gift persona-mxveaybf-role-swap-ticket: exactly one confirmed payout of 1 XLM to guestB / persona.guestB"
+    },
+    {
+      "status": "PASS",
+      "id": "gift",
+      "detail": "gift persona-mxveaybf-front-door-a-to-b: exactly one confirmed payout of 1 XLM to guestB / persona.guestB"
+    },
+    {
+      "status": "PASS",
+      "id": "gift",
+      "detail": "gift persona-mxveaybf-front-door-a-to-b-replayed-by-c: unpaid, as it must be"
+    },
+    {
+      "status": "PASS",
+      "id": "gift",
+      "detail": "gift persona-mxveaybf-front-door-b-to-a: exactly one confirmed payout of 1 XLM to guestA / persona.guestA / existingAccount"
+    },
+    {
+      "status": "PASS",
+      "id": "gift",
+      "detail": "gift persona-mxveaybf-front-door-b-to-a-replayed-by-c: unpaid, as it must be"
+    },
+    {
+      "status": "PASS",
+      "id": "gift",
+      "detail": "gift design-cmxvek3v-ticket: unpaid, as it must be"
+    },
+    {
+      "status": "PASS",
+      "id": "gift",
+      "detail": "gift front-door-gift:first gift claimed to a new account: exactly one confirmed payout of 5 XLM to recipient"
+    },
+    {
+      "status": "PASS",
+      "id": "gift",
+      "detail": "gift standard-gifts:recipient 1, existing account: exactly one confirmed payout of 3 XLM to guestA / persona.guestA / existingAccount"
+    },
+    {
+      "status": "PASS",
+      "id": "gift",
+      "detail": "gift standard-gifts:recipient 2, account created by the payout: exactly one confirmed payout of 3 XLM to newAccount"
+    },
+    {
+      "status": "PASS",
+      "id": "gift",
+      "detail": "gift volunteer-night:guest A, existing account: exactly one confirmed payout of 3 XLM to guestA / persona.guestA / existingAccount"
+    },
+    {
+      "status": "PASS",
+      "id": "gift",
+      "detail": "gift volunteer-night:guest B, account created by the payout: exactly one confirmed payout of 3 XLM to guestB"
+    },
+    {
+      "status": "PASS",
+      "id": "gift",
+      "detail": "gift volunteer-night:Other Night's ticket taken as USDC by a wallet with a USDC trustline: exactly one confirmed payout of 3 XLM to usdcGuest"
+    }
+  ],
+  "totals": {
+    "setup": {
+      "count": 1,
+      "stroops": "0"
+    },
+    "transfer": {
+      "count": 1,
+      "stroops": "10000000"
+    },
+    "return": {
+      "count": 1,
+      "stroops": "10000000"
+    },
+    "friendbot": {
+      "count": 2,
+      "stroops": "200000000000"
+    },
+    "gift-funding": {
+      "count": 12,
+      "stroops": "380000000"
+    },
+    "gift-payout": {
+      "count": 12,
+      "stroops": "300000000"
+    },
+    "refund": {
+      "count": 1,
+      "stroops": "30000000"
+    }
+  },
+  "transactions": [
+    {
+      "label": "extension: Friendbot creates the extension wallet (funded by the lead)",
+      "kind": "friendbot",
+      "file": "extension-testnet.json",
+      "hash": "a4747c59203cca97af4ed18c00ee7db043bdc58117b3287d18ce70eecb2fc206",
+      "ledger": 6344237,
+      "status": "confirmed",
+      "operation": "create_account",
+      "amount": "10000 XLM",
+      "feeStroops": "100",
+      "sender": "GAIH...ZNSR",
+      "recipient": "extensionHost / extension.host",
+      "verified": true
+    },
+    {
+      "label": "extension: host funds event \"Extension Test\" through Fund with wallet, approved in the extension",
+      "kind": "gift-funding",
+      "file": "extension-testnet.json",
+      "hash": "4ed48b56ff362cdb7773d4faed22dc672cd0928e75d597b563c5bce877794cae",
+      "ledger": 6344305,
+      "status": "confirmed",
+      "operation": "payment",
+      "amount": "1 XLM",
+      "feeStroops": "100",
+      "sender": "extensionHost / extension.host",
+      "recipient": "distribution",
+      "verified": true
+    },
+    {
+      "label": "extension: NovaGift pays ticket QR-001 to guest C",
+      "kind": "gift-payout",
+      "file": "extension-testnet.json",
+      "hash": "a7c47d8631fd3a9d823ded508a9dc820b4513d7887fb7bf013b8c6ab68ee5edf",
+      "ledger": 6344331,
+      "status": "confirmed",
+      "operation": "payment",
+      "amount": "1 XLM",
+      "feeStroops": "100",
+      "sender": "distribution",
+      "recipient": "guestC",
+      "verified": true
+    },
+    {
+      "label": "persona: host funds Volunteer Night, 6 XLM with the event memo",
+      "kind": "gift-funding",
+      "file": "persona-testnet.json",
+      "hash": "52dba72366b7019d87f80a3e4ea2d38afde701bb027ef05047e60aa1fc2a5ef4",
+      "ledger": 6344051,
+      "status": "confirmed",
+      "operation": "payment",
+      "amount": "6 XLM",
+      "feeStroops": "100",
+      "sender": "host / persona.host / design-status.host / sender",
+      "recipient": "distribution",
+      "verified": true
+    },
+    {
+      "label": "persona: payout of ticket 1 to guest A",
+      "kind": "gift-payout",
+      "file": "persona-testnet.json",
+      "hash": "f9fccbbbd6d99ba1b23286918466a1c11e51fe43acb162b0e64a8a9f226cb65b",
+      "ledger": 6344053,
+      "status": "confirmed",
+      "operation": "payment",
+      "amount": "3 XLM",
+      "feeStroops": "100",
+      "sender": "distribution",
+      "recipient": "guestA / persona.guestA / existingAccount",
+      "verified": true
+    },
+    {
+      "label": "persona: payout of ticket 2 to guest B (creates the account)",
+      "kind": "gift-payout",
+      "file": "persona-testnet.json",
+      "hash": "e91297a94997de6aff9423f9c7ba134c873bc50cdfec4fbf02a9ed5edeb4cf30",
+      "ledger": 6344110,
+      "status": "confirmed",
+      "operation": "create_account",
+      "amount": "3 XLM",
+      "feeStroops": "100",
+      "sender": "distribution",
+      "recipient": "guestB / persona.guestB",
+      "verified": true
+    },
+    {
+      "label": "persona: guest A, now a host, funds a 1 XLM gift with its event memo",
+      "kind": "gift-funding",
+      "file": "persona-testnet.json",
+      "hash": "fb9d35f4f0ae718fc831a05d1576af1ab36b71b17abc16d7c996c588ac143614",
+      "ledger": 6344117,
+      "status": "confirmed",
+      "operation": "payment",
+      "amount": "1 XLM",
+      "feeStroops": "100",
+      "sender": "guestA / persona.guestA / existingAccount",
+      "recipient": "distribution",
+      "verified": true
+    },
+    {
+      "label": "persona: payout of the role-swap ticket to guest B",
+      "kind": "gift-payout",
+      "file": "persona-testnet.json",
+      "hash": "b8973ac3b2307f8d5d6ad99b2f26c40efac1377aa33ee47490a1b83faf46d77f",
+      "ledger": 6344119,
+      "status": "confirmed",
+      "operation": "payment",
+      "amount": "1 XLM",
+      "feeStroops": "100",
+      "sender": "distribution",
+      "recipient": "guestB / persona.guestB",
+      "verified": true
+    },
+    {
+      "label": "persona: Guest A pays for a 1 XLM front-door gift (Red Seal)",
+      "kind": "gift-funding",
+      "file": "persona-testnet.json",
+      "hash": "0adbc5444e1d396b8fda49849f2e82fd2e6f9fecf4f89d77b1d466be3265a190",
+      "ledger": 6344121,
+      "status": "confirmed",
+      "operation": "payment",
+      "amount": "1 XLM",
+      "feeStroops": "100",
+      "sender": "guestA / persona.guestA / existingAccount",
+      "recipient": "distribution",
+      "verified": true
+    },
+    {
+      "label": "persona: payout of the front-door gift from Guest A",
+      "kind": "gift-payout",
+      "file": "persona-testnet.json",
+      "hash": "c33bf75ea551c68db113042dbcaf4a8d0e587d678bbe38ec8401893ea7715360",
+      "ledger": 6344122,
+      "status": "confirmed",
+      "operation": "payment",
+      "amount": "1 XLM",
+      "feeStroops": "100",
+      "sender": "distribution",
+      "recipient": "guestB / persona.guestB",
+      "verified": true
+    },
+    {
+      "label": "persona: Guest B pays for a 1 XLM front-door gift (Red Seal)",
+      "kind": "gift-funding",
+      "file": "persona-testnet.json",
+      "hash": "08f63e4a86d3df0b37ecd2d6723486ad3728aa71625448f4e3eed2c70e7d7e6d",
+      "ledger": 6344127,
+      "status": "confirmed",
+      "operation": "payment",
+      "amount": "1 XLM",
+      "feeStroops": "100",
+      "sender": "guestB / persona.guestB",
+      "recipient": "distribution",
+      "verified": true
+    },
+    {
+      "label": "persona: payout of the front-door gift from Guest B",
+      "kind": "gift-payout",
+      "file": "persona-testnet.json",
+      "hash": "8c22c2ed40f4c5f90940903221e7a81817be0586e58b17e60901b1431386c8af",
+      "ledger": 6344129,
+      "status": "confirmed",
+      "operation": "payment",
+      "amount": "1 XLM",
+      "feeStroops": "100",
+      "sender": "distribution",
+      "recipient": "guestA / persona.guestA / existingAccount",
+      "verified": true
+    },
+    {
+      "label": "design-status: host funds Design Night, 1 XLM with the event memo",
+      "kind": "gift-funding",
+      "file": "persona-testnet.json",
+      "hash": "e6ef13064985474608cf00f0868efd35cd5e122e285134a0bbce165d09c5f6b0",
+      "ledger": 6344136,
+      "status": "confirmed",
+      "operation": "payment",
+      "amount": "1 XLM",
+      "feeStroops": "100",
+      "sender": "host / persona.host / design-status.host / sender",
+      "recipient": "distribution",
+      "verified": true
+    },
+    {
+      "label": "front-door-gift: first gift, 5 XLM, one payment after a double click",
+      "kind": "gift-funding",
+      "file": "rig-testnet-front-door.json",
+      "hash": "5989a721285e23cddbc1a05c08b761417203f7aaf95fc52aa4e8426b71ad24f7",
+      "ledger": 6344213,
+      "status": "confirmed",
+      "operation": "payment",
+      "amount": "5 XLM",
+      "feeStroops": "100",
+      "sender": "host / persona.host / design-status.host / sender",
+      "recipient": "distribution",
+      "verified": true
+    },
+    {
+      "label": "front-door-gift: second gift, 3 XLM, one payment across a reload",
+      "kind": "gift-funding",
+      "file": "rig-testnet-front-door.json",
+      "hash": "1f9eb0e3704871c9445213be8da55615f4a36caf1ad28c6af045de2f10409860",
+      "ledger": 6344218,
+      "status": "confirmed",
+      "operation": "payment",
+      "amount": "3 XLM",
+      "feeStroops": "100",
+      "sender": "host / persona.host / design-status.host / sender",
+      "recipient": "distribution",
+      "verified": true
+    },
+    {
+      "label": "front-door-gift: first gift claimed to a new account",
+      "kind": "gift-payout",
+      "file": "rig-testnet-front-door.json",
+      "hash": "7dc7945408393e9c498223e75ab6d5104ef549b07fc8ee6862ff6b0d90991b9b",
+      "ledger": 6344215,
+      "status": "confirmed",
+      "operation": "create_account",
+      "amount": "5 XLM",
+      "feeStroops": "100",
+      "sender": "distribution",
+      "recipient": "recipient",
+      "verified": true
+    },
+    {
+      "label": "standard-gifts: Fund with wallet",
+      "kind": "gift-funding",
+      "file": "rig-testnet-standard.json",
+      "hash": "b2e7d29b3726ae1777f65f4d00ddb9fcd5ae3b4f598178930b94e30e185d3c83",
+      "ledger": 6344174,
+      "status": "confirmed",
+      "operation": "payment",
+      "amount": "9 XLM",
+      "feeStroops": "100",
+      "sender": "host / persona.host / design-status.host / sender",
+      "recipient": "distribution",
+      "verified": true
+    },
+    {
+      "label": "standard-gifts: recipient 1, existing account",
+      "kind": "gift-payout",
+      "file": "rig-testnet-standard.json",
+      "hash": "e02dbb586926e0eb0247c4475588f0485b53734512ccdbfce5959d45c5c70cc9",
+      "ledger": 6344175,
+      "status": "confirmed",
+      "operation": "payment",
+      "amount": "3 XLM",
+      "feeStroops": "100",
+      "sender": "distribution",
+      "recipient": "guestA / persona.guestA / existingAccount",
+      "verified": true
+    },
+    {
+      "label": "standard-gifts: recipient 2, account created by the payout",
+      "kind": "gift-payout",
+      "file": "rig-testnet-standard.json",
+      "hash": "a51c12266e2258bb27542bf786fe964787f8f565479e9feb5e9e7b0b96bae4ce",
+      "ledger": 6344179,
+      "status": "confirmed",
+      "operation": "create_account",
+      "amount": "3 XLM",
+      "feeStroops": "100",
+      "sender": "distribution",
+      "recipient": "newAccount",
+      "verified": true
+    },
+    {
+      "label": "standard-gifts: unspent 3 XLM of the expired gift, back to the host",
+      "kind": "refund",
+      "file": "rig-testnet-standard.json",
+      "hash": "31a5734af3c649fdaf1065a31923a47dd68161b778aa89dc03a471540a62f629",
+      "ledger": 6344211,
+      "status": "confirmed",
+      "operation": "payment",
+      "amount": "3 XLM",
+      "feeStroops": "100",
+      "sender": "distribution",
+      "recipient": "host / persona.host / design-status.host / sender",
+      "verified": true
+    },
+    {
+      "label": "volunteer-night: partial deposit, pasted hash",
+      "kind": "gift-funding",
+      "file": "rig-testnet.json",
+      "hash": "72a4649ac14e497c8341d2d09f135e0ba57feb86bbde5086d4f0d324f180552e",
+      "ledger": 6344139,
+      "status": "confirmed",
+      "operation": "payment",
+      "amount": "2 XLM",
+      "feeStroops": "100",
+      "sender": "host / persona.host / design-status.host / sender",
+      "recipient": "distribution",
+      "verified": true
+    },
+    {
+      "label": "volunteer-night: Fund with wallet",
+      "kind": "gift-funding",
+      "file": "rig-testnet.json",
+      "hash": "5afd1f8484c46780258c927a544ad03f3b2b3c6b4ed264e4fac565d01e59e651",
+      "ledger": 6344141,
+      "status": "confirmed",
+      "operation": "payment",
+      "amount": "4 XLM",
+      "feeStroops": "100",
+      "sender": "host / persona.host / design-status.host / sender",
+      "recipient": "distribution",
+      "verified": true
+    },
+    {
+      "label": "volunteer-night: deposit made for another event, refused for Volunteer Night",
+      "kind": "gift-funding",
+      "file": "rig-testnet.json",
+      "hash": "72f68cfb48cafa5c5ab96660acfbdee4b38cb1283bcab09ee3d2c39a77253f44",
+      "ledger": 6344140,
+      "status": "confirmed",
+      "operation": "payment",
+      "amount": "4 XLM",
+      "feeStroops": "100",
+      "sender": "host / persona.host / design-status.host / sender",
+      "recipient": "distribution",
+      "verified": true
+    },
+    {
+      "label": "volunteer-night: guest A, existing account",
+      "kind": "gift-payout",
+      "file": "rig-testnet.json",
+      "hash": "0c7d327bde3b074be724238ab2962f605909eeb9863bb559ca361bb1619254b1",
+      "ledger": 6344143,
+      "status": "confirmed",
+      "operation": "payment",
+      "amount": "3 XLM",
+      "feeStroops": "100",
+      "sender": "distribution",
+      "recipient": "guestA / persona.guestA / existingAccount",
+      "verified": true
+    },
+    {
+      "label": "volunteer-night: guest B, account created by the payout",
+      "kind": "gift-payout",
+      "file": "rig-testnet.json",
+      "hash": "0361eefaa5d85c83a16c8cd7f730f73fb7d61b9c16dfb1549dc51567cfe43cd4",
+      "ledger": 6344170,
+      "status": "confirmed",
+      "operation": "create_account",
+      "amount": "3 XLM",
+      "feeStroops": "100",
+      "sender": "distribution",
+      "recipient": "guestB",
+      "verified": true
+    },
+    {
+      "label": "volunteer-night: Other Night's ticket taken as USDC by a wallet with a USDC trustline",
+      "kind": "gift-payout",
+      "file": "rig-testnet.json",
+      "hash": "aa1c93f99df2609cb5b7ffe95eb21b17dd0154b2d74d58257f1bf667099a5898",
+      "ledger": 6344149,
+      "status": "confirmed",
+      "operation": "path_payment_strict_send",
+      "amount": "3 XLM -> 6.6240857 USDC",
+      "feeStroops": "100",
+      "sender": "distribution",
+      "recipient": "usdcGuest",
+      "verified": true
+    },
+    {
+      "label": "round trip 1: A sends 1 XLM to B",
+      "kind": "transfer",
+      "file": "round-trip-testnet.json",
+      "hash": "521515d67724e409df94a813d05958c6d7086245878ba29cb7530009e82eadc2",
+      "ledger": 6344047,
+      "status": "confirmed",
+      "operation": "payment",
+      "amount": "1 XLM",
+      "feeStroops": "100",
+      "sender": "roundTripA",
+      "recipient": "roundTripB",
+      "verified": true
+    },
+    {
+      "label": "round trip 2: B sends 1 XLM back to A",
+      "kind": "return",
+      "file": "round-trip-testnet.json",
+      "hash": "ba16b65fd24b1ccff1233b926ba829b73fcca51b51f713fdad721a54c5809439",
+      "ledger": 6344048,
+      "status": "confirmed",
+      "operation": "payment",
+      "amount": "1 XLM",
+      "feeStroops": "100",
+      "sender": "roundTripB",
+      "recipient": "roundTripA",
+      "verified": true
+    },
+    {
+      "label": "setup: usdcGuest adds a USDC trustline",
+      "kind": "setup",
+      "file": "found on the ledger",
+      "hash": "f1061bef68893c869b3ec30ef86b34ca3d2a1ed498a71eec3f1dae5a233441f4",
+      "ledger": 6344148,
+      "status": "confirmed",
+      "operation": "change_trust",
+      "amount": "trustline USDC",
+      "feeStroops": "100",
+      "sender": "usdcGuest",
+      "recipient": "GBBD...FLA5",
+      "verified": true
+    },
+    {
+      "label": "setup: usdcGuest created with 10000 XLM by an outside funder (Friendbot)",
+      "kind": "friendbot",
+      "file": "found on the ledger",
+      "hash": "e0c65c81f9f45a1f925ee174a41c4747272437a6c9e2f0a8a2126a78b2c14414",
+      "ledger": 6344147,
+      "status": "confirmed",
+      "operation": "create_account",
+      "amount": "10000 XLM",
+      "feeStroops": "100",
+      "sender": "GAIH...ZNSR",
+      "recipient": "usdcGuest",
+      "verified": true
+    }
+  ],
+  "accounts": [
+    {
+      "name": "host / persona.host / design-status.host / sender",
+      "publicKey": "GDPFEKGEQLDUKSREAFJGVJ4KS2BW2TSPAHPBWJHZK3CCWXB5NRTFSJFI",
+      "start": "100000000000",
+      "change": "-310000000",
+      "fees": "800",
+      "expected": "99689999200",
+      "actual": "99689999200",
+      "createdInSession": false,
+      "trustlines": [],
+      "reserve": "10000000",
+      "spendable": "99679999200",
+      "ok": true
+    },
+    {
+      "name": "distribution",
+      "publicKey": "GD247GT4AXBZMOSTT75TM6QAIZNGBYY2UMSPEVEYLKTLQZZ66GMKE4QR",
+      "start": "100000000000",
+      "change": "50000000",
+      "fees": "1300",
+      "expected": "100049998700",
+      "actual": "100049998700",
+      "createdInSession": false,
+      "trustlines": [],
+      "reserve": "10000000",
+      "spendable": "100039998700",
+      "ok": true
+    },
+    {
+      "name": "guestA / persona.guestA / existingAccount",
+      "publicKey": "GCLUB3H45ESEKNET2ZT2WRDVPVWBLMGZUUFCJKOQ4VQWSF4C2ASLI7FF",
+      "start": "100000000000",
+      "change": "80000000",
+      "fees": "200",
+      "expected": "100079999800",
+      "actual": "100079999800",
+      "createdInSession": false,
+      "trustlines": [],
+      "reserve": "10000000",
+      "spendable": "100069999800",
+      "ok": true
+    },
+    {
+      "name": "guestB / persona.guestB",
+      "publicKey": "GCIZBN2EGYGYEMWDQHVTN2BFVVTDU3WWSTWI76CJ7VXFLYRWNKGI3WWK",
+      "start": null,
+      "change": "40000000",
+      "fees": "100",
+      "expected": "39999900",
+      "actual": "39999900",
+      "createdInSession": true,
+      "trustlines": [],
+      "reserve": "10000000",
+      "spendable": "29999900",
+      "ok": true
+    },
+    {
+      "name": "webAuth",
+      "publicKey": "GDNEJAWQEKXJRH2JVGQM5HWWRZQO7U4KMD26PE7YHOACNWE4ATAQA3KO",
+      "start": null,
+      "change": "0",
+      "fees": "0",
+      "expected": "0",
+      "actual": null,
+      "createdInSession": false,
+      "trustlines": [],
+      "ok": true
+    },
+    {
+      "name": "guestC",
+      "publicKey": "GDZPERJHRI65QWF372WBAFXPPGNL7SNJ3YPYDVXE6XGQPAQSBV5AASGJ",
+      "start": "100000000000",
+      "change": "10000000",
+      "fees": "0",
+      "expected": "100010000000",
+      "actual": "100010000000",
+      "createdInSession": false,
+      "trustlines": [],
+      "reserve": "10000000",
+      "spendable": "100000000000",
+      "ok": true
+    },
+    {
+      "name": "roundTripA",
+      "publicKey": "GBIDS46X47TASRPN36NYIP6FAUISRI3Z62LB53O2DXL52KCJULZVLXMS",
+      "start": "100000000000",
+      "change": "0",
+      "fees": "100",
+      "expected": "99999999900",
+      "actual": "99999999900",
+      "createdInSession": false,
+      "trustlines": [],
+      "reserve": "10000000",
+      "spendable": "99989999900",
+      "ok": true
+    },
+    {
+      "name": "roundTripB",
+      "publicKey": "GB3BF53YTUXD3A3EAVDKKFLOCBG3YY4KLWZAJROOY7VZOHERO4UGXE7T",
+      "start": "100000000000",
+      "change": "0",
+      "fees": "100",
+      "expected": "99999999900",
+      "actual": "99999999900",
+      "createdInSession": false,
+      "trustlines": [],
+      "reserve": "10000000",
+      "spendable": "99989999900",
+      "ok": true
+    },
+    {
+      "name": "extensionHost / extension.host",
+      "publicKey": "GBC33JOPQBRG5S5XM2ROS536ZJJ2MOH5UJPEZ5KJOZYOEA457PMU57L2",
+      "start": null,
+      "change": "99990000000",
+      "fees": "100",
+      "expected": "99989999900",
+      "actual": "99989999900",
+      "createdInSession": true,
+      "trustlines": [],
+      "reserve": "10000000",
+      "spendable": "99979999900",
+      "ok": true
+    },
+    {
+      "name": "persona.guestC",
+      "publicKey": "GAIGEFUPGSLDVK6OH7KY73BLVTWM6A56HFULVUQPG5Q63PBOUBQO6T2T",
+      "start": null,
+      "change": "0",
+      "fees": "0",
+      "expected": "0",
+      "actual": null,
+      "createdInSession": false,
+      "trustlines": [],
+      "ok": true
+    },
+    {
+      "name": "recipient",
+      "publicKey": "GDXMZBIJLTIACEDOVLZ2HD6XNSHSH75H4GPLPYZCNWN5C4IPFBQI5BJQ",
+      "start": null,
+      "change": "50000000",
+      "fees": "0",
+      "expected": "50000000",
+      "actual": "50000000",
+      "createdInSession": true,
+      "trustlines": [],
+      "reserve": "10000000",
+      "spendable": "40000000",
+      "ok": true
+    },
+    {
+      "name": "newAccount",
+      "publicKey": "GALP33QZNYDBXPESL5BF2LJWCBC7QGXFIIS4VYELR3XEVZVVKOSWKXJH",
+      "start": null,
+      "change": "30000000",
+      "fees": "0",
+      "expected": "30000000",
+      "actual": "30000000",
+      "createdInSession": true,
+      "trustlines": [],
+      "reserve": "10000000",
+      "spendable": "20000000",
+      "ok": true
+    },
+    {
+      "name": "guestB",
+      "publicKey": "GBPNGR6GTOQ5H36ZCSHAVKVM2VER5FPIEGHS2ME7HFMF2PRDBJZ4EOY7",
+      "start": null,
+      "change": "30000000",
+      "fees": "0",
+      "expected": "30000000",
+      "actual": "30000000",
+      "createdInSession": true,
+      "trustlines": [],
+      "reserve": "10000000",
+      "spendable": "20000000",
+      "ok": true
+    },
+    {
+      "name": "usdcGuest",
+      "publicKey": "GAPU5VZGL5Q2URROUC6IJNVYLCPWGLV4MSZ36TWXP42OSDTKXY4SNII7",
+      "start": null,
+      "change": "100000000000",
+      "fees": "100",
+      "expected": "99999999900",
+      "actual": "99999999900",
+      "createdInSession": true,
+      "trustlines": [
+        {
+          "asset": "USDC:GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5",
+          "start": "0",
+          "expected": "66240857",
+          "actual": "66240857"
+        }
+      ],
+      "reserve": "15000000",
+      "spendable": "99984999900",
+      "ok": true
+    }
+  ],
+  "gifts": [
+    {
+      "id": "extension-test.QR-001",
+      "amountStroops": "10000000",
+      "recipient": "GDZPERJHRI65QWF372WBAFXPPGNL7SNJ3YPYDVXE6XGQPAQSBV5AASGJ",
+      "expectedPayouts": 1,
+      "confirmedPayouts": 1,
+      "ok": true
+    },
+    {
+      "id": "persona-mxveaybf-ticket-1",
+      "amountStroops": "30000000",
+      "recipient": "GCLUB3H45ESEKNET2ZT2WRDVPVWBLMGZUUFCJKOQ4VQWSF4C2ASLI7FF",
+      "expectedPayouts": 1,
+      "confirmedPayouts": 1,
+      "ok": true
+    },
+    {
+      "id": "persona-mxveaybf-ticket-2",
+      "amountStroops": "30000000",
+      "recipient": "GCIZBN2EGYGYEMWDQHVTN2BFVVTDU3WWSTWI76CJ7VXFLYRWNKGI3WWK",
+      "expectedPayouts": 1,
+      "confirmedPayouts": 1,
+      "ok": true
+    },
+    {
+      "id": "persona-mxveaybf-c-takes-held-ticket-2",
+      "amountStroops": "30000000",
+      "recipient": "GAIGEFUPGSLDVK6OH7KY73BLVTWM6A56HFULVUQPG5Q63PBOUBQO6T2T",
+      "expectedPayouts": 0,
+      "confirmedPayouts": 0,
+      "ok": true
+    },
+    {
+      "id": "persona-mxveaybf-c-repeats-on-used-tickets",
+      "amountStroops": "30000000",
+      "recipient": "GAIGEFUPGSLDVK6OH7KY73BLVTWM6A56HFULVUQPG5Q63PBOUBQO6T2T",
+      "expectedPayouts": 0,
+      "confirmedPayouts": 0,
+      "ok": true
+    },
+    {
+      "id": "persona-mxveaybf-role-swap-ticket",
+      "amountStroops": "10000000",
+      "recipient": "GCIZBN2EGYGYEMWDQHVTN2BFVVTDU3WWSTWI76CJ7VXFLYRWNKGI3WWK",
+      "expectedPayouts": 1,
+      "confirmedPayouts": 1,
+      "ok": true
+    },
+    {
+      "id": "persona-mxveaybf-front-door-a-to-b",
+      "amountStroops": "10000000",
+      "recipient": "GCIZBN2EGYGYEMWDQHVTN2BFVVTDU3WWSTWI76CJ7VXFLYRWNKGI3WWK",
+      "expectedPayouts": 1,
+      "confirmedPayouts": 1,
+      "ok": true
+    },
+    {
+      "id": "persona-mxveaybf-front-door-a-to-b-replayed-by-c",
+      "amountStroops": "10000000",
+      "recipient": "GAIGEFUPGSLDVK6OH7KY73BLVTWM6A56HFULVUQPG5Q63PBOUBQO6T2T",
+      "expectedPayouts": 0,
+      "confirmedPayouts": 0,
+      "ok": true
+    },
+    {
+      "id": "persona-mxveaybf-front-door-b-to-a",
+      "amountStroops": "10000000",
+      "recipient": "GCLUB3H45ESEKNET2ZT2WRDVPVWBLMGZUUFCJKOQ4VQWSF4C2ASLI7FF",
+      "expectedPayouts": 1,
+      "confirmedPayouts": 1,
+      "ok": true
+    },
+    {
+      "id": "persona-mxveaybf-front-door-b-to-a-replayed-by-c",
+      "amountStroops": "10000000",
+      "recipient": "GAIGEFUPGSLDVK6OH7KY73BLVTWM6A56HFULVUQPG5Q63PBOUBQO6T2T",
+      "expectedPayouts": 0,
+      "confirmedPayouts": 0,
+      "ok": true
+    },
+    {
+      "id": "design-cmxvek3v-ticket",
+      "amountStroops": "10000000",
+      "recipient": null,
+      "expectedPayouts": 0,
+      "confirmedPayouts": 0,
+      "ok": true
+    },
+    {
+      "id": "front-door-gift:first gift claimed to a new account",
+      "amountStroops": "50000000",
+      "recipient": "GDXMZBIJLTIACEDOVLZ2HD6XNSHSH75H4GPLPYZCNWN5C4IPFBQI5BJQ",
+      "expectedPayouts": 1,
+      "confirmedPayouts": 1,
+      "ok": true
+    },
+    {
+      "id": "standard-gifts:recipient 1, existing account",
+      "amountStroops": "30000000",
+      "recipient": "GCLUB3H45ESEKNET2ZT2WRDVPVWBLMGZUUFCJKOQ4VQWSF4C2ASLI7FF",
+      "expectedPayouts": 1,
+      "confirmedPayouts": 1,
+      "ok": true
+    },
+    {
+      "id": "standard-gifts:recipient 2, account created by the payout",
+      "amountStroops": "30000000",
+      "recipient": "GALP33QZNYDBXPESL5BF2LJWCBC7QGXFIIS4VYELR3XEVZVVKOSWKXJH",
+      "expectedPayouts": 1,
+      "confirmedPayouts": 1,
+      "ok": true
+    },
+    {
+      "id": "volunteer-night:guest A, existing account",
+      "amountStroops": "30000000",
+      "recipient": "GCLUB3H45ESEKNET2ZT2WRDVPVWBLMGZUUFCJKOQ4VQWSF4C2ASLI7FF",
+      "expectedPayouts": 1,
+      "confirmedPayouts": 1,
+      "ok": true
+    },
+    {
+      "id": "volunteer-night:guest B, account created by the payout",
+      "amountStroops": "30000000",
+      "recipient": "GBPNGR6GTOQ5H36ZCSHAVKVM2VER5FPIEGHS2ME7HFMF2PRDBJZ4EOY7",
+      "expectedPayouts": 1,
+      "confirmedPayouts": 1,
+      "ok": true
+    },
+    {
+      "id": "volunteer-night:Other Night's ticket taken as USDC by a wallet with a USDC trustline",
+      "amountStroops": "30000000",
+      "recipient": "GAPU5VZGL5Q2URROUC6IJNVYLCPWGLV4MSZ36TWXP42OSDTKXY4SNII7",
+      "expectedPayouts": 1,
+      "confirmedPayouts": 1,
+      "ok": true
+    }
+  ],
+  "startLedger": 6344044,
+  "horizon": "https://horizon-testnet.stellar.org"
+}

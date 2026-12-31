@@ -1,0 +1,2031 @@
+import { Router, Request, Response } from 'express';
+import { z } from 'zod';
+import crypto from 'crypto';
+import { prisma } from '../db/client.js';
+import { withTx } from '../db/tx.js';
+import { shortCode, toAtomic, fromAtomic } from '../lib/ids.js';
+import {
+  canClaimQrCode,
+  canIssueSaveMySpot,
+  canRedeemClaimPass,
+  computeRedemptionEndsAt,
+  effectiveRedemptionEndsAt,
+  getEventWindowStatus,
+  type RedemptionMode,
+} from '../lib/windows.js';
+import { zonedLocalToUtc, isValidTimeZone } from '../lib/timezone.js';
+import { sendEmail } from '../lib/email.js';
+import { env } from '../config/env.js';
+import rateLimit from 'express-rate-limit';
+import { requireAuth } from '../middlewares/requireAuth.js';
+import { rateLimiters } from '../lib/rate-limiter.js';
+
+// Minimum XLM required to activate a new Stellar account
+const MIN_XLM_ACTIVATION = Number(process.env.MIN_XLM_ACTIVATION || '3.0');
+const HORIZON_URL = process.env.HORIZON_URL || 'https://horizon-testnet.stellar.org';
+
+// Timeout for Horizon API calls (5 seconds)
+const HORIZON_TIMEOUT_MS = 5000;
+
+/**
+ * Serialize QrEvent to prevent BigInt JSON serialization errors
+ */
+function serializeQrEvent(e: any) {
+  if (!e) return e;
+  return {
+    ...e,
+    amountAtomic: typeof e.amountAtomic === 'bigint' ? e.amountAtomic.toString() : e.amountAtomic,
+    spentAtomic: typeof e.spentAtomic === 'bigint' ? e.spentAtomic.toString() : e.spentAtomic,
+  };
+}
+
+/**
+ * Serialize Project with nested QrEvent
+ */
+function serializeProject(p: any) {
+  if (!p) return p;
+  return { ...p, qrEvent: serializeQrEvent(p.qrEvent) };
+}
+
+/**
+ * Check if a Stellar account exists on the network
+ * Only returns false for 404 (account not found), fails open otherwise
+ * Includes timeout to prevent blocking operations
+ * @returns true if account exists or on error/timeout, false only if 404
+ */
+async function accountExists(publicKey: string): Promise<boolean> {
+  try {
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), HORIZON_TIMEOUT_MS);
+
+    const response = await fetch(`${HORIZON_URL}/accounts/${publicKey}`, {
+      signal: controller.signal,
+    });
+
+    clearTimeout(timeoutId);
+
+    // Only block on explicit 404 (account not found)
+    if (response.status === 404) {
+      return false;
+    }
+    // 200 = exists, 429/500/etc = fail open (assume exists)
+    return true;
+  } catch {
+    // Network error or timeout - fail open to avoid blocking claims
+    return true;
+  }
+}
+
+const router = Router();
+
+/**
+ * Ownership check helper
+ * - Allows if req.auth.role === 'admin'
+ * - Allows if project.ownerWallet === req.auth.wallet
+ * - If ownerWallet is null, allow admin only
+ */
+async function checkProjectOwnership(projectId: string, req: Request): Promise<boolean> {
+  if (!req.auth) return false;
+
+  // Admin always has access
+  if (req.auth.role === 'admin') return true;
+
+  // Check project ownership
+  const project = await prisma.project.findUnique({
+    where: { id: projectId },
+    select: { ownerWallet: true },
+  });
+
+  if (!project) return false;
+
+  // If ownerWallet is null, only admin can access
+  if (!project.ownerWallet) return false;
+
+  // Check if requester is the owner
+  return project.ownerWallet === req.auth.wallet;
+}
+
+// Rate limiters for QR operations
+const eventCreateLimiter = rateLimit({
+  windowMs: 60 * 1000, // 1 minute
+  max: 10,
+  standardHeaders: true,
+  legacyHeaders: false,
+  message: 'Too many event creation requests, please try again later',
+});
+
+const codeGenerateLimiter = rateLimit({
+  windowMs: 60 * 1000, // 1 minute
+  max: 20,
+  standardHeaders: true,
+  legacyHeaders: false,
+  message: 'Too many code generation requests, please try again later',
+});
+
+const claimPassLimiter = rateLimit({
+  windowMs: 60 * 1000, // 1 minute
+  max: 10, // Stricter limit for Save My Spot
+  standardHeaders: true,
+  legacyHeaders: false,
+  message: 'Too many Save My Spot requests, please try again later',
+});
+
+// Validation schemas
+// XLM-only mode enforced (product decision)
+const CreateProjectSchema = z.object({
+  name: z.string().min(1).max(100),
+  assetCode: z.literal('XLM'),
+  budget: z.string().regex(/^\d+(\.\d{1,7})?$/, 'Invalid budget format'),
+});
+
+const CreateEventSchema = z.object({
+  projectId: z.string().cuid(),
+  // Backward compatibility: accept either UTC timestamps OR local date/time + timezone
+  startAt: z.string().datetime().optional(),
+  endAt: z.string().datetime().optional(),
+  startDateLocal: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional(), // YYYY-MM-DD
+  startTimeLocal: z.string().regex(/^\d{2}:\d{2}$/).optional(), // HH:mm
+  endDateLocal: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional(), // YYYY-MM-DD
+  endTimeLocal: z.string().regex(/^\d{2}:\d{2}$/).optional(), // HH:mm
+  timeZone: z.string().optional(), // IANA timezone
+  eventType: z.enum(['POOL', 'ASSIGNED', 'CHECKIN']),
+  poolSize: z.number().int().positive().max(5000),
+  amount: z.string().regex(/^\d+(\.\d{1,7})?$/, 'Invalid amount format'),
+  // Phase 1: Event window fields
+  graceMinutes: z.number().int().min(0).max(120).optional(), // Grace period after endAt (0-120 mins)
+  redemptionDays: z.number().int().min(1).max(30).optional().default(5), // Days after endAt for ClaimPass redemption
+  redemptionMode: z.enum(['AFTER_EVENT', 'DURING_EVENT_AND_AFTER']).optional().default('AFTER_EVENT'),
+});
+
+const GenerateCodesSchema = z.object({
+  count: z.number().int().positive().max(2000).optional(),
+  assignedContactIds: z.array(z.string().cuid()).optional(),
+});
+
+const ClaimCodeSchema = z.object({
+  code: z.string().min(6).max(10),
+  wallet: z.string().startsWith('G'),
+});
+
+// ClaimPass schemas (Save My Spot)
+const IssueClaimPassSchema = z.object({
+  projectId: z.string().cuid(),
+  email: z.string().email(),
+});
+
+const ResendClaimPassSchema = z.object({
+  projectId: z.string().cuid(),
+  email: z.string().email(),
+});
+
+const RedeemClaimPassSchema = z.object({
+  wallet: z.string().startsWith('G'),
+});
+
+// Helper: Normalize email for consistent storage and lookup
+function normalizeEmail(email: string): string {
+  return email.trim().toLowerCase();
+}
+
+// Helper: Generate secure random token for ClaimPass
+function generateSecureToken(): string {
+  return crypto.randomBytes(32).toString('hex');
+}
+
+// Helper: Hash token with SHA256 for storage
+function hashToken(token: string): string {
+  return crypto.createHash('sha256').update(token).digest('hex');
+}
+
+// Helper: Expire stale issued passes before capacity checks
+// This prevents expired passes from holding capacity slots
+async function expireIssuedPasses(
+  tx: Parameters<Parameters<typeof withTx>[0]>[0],
+  projectId: string,
+  now: Date
+): Promise<number> {
+  const result = await tx.claimPass.updateMany({
+    where: {
+      projectId,
+      status: 'ISSUED',
+      expiresAt: { lt: now },
+    },
+    data: { status: 'EXPIRED' },
+  });
+  return result.count;
+}
+
+// Helper: Generate ClaimPass email HTML
+function generateClaimPassEmailHtml(params: {
+  projectName: string;
+  amount: string;
+  assetCode: string;
+  expiresAt: Date;
+  claimUrl: string;
+}): string {
+  const expiryDate = params.expiresAt.toLocaleDateString('en-US', {
+    weekday: 'long',
+    year: 'numeric',
+    month: 'long',
+    day: 'numeric',
+  });
+
+  return `
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your Claim Pass - ${params.projectName}</title>
+</head>
+<body style="margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; background-color: #f5f5f5;">
+  <table cellpadding="0" cellspacing="0" border="0" width="100%" style="background-color: #f5f5f5; padding: 20px;">
+    <tr>
+      <td align="center">
+        <table cellpadding="0" cellspacing="0" border="0" width="600" style="background-color: #ffffff; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);">
+          <!-- Header -->
+          <tr>
+            <td style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); padding: 30px; text-align: center;">
+              <h1 style="margin: 0; color: #ffffff; font-size: 24px; font-weight: 600;">Your Claim Pass</h1>
+              <p style="margin: 10px 0 0 0; color: rgba(255, 255, 255, 0.9); font-size: 16px;">${params.projectName}</p>
+            </td>
+          </tr>
+          <!-- Content -->
+          <tr>
+            <td style="padding: 30px;">
+              <p style="margin: 0 0 20px 0; color: #333333; font-size: 16px; line-height: 1.5;">
+                Your spot has been saved! You have <strong>${params.amount} ${params.assetCode}</strong> reserved and waiting for you.
+              </p>
+              <p style="margin: 0 0 30px 0; color: #666666; font-size: 14px;">
+                Connect your Stellar wallet to claim your gift before the deadline.
+              </p>
+              <!-- CTA Button -->
+              <table cellpadding="0" cellspacing="0" border="0" width="100%">
+                <tr>
+                  <td align="center">
+                    <a href="${params.claimUrl}" style="display: inline-block; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: #ffffff; text-decoration: none; padding: 14px 40px; border-radius: 8px; font-size: 16px; font-weight: 600;">
+                      Claim Your Gift
+                    </a>
+                  </td>
+                </tr>
+              </table>
+              <!-- Expiry Notice -->
+              <div style="margin-top: 30px; padding: 15px; background-color: #fff8e1; border-radius: 8px; border-left: 4px solid #ffc107;">
+                <p style="margin: 0; color: #856404; font-size: 14px;">
+                  <strong>Expires:</strong> ${expiryDate}
+                </p>
+              </div>
+              <!-- Fallback Link -->
+              <p style="margin: 30px 0 0 0; color: #999999; font-size: 12px;">
+                If the button doesn't work, copy and paste this link:<br>
+                <a href="${params.claimUrl}" style="color: #667eea; word-break: break-all;">${params.claimUrl}</a>
+              </p>
+            </td>
+          </tr>
+          <!-- Footer -->
+          <tr>
+            <td style="padding: 20px 30px; background-color: #f9f9f9; text-align: center;">
+              <p style="margin: 0; color: #999999; font-size: 12px;">
+                Sent by NovaGift - Powered by Stellar
+              </p>
+            </td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+  </table>
+</body>
+</html>
+`.trim();
+}
+
+// Helper function to ensure code uniqueness
+async function generateUniqueCode(): Promise<string> {
+  let attempts = 0;
+  const maxAttempts = 10;
+
+  while (attempts < maxAttempts) {
+    const code = shortCode(8);
+    const existing = await prisma.qrCode.findUnique({ where: { code } });
+    if (!existing) {
+      return code;
+    }
+    attempts++;
+  }
+
+  throw new Error('Failed to generate unique code after maximum attempts');
+}
+
+/**
+ * Create a new project
+ * POST /api/qr/projects
+ */
+router.post('/projects', requireAuth, eventCreateLimiter as any, async (req: Request, res: Response) => {
+  try {
+    const body = CreateProjectSchema.parse(req.body);
+
+    const project = await prisma.project.create({
+      data: {
+        name: body.name,
+        assetCode: body.assetCode,
+        budget: body.budget,
+        kind: 'STANDARD',
+        status: 'DRAFT',
+        ownerWallet: req.auth?.wallet || null, // Set owner from authenticated user
+      },
+    });
+
+    res.json({ project });
+  } catch (error) {
+    if (error instanceof z.ZodError) {
+      res.status(400).json({ error: 'validation_failed', details: error.issues });
+      return;
+    }
+    console.error('Project creation error:', error);
+    res.status(500).json({ error: 'internal_server_error' });
+  }
+});
+
+/**
+ * Create or update QR event for a project
+ * POST /api/qr/events
+ */
+router.post('/events', requireAuth, eventCreateLimiter as any, async (req: Request, res: Response) => {
+  try {
+    const body = CreateEventSchema.parse(req.body);
+
+    // Check ownership
+    const hasAccess = await checkProjectOwnership(body.projectId, req);
+    if (!hasAccess) {
+      res.status(403).json({ error: 'forbidden', message: 'You do not have access to this project' });
+      return;
+    }
+
+    // Validate project exists and is QR_EVENT type
+    const project = await prisma.project.findUniqueOrThrow({
+      where: { id: body.projectId },
+    });
+
+    // Update project to QR_EVENT if it's not already
+    if (project.kind !== 'QR_EVENT') {
+      await prisma.project.update({
+        where: { id: body.projectId },
+        data: { kind: 'QR_EVENT' },
+      });
+    }
+
+    const amountAtomic = toAtomic(body.amount);
+
+    // IMPROVEMENT 2: Budget enforcement - poolSize * amount must not exceed budget
+    const projectBudget = toAtomic(project.budget.toString());
+    const totalReserved = amountAtomic * BigInt(body.poolSize);
+    if (totalReserved > projectBudget) {
+      res.status(400).json({
+        error: 'budget_exceeded',
+        message: `Pool size ${body.poolSize} * amount ${body.amount} exceeds project budget ${project.budget.toString()}`,
+      });
+      return;
+    }
+
+    // IMPROVEMENT 1: Compute UTC from local inputs or use provided UTC times
+    let startAt: Date;
+    let endAt: Date;
+    let startDateLocal: string | undefined;
+    let startTimeLocal: string | undefined;
+    let endDateLocal: string | undefined;
+    let endTimeLocal: string | undefined;
+    let timeZone: string | undefined;
+
+    // Check if local time inputs are provided
+    const hasLocalInputs =
+      body.startDateLocal && body.startTimeLocal && body.endDateLocal && body.endTimeLocal && body.timeZone;
+
+    if (hasLocalInputs) {
+      // New behavior: compute UTC from local inputs
+      if (!isValidTimeZone(body.timeZone!)) {
+        res.status(400).json({ error: 'invalid_timezone', message: 'Invalid IANA timezone' });
+        return;
+      }
+
+      try {
+        startAt = zonedLocalToUtc({
+          dateLocal: body.startDateLocal!,
+          timeLocal: body.startTimeLocal!,
+          timeZone: body.timeZone!,
+        });
+        endAt = zonedLocalToUtc({
+          dateLocal: body.endDateLocal!,
+          timeLocal: body.endTimeLocal!,
+          timeZone: body.timeZone!,
+        });
+      } catch (error: any) {
+        if (error.message === 'invalid_local_time') {
+          res.status(400).json({
+            error: 'invalid_local_time',
+            message: 'The specified time is invalid (DST gap)',
+          });
+          return;
+        }
+        throw error;
+      }
+
+      // Store local inputs for UI rendering
+      startDateLocal = body.startDateLocal!;
+      startTimeLocal = body.startTimeLocal!;
+      endDateLocal = body.endDateLocal!;
+      endTimeLocal = body.endTimeLocal!;
+      timeZone = body.timeZone!;
+    } else if (body.startAt && body.endAt) {
+      // Backward compatibility: use UTC timestamps
+      startAt = new Date(body.startAt);
+      endAt = new Date(body.endAt);
+    } else {
+      res.status(400).json({
+        error: 'missing_time_fields',
+        message: 'Provide either (startAt + endAt) or (startDateLocal + startTimeLocal + endDateLocal + endTimeLocal + timeZone)',
+      });
+      return;
+    }
+
+    // Validate dates
+    if (startAt >= endAt) {
+      res
+        .status(400)
+        .json({ error: 'invalid_dates', message: 'Start date must be before end date' });
+      return;
+    }
+
+    // Compute redemptionEndsAt from endAt and redemptionDays
+    const redemptionEndsAt = computeRedemptionEndsAt(endAt, body.redemptionDays);
+
+    const event = await prisma.qrEvent.upsert({
+      where: { projectId: body.projectId },
+      update: {
+        startAt,
+        endAt,
+        startDateLocal,
+        startTimeLocal,
+        endDateLocal,
+        endTimeLocal,
+        timeZone,
+        eventType: body.eventType,
+        poolSize: body.poolSize,
+        amountAtomic,
+        graceMinutes: body.graceMinutes ?? null,
+        redemptionEndsAt,
+        redemptionMode: body.redemptionMode,
+      },
+      create: {
+        projectId: body.projectId,
+        startAt,
+        endAt,
+        startDateLocal,
+        startTimeLocal,
+        endDateLocal,
+        endTimeLocal,
+        timeZone,
+        eventType: body.eventType,
+        poolSize: body.poolSize,
+        amountAtomic,
+        graceMinutes: body.graceMinutes ?? null,
+        redemptionEndsAt,
+        redemptionMode: body.redemptionMode,
+      },
+    });
+
+    res.json({ event: serializeQrEvent(event) });
+  } catch (error) {
+    if (error instanceof z.ZodError) {
+      res.status(400).json({ error: 'validation_failed', details: error.issues });
+      return;
+    }
+    console.error('Event creation error:', error);
+    res.status(500).json({ error: 'internal_server_error' });
+  }
+});
+
+/**
+ * Generate QR codes for an event
+ * POST /api/qr/events/:id/codes
+ */
+router.post(
+  '/events/:id/codes',
+  requireAuth,
+  codeGenerateLimiter as any,
+  async (req: Request, res: Response) => {
+    try {
+      const eventId = req.params.id;
+      const body = GenerateCodesSchema.parse(req.body);
+
+      const event = await prisma.qrEvent.findUniqueOrThrow({
+        where: { id: eventId },
+        include: { project: true },
+      });
+
+      // Check ownership
+      const hasAccess = await checkProjectOwnership(event.project.id, req);
+      if (!hasAccess) {
+        res.status(403).json({ error: 'forbidden', message: 'You do not have access to this project' });
+        return;
+      }
+
+      const codes: Array<{ code: string; assignedContact?: string }> = [];
+
+      if (event.eventType === 'ASSIGNED' && body.assignedContactIds?.length) {
+        // Generate codes for specific contacts
+        for (const contactId of body.assignedContactIds) {
+          const code = await generateUniqueCode();
+          codes.push({ code, assignedContact: contactId });
+        }
+      } else {
+        // Generate pool codes
+        const count = body.count ?? Math.min(event.poolSize, 100);
+        for (let i = 0; i < count; i++) {
+          const code = await generateUniqueCode();
+          codes.push({ code });
+        }
+      }
+
+      // Create codes in transaction
+      await withTx(async (tx) => {
+        for (const codeData of codes) {
+          await tx.qrCode.create({
+            data: {
+              eventId,
+              code: codeData.code,
+              assignedContact: codeData.assignedContact || null,
+            },
+          });
+        }
+
+        // Update generated count
+        await tx.qrEvent.update({
+          where: { id: eventId },
+          data: { generated: { increment: codes.length } },
+        });
+      });
+
+      res.json({ created: codes.length, codes: codes.map((c) => c.code) });
+    } catch (error) {
+      if (error instanceof z.ZodError) {
+        res.status(400).json({ error: 'validation_failed', details: error.issues });
+        return;
+      }
+      console.error('Code generation error:', error);
+      res.status(500).json({ error: 'internal_server_error' });
+    }
+  }
+);
+
+/**
+ * Claim a QR code
+ * POST /api/qr/claim
+ * IMPROVEMENT 6: Rate limited (10 req / 5 min per IP)
+ */
+router.post('/claim', rateLimiters.claim, async (req: Request, res: Response) => {
+  try {
+    const body = ClaimCodeSchema.parse(req.body);
+
+    // Phase 1: Validation transaction (no network calls)
+    // Returns data needed for XLM guard and mutations
+    const validation = await withTx(async (tx) => {
+      const qrCode = await tx.qrCode.findUnique({
+        where: { code: body.code },
+        include: {
+          qrEvent: {
+            include: { project: true },
+          },
+        },
+      });
+
+      if (!qrCode) {
+        throw new Error('invalid_code');
+      }
+
+      const event = qrCode.qrEvent;
+      const project = event.project;
+      const now = new Date();
+
+      // Validation checks FIRST
+      if (qrCode.status !== 'ACTIVE') {
+        throw new Error('code_already_used');
+      }
+
+      // Use window enforcement with grace period support
+      const windowCheck = canClaimQrCode(
+        now,
+        event.startAt,
+        event.endAt,
+        event.graceMinutes
+      );
+      if (!windowCheck.allowed) {
+        throw new Error(`event_inactive:${windowCheck.reason}`);
+      }
+
+      if (project.status !== 'ACTIVE') {
+        throw new Error('project_inactive');
+      }
+
+      // Expire stale passes to free capacity slots
+      await expireIssuedPasses(tx, project.id, now);
+
+      // Check if pool is exhausted for POOL type events
+      // Consider both redeemed codes and reserved ClaimPasses
+      if (event.eventType === 'POOL') {
+        const issuedPasses = await tx.claimPass.count({
+          where: { projectId: project.id, status: 'ISSUED' },
+        });
+        const availableSlots = event.poolSize - event.redeemed - issuedPasses;
+        if (availableSlots <= 0) {
+          throw new Error('pool_exhausted');
+        }
+      }
+
+      // For ASSIGNED type, verify the wallet matches the assigned contact
+      if (event.eventType === 'ASSIGNED' && qrCode.assignedContact) {
+        const contact = await tx.contact.findUnique({
+          where: { id: qrCode.assignedContact },
+        });
+        if (contact?.wallet && contact.wallet !== body.wallet) {
+          throw new Error('wallet_mismatch');
+        }
+      }
+
+      // Return data for XLM guard and mutations (no mutations here)
+      return {
+        qrCodeId: qrCode.id,
+        eventId: event.id,
+        projectId: project.id,
+        eventType: event.eventType,
+        poolSize: event.poolSize,
+        amount: fromAtomic(event.amountAtomic),
+        amountAtomic: event.amountAtomic,
+        assetCode: project.assetCode,
+        now,
+      };
+    });
+
+    // Phase 2: XLM unfunded-wallet guard (OUTSIDE transaction)
+    // Runs AFTER all DB validation (pool_exhausted, wallet_mismatch, etc.)
+    if (validation.assetCode === 'XLM') {
+      const walletFunded = await accountExists(body.wallet);
+      if (!walletFunded && Number(validation.amount) < MIN_XLM_ACTIVATION) {
+        res.status(400).json({
+          error: 'wallet_not_activated',
+          message: 'This wallet is not activated. Use a funded Stellar wallet.',
+        });
+        return;
+      }
+    }
+
+    // Phase 3: Mutation transaction (idempotent with conditional updates)
+    await withTx(async (tx) => {
+      // Idempotent: only update if still ACTIVE (prevents double-claim)
+      const codeUpdate = await tx.qrCode.updateMany({
+        where: { id: validation.qrCodeId, status: 'ACTIVE' },
+        data: {
+          status: 'USED',
+          claimedAt: validation.now,
+        },
+      });
+
+      // If no rows updated, code was already claimed by concurrent request
+      if (codeUpdate.count === 0) {
+        throw new Error('code_already_used');
+      }
+
+      // For POOL events: re-check capacity and use conditional update
+      if (validation.eventType === 'POOL') {
+        // Re-check pool capacity inside mutation tx
+        const issuedPasses = await tx.claimPass.count({
+          where: { projectId: validation.projectId, status: 'ISSUED' },
+        });
+        const maxRedeemable = validation.poolSize - issuedPasses;
+
+        if (maxRedeemable <= 0) {
+          throw new Error('pool_exhausted');
+        }
+
+        // Conditional update: only if redeemed < maxRedeemable
+        const eventUpdate = await tx.qrEvent.updateMany({
+          where: {
+            id: validation.eventId,
+            redeemed: { lt: maxRedeemable },
+          },
+          data: {
+            redeemed: { increment: 1 },
+            spentAtomic: { increment: validation.amountAtomic },
+          },
+        });
+
+        if (eventUpdate.count === 0) {
+          throw new Error('pool_exhausted');
+        }
+      } else {
+        // Non-POOL events: simple update (no capacity limit)
+        await tx.qrEvent.update({
+          where: { id: validation.eventId },
+          data: {
+            redeemed: { increment: 1 },
+            spentAtomic: { increment: validation.amountAtomic },
+          },
+        });
+      }
+    });
+
+    // Queue the payment in the outbox for sponsored transaction
+    // IMPROVEMENT 4 & 5: Add dedupeKey and projectId for idempotency and monitoring
+    await prisma.outbox.create({
+      data: {
+        type: 'QR_PAYOUT',
+        payload: {
+          recipient: body.wallet,
+          amount: validation.amount,
+          assetCode: validation.assetCode,
+          claimId: validation.qrCodeId,
+          projectId: validation.projectId,
+          sponsorType: 'QR_EVENT',
+        } as any,
+        dedupeKey: `qr_payout:${validation.qrCodeId}`,
+        runAfter: new Date(),
+      },
+    });
+
+    res.json({
+      success: true,
+      amount: validation.amount,
+      assetCode: validation.assetCode,
+      message: `${validation.amount} ${validation.assetCode} claimed successfully - payment processing`,
+    });
+  } catch (error) {
+    if (error instanceof z.ZodError) {
+      res.status(400).json({ error: 'validation_failed', details: error.issues });
+      return;
+    }
+
+    const errorMessage = error instanceof Error ? error.message : 'internal_server_error';
+
+    // Handle enhanced event_inactive errors with reason
+    if (errorMessage.startsWith('event_inactive:')) {
+      const reason = errorMessage.substring('event_inactive:'.length);
+      res.status(400).json({ error: 'event_inactive', message: reason });
+      return;
+    }
+
+    switch (errorMessage) {
+      case 'invalid_code':
+        res.status(404).json({ error: 'invalid_code', message: 'QR code not found' });
+        break;
+      case 'code_already_used':
+        res
+          .status(400)
+          .json({ error: 'code_already_used', message: 'This QR code has already been claimed' });
+        break;
+      case 'event_inactive':
+        res.status(400).json({ error: 'event_inactive', message: 'Event is not currently active' });
+        break;
+      case 'project_inactive':
+        res.status(400).json({ error: 'project_inactive', message: 'Project is not active' });
+        break;
+      case 'pool_exhausted':
+        res
+          .status(400)
+          .json({ error: 'pool_exhausted', message: 'No more claims available for this event' });
+        break;
+      case 'wallet_mismatch':
+        res.status(403).json({
+          error: 'wallet_mismatch',
+          message: 'This QR code is assigned to a different wallet',
+        });
+        break;
+      // wallet_not_activated is handled outside the catch block (after validation transaction)
+      default:
+        console.error('Claim error:', error);
+        res.status(500).json({ error: 'internal_server_error' });
+    }
+  }
+});
+
+/**
+ * Get projects list
+ * GET /api/qr/projects
+ */
+router.get('/projects', requireAuth, async (req: Request, res: Response) => {
+  try {
+    // Filter by owner if not admin
+    const where = req.auth?.role === 'admin'
+      ? {} // Admin sees all projects
+      : { ownerWallet: req.auth?.wallet }; // Users see only their projects
+
+    const projects = await prisma.project.findMany({
+      where,
+      include: {
+        qrEvent: {
+          include: {
+            _count: {
+              select: { codes: true },
+            },
+          },
+        },
+      },
+      orderBy: { createdAt: 'desc' },
+    });
+
+    res.json({ projects: projects.map(serializeProject) });
+  } catch (error) {
+    console.error('Projects fetch error:', error);
+    res.status(500).json({ error: 'internal_server_error' });
+  }
+});
+
+/**
+ * Get project details with QR event data and ClaimPass stats
+ * GET /api/qr/projects/:id
+ */
+router.get('/projects/:id', requireAuth, async (req: Request, res: Response) => {
+  try {
+    const projectId = req.params.id;
+
+    // Check ownership
+    const hasAccess = await checkProjectOwnership(projectId, req);
+    if (!hasAccess) {
+      res.status(403).json({ error: 'forbidden', message: 'You do not have access to this project' });
+      return;
+    }
+
+    const now = new Date();
+
+    // Expire stale passes before computing stats for accurate counts
+    await prisma.claimPass.updateMany({
+      where: {
+        projectId,
+        status: 'ISSUED',
+        expiresAt: { lt: now },
+      },
+      data: { status: 'EXPIRED' },
+    });
+
+    // SECURITY: Do NOT include claimPasses with PII (email, tokenHash, walletAddress)
+    // Use aggregated stats only
+    const project = await prisma.project.findUnique({
+      where: { id: projectId },
+      include: {
+        recipients: {
+          orderBy: { createdAt: 'desc' },
+        },
+        qrEvent: {
+          include: {
+            codes: {
+              orderBy: { id: 'desc' },
+            },
+          },
+        },
+        // NO claimPasses include - PII protection
+      },
+    });
+
+    if (!project) {
+      res.status(404).json({ error: 'project_not_found' });
+      return;
+    }
+
+    // Compute ClaimPass stats via aggregate queries (no PII exposed)
+    const [issuedStats, redeemedCount, expiredCount, totalCount] = await Promise.all([
+      prisma.claimPass.aggregate({
+        where: { projectId, status: 'ISSUED' },
+        _count: true,
+        _sum: { reservedAmount: true },
+      }),
+      prisma.claimPass.count({ where: { projectId, status: 'REDEEMED' } }),
+      prisma.claimPass.count({ where: { projectId, status: 'EXPIRED' } }),
+      prisma.claimPass.count({ where: { projectId } }),
+    ]);
+
+    const claimPassStats = {
+      issued: issuedStats._count,
+      redeemed: redeemedCount,
+      expired: expiredCount,
+      total: totalCount,
+      reservedAmount: Number(issuedStats._sum.reservedAmount ?? 0),
+    };
+
+    // Compute window status if QR event exists
+    let windowStatus = null;
+    if (project.qrEvent) {
+      const now = new Date();
+      windowStatus = getEventWindowStatus(
+        now,
+        project.qrEvent.startAt,
+        project.qrEvent.endAt,
+        project.qrEvent.graceMinutes,
+        project.qrEvent.redemptionEndsAt
+      );
+    }
+
+    res.json({ project: serializeProject(project), claimPassStats, windowStatus });
+  } catch (error) {
+    console.error('Project fetch error:', error);
+    res.status(500).json({ error: 'internal_server_error' });
+  }
+});
+
+/**
+ * Activate a QR project
+ * POST /api/qr/projects/:id/activate
+ */
+router.post('/projects/:id/activate', requireAuth, async (req: Request, res: Response) => {
+  try {
+    const projectId = req.params.id;
+
+    // Check ownership
+    const hasAccess = await checkProjectOwnership(projectId, req);
+    if (!hasAccess) {
+      res.status(403).json({ error: 'forbidden', message: 'You do not have access to this project' });
+      return;
+    }
+
+    // Fetch project with QR event
+    const project = await prisma.project.findUnique({
+      where: { id: projectId },
+      include: { qrEvent: true },
+    });
+
+    if (!project) {
+      res.status(404).json({ error: 'project_not_found' });
+      return;
+    }
+
+    // Verify it's a QR_EVENT project
+    if (project.kind !== 'QR_EVENT' || !project.qrEvent) {
+      res.status(400).json({ error: 'not_qr_event' });
+      return;
+    }
+
+    // Idempotent: if already ACTIVE, return current project
+    if (project.status === 'ACTIVE') {
+      res.json({ project: serializeProject(project) });
+      return;
+    }
+
+    // Update status to ACTIVE
+    const updated = await prisma.project.update({
+      where: { id: projectId },
+      data: { status: 'ACTIVE' },
+      include: { qrEvent: true },
+    });
+
+    res.json({ project: serializeProject(updated) });
+  } catch (error) {
+    console.error('Project activation error:', error);
+    res.status(500).json({ error: 'internal_server_error' });
+  }
+});
+
+// ============================================================================
+// ClaimPass Routes (Save My Spot)
+// ============================================================================
+
+/**
+ * Issue a ClaimPass (Save My Spot)
+ * POST /api/qr/passes/issue
+ *
+ * - Only allowed during event window (NOT grace period)
+ * - Reserves perClaimAmount from pool immediately
+ * - One pass per (projectId + email)
+ * - Sends email with claim link
+ */
+router.post('/passes/issue', claimPassLimiter as any, async (req: Request, res: Response) => {
+  try {
+    const body = IssueClaimPassSchema.parse(req.body);
+    const now = new Date();
+    const email = normalizeEmail(body.email);
+
+    // Generate token and hash upfront (needed in transaction result)
+    const rawToken = generateSecureToken();
+    const tokenHash = hashToken(rawToken);
+
+    // Perform all checks and create pass atomically
+    const result = await withTx(async (tx) => {
+      // Get project with QR event
+      const project = await tx.project.findUnique({
+        where: { id: body.projectId },
+        include: { qrEvent: true },
+      });
+
+      if (!project) {
+        throw new Error('project_not_found');
+      }
+
+      if (project.kind !== 'QR_EVENT' || !project.qrEvent) {
+        throw new Error('not_qr_event');
+      }
+
+      const event = project.qrEvent;
+
+      // Check if Save My Spot is allowed (event window only, NOT grace)
+      const windowCheck = canIssueSaveMySpot(now, event.startAt, event.endAt);
+      if (!windowCheck.allowed) {
+        throw new Error(`window_closed:${windowCheck.reason}`);
+      }
+
+      if (project.status !== 'ACTIVE') {
+        throw new Error('project_inactive');
+      }
+
+      // Check for existing pass
+      const existingPass = await tx.claimPass.findUnique({
+        where: { projectId_email: { projectId: body.projectId, email } },
+      });
+
+      if (existingPass) {
+        if (existingPass.status === 'REDEEMED') {
+          throw new Error('already_redeemed');
+        }
+        throw new Error('pass_exists');
+      }
+
+      // Expire stale passes to free capacity slots
+      await expireIssuedPasses(tx, body.projectId, now);
+
+      // Check capacity (total pool minus redeemed minus reserved passes)
+      const issuedPasses = await tx.claimPass.count({
+        where: { projectId: body.projectId, status: 'ISSUED' },
+      });
+      const availableSlots = event.poolSize - event.redeemed - issuedPasses;
+
+      if (availableSlots <= 0) {
+        throw new Error('pool_exhausted');
+      }
+
+      const amount = fromAtomic(event.amountAtomic);
+      // Use fallback for older events without redemptionEndsAt
+      const expiresAt = effectiveRedemptionEndsAt(event.endAt, event.redemptionEndsAt, 5);
+
+      // Create ClaimPass
+      const claimPass = await tx.claimPass.create({
+        data: {
+          projectId: body.projectId,
+          email,
+          tokenHash,
+          status: 'ISSUED',
+          reservedAmount: amount,
+          expiresAt,
+        },
+      });
+
+      return {
+        passId: claimPass.id,
+        projectName: project.name,
+        assetCode: project.assetCode,
+        amount,
+        expiresAt,
+        email,
+      };
+    });
+
+    // Build claim URL and send email (outside transaction)
+    const claimUrl = `${env.QR_BASE_URL}/claim-pass/${rawToken}`;
+
+    const emailHtml = generateClaimPassEmailHtml({
+      projectName: result.projectName,
+      amount: result.amount,
+      assetCode: result.assetCode,
+      expiresAt: result.expiresAt,
+      claimUrl,
+    });
+
+    await sendEmail({
+      to: result.email,
+      subject: `Your Claim Pass for ${result.projectName}`,
+      html: emailHtml,
+    });
+
+    res.json({
+      success: true,
+      message: 'Claim Pass sent to your email',
+      expiresAt: result.expiresAt.toISOString(),
+      passId: result.passId,
+    });
+  } catch (error) {
+    if (error instanceof z.ZodError) {
+      res.status(400).json({ error: 'validation_failed', details: error.issues });
+      return;
+    }
+
+    const errorMessage = error instanceof Error ? error.message : 'internal_server_error';
+
+    // Handle window_closed with reason
+    if (errorMessage.startsWith('window_closed:')) {
+      const reason = errorMessage.substring('window_closed:'.length);
+      res.status(400).json({ error: 'window_closed', message: reason });
+      return;
+    }
+
+    switch (errorMessage) {
+      case 'project_not_found':
+        res.status(404).json({ error: 'project_not_found', message: 'Project not found' });
+        break;
+      case 'not_qr_event':
+        res.status(400).json({
+          error: 'not_qr_event',
+          message: 'Save My Spot is only available for QR Event projects',
+        });
+        break;
+      case 'project_inactive':
+        res.status(400).json({ error: 'project_inactive', message: 'Project is not active' });
+        break;
+      case 'already_redeemed':
+        res.status(400).json({
+          error: 'already_redeemed',
+          message: 'A Claim Pass for this email has already been redeemed',
+        });
+        break;
+      case 'pass_exists':
+        res.status(400).json({
+          error: 'pass_exists',
+          message: 'A Claim Pass for this email already exists. Use resend to get a new link.',
+        });
+        break;
+      case 'pool_exhausted':
+        res.status(400).json({
+          error: 'pool_exhausted',
+          message: 'No more spots available for this event',
+        });
+        break;
+      default:
+        console.error('ClaimPass issue error:', error);
+        res.status(500).json({ error: 'internal_server_error' });
+    }
+  }
+});
+
+/**
+ * Get ClaimPass status by token
+ * GET /api/qr/passes/:token
+ * IMPROVEMENT 6: Rate limited (30 req / 5 min per IP)
+ * Bundle 3: Supports ClaimPassToken lookup with legacy fallback
+ */
+router.get('/passes/:token', rateLimiters.claimPassStatus, async (req: Request, res: Response) => {
+  try {
+    const rawToken = req.params.token;
+    const tokenHash = hashToken(rawToken);
+
+    // First, try to find ClaimPassToken (new reminder tokens)
+    let claimPass = null;
+    const claimPassToken = await prisma.claimPassToken.findUnique({
+      where: { tokenHash },
+      include: {
+        claimPass: {
+          include: {
+            project: {
+              include: { qrEvent: true },
+            },
+          },
+        },
+      },
+    });
+
+    if (claimPassToken) {
+      // Check if token is valid (not used and not expired)
+      const now = new Date();
+      if (claimPassToken.usedAt) {
+        res.status(400).json({ error: 'token_used', message: 'This link has already been used' });
+        return;
+      }
+      if (claimPassToken.expiresAt && now > claimPassToken.expiresAt) {
+        res.status(400).json({ error: 'token_expired', message: 'This link has expired' });
+        return;
+      }
+      claimPass = claimPassToken.claimPass;
+    } else {
+      // Fallback to legacy ClaimPass.tokenHash
+      claimPass = await prisma.claimPass.findUnique({
+        where: { tokenHash },
+        include: {
+          project: {
+            include: { qrEvent: true },
+          },
+        },
+      });
+    }
+
+    if (!claimPass) {
+      res.status(404).json({ error: 'pass_not_found', message: 'Claim Pass not found or expired' });
+      return;
+    }
+
+    const project = claimPass.project;
+    const event = project.qrEvent;
+    const now = new Date();
+
+    // Check if pass is expired
+    if (claimPass.status === 'ISSUED' && now > claimPass.expiresAt) {
+      // Mark as expired
+      await prisma.claimPass.update({
+        where: { id: claimPass.id },
+        data: { status: 'EXPIRED' },
+      });
+      claimPass.status = 'EXPIRED';
+    }
+
+    // Get window status - pass redemptionMode for correct behavior
+    let canRedeem = false;
+    let windowMessage = '';
+    if (event && claimPass.status === 'ISSUED') {
+      const redeemCheck = canRedeemClaimPass(
+        now,
+        event.startAt,
+        event.endAt,
+        event.graceMinutes,
+        event.redemptionEndsAt,
+        (event.redemptionMode as RedemptionMode) || 'AFTER_EVENT'
+      );
+      canRedeem = redeemCheck.allowed;
+      windowMessage = redeemCheck.reason || '';
+    }
+
+    res.json({
+      status: claimPass.status,
+      amount: claimPass.reservedAmount.toString(),
+      assetCode: project.assetCode,
+      projectName: project.name,
+      expiresAt: claimPass.expiresAt.toISOString(),
+      issuedAt: claimPass.issuedAt.toISOString(),
+      redeemedAt: claimPass.redeemedAt?.toISOString() || null,
+      walletAddress: claimPass.walletAddress,
+      canRedeem,
+      windowMessage,
+      // IMPROVEMENT 1: Include event timing for UI rendering
+      event: event
+        ? {
+            startAt: event.startAt.toISOString(),
+            endAt: event.endAt.toISOString(),
+            redemptionEndsAt: event.redemptionEndsAt?.toISOString() || null,
+            graceMinutes: event.graceMinutes,
+            redemptionMode: event.redemptionMode,
+            // Local time fields for timezone-aware rendering
+            startDateLocal: event.startDateLocal,
+            startTimeLocal: event.startTimeLocal,
+            endDateLocal: event.endDateLocal,
+            endTimeLocal: event.endTimeLocal,
+            timeZone: event.timeZone,
+          }
+        : null,
+    });
+  } catch (error) {
+    console.error('ClaimPass status error:', error);
+    res.status(500).json({ error: 'internal_server_error' });
+  }
+});
+
+/**
+ * Resend ClaimPass (rotates token, expires old)
+ * POST /api/qr/passes/resend
+ */
+router.post('/passes/resend', claimPassLimiter as any, async (req: Request, res: Response) => {
+  try {
+    const body = ResendClaimPassSchema.parse(req.body);
+    const email = normalizeEmail(body.email);
+    const now = new Date();
+
+    // Generate new token upfront
+    const rawToken = generateSecureToken();
+    const tokenHash = hashToken(rawToken);
+
+    // Find and update pass atomically
+    const result = await withTx(async (tx) => {
+      // Expire stale passes FIRST to ensure accurate status
+      await expireIssuedPasses(tx, body.projectId, now);
+
+      // Find existing pass
+      const existingPass = await tx.claimPass.findUnique({
+        where: { projectId_email: { projectId: body.projectId, email } },
+        include: {
+          project: {
+            include: { qrEvent: true },
+          },
+        },
+      });
+
+      if (!existingPass) {
+        throw new Error('pass_not_found');
+      }
+
+      // Check redeemed status first
+      if (existingPass.status === 'REDEEMED') {
+        throw new Error('pass_redeemed');
+      }
+
+      const project = existingPass.project;
+      const event = project.qrEvent;
+
+      if (!event) {
+        throw new Error('not_qr_event');
+      }
+
+      // Compute effective deadline using fallback for older events
+      const deadline = effectiveRedemptionEndsAt(event.endAt, event.redemptionEndsAt, 5);
+
+      // Check if pass is expired or redemption window has closed
+      if (existingPass.status === 'EXPIRED' || now > deadline) {
+        throw new Error('pass_expired');
+      }
+
+      // Update with new token (pass is valid, can resend)
+      await tx.claimPass.update({
+        where: { id: existingPass.id },
+        data: {
+          tokenHash,
+          status: 'ISSUED',
+          expiresAt: deadline,
+        },
+      });
+
+      return {
+        projectName: project.name,
+        assetCode: project.assetCode,
+        amount: existingPass.reservedAmount.toString(),
+        expiresAt: deadline,
+        email,
+      };
+    });
+
+    // Build claim URL and send email (outside transaction)
+    const claimUrl = `${env.QR_BASE_URL}/claim-pass/${rawToken}`;
+
+    const emailHtml = generateClaimPassEmailHtml({
+      projectName: result.projectName,
+      amount: result.amount,
+      assetCode: result.assetCode,
+      expiresAt: result.expiresAt,
+      claimUrl,
+    });
+
+    await sendEmail({
+      to: result.email,
+      subject: `Your new Claim Pass for ${result.projectName}`,
+      html: emailHtml,
+    });
+
+    res.json({
+      success: true,
+      message: 'New Claim Pass sent to your email',
+      expiresAt: result.expiresAt.toISOString(),
+    });
+  } catch (error) {
+    if (error instanceof z.ZodError) {
+      res.status(400).json({ error: 'validation_failed', details: error.issues });
+      return;
+    }
+
+    const errorMessage = error instanceof Error ? error.message : 'internal_server_error';
+
+    switch (errorMessage) {
+      case 'pass_not_found':
+        res.status(404).json({
+          error: 'pass_not_found',
+          message: 'No Claim Pass found for this email. Use issue to create one.',
+        });
+        break;
+      case 'pass_redeemed':
+        res.status(400).json({
+          error: 'pass_redeemed',
+          message: 'This Claim Pass was already redeemed.',
+        });
+        break;
+      case 'pass_expired':
+        res.status(400).json({
+          error: 'pass_expired',
+          message: 'This Claim Pass has expired.',
+        });
+        break;
+      case 'not_qr_event':
+        res.status(400).json({ error: 'not_qr_event', message: 'Project is not a QR Event' });
+        break;
+      default:
+        console.error('ClaimPass resend error:', error);
+        res.status(500).json({ error: 'internal_server_error' });
+    }
+  }
+});
+
+/**
+ * Redeem ClaimPass with wallet
+ * POST /api/qr/passes/:token/redeem
+ * IMPROVEMENT 6: Rate limited (10 req / 5 min per IP)
+ * Bundle 3: Supports ClaimPassToken lookup with legacy fallback
+ *
+ * - Requires wallet at redemption (locked product decision)
+ * - Allowed during event window, grace window, or redemption window
+ */
+router.post(
+  '/passes/:token/redeem',
+  rateLimiters.claim,
+  async (req: Request, res: Response) => {
+    try {
+      const rawToken = req.params.token;
+      const body = RedeemClaimPassSchema.parse(req.body);
+      const tokenHash = hashToken(rawToken);
+      const now = new Date();
+
+      // Phase 1: Validation transaction (no network calls)
+      const validation = await withTx(async (tx) => {
+        // First, try to find ClaimPassToken (new reminder tokens)
+        let claimPass = null;
+        let claimPassTokenId = null;
+
+        const claimPassToken = await tx.claimPassToken.findUnique({
+          where: { tokenHash },
+          include: {
+            claimPass: {
+              include: {
+                project: {
+                  include: { qrEvent: true },
+                },
+              },
+            },
+          },
+        });
+
+        if (claimPassToken) {
+          // Check if token is valid (not used and not expired)
+          if (claimPassToken.usedAt) {
+            throw new Error('token_used');
+          }
+          if (claimPassToken.expiresAt && now > claimPassToken.expiresAt) {
+            throw new Error('token_expired');
+          }
+          claimPass = claimPassToken.claimPass;
+          claimPassTokenId = claimPassToken.id;
+        } else {
+          // Fallback to legacy ClaimPass.tokenHash
+          claimPass = await tx.claimPass.findUnique({
+            where: { tokenHash },
+            include: {
+              project: {
+                include: { qrEvent: true },
+              },
+            },
+          });
+        }
+
+        if (!claimPass) {
+          throw new Error('pass_not_found');
+        }
+
+        if (claimPass.status === 'REDEEMED') {
+          throw new Error('already_redeemed');
+        }
+
+        if (claimPass.status === 'EXPIRED' || now > claimPass.expiresAt) {
+          throw new Error('pass_expired');
+        }
+
+        const project = claimPass.project;
+        const event = project.qrEvent;
+
+        if (!event) {
+          throw new Error('not_qr_event');
+        }
+
+        // Check redemption window with redemptionMode
+        const windowCheck = canRedeemClaimPass(
+          now,
+          event.startAt,
+          event.endAt,
+          event.graceMinutes,
+          event.redemptionEndsAt,
+          (event.redemptionMode as RedemptionMode) || 'AFTER_EVENT'
+        );
+
+        if (!windowCheck.allowed) {
+          throw new Error(`window_closed:${windowCheck.reason}`);
+        }
+
+        // Return data for XLM guard and mutations (no mutations here)
+        return {
+          passId: claimPass.id,
+          eventId: event.id,
+          projectId: project.id,
+          amount: claimPass.reservedAmount.toString(),
+          amountAtomic: event.amountAtomic,
+          assetCode: project.assetCode,
+          expiresAt: claimPass.expiresAt,
+          claimPassTokenId,
+          now,
+        };
+      });
+
+      // Phase 2: XLM unfunded-wallet guard (OUTSIDE transaction)
+      if (validation.assetCode === 'XLM') {
+        const walletFunded = await accountExists(body.wallet);
+        if (!walletFunded && Number(validation.amount) < MIN_XLM_ACTIVATION) {
+          res.status(400).json({
+            error: 'wallet_not_activated',
+            message: 'This wallet is not activated. Use a funded Stellar wallet.',
+          });
+          return;
+        }
+      }
+
+      // Phase 3: Mutation transaction (idempotent with conditional update)
+      await withTx(async (tx) => {
+        // Idempotent: only update if still ISSUED (prevents double-redeem)
+        const passUpdate = await tx.claimPass.updateMany({
+          where: { id: validation.passId, status: 'ISSUED' },
+          data: {
+            status: 'REDEEMED',
+            redeemedAt: validation.now,
+            walletAddress: body.wallet,
+          },
+        });
+
+        // If no rows updated, pass was already redeemed/expired by concurrent request
+        if (passUpdate.count === 0) {
+          // Re-fetch to determine the correct error
+          const currentPass = await tx.claimPass.findUnique({
+            where: { id: validation.passId },
+          });
+
+          if (!currentPass) {
+            throw new Error('pass_not_found');
+          }
+
+          if (currentPass.status === 'REDEEMED') {
+            throw new Error('already_redeemed');
+          }
+
+          if (currentPass.status === 'EXPIRED' || validation.now > currentPass.expiresAt) {
+            throw new Error('pass_expired');
+          }
+
+          // Fallback: status changed unexpectedly
+          throw new Error('already_redeemed');
+        }
+
+        // Mark ClaimPassToken as used if applicable
+        if (validation.claimPassTokenId) {
+          await tx.claimPassToken.update({
+            where: { id: validation.claimPassTokenId },
+            data: { usedAt: validation.now },
+          });
+        }
+
+        // Update event stats (redeemed count) - only if pass update succeeded
+        await tx.qrEvent.update({
+          where: { id: validation.eventId },
+          data: {
+            redeemed: { increment: 1 },
+            spentAtomic: { increment: validation.amountAtomic },
+          },
+        });
+      });
+
+      // Queue the payment in the outbox for sponsored transaction
+      // IMPROVEMENT 4 & 5: Add dedupeKey and projectId for idempotency and monitoring
+      await prisma.outbox.create({
+        data: {
+          type: 'QR_PAYOUT',
+          payload: {
+            recipient: body.wallet,
+            amount: validation.amount,
+            assetCode: validation.assetCode,
+            claimId: validation.passId,
+            projectId: validation.projectId,
+            sponsorType: 'CLAIM_PASS',
+          } as any,
+          dedupeKey: `qr_payout:${validation.passId}`,
+          runAfter: new Date(),
+        },
+      });
+
+      res.json({
+        success: true,
+        amount: validation.amount,
+        assetCode: validation.assetCode,
+        message: `${validation.amount} ${validation.assetCode} claimed successfully - payment processing`,
+      });
+    } catch (error) {
+      if (error instanceof z.ZodError) {
+        res.status(400).json({ error: 'validation_failed', details: error.issues });
+        return;
+      }
+
+      const errorMessage = error instanceof Error ? error.message : 'internal_server_error';
+
+      // Handle window_closed with reason
+      if (errorMessage.startsWith('window_closed:')) {
+        const reason = errorMessage.substring('window_closed:'.length);
+        res.status(400).json({ error: 'window_closed', message: reason });
+        return;
+      }
+
+      switch (errorMessage) {
+        case 'pass_not_found':
+          res.status(404).json({ error: 'pass_not_found', message: 'Claim Pass not found' });
+          break;
+        case 'token_used':
+          res.status(400).json({ error: 'token_used', message: 'This link has already been used' });
+          break;
+        case 'token_expired':
+          res.status(400).json({ error: 'token_expired', message: 'This link has expired' });
+          break;
+        case 'already_redeemed':
+          res.status(400).json({
+            error: 'already_redeemed',
+            message: 'This Claim Pass has already been redeemed',
+          });
+          break;
+        case 'pass_expired':
+          res.status(400).json({ error: 'pass_expired', message: 'This Claim Pass has expired' });
+          break;
+        case 'not_qr_event':
+          res.status(400).json({ error: 'not_qr_event', message: 'Project is not a QR Event' });
+          break;
+        // wallet_not_activated is handled outside the catch block (after validation transaction)
+        default:
+          console.error('ClaimPass redeem error:', error);
+          res.status(500).json({ error: 'internal_server_error' });
+      }
+    }
+  }
+);
+
+// ============================================================================
+// IMPROVEMENT 4: Event reminders toggle
+// ============================================================================
+
+/**
+ * Update QR event settings
+ * PATCH /api/qr/events/:id
+ */
+router.patch('/events/:id', requireAuth, async (req: Request, res: Response) => {
+  try {
+    const eventId = req.params.id;
+    const { remindersEnabled } = req.body;
+
+    // Get event to check ownership
+    const event = await prisma.qrEvent.findUnique({
+      where: { id: eventId },
+      select: { projectId: true },
+    });
+
+    if (!event) {
+      res.status(404).json({ error: 'event_not_found', message: 'Event not found' });
+      return;
+    }
+
+    // Check ownership
+    const hasAccess = await checkProjectOwnership(event.projectId, req);
+    if (!hasAccess) {
+      res.status(403).json({ error: 'forbidden', message: 'You do not have access to this project' });
+      return;
+    }
+
+    // Validate remindersEnabled is boolean if provided
+    if (remindersEnabled !== undefined && typeof remindersEnabled !== 'boolean') {
+      res.status(400).json({ error: 'validation_failed', message: 'remindersEnabled must be boolean' });
+      return;
+    }
+
+    // Update event
+    const updatedEvent = await prisma.qrEvent.update({
+      where: { id: eventId },
+      data: {
+        remindersEnabled,
+      },
+    });
+
+    res.json({ event: serializeQrEvent(updatedEvent) });
+  } catch (error) {
+    console.error('Event update error:', error);
+    res.status(500).json({ error: 'internal_server_error' });
+  }
+});
+
+// ============================================================================
+// IMPROVEMENT 3: Auth-only ClaimPass Management
+// ============================================================================
+
+/**
+ * List all ClaimPasses for a project (auth required)
+ * GET /api/qr/projects/:id/claim-passes
+ */
+router.get('/projects/:id/claim-passes', requireAuth, async (req: Request, res: Response) => {
+  try {
+    const projectId = req.params.id;
+
+    // Check ownership
+    const hasAccess = await checkProjectOwnership(projectId, req);
+    if (!hasAccess) {
+      res.status(403).json({ error: 'forbidden', message: 'You do not have access to this project' });
+      return;
+    }
+
+    // Verify project exists
+    const project = await prisma.project.findUnique({
+      where: { id: projectId },
+      select: { id: true, kind: true },
+    });
+
+    if (!project) {
+      res.status(404).json({ error: 'project_not_found', message: 'Project not found' });
+      return;
+    }
+
+    if (project.kind !== 'QR_EVENT') {
+      res.status(400).json({ error: 'not_qr_event', message: 'Project is not a QR event' });
+      return;
+    }
+
+    // Fetch all claim passes for the project
+    const claimPasses = await prisma.claimPass.findMany({
+      where: { projectId },
+      orderBy: { issuedAt: 'desc' },
+      select: {
+        id: true,
+        email: true,
+        status: true,
+        reservedAmount: true,
+        issuedAt: true,
+        expiresAt: true,
+        redeemedAt: true,
+        walletAddress: true,
+      },
+    });
+
+    res.json({ claimPasses });
+  } catch (error) {
+    console.error('ClaimPass list error:', error);
+    res.status(500).json({ error: 'internal_server_error' });
+  }
+});
+
+/**
+ * Resend a ClaimPass (rotate token, auth required)
+ * POST /api/qr/projects/:id/claim-passes/:passId/resend
+ */
+router.post(
+  '/projects/:id/claim-passes/:passId/resend',
+  requireAuth,
+  async (req: Request, res: Response) => {
+    try {
+      const { id: projectId, passId } = req.params;
+      const now = new Date();
+
+      // Check ownership
+      const hasAccess = await checkProjectOwnership(projectId, req);
+      if (!hasAccess) {
+        res.status(403).json({ error: 'forbidden', message: 'You do not have access to this project' });
+        return;
+      }
+
+      // Generate new token upfront
+      const rawToken = generateSecureToken();
+      const tokenHash = hashToken(rawToken);
+
+      const result = await withTx(async (tx) => {
+        // Find existing pass
+        const existingPass = await tx.claimPass.findUnique({
+          where: { id: passId },
+          include: {
+            project: {
+              include: { qrEvent: true },
+            },
+          },
+        });
+
+        if (!existingPass || existingPass.projectId !== projectId) {
+          throw new Error('pass_not_found');
+        }
+
+        if (existingPass.status === 'REDEEMED') {
+          throw new Error('pass_redeemed');
+        }
+
+        const project = existingPass.project;
+        const event = project.qrEvent;
+
+        if (!event) {
+          throw new Error('not_qr_event');
+        }
+
+        // Compute effective deadline using fallback for older events
+        const deadline = effectiveRedemptionEndsAt(event.endAt, event.redemptionEndsAt, 5);
+
+        // Check if pass is expired or redemption window has closed
+        if (existingPass.status === 'EXPIRED' || now > deadline) {
+          throw new Error('pass_expired');
+        }
+
+        // Update with new token (pass is valid, can resend)
+        await tx.claimPass.update({
+          where: { id: passId },
+          data: {
+            tokenHash,
+            status: 'ISSUED',
+            expiresAt: deadline,
+          },
+        });
+
+        return {
+          projectName: project.name,
+          assetCode: project.assetCode,
+          amount: existingPass.reservedAmount.toString(),
+          expiresAt: deadline,
+          email: existingPass.email,
+        };
+      });
+
+      // Build claim URL and send email (outside transaction)
+      const claimUrl = `${env.QR_BASE_URL}/claim-pass/${rawToken}`;
+
+      const emailHtml = generateClaimPassEmailHtml({
+        projectName: result.projectName,
+        amount: result.amount,
+        assetCode: result.assetCode,
+        expiresAt: result.expiresAt,
+        claimUrl,
+      });
+
+      await sendEmail({
+        to: result.email,
+        subject: `Your new Claim Pass for ${result.projectName}`,
+        html: emailHtml,
+      });
+
+      res.json({
+        success: true,
+        message: 'New Claim Pass sent to email',
+        expiresAt: result.expiresAt.toISOString(),
+      });
+    } catch (error) {
+      const errorMessage = error instanceof Error ? error.message : 'internal_server_error';
+
+      switch (errorMessage) {
+        case 'pass_not_found':
+          res.status(404).json({
+            error: 'pass_not_found',
+            message: 'Claim Pass not found',
+          });
+          break;
+        case 'pass_redeemed':
+          res.status(400).json({
+            error: 'pass_redeemed',
+            message: 'This Claim Pass was already redeemed.',
+          });
+          break;
+        case 'pass_expired':
+          res.status(400).json({
+            error: 'pass_expired',
+            message: 'This Claim Pass has expired.',
+          });
+          break;
+        case 'not_qr_event':
+          res.status(400).json({ error: 'not_qr_event', message: 'Project is not a QR Event' });
+          break;
+        default:
+          console.error('ClaimPass resend error:', error);
+          res.status(500).json({ error: 'internal_server_error' });
+      }
+    }
+  }
+);
+
+/**
+ * Revoke a ClaimPass (set status to EXPIRED, auth required)
+ * POST /api/qr/projects/:id/claim-passes/:passId/revoke
+ */
+router.post(
+  '/projects/:id/claim-passes/:passId/revoke',
+  requireAuth,
+  async (req: Request, res: Response) => {
+    try {
+      const { id: projectId, passId } = req.params;
+
+      // Check ownership
+      const hasAccess = await checkProjectOwnership(projectId, req);
+      if (!hasAccess) {
+        res.status(403).json({ error: 'forbidden', message: 'You do not have access to this project' });
+        return;
+      }
+
+      const result = await withTx(async (tx) => {
+        // Find existing pass
+        const existingPass = await tx.claimPass.findUnique({
+          where: { id: passId },
+        });
+
+        if (!existingPass || existingPass.projectId !== projectId) {
+          throw new Error('pass_not_found');
+        }
+
+        if (existingPass.status === 'REDEEMED') {
+          throw new Error('pass_redeemed');
+        }
+
+        // Set status to EXPIRED
+        await tx.claimPass.update({
+          where: { id: passId },
+          data: { status: 'EXPIRED' },
+        });
+
+        return { success: true };
+      });
+
+      res.json({
+        success: result.success,
+        message: 'Claim Pass revoked successfully',
+      });
+    } catch (error) {
+      const errorMessage = error instanceof Error ? error.message : 'internal_server_error';
+
+      switch (errorMessage) {
+        case 'pass_not_found':
+          res.status(404).json({
+            error: 'pass_not_found',
+            message: 'Claim Pass not found',
+          });
+          break;
+        case 'pass_redeemed':
+          res.status(400).json({
+            error: 'pass_redeemed',
+            message: 'Cannot revoke a redeemed pass',
+          });
+          break;
+        default:
+          console.error('ClaimPass revoke error:', error);
+          res.status(500).json({ error: 'internal_server_error' });
+      }
+    }
+  }
+);
+
+// Keep generic /:code route last to avoid shadowing static routes like /projects
+/**
+ * Get QR code metadata for scanning
+ * GET /api/qr/:code
+ */
+router.get('/:code', async (req: Request, res: Response) => {
+  try {
+    const code = req.params.code;
+
+    const qrCode = await prisma.qrCode.findUnique({
+      where: { code },
+      include: {
+        qrEvent: {
+          include: { project: true },
+        },
+      },
+    });
+
+    if (!qrCode) {
+      res.status(404).json({ error: 'code_not_found' });
+      return;
+    }
+
+    const now = new Date();
+    const event = qrCode.qrEvent;
+    const project = event.project;
+
+    // Use window check for active status (includes grace period for QR claims)
+    const windowCheck = canClaimQrCode(
+      now,
+      event.startAt,
+      event.endAt,
+      event.graceMinutes
+    );
+
+    const isActive =
+      qrCode.status === 'ACTIVE' &&
+      windowCheck.allowed &&
+      project.status === 'ACTIVE';
+
+    // Get window status for Save My Spot visibility
+    const windowStatus = getEventWindowStatus(
+      now,
+      event.startAt,
+      event.endAt,
+      event.graceMinutes,
+      event.redemptionEndsAt
+    );
+
+    res.json({
+      active: isActive,
+      amount: fromAtomic(event.amountAtomic),
+      assetCode: project.assetCode,
+      eventId: event.id,
+      eventName: project.name,
+      status: qrCode.status,
+      eventType: event.eventType,
+      // Phase 1: Additional fields for Save My Spot
+      projectId: project.id,
+      windowStatus: windowStatus.status,
+    });
+  } catch (error) {
+    console.error('Code lookup error:', error);
+    res.status(500).json({ error: 'internal_server_error' });
+  }
+});
+
+export default router;

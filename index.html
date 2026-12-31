@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <script>
+      // Theme bootstrap: apply class before first paint to prevent flash
+      (function () {
+        // The pass pages start dark only where ticket events are switched on. Vite writes VITE_TICKET_EVENTS into the
+        // placeholder below when it builds or serves this page, and "false" when the variable is not set (vite.config.ts).
+        var t = '%VITE_TICKET_EVENTS%' === 'true' && ['/passes','/ticket'].includes(location.pathname) ? 'dark' : 'light';
+        try { var s = localStorage.getItem('novagift_theme'); if (s === 'dark' || s === 'light') t = s; } catch (e) {}
+        document.documentElement.className = t;
+      })();
+    </script>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/png" href="/nova-gift-logo.png" />
+    <link rel="alternate icon" type="image/jpeg" href="/assets/images/novagift-logo.jpg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>NovaGift</title>
+  </head>
+  <body>
+    <div id="root">
+      <!-- What a guest sees until the app's files arrive. If they fail to arrive, the script
+           below loads the page again by itself (a few times) or says what to do. It only ever
+           reloads while this screen is still showing, before any app code has run, so no
+           wallet operation can be repeated by it. -->
+      <style>
+        .nv-boot { background: #f6f7fb; color: #10182f; position: fixed; inset: 0; display: grid; place-content: center; text-align: center; font: 16px/1.6 system-ui, sans-serif; }
+        .dark .nv-boot { background: #0b101d; color: #eef2ff; }
+        .nv-boot strong { font-size: 24px; letter-spacing: -0.04em; }
+        .nv-boot a { color: inherit; padding: 12px; text-decoration: underline; }
+        .nv-boot p a { padding: 12px 0; }
+        .nv-boot p { margin: 8px 24px 0; max-width: 28em; }
+      </style>
+      <main class="nv-boot" data-retry-ms="1500" data-slow-ms="15000">
+        <noscript>
+          <style>.nv-boot > :not(noscript) { display: none; }</style>
+          <strong>NovaGift needs JavaScript</strong>
+          <p>Switch it on in your browser, then <a href="">reload this page</a>.</p>
+        </noscript>
+        <strong role="status">Loading NovaGift…</strong>
+        <p class="nv-boot-hint" hidden></p>
+        <a href="">Taking too long? Reload this page</a>
+      </main>
+    </div>
+    <script>
+      // The app's files can fail to arrive: a dropped connection, a dev server that is restarting,
+      // or Chrome cancelling every request in flight (ERR_NETWORK_CHANGED), which it can do when
+      // the machine's network changes, for example while Docker sets up containers. The browser then fires "error" at the module script and
+      // nothing else happens, so this screen would stay forever. Instead: load the page again by
+      // itself, up to three times in two minutes, then say what to do. A slow start (the server
+      // still preparing its files) gets a note after a while; an error while the app starts is
+      // shown, not retried.
+      (function () {
+        var boot = document.querySelector('.nv-boot');
+        if (!boot) return;
+        var status = boot.querySelector('[role="status"]');
+        var hint = boot.querySelector('.nv-boot-hint');
+        var KEY = 'novagift_boot_retry';
+        var MAX_TRIES = 3;
+        var WINDOW_MS = 120000;
+        var retryMs = Number(boot.getAttribute('data-retry-ms')) || 1500;
+        var slowMs = Number(boot.getAttribute('data-slow-ms')) || 15000;
+        var settled = false;
+        function booting() { return !!document.querySelector('.nv-boot'); }
+        function say(text, more) {
+          status.textContent = text;
+          hint.textContent = more || '';
+          hint.hidden = !more;
+        }
+        function earlierTries() {
+          try {
+            var tries = JSON.parse(sessionStorage.getItem(KEY) || 'null');
+            return tries && Date.now() - tries.first < WINDOW_MS ? tries : { n: 0, first: Date.now() };
+          } catch (e) {
+            return null; // no session storage: no way to count, so no automatic reload
+          }
+        }
+        // The browser does not say why a module failed. Its resource timing can: a file that came back
+        // with an HTTP error (404, 500, 502…) is the server's fault, not the visitor's connection.
+        function serverErrorStatus() {
+          try {
+            var entries = performance.getEntriesByType('resource');
+            for (var i = 0; i < entries.length; i += 1) {
+              var code = entries[i].responseStatus;
+              if (code >= 400 && entries[i].name.indexOf(location.origin + '/') === 0) return code;
+            }
+          } catch (e) {
+            // no resource timing: the cause stays unknown
+          }
+          return 0;
+        }
+        function giveUp() {
+          var code = serverErrorStatus();
+          if (code) say('NovaGift could not load', 'The app server answered with an error (HTTP ' + code + '). Reload this page in a minute; if it keeps happening, the app server needs attention.');
+          else say('NovaGift could not load', 'Its files did not arrive. Check your connection, or whether the app server is running, then reload this page.');
+        }
+        function appFilesFailed() {
+          if (settled || !booting()) return;
+          settled = true;
+          var tries = earlierTries();
+          if (tries && tries.n < MAX_TRIES) {
+            tries.n += 1;
+            try {
+              sessionStorage.setItem(KEY, JSON.stringify(tries));
+              say('Connection interrupted. Trying again…');
+              // Checked again when the reload is due: the app may have started meanwhile (only
+              // /@vite/client was lost, say), and a running page is never reloaded.
+              setTimeout(function () { if (booting()) location.reload(); }, retryMs * tries.n);
+              return;
+            } catch (e) {
+              // fall through: without a count the page does not reload itself
+            }
+          }
+          giveUp();
+        }
+        window.addEventListener('error', function (event) {
+          var target = event.target;
+          if (target && target.tagName === 'SCRIPT' && target.type === 'module') appFilesFailed();
+          else if (event instanceof ErrorEvent && booting() && !settled) {
+            settled = true;
+            say('NovaGift could not start', 'Reload this page. If this keeps happening, the app server needs attention.');
+          }
+        }, true);
+        setTimeout(function () {
+          if (booting() && !settled) say('Still loading…', 'This can take a minute right after the server starts. If nothing changes, reload this page.');
+        }, slowMs);
+        // Once the app is on screen, earlier tries no longer count.
+        new MutationObserver(function (_changes, observer) {
+          if (booting()) return;
+          observer.disconnect();
+          try { sessionStorage.removeItem(KEY); } catch (e) { /* nothing to forget */ }
+        }).observe(document.getElementById('root'), { childList: true });
+      })();
+    </script>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

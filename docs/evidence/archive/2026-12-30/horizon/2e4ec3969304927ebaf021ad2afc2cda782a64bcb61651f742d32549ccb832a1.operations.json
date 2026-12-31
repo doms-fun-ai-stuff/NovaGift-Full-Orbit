@@ -1,0 +1,47 @@
+{
+  "_links": {
+    "self": {
+      "href": "https://horizon-testnet.stellar.org/transactions/2e4ec3969304927ebaf021ad2afc2cda782a64bcb61651f742d32549ccb832a1/operations?cursor=&limit=200&order=asc"
+    },
+    "next": {
+      "href": "https://horizon-testnet.stellar.org/transactions/2e4ec3969304927ebaf021ad2afc2cda782a64bcb61651f742d32549ccb832a1/operations?cursor=28013653605339137&limit=200&order=asc"
+    },
+    "prev": {
+      "href": "https://horizon-testnet.stellar.org/transactions/2e4ec3969304927ebaf021ad2afc2cda782a64bcb61651f742d32549ccb832a1/operations?cursor=28013653605339137&limit=200&order=desc"
+    }
+  },
+  "_embedded": {
+    "records": [
+      {
+        "_links": {
+          "self": {
+            "href": "https://horizon-testnet.stellar.org/operations/28013653605339137"
+          },
+          "transaction": {
+            "href": "https://horizon-testnet.stellar.org/transactions/2e4ec3969304927ebaf021ad2afc2cda782a64bcb61651f742d32549ccb832a1"
+          },
+          "effects": {
+            "href": "https://horizon-testnet.stellar.org/operations/28013653605339137/effects"
+          },
+          "succeeds": {
+            "href": "https://horizon-testnet.stellar.org/effects?order=desc&cursor=28013653605339137"
+          },
+          "precedes": {
+            "href": "https://horizon-testnet.stellar.org/effects?order=asc&cursor=28013653605339137"
+          }
+        },
+        "id": "28013653605339137",
+        "paging_token": "28013653605339137",
+        "transaction_successful": true,
+        "source_account": "GAIH3ULLFQ4DGSECF2AR555KZ4KNDGEKN4AFI4SU2M7B43MGK3QJZNSR",
+        "type": "create_account",
+        "type_i": 0,
+        "created_at": "2026-12-30T13:04:07Z",
+        "transaction_hash": "2e4ec3969304927ebaf021ad2afc2cda782a64bcb61651f742d32549ccb832a1",
+        "starting_balance": "10000.0000000",
+        "funder": "GAIH3ULLFQ4DGSECF2AR555KZ4KNDGEKN4AFI4SU2M7B43MGK3QJZNSR",
+        "account": "GDMTAUF2IRIEZ4WABN7RVIEQMAOUZM55MQV5Q3BJ4OQZXQ35LY2OK2RA"
+      }
+    ]
+  }
+}

@@ -1,0 +1,499 @@
+{
+  "date": "2026-12-29",
+  "ledger": "local simulation, five seconds for each payment",
+  "appCommit": "7a7ba395618ef1028cedd570a1873110335bb931",
+  "atOnce": [
+    {
+      "guests": 10,
+      "database": "memory",
+      "startedUtc": "2026-12-29T06:35:08.758Z",
+      "pressedWithinMs": 5,
+      "accepted": 10,
+      "paid": 10,
+      "differentHashes": 10,
+      "paidTwice": 0,
+      "acceptedButLost": 0,
+      "pressedToReserved": {
+        "medianMs": 58,
+        "slowestMs": 82
+      },
+      "reservedToPaid": {
+        "medianMs": 29597,
+        "slowestMs": 52154
+      },
+      "paidToVisible": {
+        "medianMs": 6585,
+        "slowestMs": 42903
+      },
+      "giftsPerMinute": 11.95,
+      "moneyCheck": {
+        "passed": 17,
+        "other": 0,
+        "differenceStroops": "0"
+      }
+    },
+    {
+      "guests": 50,
+      "database": "memory",
+      "startedUtc": "2026-12-29T06:36:47.028Z",
+      "pressedWithinMs": 18,
+      "accepted": 50,
+      "paid": 50,
+      "differentHashes": 50,
+      "paidTwice": 0,
+      "acceptedButLost": 0,
+      "pressedToReserved": {
+        "medianMs": 283.5,
+        "slowestMs": 433
+      },
+      "reservedToPaid": {
+        "medianMs": 130836.5,
+        "slowestMs": 255300
+      },
+      "paidToVisible": {
+        "medianMs": 19105.5,
+        "slowestMs": 63567
+      },
+      "giftsPerMinute": 11.8,
+      "moneyCheck": {
+        "passed": 57,
+        "other": 0,
+        "differenceStroops": "0"
+      }
+    },
+    {
+      "guests": 100,
+      "database": "memory",
+      "startedUtc": "2026-12-29T06:43:43.202Z",
+      "pressedWithinMs": 42,
+      "accepted": 100,
+      "paid": 100,
+      "differentHashes": 100,
+      "paidTwice": 0,
+      "acceptedButLost": 0,
+      "pressedToReserved": {
+        "medianMs": 519.5,
+        "slowestMs": 827
+      },
+      "reservedToPaid": {
+        "medianMs": 257287.5,
+        "slowestMs": 508781
+      },
+      "paidToVisible": {
+        "medianMs": 26169,
+        "slowestMs": 76517
+      },
+      "giftsPerMinute": 11.8,
+      "moneyCheck": {
+        "passed": 107,
+        "other": 0,
+        "differenceStroops": "0"
+      }
+    },
+    {
+      "guests": 100,
+      "database": "disk",
+      "startedUtc": "2026-12-29T06:53:46.507Z",
+      "pressedWithinMs": 39,
+      "accepted": 100,
+      "paid": 100,
+      "differentHashes": 100,
+      "paidTwice": 0,
+      "acceptedButLost": 0,
+      "pressedToReserved": {
+        "medianMs": 528,
+        "slowestMs": 841
+      },
+      "reservedToPaid": {
+        "medianMs": 257750.5,
+        "slowestMs": 509305
+      },
+      "paidToVisible": {
+        "medianMs": 24514.5,
+        "slowestMs": 79995
+      },
+      "giftsPerMinute": 11.79,
+      "moneyCheck": {
+        "passed": 107,
+        "other": 0,
+        "differenceStroops": "0"
+      }
+    },
+    {
+      "guests": 200,
+      "database": "memory",
+      "startedUtc": "2026-12-29T07:06:17.813Z",
+      "pressedWithinMs": 76,
+      "accepted": 200,
+      "paid": 200,
+      "differentHashes": 200,
+      "paidTwice": 0,
+      "acceptedButLost": 0,
+      "pressedToReserved": {
+        "medianMs": 576.5,
+        "slowestMs": 821
+      },
+      "reservedToPaid": {
+        "medianMs": 513517.5,
+        "slowestMs": 1020085
+      },
+      "paidToVisible": {
+        "medianMs": 27976.5,
+        "slowestMs": 83875
+      },
+      "giftsPerMinute": 11.78,
+      "moneyCheck": {
+        "passed": 213,
+        "other": 0,
+        "differenceStroops": "0"
+      }
+    }
+  ],
+  "mixedCrowd": [
+    {
+      "guests": 20,
+      "events": 3,
+      "startedUtc": "2026-12-29T06:48:57.025Z",
+      "outcomes": {
+        "paid": 18,
+        "refused (project_inactive)": 1,
+        "refused (pass_expired)": 1
+      },
+      "payments": 18,
+      "inXlm": 11,
+      "inUsdc": 7,
+      "fundedStroops": "1075000000",
+      "paidStroops": "725000000",
+      "refundedStroops": "350000000",
+      "reservedStroops": "0",
+      "availableStroops": "0",
+      "excessStroops": "0",
+      "savedSpots": 6,
+      "pressedTwice": 2,
+      "oneTicketOnTwoPhones": 1,
+      "lostAnswer": 2,
+      "realBrowserPages": 3,
+      "reservedToPaid": {
+        "medianMs": 37120,
+        "slowestMs": 74686
+      },
+      "longestPauseMs": 7049,
+      "failures": [],
+      "wrongSumsOrPayments": 0,
+      "guestsNotServedRightly": 0,
+      "moneyCheck": {
+        "passed": 44,
+        "other": 0,
+        "differenceStroops": "0"
+      }
+    },
+    {
+      "guests": 20,
+      "events": 3,
+      "startedUtc": "2026-12-29T06:51:35.090Z",
+      "outcomes": {
+        "paid": 18,
+        "refused (project_inactive)": 1,
+        "refused (pass_expired)": 1
+      },
+      "payments": 18,
+      "inXlm": 11,
+      "inUsdc": 7,
+      "fundedStroops": "1075000000",
+      "paidStroops": "725000000",
+      "refundedStroops": "350000000",
+      "reservedStroops": "0",
+      "availableStroops": "0",
+      "excessStroops": "0",
+      "savedSpots": 6,
+      "pressedTwice": 2,
+      "oneTicketOnTwoPhones": 1,
+      "lostAnswer": 2,
+      "realBrowserPages": 3,
+      "reservedToPaid": {
+        "medianMs": 68010,
+        "slowestMs": 165831
+      },
+      "longestPauseMs": 55496,
+      "failures": [
+        {
+          "failure": "Horizon answers 429 three times",
+          "longestPauseAfterItMs": 24148
+        },
+        {
+          "failure": "Horizon answers 504 and applies the payment late",
+          "longestPauseAfterItMs": 9825
+        },
+        {
+          "failure": "the worker is killed and started again",
+          "longestPauseAfterItMs": 55496
+        },
+        {
+          "failure": "the database does not answer for eight seconds",
+          "longestPauseAfterItMs": 11076
+        },
+        {
+          "failure": "Horizon is gone for eight seconds",
+          "longestPauseAfterItMs": 10112
+        }
+      ],
+      "wrongSumsOrPayments": 0,
+      "guestsNotServedRightly": 0,
+      "moneyCheck": {
+        "passed": 44,
+        "other": 0,
+        "differenceStroops": "0"
+      }
+    }
+  ],
+  "largeMixedCrowds": [
+    {
+      "guests": 500,
+      "events": 5,
+      "networkAddresses": 1,
+      "ledger": "five seconds for each payment",
+      "appCommit": "7091b7dba6eb26cfb4a40963cc19ef0250264526",
+      "startedUtc": "2026-12-29T08:01:37.583Z",
+      "outcomes": {
+        "paid": 410,
+        "refused (project_inactive)": 58,
+        "refused (usdc_trustline_required)": 14,
+        "refused (pass_expired)": 18
+      },
+      "payments": 410,
+      "inXlm": 215,
+      "inUsdc": 195,
+      "differentHashes": 410,
+      "fundedStroops": "23544999966",
+      "paidStroops": "19622499987",
+      "refundedStroops": "3922499979",
+      "reservedStroops": "0",
+      "availableStroops": "0",
+      "excessStroops": "0",
+      "savedSpots": 128,
+      "pressedTwice": 30,
+      "oneTicketOnTwoPhones": 25,
+      "lostAnswer": 30,
+      "realBrowserPages": 3,
+      "pressedToReserved": {
+        "medianMs": 16,
+        "slowestMs": 296344
+      },
+      "reservedToPaid": {
+        "medianMs": 898940.5,
+        "slowestMs": 1506983
+      },
+      "paidToVisible": {
+        "medianMs": 27484.5,
+        "slowestMs": 112174
+      },
+      "pressedToVisible": {
+        "medianMs": 968871.5,
+        "slowestMs": 1819872
+      },
+      "visibleTimeMissing": 0,
+      "giftsPerMinute": 11.73,
+      "toldToWait": {
+        "everyRefusal": {
+          "guests": 322,
+          "times": 2796,
+          "eachInAll": {
+            "medianMs": 334198,
+            "slowestMs": 1206338
+          }
+        },
+        "causedByTheTestTool": 314,
+        "ruleForThose": "refused looks for the payment of a scanned ticket (every kind of guest except saved spots) 14.5 minutes or more after the planned opening of that ticket",
+        "withoutThose": {
+          "guests": 303,
+          "times": 2482,
+          "eachInAll": {
+            "medianMs": 289847,
+            "slowestMs": 1206338
+          }
+        }
+      },
+      "eventEndedAfterMs": 21001,
+      "heldByALimitUntilTheEventWasOver": 33,
+      "wrongSumsOrPayments": 0,
+      "guestsNotServedRightly": 0,
+      "moneyCheck": {
+        "passed": 452,
+        "other": 0,
+        "differenceStroops": "0"
+      },
+      "visibleTimeObserved": 410
+    },
+    {
+      "guests": 1000,
+      "events": 5,
+      "networkAddresses": 5,
+      "ledger": "fast: the simulator answers at once",
+      "appCommit": "7091b7dba6eb26cfb4a40963cc19ef0250264526",
+      "startedUtc": "2026-12-29T08:40:42.002Z",
+      "outcomes": {
+        "paid": 861,
+        "refused (project_inactive)": 78,
+        "refused (usdc_trustline_required)": 27,
+        "refused (pass_expired)": 34
+      },
+      "payments": 861,
+      "inXlm": 446,
+      "inUsdc": 415,
+      "differentHashes": 861,
+      "fundedStroops": "46628333266",
+      "paidStroops": "40634999961",
+      "refundedStroops": "5993333305",
+      "reservedStroops": "0",
+      "availableStroops": "0",
+      "excessStroops": "0",
+      "savedSpots": 253,
+      "pressedTwice": 60,
+      "oneTicketOnTwoPhones": 50,
+      "lostAnswer": 60,
+      "realBrowserPages": 3,
+      "pressedToReserved": {
+        "medianMs": 13,
+        "slowestMs": 9769
+      },
+      "reservedToPaid": {
+        "medianMs": 22199,
+        "slowestMs": 53059
+      },
+      "paidToVisible": {
+        "medianMs": 5612.5,
+        "slowestObservedMs": 57395
+      },
+      "pressedToVisible": {
+        "medianMs": 27657.5,
+        "slowestObservedMs": 105866
+      },
+      "visibleTimeMissing": 1,
+      "giftsPerMinute": 204.61,
+      "toldToWait": {
+        "everyRefusal": {
+          "guests": 223,
+          "times": 556,
+          "eachInAll": {
+            "medianMs": 114859,
+            "slowestMs": 296186
+          }
+        }
+      },
+      "eventEndedAfterMs": 21000,
+      "heldByALimitUntilTheEventWasOver": 28,
+      "wrongSumsOrPayments": 0,
+      "guestsNotServedRightly": 0,
+      "moneyCheck": {
+        "passed": 903,
+        "other": 0,
+        "differenceStroops": "0"
+      },
+      "visibleTimeObserved": 860
+    },
+    {
+      "guests": 500,
+      "events": 5,
+      "networkAddresses": 1,
+      "ledger": "five seconds for each payment",
+      "appCommit": "a4d2802b3bcc4ca11461277bbaa977ee14d9f0bf",
+      "startedUtc": "2026-12-29T12:49:16.791Z",
+      "outcomes": {
+        "paid": 411,
+        "refused (project_inactive)": 58,
+        "refused (usdc_trustline_required)": 14,
+        "refused (pass_expired)": 17
+      },
+      "payments": 411,
+      "inXlm": 215,
+      "inUsdc": 196,
+      "differentHashes": 411,
+      "fundedStroops": "23544999966",
+      "paidStroops": "19667499987",
+      "refundedStroops": "3877499979",
+      "reservedStroops": "0",
+      "availableStroops": "0",
+      "excessStroops": "0",
+      "savedSpots": 128,
+      "pressedTwice": 30,
+      "oneTicketOnTwoPhones": 25,
+      "lostAnswer": 30,
+      "realBrowserPages": 3,
+      "pressedToReserved": {
+        "medianMs": 16,
+        "slowestMs": 296345
+      },
+      "reservedToPaid": {
+        "medianMs": 905683,
+        "slowestMs": 1519625
+      },
+      "paidToVisible": {
+        "medianMs": 25843,
+        "slowestMs": 88451
+      },
+      "pressedToVisible": {
+        "medianMs": 991057,
+        "slowestMs": 1854563
+      },
+      "visibleTimeMissing": 0,
+      "giftsPerMinute": 11.73,
+      "toldToWait": {
+        "everyRefusal": {
+          "guests": 303,
+          "times": 2438,
+          "eachInAll": {
+            "medianMs": 289813,
+            "slowestMs": 1196446
+          }
+        }
+      },
+      "eventEndedAfterMs": 21002,
+      "heldByALimitUntilTheEventWasOver": 33,
+      "wrongSumsOrPayments": 0,
+      "guestsNotServedRightly": 0,
+      "moneyCheck": {
+        "passed": 453,
+        "other": 0,
+        "differenceStroops": "0"
+      },
+      "visibleTimeObserved": 411
+    }
+  ],
+  "databaseHeld": {
+    "heldMs": 8000,
+    "trials": [
+      {
+        "what": "claim",
+        "firstAnswer": 500,
+        "firstAnswerMs": 8055,
+        "bookedByIt": false,
+        "nextTry": 200,
+        "guestOfAnotherEvent": 200,
+        "guestOfAnotherEventMs": 22
+      },
+      {
+        "what": "spot",
+        "firstAnswer": 500,
+        "firstAnswerMs": 8032,
+        "bookedByIt": false,
+        "nextTry": 200,
+        "guestOfAnotherEvent": 200,
+        "guestOfAnotherEventMs": 25
+      },
+      {
+        "what": "refund",
+        "firstAnswer": 500,
+        "firstAnswerMs": 8032,
+        "bookedByIt": false,
+        "nextTry": 200,
+        "guestOfAnotherEvent": 200,
+        "guestOfAnotherEventMs": 19
+      }
+    ],
+    "moneyCheck": {
+      "passed": 32,
+      "other": 0,
+      "differenceStroops": "0"
+    }
+  }
+}

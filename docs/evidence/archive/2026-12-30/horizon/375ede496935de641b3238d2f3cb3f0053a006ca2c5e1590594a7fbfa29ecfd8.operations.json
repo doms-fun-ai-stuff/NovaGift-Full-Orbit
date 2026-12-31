@@ -1,0 +1,47 @@
+{
+  "_links": {
+    "self": {
+      "href": "https://horizon-testnet.stellar.org/transactions/375ede496935de641b3238d2f3cb3f0053a006ca2c5e1590594a7fbfa29ecfd8/operations?cursor=&limit=200&order=asc"
+    },
+    "next": {
+      "href": "https://horizon-testnet.stellar.org/transactions/375ede496935de641b3238d2f3cb3f0053a006ca2c5e1590594a7fbfa29ecfd8/operations?cursor=28013657900195841&limit=200&order=asc"
+    },
+    "prev": {
+      "href": "https://horizon-testnet.stellar.org/transactions/375ede496935de641b3238d2f3cb3f0053a006ca2c5e1590594a7fbfa29ecfd8/operations?cursor=28013657900195841&limit=200&order=desc"
+    }
+  },
+  "_embedded": {
+    "records": [
+      {
+        "_links": {
+          "self": {
+            "href": "https://horizon-testnet.stellar.org/operations/28013657900195841"
+          },
+          "transaction": {
+            "href": "https://horizon-testnet.stellar.org/transactions/375ede496935de641b3238d2f3cb3f0053a006ca2c5e1590594a7fbfa29ecfd8"
+          },
+          "effects": {
+            "href": "https://horizon-testnet.stellar.org/operations/28013657900195841/effects"
+          },
+          "succeeds": {
+            "href": "https://horizon-testnet.stellar.org/effects?order=desc&cursor=28013657900195841"
+          },
+          "precedes": {
+            "href": "https://horizon-testnet.stellar.org/effects?order=asc&cursor=28013657900195841"
+          }
+        },
+        "id": "28013657900195841",
+        "paging_token": "28013657900195841",
+        "transaction_successful": true,
+        "source_account": "GAIH3ULLFQ4DGSECF2AR555KZ4KNDGEKN4AFI4SU2M7B43MGK3QJZNSR",
+        "type": "create_account",
+        "type_i": 0,
+        "created_at": "2026-12-30T13:04:12Z",
+        "transaction_hash": "375ede496935de641b3238d2f3cb3f0053a006ca2c5e1590594a7fbfa29ecfd8",
+        "starting_balance": "10000.0000000",
+        "funder": "GAIH3ULLFQ4DGSECF2AR555KZ4KNDGEKN4AFI4SU2M7B43MGK3QJZNSR",
+        "account": "GDXFVDWSMKNWDHAAME3NE2AEBVZLPDOOIUZ3I6XDCUGAM2F2YPGSJ3TI"
+      }
+    ]
+  }
+}

@@ -1,0 +1,111 @@
+{
+ "version": 1,
+ "kind": "novagift-rehearsal-run",
+ "label": "run 1: An earlier keepsake collection and two keepsakes",
+ "mode": "testnet",
+ "networkPassphrase": "Test SDF Network ; September 2015",
+ "writtenAfterRun": {
+  "at": "2026-12-29",
+  "by": "a reading program of this project, after the run",
+  "from": "public answers of the Testnet services, asked without a key",
+  "note": "The reading program kept these facts, not the envelopes themselves. This run retained no envelope fingerprints."
+ },
+ "firstTransactionAt": "2026-12-28T18:46:51Z",
+ "lastTransactionAt": "2026-12-28T20:17:51Z",
+ "accounts": {
+  "issuer": "GA4OCLI5FJD3RGUAPXBKSRG7BWVLBQPF4RKY5WJP7ZJUNTDC7CXJQJCK",
+  "keepsake owner": "GD7DR7VGZ3PDIZX564AGSTBJ42OVHGM23ZYD43B7ZCXUMTRTFGVGDYYG",
+  "funding account": "GCATZ5BZ6DKYJDBDXZ56KGLMLIJUYWYDD6K2U6CK4SIYWSLEJVNUZLPR"
+ },
+ "contracts": {
+  "collection (contract)": "CCJL37OB2XFJXSISD4ENOEN6GDCCBFAMIRBOHV7S5FPXH22W4AJNLZJW"
+ },
+ "transactions": [
+  {
+   "no": 1,
+   "label": "run 1, 1: The funding account opens the issuer account and the keepsake owner's account",
+   "kind": "transaction",
+   "hash": "96de45431d9a8e0be77438c3f1523f9cd6846b83fae87e74459258d9d191cf9a",
+   "ledger": 6491990,
+   "envelopeSha256": null,
+   "feeChargedStroops": 200,
+   "resultCode": 0,
+   "source": "GCATZ5BZ6DKYJDBDXZ56KGLMLIJUYWYDD6K2U6CK4SIYWSLEJVNUZLPR",
+   "sequence": "27882880440991745",
+   "feeMaxStroops": 200,
+   "at": "2026-12-28T18:46:51Z"
+  },
+  {
+   "no": 2,
+   "label": "run 1, 2: The issuer uploads the contract's program",
+   "kind": "transaction",
+   "hash": "d53e707533030aa7245e4adef8384313c952d8860789fcd2d70cf7a0518b9982",
+   "ledger": 6492004,
+   "envelopeSha256": null,
+   "feeChargedStroops": 14426035,
+   "resultCode": 0,
+   "source": "GA4OCLI5FJD3RGUAPXBKSRG7BWVLBQPF4RKY5WJP7ZJUNTDC7CXJQJCK",
+   "sequence": "27882884735959041",
+   "feeMaxStroops": 16590219,
+   "at": "2026-12-28T18:48:01Z"
+  },
+  {
+   "no": 3,
+   "label": "run 1, 3: The issuer creates the collection from that program",
+   "kind": "transaction",
+   "hash": "1acff233ca3ea16b5fb6b340315ce7887f30347055e57d5d57519b96a80a5cc2",
+   "ledger": 6492019,
+   "envelopeSha256": null,
+   "feeChargedStroops": 77577,
+   "resultCode": 0,
+   "source": "GA4OCLI5FJD3RGUAPXBKSRG7BWVLBQPF4RKY5WJP7ZJUNTDC7CXJQJCK",
+   "sequence": "27882884735959042",
+   "feeMaxStroops": 93340,
+   "at": "2026-12-28T18:49:16Z"
+  },
+  {
+   "no": 4,
+   "label": "run 1, 4: The issuer mints keepsake number 1 of the collection to the owner",
+   "kind": "transaction",
+   "hash": "1febd8302d6bbe3e639e74f90c5cc29c4a53c6fd1bf9f97cf0e096d8b0693848",
+   "ledger": 6492807,
+   "envelopeSha256": null,
+   "feeChargedStroops": 45068583,
+   "resultCode": 0,
+   "source": "GA4OCLI5FJD3RGUAPXBKSRG7BWVLBQPF4RKY5WJP7ZJUNTDC7CXJQJCK",
+   "sequence": "27882884735959043",
+   "feeMaxStroops": 51832568,
+   "at": "2026-12-28T19:54:56Z"
+  },
+  {
+   "no": 5,
+   "label": "run 1, 5: The issuer mints keepsake number 2 of the collection to the owner",
+   "kind": "transaction",
+   "hash": "4d6017c7f76ae30e1c92985aa275693ce5317ad4d9b32af731f24eb204e15f25",
+   "ledger": 6493082,
+   "envelopeSha256": null,
+   "feeChargedStroops": 166905,
+   "resultCode": 0,
+   "source": "GA4OCLI5FJD3RGUAPXBKSRG7BWVLBQPF4RKY5WJP7ZJUNTDC7CXJQJCK",
+   "sequence": "27882884735959044",
+   "feeMaxStroops": 195766,
+   "at": "2026-12-28T20:17:51Z"
+  }
+ ],
+ "balancesReadAfterTheRun": {
+  "GA4OCLI5FJD3RGUAPXBKSRG7BWVLBQPF4RKY5WJP7ZJUNTDC7CXJQJCK": {
+   "role": "issuer",
+   "readAtLedger": 6493098,
+   "exists": true,
+   "xlmStroops": "50260900",
+   "sequence": "27882884735959044"
+  },
+  "GD7DR7VGZ3PDIZX564AGSTBJ42OVHGM23ZYD43B7ZCXUMTRTFGVGDYYG": {
+   "role": "keepsake owner",
+   "readAtLedger": 6493046,
+   "exists": true,
+   "xlmStroops": "10000000",
+   "sequence": "27882884735959040"
+  }
+ }
+}

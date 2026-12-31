@@ -1,0 +1,119 @@
+{
+ "version": 1,
+ "kind": "novagift-rehearsal-run",
+ "label": "run 17: A keepsake collection and one keepsake, with the version of midday",
+ "mode": "testnet",
+ "networkPassphrase": "Test SDF Network ; September 2015",
+ "writtenAfterRun": {
+  "at": "2026-12-30",
+  "by": "a reading program of this project, after the run",
+  "from": "public answers of the Testnet services, asked without a key",
+  "note": "The reading program kept these facts and the SHA-256 of each envelope, not the envelopes themselves. No account of its own on the ledger: keepsake owner (looked for at ledger 6525724)."
+ },
+ "firstTransactionAt": "2026-12-30T17:22:37Z",
+ "lastTransactionAt": "2026-12-30T17:31:12Z",
+ "accounts": {
+  "issuer": "GCREMQIQXJC37EKORVYSJSXGEVNJV2HJ2VGWPOYJ25JYPR37FD7S3L2L",
+  "keepsake owner": "GDX5NOVWVVVCRUSH4W5DKMV4I5LXLXLBULESRPFDEBJEIZDUFZARNJRI",
+  "funding account": "GABKQJCQ7ZG5WBLPFBJ6ESPHVAGLXPXYTOVGOLPMW3I5DBV4E4NLLKKB",
+  "spare account": "GASZASXODQKPYDTHJIPTPFTR7YHECNVJTH56B4ZEU7WD5YFUBK7COLST"
+ },
+ "contracts": {
+  "collection (contract)": "CBORQHVT2R2R3NKZYF5FAPDEDG5VMDBOBTVZOXOJ4ZHN6FLQPIPOWGIE"
+ },
+ "transactions": [
+  {
+   "no": 1,
+   "label": "run 17, 1: The faucet opens the funding account",
+   "kind": "friendbot",
+   "hash": "a9103de7ca5e4307681edccc4e39a86cb009d1633a06e82c94de8535e8ddfac9",
+   "ledger": 6525539,
+   "envelopeSha256": "7b936edfadf4ff07bc0dec98fb385543f80ec8d7a5671d5fe6cab4de9eac2f3f",
+   "feeChargedStroops": 100,
+   "resultCode": 0,
+   "source": "GA47ZSPFBXMBNAWVND4VTHSABULMIKQURJQUDOPOBAY5QSTG7DCMPVSK",
+   "sequence": "25793331606847939",
+   "feeMaxStroops": 1000000,
+   "at": "2026-12-30T17:22:37Z"
+  },
+  {
+   "no": 2,
+   "label": "run 17, 2: The funding account opens the issuer account and a spare account",
+   "kind": "transaction",
+   "hash": "79f5a417e4219b6f1d3c543e597a122e9b9f35e35221046fde4f49ed8b98e682",
+   "ledger": 6525540,
+   "envelopeSha256": "18520fa62f48d99eee18b2d96e69d238f4b7d2b4a493db3819efb127bb7ea7bd",
+   "feeChargedStroops": 200,
+   "resultCode": 0,
+   "source": "GABKQJCQ7ZG5WBLPFBJ6ESPHVAGLXPXYTOVGOLPMW3I5DBV4E4NLLKKB",
+   "sequence": "28026976593772545",
+   "feeMaxStroops": 200,
+   "at": "2026-12-30T17:22:42Z"
+  },
+  {
+   "no": 3,
+   "label": "run 17, 3: The issuer uploads the contract's program",
+   "kind": "transaction",
+   "hash": "867c3d12696f483e21751f7c4b8980221aca1ef60621b8a70121c483ce377333",
+   "ledger": 6525541,
+   "envelopeSha256": "1ed71a421efb86b34cf10ac195823f523d40406e0602b9f3012691f27111429b",
+   "feeChargedStroops": 41392,
+   "resultCode": 0,
+   "source": "GCREMQIQXJC37EKORVYSJSXGEVNJV2HJ2VGWPOYJ25JYPR37FD7S3L2L",
+   "sequence": "28026980888739841",
+   "feeMaxStroops": 49089,
+   "at": "2026-12-30T17:22:47Z"
+  },
+  {
+   "no": 4,
+   "label": "run 17, 4: The issuer creates the collection from that program",
+   "kind": "transaction",
+   "hash": "b55cae9d6ed6114699ed0f3e8a4af289c09ac5e6b34bd79fae66ce6f6eeb0c78",
+   "ledger": 6525542,
+   "envelopeSha256": "0097d797dcd43fadbd20b53c14a4df97790a952dddd8045bffa1c9e56814ce1e",
+   "feeChargedStroops": 84843,
+   "resultCode": 0,
+   "source": "GCREMQIQXJC37EKORVYSJSXGEVNJV2HJ2VGWPOYJ25JYPR37FD7S3L2L",
+   "sequence": "28026980888739842",
+   "feeMaxStroops": 101696,
+   "at": "2026-12-30T17:22:52Z"
+  },
+  {
+   "no": 5,
+   "label": "run 17, 5: The issuer mints keepsake number 1 of the collection to the owner",
+   "kind": "transaction",
+   "hash": "9480960df823c7a1e7a32ceed106c98066f8e5f8c53c2e207d02881780f03950",
+   "ledger": 6525642,
+   "envelopeSha256": "2720679eead5ae27e462e830bfa5df789e65424f9a3c6fe5ed7750732febbfbf",
+   "feeChargedStroops": 400346,
+   "resultCode": 0,
+   "source": "GCREMQIQXJC37EKORVYSJSXGEVNJV2HJ2VGWPOYJ25JYPR37FD7S3L2L",
+   "sequence": "28026980888739843",
+   "feeMaxStroops": 464223,
+   "at": "2026-12-30T17:31:12Z"
+  }
+ ],
+ "balancesReadAfterTheRun": {
+  "GCREMQIQXJC37EKORVYSJSXGEVNJV2HJ2VGWPOYJ25JYPR37FD7S3L2L": {
+   "role": "issuer",
+   "readAtLedger": 6525724,
+   "exists": true,
+   "xlmStroops": "109473419",
+   "sequence": "28026980888739843"
+  },
+  "GABKQJCQ7ZG5WBLPFBJ6ESPHVAGLXPXYTOVGOLPMW3I5DBV4E4NLLKKB": {
+   "role": "funding account",
+   "readAtLedger": 6525724,
+   "exists": true,
+   "xlmStroops": "99879999800",
+   "sequence": "28026976593772545"
+  },
+  "GASZASXODQKPYDTHJIPTPFTR7YHECNVJTH56B4ZEU7WD5YFUBK7COLST": {
+   "role": "spare account",
+   "readAtLedger": 6525724,
+   "exists": true,
+   "xlmStroops": "10000000",
+   "sequence": "28026980888739840"
+  }
+ }
+}

@@ -1,0 +1,121 @@
+# NovaGift with a newer Node than the 20.20 of .nvmrc: the README's commands, the build and the tests. Started by hand only
+# (Actions, Node, Run workflow); studio.yml runs on every push, with 20.20. No secrets: a simulated Stellar ledger, a local mail
+# sink and PostgreSQL in Docker (preinstalled on the runner).
+name: Node
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  linux:
+    name: Node ${{ matrix.node }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        node: [22, 24, 26]
+    defaults:
+      run:
+        shell: bash # with pipefail, so that a pipe does not hide a failure
+    env:
+      NO_COLOR: '1'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: ${{ matrix.node }}
+          check-latest: true
+
+      - name: Versions
+        run: echo "Node $(node --version), npm $(npm --version)" | tee "$RUNNER_TEMP/versions"
+
+      # The README's own two lines.
+      - id: install
+        name: npm ci --ignore-scripts --no-audit --no-fund
+        continue-on-error: true
+        run: npm ci --ignore-scripts --no-audit --no-fund 2>&1 | grep -v "npm warn deprecated"
+
+      - id: prisma
+        name: npx prisma generate
+        if: steps.install.outcome == 'success'
+        continue-on-error: true
+        run: npx prisma generate
+
+      - id: doctor
+        name: npm run doctor
+        if: steps.prisma.outcome == 'success'
+        continue-on-error: true
+        run: npm run doctor
+
+      - id: browser
+        name: npx playwright install --with-deps chromium
+        if: steps.prisma.outcome == 'success'
+        continue-on-error: true
+        run: npx playwright install --with-deps chromium
+
+      - id: verify
+        name: npm run demo:verify
+        if: steps.browser.outcome == 'success'
+        continue-on-error: true
+        timeout-minutes: 10
+        run: npm run demo:verify
+
+      # It starts its copy with npm run demo, the README's one command.
+      - id: walk
+        name: npm run test:usdc:judge
+        if: steps.browser.outcome == 'success'
+        continue-on-error: true
+        timeout-minutes: 8
+        run: RIG_PORT_OFFSET=3000 npm run test:usdc:judge
+
+      - id: build
+        name: npm run build
+        if: steps.prisma.outcome == 'success'
+        continue-on-error: true
+        run: npm run build
+
+      - id: typecheck
+        name: npm run typecheck
+        if: steps.prisma.outcome == 'success'
+        continue-on-error: true
+        run: npm run typecheck
+
+      - id: test
+        name: npm test
+        if: steps.prisma.outcome == 'success'
+        continue-on-error: true
+        run: npm test
+
+      - id: server
+        name: npm run test:server
+        if: steps.prisma.outcome == 'success'
+        continue-on-error: true
+        run: npm run test:server
+
+      - id: qa
+        name: npm run qa:studio:unit
+        if: steps.prisma.outcome == 'success'
+        continue-on-error: true
+        run: npm run qa:studio:unit
+
+      # The steps above do not turn the run red by themselves. This one does, for each that was not passed.
+      - name: What this Node did
+        if: ${{ !cancelled() }}
+        env:
+          STEPS: ${{ toJSON(steps) }}
+        run: |
+          {
+            echo "### $(cat "$RUNNER_TEMP/versions")"
+            echo
+            echo "| Step | Result |"
+            echo "| --- | --- |"
+            jq -r 'to_entries[] | "| \(.key) | \(.value.outcome) |"' <<<"$STEPS"
+          } | tee -a "$GITHUB_STEP_SUMMARY"
+          jq -e 'all(.[]; .outcome == "success")' <<<"$STEPS"

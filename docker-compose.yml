@@ -1,0 +1,239 @@
+# NovaGift in Docker: the same Studio flow as `npm run demo`, in containers.
+#
+#   node docker/init-env.mjs     # once: writes .env.docker (adds only missing keys)
+#   npm run docker:up            # Testnet; npm run docker:up -- --sim for the simulated ledger
+#   npm run docker:down          # stop (the database and mail volumes are kept)
+#   npm run docker:verify        # the browser journeys and the money-balance check against a separate test stack
+#
+# Open http://localhost:5182 (the web port below). Use "localhost": every
+# browser-facing URL is set to that exact origin.
+#
+# Identity comes from the environment, with the original stack's values as
+# defaults, so a second copy can run beside the first without touching it:
+#   COMPOSE_PROJECT_NAME  (novagift)            NOVAGIFT_IMAGE    (novagift-dev:local)
+#   NOVAGIFT_WEB_PORT     (5182, the gateway)   NOVAGIFT_API_PORT (4100)
+#   NOVAGIFT_MAIL_PORT    (5183, mail inbox)    NOVAGIFT_SIM_PORT (5184, simulated Horizon)
+#   NOVAGIFT_ENV_FILE     (.env.docker)         NOVAGIFT_CLOCK    (named volume "clock")
+#
+# The worker, scheduler, mail inbox and simulated Horizon share the api
+# container's network namespace: the server allows plain-http Stellar endpoints
+# on loopback only, so they reach each other on 127.0.0.1, exactly as in the rig.
+name: novagift
+
+x-logging: &logging
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "3"
+
+x-app-env: &app-env
+  NODE_ENV: development
+  # The Prisma CLI (prisma migrate deploy in the api command) sends no usage report to checkpoint.prisma.io.
+  CHECKPOINT_DISABLE: "1"
+  # Raises only the general API rate limit: every browser reaches the API through the gateway.
+  RIG_MODE: docker
+  APP_BASE_URL: http://localhost:${NOVAGIFT_WEB_PORT:-5182}
+  APP_URL: http://localhost:${NOVAGIFT_WEB_PORT:-5182}
+  API_URL: http://localhost:${NOVAGIFT_WEB_PORT:-5182}
+  QR_BASE_URL: http://localhost:${NOVAGIFT_WEB_PORT:-5182}
+  CLAIM_SHORT_DOMAIN: http://localhost:${NOVAGIFT_WEB_PORT:-5182}
+  VITE_API_URL: http://localhost:${NOVAGIFT_WEB_PORT:-5182}
+  VITE_API_BASE: http://localhost:${NOVAGIFT_WEB_PORT:-5182}
+  # Testnet by default; npm run docker:up -- --sim points these at the simulated Horizon.
+  HORIZON_URL: ${NOVAGIFT_HORIZON_URL:-https://horizon-testnet.stellar.org}
+  FRIENDBOT_URL: ${NOVAGIFT_FRIENDBOT_URL:-https://friendbot.stellar.org}
+  VITE_HORIZON_URL: ${NOVAGIFT_BROWSER_HORIZON_URL:-https://horizon-testnet.stellar.org}
+  VITE_FRIENDBOT_URL: ${NOVAGIFT_BROWSER_FRIENDBOT_URL:-https://friendbot.stellar.org}
+  NOVAGIFT_TEST_CLOCK: ${NOVAGIFT_TEST_CLOCK:-0}
+  NOVAGIFT_CLOCK_FILE: /clock/offset
+  RESEND_BASE_URL: http://127.0.0.1:24025
+  # Browsers reach the API through the nginx gateway, which appends the real client address to
+  # X-Forwarded-For; trusting one proxy hop gives each client its own rate-limit bucket.
+  TRUST_PROXY: "1"
+  # Sim profile only: the API, worker and scheduler read the simulator's USDC issuer here just before
+  # they start (scripts/rig/with-sim-usdc.mjs). Empty on Testnet, where USDC_ISSUER stays unset.
+  SIM_ASSETS_URL: ${NOVAGIFT_SIM_ASSETS_URL:-}
+  # Guests whose wallet holds a USDC trustline may take a gift as USDC (exactly "true" or "false").
+  USDC_PAYOUTS: "true"
+  # Reference prices from Reflector's Testnet feed (the server default). Set here so an older
+  # .env.docker that still says false cannot turn them off; the sim profile's loopback Horizon
+  # makes the server answer simulated prices anyway.
+  ENABLE_REFLECTOR: "true"
+
+x-app: &app
+  image: ${NOVAGIFT_IMAGE:-novagift-dev:local}   # built once by the api service, reused by the rest
+  pull_policy: never
+  env_file: ${NOVAGIFT_ENV_FILE:-.env.docker}
+  logging: *logging
+  volumes:
+    - ./src:/app/src:ro
+    - ./public:/app/public:ro
+    - ./index.html:/app/index.html:ro
+    - ./landing.html:/app/landing.html:ro
+    - ./server:/app/server:ro
+    - ./prisma:/app/prisma:ro
+    - ./scripts:/app/scripts:ro
+    - ./docker:/app/docker:ro
+    - ${NOVAGIFT_CLOCK:-clock}:/clock
+
+services:
+  db:
+    image: postgres:16-alpine
+    logging: *logging
+    environment:
+      POSTGRES_USER: novagift
+      POSTGRES_PASSWORD: novagift
+      POSTGRES_DB: novagift
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U novagift -d novagift"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  api:
+    <<: *app
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    # Watch mode reloads the API on source edits; npm run docker:verify turns it off (NOVAGIFT_API_WATCH empty).
+    command: sh -c "npx prisma migrate deploy --schema prisma/schema.prisma && node scripts/rig/with-sim-usdc.mjs npx tsx ${NOVAGIFT_API_WATCH-watch} server/src/server.ts"
+    environment: *app-env
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:${NOVAGIFT_API_PORT:-4100}:4000"     # direct API access for curl/testing
+      - "127.0.0.1:${NOVAGIFT_MAIL_PORT:-5183}:24025"   # mail inbox (served by the mail service)
+      - "127.0.0.1:${NOVAGIFT_SIM_PORT:-5184}:24080"    # simulated Horizon (sim profile only)
+    healthcheck:
+      test: ["CMD", "node", "docker/health.mjs", "4000", "/api/health"]
+      interval: 5s
+      timeout: 5s
+      retries: 60
+
+  worker:
+    <<: *app
+    network_mode: service:api
+    # The distribution account must exist before the worker pays from it.
+    command: sh -c "node docker/fund-distribution.mjs && node scripts/rig/with-sim-usdc.mjs node --import tsx server/src/jobs/outbox.ts"
+    environment:
+      <<: *app-env
+      OUTBOX_WORKER_PORT: "24002"
+    depends_on:
+      api:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "node", "docker/health.mjs", "24002", "/health", "outbox-worker"]
+      interval: 5s
+      timeout: 5s
+      retries: 60
+
+  scheduler:
+    <<: *app
+    network_mode: service:api
+    command: node scripts/rig/with-sim-usdc.mjs node --import tsx server/src/jobs/scheduler.ts
+    environment:
+      <<: *app-env
+      SCHEDULER_PORT: "24003"
+      REMINDER_INTERVAL_MS: "5000"
+    depends_on:
+      api:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "node", "docker/health.mjs", "24003", "/health", "scheduler"]
+      interval: 5s
+      timeout: 5s
+      retries: 60
+
+  mail:
+    <<: *app
+    network_mode: service:api
+    command: node docker/serve.mjs mail
+    environment:
+      MAIL_SINK_PORT: "24025"
+      MAIL_SINK_DIR: /data/mail
+    volumes:
+      - ./scripts:/app/scripts:ro
+      - ./docker:/app/docker:ro
+      - mail-data:/data/mail
+    depends_on:
+      - api
+    healthcheck:
+      test: ["CMD", "node", "docker/health.mjs", "24025", "/health", "mail-sink"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+  sim:
+    <<: *app
+    profiles: [sim]
+    network_mode: service:api
+    command: node docker/serve.mjs sim
+    environment:
+      SIM_HORIZON_PORT: "24080"
+      SIM_LEDGER_FILE: /data/sim/ledger.json
+      # An empty ledger closes every 5 seconds, as on a real network; RIG_SIM_IDLE_CLOSES=0 in the shell turns that off.
+      RIG_SIM_IDLE_CLOSES: ${RIG_SIM_IDLE_CLOSES:-1}
+    volumes:
+      - ./scripts:/app/scripts:ro
+      - ./docker:/app/docker:ro
+      - sim-data:/data/sim
+    depends_on:
+      - api
+    healthcheck:
+      test: ["CMD", "node", "docker/health.mjs", "24080", "/health", "sim-horizon"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+  web:
+    <<: *app
+    environment:
+      <<: *app-env
+      VITE_GIFT_3D: ${VITE_GIFT_3D:-true}
+      # The demo shortcut and short gift expiries (npm run docker:up turns them on in both profiles).
+      VITE_DEMO_SHORTCUT: ${NOVAGIFT_DEMO_SHORTCUT:-false}
+      # The Soroswap swap page needs the real Testnet Soroban RPC: on for Testnet, off with --sim.
+      VITE_SOROSWAP_SWAP: ${NOVAGIFT_SOROSWAP_SWAP:-true}
+      RIG_NO_RELOAD: ${NOVAGIFT_NO_RELOAD:-}
+    depends_on:
+      - api
+    command: npx vite --host 0.0.0.0 --port 5173 --strictPort
+    # Healthy once a guest page and every module it imports load (docker/health-web.mjs), not merely
+    # when Vite answers its HTML: npm run docker:up and docker:verify wait for this before saying "up".
+    healthcheck:
+      test: ["CMD", "node", "docker/health-web.mjs"]
+      # Every 3 s, so the stack is up soon after the app can load; once it has, a check is two quick
+      # requests. (Not start_interval: Docker Compose refuses it on engines older than 25.)
+      interval: 3s
+      timeout: 240s
+      retries: 30
+      start_period: 600s
+
+  gateway:
+    image: nginx:1.27-alpine
+    logging: *logging
+    volumes:
+      - ./docker/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./docker/nginx-route-words.map:/etc/nginx/novagift-route-words.map:ro
+    depends_on:
+      api:
+        condition: service_started
+      # Guests reach the app only once it can load (see the web health check).
+      web:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:${NOVAGIFT_WEB_PORT:-5182}:80"
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://127.0.0.1/ || exit 1"]
+      interval: 5s
+      timeout: 5s
+      retries: 60
+
+volumes:
+  db-data:
+  mail-data:
+  sim-data:
+  clock:

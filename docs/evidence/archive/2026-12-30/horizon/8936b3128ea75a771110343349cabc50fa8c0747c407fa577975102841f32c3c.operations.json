@@ -1,0 +1,47 @@
+{
+  "_links": {
+    "self": {
+      "href": "https://horizon-testnet.stellar.org/transactions/8936b3128ea75a771110343349cabc50fa8c0747c407fa577975102841f32c3c/operations?cursor=&limit=200&order=asc"
+    },
+    "next": {
+      "href": "https://horizon-testnet.stellar.org/transactions/8936b3128ea75a771110343349cabc50fa8c0747c407fa577975102841f32c3c/operations?cursor=28026091830517761&limit=200&order=asc"
+    },
+    "prev": {
+      "href": "https://horizon-testnet.stellar.org/transactions/8936b3128ea75a771110343349cabc50fa8c0747c407fa577975102841f32c3c/operations?cursor=28026091830517761&limit=200&order=desc"
+    }
+  },
+  "_embedded": {
+    "records": [
+      {
+        "_links": {
+          "self": {
+            "href": "https://horizon-testnet.stellar.org/operations/28026091830517761"
+          },
+          "transaction": {
+            "href": "https://horizon-testnet.stellar.org/transactions/8936b3128ea75a771110343349cabc50fa8c0747c407fa577975102841f32c3c"
+          },
+          "effects": {
+            "href": "https://horizon-testnet.stellar.org/operations/28026091830517761/effects"
+          },
+          "succeeds": {
+            "href": "https://horizon-testnet.stellar.org/effects?order=desc&cursor=28026091830517761"
+          },
+          "precedes": {
+            "href": "https://horizon-testnet.stellar.org/effects?order=asc&cursor=28026091830517761"
+          }
+        },
+        "id": "28026091830517761",
+        "paging_token": "28026091830517761",
+        "transaction_successful": true,
+        "source_account": "GBANOHWJDH25IZ3XS2W6JC67SHDWRSSMRKJUM5M75R5BF3CLUE442QBT",
+        "type": "create_account",
+        "type_i": 0,
+        "created_at": "2026-12-30T17:05:27Z",
+        "transaction_hash": "8936b3128ea75a771110343349cabc50fa8c0747c407fa577975102841f32c3c",
+        "starting_balance": "3.0000000",
+        "funder": "GBANOHWJDH25IZ3XS2W6JC67SHDWRSSMRKJUM5M75R5BF3CLUE442QBT",
+        "account": "GA3373QOTEZ5ZKHJKJTFX32XMRR4K7FU6NKLL6UXB72DAMFX7QGGWDEA"
+      }
+    ]
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "_links": {
+    "self": {
+      "href": "https://horizon-testnet.stellar.org/transactions/de550b11d4fc7a5f41601d7f49a163f676c1dac3a67f548186bac04b90bf3d5a/operations?cursor=&limit=200&order=asc"
+    },
+    "next": {
+      "href": "https://horizon-testnet.stellar.org/transactions/de550b11d4fc7a5f41601d7f49a163f676c1dac3a67f548186bac04b90bf3d5a/operations?cursor=28021148323172353&limit=200&order=asc"
+    },
+    "prev": {
+      "href": "https://horizon-testnet.stellar.org/transactions/de550b11d4fc7a5f41601d7f49a163f676c1dac3a67f548186bac04b90bf3d5a/operations?cursor=28021148323172353&limit=200&order=desc"
+    }
+  },
+  "_embedded": {
+    "records": [
+      {
+        "_links": {
+          "self": {
+            "href": "https://horizon-testnet.stellar.org/operations/28021148323172353"
+          },
+          "transaction": {
+            "href": "https://horizon-testnet.stellar.org/transactions/de550b11d4fc7a5f41601d7f49a163f676c1dac3a67f548186bac04b90bf3d5a"
+          },
+          "effects": {
+            "href": "https://horizon-testnet.stellar.org/operations/28021148323172353/effects"
+          },
+          "succeeds": {
+            "href": "https://horizon-testnet.stellar.org/effects?order=desc&cursor=28021148323172353"
+          },
+          "precedes": {
+            "href": "https://horizon-testnet.stellar.org/effects?order=asc&cursor=28021148323172353"
+          }
+        },
+        "id": "28021148323172353",
+        "paging_token": "28021148323172353",
+        "transaction_successful": true,
+        "source_account": "GDHE2VDOVAM74WZZHFYW4ESNR2TNATFBBUAZB3HGUDCLIZ6P56FYKY76",
+        "type": "change_trust",
+        "type_i": 6,
+        "created_at": "2026-12-30T15:29:32Z",
+        "transaction_hash": "de550b11d4fc7a5f41601d7f49a163f676c1dac3a67f548186bac04b90bf3d5a",
+        "asset_type": "credit_alphanum4",
+        "asset_code": "USDC",
+        "asset_issuer": "GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5",
+        "limit": "922337203685.4775807",
+        "trustee": "GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5",
+        "trustor": "GDHE2VDOVAM74WZZHFYW4ESNR2TNATFBBUAZB3HGUDCLIZ6P56FYKY76"
+      }
+    ]
+  }
+}

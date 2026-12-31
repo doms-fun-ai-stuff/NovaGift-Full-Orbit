@@ -1,0 +1,336 @@
+.nv-stage {
+  position: relative;
+  min-width: 0;
+  height: 100%;
+  min-height: 430px;
+  overflow: hidden;
+  isolation: isolate;
+  container-type: inline-size;
+  color: var(--nv-text);
+}
+/* Ground the gift without adding another texture or WebGL pass. */
+.nv-stage::before {
+  content: '';
+  position: absolute;
+  inset: 76% 12% auto;
+  height: 9%;
+  background: radial-gradient(closest-side, #07132642, transparent);
+  pointer-events: none;
+}
+.nv-stage[data-wrap='heirloom']::before {
+  inset: 78% 30% auto;
+}
+.nv-interact,
+.nv-canvas {
+  position: absolute;
+  inset: 0;
+}
+.nv-interact {
+  display: grid;
+  place-items: center;
+  cursor: grab;
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+  outline-offset: -5px !important;
+  border-radius: inherit;
+  overflow: hidden;
+}
+.nv-interact:active {
+  cursor: grabbing;
+}
+[data-renderer='static'] .nv-interact {
+  cursor: auto;
+  touch-action: auto;
+}
+.nv-canvas,
+.nv-poster {
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  pointer-events: none;
+}
+.nv-poster {
+  width: 73%;
+  height: 66%;
+  display: grid;
+  place-items: center;
+  filter: drop-shadow(0 7px 9px #08143124);
+}
+.nv-stage[data-wrap='heirloom'] .nv-poster {
+  height: min(64%, calc(100% - 126px));
+}
+.nv-poster img {
+  object-fit: contain;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.nv-flat-open {
+  display: block;
+  width: 100%;
+  max-height: 100%;
+  aspect-ratio: 1.6;
+  position: relative;
+}
+.nv-flat-open img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transform: translateY(13%) scale(0.765);
+}
+.nv-flat-open img:nth-child(2) {
+  transform: translateY(-12%) scale(0.704);
+  filter: drop-shadow(0 1px 4px #0a122e88);
+}
+
+.nv-paper {
+  width: 100%;
+  max-height: 100%;
+  aspect-ratio: 1.6;
+  border-radius: 7%;
+  display: grid;
+  place-items: center;
+  position: relative;
+  overflow: hidden;
+}
+.nv-paper::before {
+  content: '';
+  position: absolute;
+  width: 100%;
+  height: 175%;
+  top: -140%;
+  background: #fff4;
+  rotate: 45deg;
+  border: 1px solid white;
+}
+.nv-paper span {
+  background: #12172f;
+  color: white;
+  border: 2px solid #dff4ff;
+  width: 19%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: clamp(12px, 4cqw, 42px);
+  z-index: 1;
+}
+.nv-stage-top,
+.nv-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: absolute;
+  left: 22px;
+  right: 22px;
+  z-index: 5;
+  pointer-events: none;
+}
+.nv-stage-top {
+  top: 17px;
+}
+.nv-stage-top span,
+.nv-stage-top button,
+.nv-controls span,
+.nv-controls button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  line-height: 1.2;
+  font-size: 12px;
+  font-weight: 525;
+  color: var(--nv-text);
+}
+.nv-stage-top button,
+.nv-controls button {
+  pointer-events: auto;
+  min-height: 36px;
+  border-radius: 9px;
+  padding: 0 12px;
+}
+.nv-stage-top button,
+.nv-controls div {
+  border: 1px solid var(--nv-line);
+  background: color-mix(in srgb, var(--nv-panel) 90%, transparent);
+}
+.nv-controls {
+  bottom: 19px;
+}
+.nv-controls div {
+  display: flex;
+  padding: 3px;
+  border-radius: 13px;
+  box-shadow: 0 2px 5px #12172908;
+}
+.nv-controls div:last-child button {
+  width: 38px;
+  padding: 0;
+}
+.nv-controls span {
+  color: var(--nv-muted);
+  font-weight: 450;
+}
+.nv-stage button:hover {
+  background: var(--nv-fill);
+}
+.nv-stage button[aria-pressed='true']:not(.nv-stage-top button) {
+  background: var(--nv-tint);
+  color: var(--nv-ink);
+}
+.nv-stage button:disabled {
+  opacity: 0.65;
+  cursor: default;
+}
+.nv-stage button:focus-visible {
+  outline: 2px solid var(--nv-action);
+}
+@container (max-width:505px) {
+  .nv-controls span {
+    display: none;
+  }
+  .nv-stage-top,
+  .nv-controls {
+    left: 12px;
+    right: 12px;
+  }
+  .nv-stage-top {
+    top: 10px;
+  }
+  .nv-controls {
+    bottom: 12px;
+  }
+  .nv-controls button,
+  .nv-stage-top button {
+    padding: 0 10px;
+    min-height: 42px;
+    font-size: 12px;
+  }
+  .nv-controls div:last-child button {
+    width: 42px;
+  }
+  .nv-poster {
+    width: 79%;
+  }
+}
+@media (max-width: 740px) {
+  .nv-stage {
+    border-radius: 18px;
+    min-height: 0;
+    height: clamp(300px, 85vw, 440px);
+  }
+}
+
+.nv-inline {
+  min-width: 0;
+}
+.nv-stage-top:has(.nv-demo) {
+  gap: 6px;
+}
+.nv-stage-top .nv-demo {
+  margin-right: auto;
+}
+.nv-showroom {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(1320px, 96vw);
+  height: min(950px, 95dvh);
+  max-width: none;
+  max-height: none;
+  padding: 14px 20px 16px;
+  border: 1px solid var(--nv-line);
+  border-radius: 24px;
+  background: var(--nv-panel);
+  color: var(--nv-text);
+  overflow: auto;
+  box-shadow: 0 22px 90px #060b2459;
+}
+.nv-showroom[open] {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.nv-showroom::backdrop {
+  background: rgba(4, 8, 23, 0.76);
+  backdrop-filter: blur(8px);
+}
+body:has(.nv-showroom[open]) {
+  overflow: hidden;
+}
+.nv-showroom header,
+.nv-showroom footer {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  justify-content: space-between;
+}
+.nv-showroom h2 {
+  font-size: 23px;
+  letter-spacing: -0.04em;
+  font-weight: 660;
+}
+.nv-showroom-body {
+  flex: 1;
+  min-height: 250px;
+}
+.nv-showroom-body > div,
+.nv-showroom .nv-stage {
+  height: 100%;
+  min-height: 0;
+}
+.nv-showroom .nv-stage-top button[aria-haspopup] {
+  display: none;
+}
+.nv-showroom .nv-stage-top,
+.nv-showroom .nv-controls {
+  left: 18px;
+  right: 18px;
+}
+.nv-showroom .nv-stage-top {
+  top: 14px;
+}
+.nv-showroom .nv-controls {
+  bottom: 14px;
+}
+.nv-showroom footer {
+  justify-content: center;
+  gap: 8px;
+}
+.nv-showroom footer label {
+  gap: 12px;
+}
+.nv-showroom footer label select {
+  width: min(210px, 48vw);
+  max-width: none;
+}
+.nv-showroom .nova-icon {
+  background: var(--nv-fill);
+  color: var(--nv-text);
+}
+@container (max-width:310px) {
+  .nv-stage .nv-stage-top button {
+    font-size: 11px;
+    gap: 4px;
+    padding-inline: 6px;
+  }
+  .nv-inline .nv-stage .nv-stage-top button:not([aria-haspopup]) {
+    padding-inline: 5px;
+  }
+  .nv-stage .nv-stage-top button[aria-pressed] svg {
+    display: none;
+  }
+}
+@media (max-width: 650px) {
+  .nv-showroom {
+    width: 100%;
+    height: 100dvh;
+    border-radius: 0;
+    padding: 10px;
+  }
+  .nv-showroom .nv-stage-top,
+  .nv-showroom .nv-controls {
+    left: 8px;
+    right: 8px;
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "*.{ts,tsx}": [
+    "prettier --write",
+    "eslint --fix"
+  ],
+  "*.{js,jsx}": [
+    "prettier --write",
+    "eslint --fix"
+  ],
+  "*.{json,md}": [
+    "prettier --write"
+  ],
+  "*.css": [
+    "prettier --write"
+  ]
+}

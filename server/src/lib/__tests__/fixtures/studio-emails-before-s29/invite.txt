@@ -1,0 +1,19 @@
+NovaGift
+
+You are invited
+Volunteer Night
+
+Volunteer Night has a thank-you gift waiting for you. Open your ticket during the event to collect it, or save your spot and collect it later.
+
+Gift: 3 XLM
+Starts: Saturday, December 19, 2026 at 6:00 PM EST
+Ends: Saturday, December 19, 2026 at 9:00 PM EST
+Time zone: America/New York
+
+View your ticket: http://127.0.0.1:25173/qr-claim?code=Tk7Qx2Lm&src=email
+
+Opening the link only shows your ticket. Nothing is collected or reserved until you confirm.
+
+--
+The host of this event sent this invitation to this address. If you did not expect it, you can ignore it.
+This gift was sent on a local simulation of Stellar. No real money moved.

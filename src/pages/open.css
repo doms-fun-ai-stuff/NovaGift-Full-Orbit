@@ -1,0 +1,263 @@
+/* The Open page in the new look: the design reference's rules for it (styles/gift.css at d81cee9: the banner, the
+   field and button on it, the help panel and the claw machine), kept beside the page until styles/gift.css itself
+   is brought over. Three differences from the reference: the shared .nv-banner-art rules are scoped to this page's
+   banner; the claw machine's rule is written above the verified app's older .nv-open-machine rules, which are
+   still in styles/gift.css; and the field shows one focus ring, the pill's, not a second one inside it. The
+   banner's picture (/gifts/open-banner.webp) arrives with the art step; until then the banner shows its own
+   background. */
+.nv-open-banner .nv-banner-art {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: -1;
+}
+.nv-open-banner .nv-banner-art img {
+  position: absolute;
+  top: 50%;
+  right: -2%;
+  transform: translateY(-50%);
+  height: 168%;
+  width: auto;
+  min-width: 90%;
+  max-width: 106%;
+  mask-image: linear-gradient(
+    90deg,
+    transparent var(--fade-start, 33%),
+    black var(--fade-end, 48%)
+  );
+}
+.nv-open-page {
+  container: open-gift / inline-size;
+  color: var(--nv-text);
+  font:
+    14px/1.5 'Inter Variable',
+    sans-serif;
+}
+.nv-open-banner {
+  --fade-start: 45%;
+  --fade-end: 55%;
+  position: relative;
+  isolation: isolate;
+  border-radius: clamp(16px, 1.65cqi, 25px);
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  min-height: clamp(180px, 19.5cqi, 280px);
+  padding: clamp(23px, 2.6cqi, 38px) 4.3cqi;
+  background: radial-gradient(ellipse at 54% 100%, #0b3271, transparent 60%), #020e29;
+  box-shadow:
+    inset 0 0 0 1px #badaff30,
+    0 6px 18px -12px #15132d3d;
+  color: white;
+}
+.nv-open-banner h1 {
+  font:
+    730 clamp(29px, 3.7cqi, 54px)/1.09 'Inter Variable',
+    sans-serif;
+  letter-spacing: -0.05em;
+  color: white;
+}
+.nv-open-banner p {
+  margin: 9px 0 0;
+  font-size: clamp(13px, 1.35cqi, 18px);
+  color: #eff4ff;
+}
+.nv-open-banner form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 10px;
+  width: min(100%, clamp(390px, 46cqi, 660px));
+  margin-top: clamp(16px, 1.85cqi, 25px);
+}
+.nv-open-banner label,
+.nv-open-banner button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: clamp(42px, 4cqi, 52px);
+  border-radius: 999px;
+  padding-inline: clamp(16px, 1.65cqi, 26px);
+}
+.nv-open-banner label {
+  background: white;
+  color: #465576;
+  cursor: text;
+}
+.nv-open-banner :is(label:focus-within, button:focus-visible) {
+  outline: 3px solid #a0afff;
+  outline-offset: 3px;
+}
+.nv-open-banner label:has([aria-invalid='true']) {
+  box-shadow: inset 0 0 0 2px #ff92a8;
+}
+.nv-open-banner input {
+  width: 100%;
+  min-width: 0;
+  border: none;
+  padding: 0;
+  font: inherit;
+  color: #131d38;
+  background: white;
+  outline: none;
+  color-scheme: light;
+}
+/* The shell outlines whatever has the focus; here the white pill around the field carries that ring. */
+.nv-open-banner label input:focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+.nv-open-banner input::placeholder {
+  color: #54607e;
+}
+.nv-open-banner svg {
+  flex-shrink: 0;
+}
+.nv-open-banner button {
+  justify-content: center;
+  white-space: nowrap;
+  font-size: 14px;
+}
+.nv-open-banner button:disabled {
+  cursor: not-allowed;
+  opacity: 0.82;
+  filter: saturate(0.8);
+}
+.nv-open-banner #open-error {
+  color: #ffbfcd;
+  font-size: 13px;
+  grid-column: 1 / -1;
+  margin: 0;
+}
+.nv-open-help {
+  display: grid;
+  grid-template-columns: 55% 1fr;
+  align-items: center;
+  gap: 20px;
+  margin-top: 20px;
+  padding: 0 4.3cqi;
+  border-radius: clamp(16px, 1.65cqi, 25px);
+  background: radial-gradient(ellipse 32% 70% at 76% 60%, #888bfb27, transparent), var(--nv-panel);
+  border: 1px solid var(--nv-line);
+}
+.nv-open-help > div {
+  padding-block: clamp(26px, 3.7cqi, 58px);
+}
+.nv-open-help h2 {
+  font:
+    680 clamp(20px, 2cqi, 29px)/1.2 'Inter Variable',
+    sans-serif;
+  letter-spacing: -0.04em;
+}
+.nv-open-help ul {
+  display: grid;
+  gap: clamp(18px, 2.3cqi, 34px);
+  margin: clamp(24px, 2.5cqi, 38px) 0 0;
+  list-style: none;
+  padding: 0;
+}
+.nv-open-help li {
+  display: flex;
+  gap: clamp(12px, 1.4cqi, 20px);
+}
+.nv-open-help svg {
+  color: var(--nv-action);
+  background: color-mix(in srgb, var(--nv-action) 10%, transparent);
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  padding: 10px;
+  border-radius: 12px;
+  stroke-width: 1.7;
+}
+.nv-open-help h3 {
+  font:
+    620 15px/1.4 'Inter Variable',
+    sans-serif;
+  letter-spacing: -0.02em;
+}
+.nv-open-help p {
+  margin-top: 4px;
+  color: var(--nv-muted);
+  max-width: 52ch;
+  text-wrap: pretty;
+}
+.nv-open-help .nv-open-machine {
+  grid-area: auto;
+  align-self: auto;
+  width: min(100%, clamp(245px, 26cqi, 346px));
+  height: auto;
+  justify-self: center;
+  filter: drop-shadow(0 13px 10px #0811362e);
+}
+.nv-open-page .nv-open-help .nv-open-machine {
+  mix-blend-mode: normal;
+}
+@container open-gift (max-width:780px) {
+  .nv-open-banner form {
+    width: min(58cqi, 445px);
+  }
+  .nv-open-banner .nv-banner-art img {
+    right: -7%;
+    max-width: 120%;
+    mask-image: linear-gradient(90deg, transparent 48%, black 67%);
+  }
+}
+@container open-gift (max-width:610px) {
+  .nv-open-banner {
+    padding: 23px 18px 19px;
+    background: radial-gradient(ellipse at 85% 32%, #114ab1, transparent 55%), #04112e;
+  }
+  .nv-open-banner .nv-banner-art {
+    height: 40cqi;
+    max-height: 166px;
+    mask-image: linear-gradient(black 65%, transparent);
+  }
+  .nv-open-banner .nv-banner-art img {
+    right: -17%;
+    max-width: 166%;
+    min-width: 148%;
+    mask-image: linear-gradient(90deg, transparent 48%, black 64%);
+  }
+  .nv-open-banner h1 {
+    max-width: 56%;
+    font-size: clamp(25px, 6.6cqi, 34px);
+  }
+  .nv-open-banner > p {
+    max-width: 58%;
+    text-wrap: balance;
+  }
+  .nv-open-banner form {
+    width: 100%;
+    margin-top: 22px;
+  }
+  .nv-open-banner input {
+    font-size: 16px;
+  }
+  .nv-open-help {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    margin-top: 14px;
+    padding: 0 18px;
+    background:
+      radial-gradient(ellipse 55% 32% at 50% 23%, #888bfb2b, transparent), var(--nv-panel);
+  }
+  .nv-open-help .nv-open-machine {
+    grid-row: 1;
+    width: min(55cqi, 218px);
+  }
+  .nv-open-help > div {
+    padding-top: 0;
+  }
+  .nv-open-help svg {
+    width: 34px;
+    height: 34px;
+    padding: 8px;
+  }
+}
+@container open-gift (max-width:440px) {
+  .nv-open-banner form {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

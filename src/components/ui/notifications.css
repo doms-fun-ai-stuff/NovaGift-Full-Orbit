@@ -1,0 +1,370 @@
+/* Notices (toasts) in the new look: the toast rules of the design reference's ui/notifications.css; under them, the
+   bell's panel. Not taken from it: the bell's inbox rules (.nv-inbox…), which its own bell does not use; the region's
+   z-index 10001 and the three body:has(…) rules that lower it under the reference's header sheets and dialogs
+   (this app's notices stay at 50, under its dialogs, as before the restyle); the paused life bar (the timers
+   here do not pause); and the project colour (the colour store is not in this app yet). */
+.nv-toasts {
+  position: fixed;
+  z-index: 50;
+  bottom: max(22px, env(safe-area-inset-bottom));
+  right: min(22px, 4vw);
+  width: min(384px, 92vw);
+  color: var(--nv-text);
+  font:
+    13px/1.45 'Inter Variable',
+    sans-serif;
+}
+.nv-toasts ol {
+  display: grid;
+  gap: 9px;
+  padding: 6px;
+  margin: 0;
+  list-style: none;
+}
+.nv-toasts[data-expanded='true'] ol {
+  display: flex;
+  flex-direction: column-reverse;
+  max-height: 62dvh;
+  overflow: auto;
+}
+.nv-toasts[data-expanded='true'] .nv-toast {
+  flex-shrink: 0;
+}
+.nv-toasts[data-expanded='true'] .nv-toast:not(:first-child) {
+  animation: nv-fan-out 0.28s ease-out;
+}
+@keyframes nv-fan-out {
+  from {
+    opacity: 0.4;
+    transform: translateY(70%) scale(0.95);
+  }
+}
+.nv-toasts[data-expanded='false'] li {
+  grid-area: 1/1;
+  align-self: end;
+  transform: translateY(calc(max(-2, -1 * var(--layer)) * 12px)) scale(calc(1 - var(--layer) * 0.045));
+}
+.nv-toasts[data-expanded='false'] li:not(:first-child) {
+  height: 100%;
+  pointer-events: none;
+}
+.nv-toasts[data-expanded='false'] li:nth-child(n + 4) {
+  visibility: hidden;
+}
+.nv-clear {
+  display: block;
+  margin: 0 6px 24px auto;
+  padding: 4px 11px;
+  border-radius: 100px;
+  background: var(--nv-panel);
+  border: 1px solid var(--nv-line);
+  font-size: 12px;
+  font-weight: 550;
+  box-shadow: 0 2px 8px #14244b12;
+}
+.nv-toasts[data-expanded='true'] .nv-clear {
+  margin-bottom: 0;
+}
+.nv-toast {
+  --project: #5a61df;
+  display: flex;
+  position: relative;
+  gap: 10px;
+  align-items: center;
+  padding: 14px 12px;
+  color: var(--nv-text);
+  background: linear-gradient(
+    110deg,
+    color-mix(in srgb, var(--project) 19%, var(--nv-panel)),
+    color-mix(in srgb, var(--project) 5%, var(--nv-panel))
+  );
+  border: 1px solid color-mix(in srgb, var(--project) 33%, var(--nv-line));
+  border-radius: 16px;
+  overflow: hidden;
+  cursor: pointer;
+  z-index: calc(100 - var(--layer));
+  box-shadow:
+    0 6px 22px #0912381c,
+    0 2px 4px #0912380a;
+  translate: var(--shift) 0;
+  touch-action: pan-y;
+  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+  animation: notice-in 0.3s ease-out;
+}
+.nv-toast[data-tone='success'] {
+  --project: #079876;
+}
+.nv-toast[data-tone='warning'] {
+  --project: #d79321;
+}
+.nv-toast[data-tone='error'] {
+  --project: #e74a55;
+}
+.nv-notice-icon,
+.nv-toast a {
+  color: color-mix(in srgb, var(--project) 55%, var(--nv-text));
+  background: color-mix(in srgb, var(--project) 17%, var(--nv-panel));
+  display: grid;
+  place-items: center;
+  height: 38px;
+  width: 38px;
+  border-radius: 11px;
+  flex: none;
+}
+.nv-toast a {
+  width: auto;
+  height: 30px;
+  padding: 0 11px;
+  font-weight: 650;
+  border-radius: 18px;
+}
+.nv-toast button {
+  flex: none;
+  border-radius: 50%;
+  color: var(--nv-muted);
+  padding: 5px;
+  margin-left: -6px;
+}
+.nv-toast button:hover,
+.nv-toast a:hover {
+  color: var(--nv-text);
+  background-color: var(--nv-panel);
+}
+.nv-toast div {
+  min-width: 0;
+  flex: 1;
+  overflow-wrap: anywhere;
+}
+.nv-toast b {
+  display: block;
+  font-weight: 650;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.nv-toast b + p {
+  color: var(--nv-muted);
+}
+.nv-toast i {
+  position: absolute;
+  height: 3px;
+  background: var(--project);
+  inset: auto 0 0;
+  transform-origin: left;
+  animation: notice-life var(--duration) linear forwards;
+}
+@keyframes notice-in {
+  from {
+    opacity: 0;
+    translate: 0 14px;
+  }
+}
+@keyframes notice-life {
+  to {
+    transform: scaleX(0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nv-toasts .nv-toast,
+  .nv-toasts .nv-toast i {
+    animation: none !important;
+    transition: none;
+  }
+}
+/* The same stillness when motion is switched off in the app (the region's data-motion, from useMotionPreference). */
+.nv-toasts[data-motion='off'] .nv-toast,
+.nv-toasts[data-motion='off'] .nv-toast i {
+  animation: none !important;
+  transition: none;
+}
+
+/* The bell's panel (S10 b), from the reference's NotificationPanel and the rules for it in ui/header/controls.css. The
+   palette (--ink, --muted, --line, --blue and the rest) and the panel's frame are this app's header/controls.css's.
+   Not taken: the Close button, Retry, "View all activity" and the relative times (they would add a control or change a
+   sentence), and the place under the bell (every panel here opens at the end of the control group). */
+.nh-menu:has(.nh-notices) {
+  padding: 12px 16px 10px;
+}
+@media (min-width: 602px) {
+  .nh-menu:has(.nh-notices) {
+    width: 392px !important;
+    margin-left: 108px;
+    max-height: min(740px, 100dvh - 90px) !important;
+  }
+}
+/* The panel scrolls, as in the reference, not a list inside it: max-h-80 is only the name the journeys know it by. */
+.nh-notices {
+  max-height: none;
+  outline: none;
+  font:
+    500 14px/1.42 'Inter Variable',
+    Inter,
+    sans-serif;
+  letter-spacing: -0.02em;
+}
+.nh-notices :is(button, a) {
+  font: inherit;
+  color: inherit;
+  letter-spacing: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+.nh-notices :is(button, a):focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+.nh-notices svg {
+  flex-shrink: 0;
+  stroke-width: 1.65;
+}
+.nh-notices .nh-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 44px;
+  margin-bottom: 4px;
+}
+.nh-notices h3 {
+  margin: 0;
+  color: var(--ink);
+  font:
+    650 19px/1.25 'Inter Variable',
+    Inter,
+    sans-serif;
+  letter-spacing: -0.045em;
+}
+.nh-notices :is(.nh-mark, .nh-read) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  border-radius: 30px;
+  color: var(--blue);
+  font-weight: 560;
+}
+.nh-notices .nh-mark {
+  padding: 0 10px;
+  margin-right: -10px;
+  font-size: 13px;
+  white-space: nowrap;
+}
+.nh-notices :is(.nh-mark, .nh-read):hover {
+  background: var(--pale);
+}
+.nh-notices :is(p, small, time) {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 450;
+}
+.nh-notices p {
+  margin: 14px 0;
+  line-height: 1.55;
+}
+.nh-notices .nh-lead {
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 540;
+}
+.nh-notices p + p {
+  margin-top: -8px;
+}
+.nh-notices .nh-refused {
+  --rose: #b92d41;
+  color: var(--rose);
+}
+.dark .nh-notices .nh-refused {
+  --rose: #ff98a5;
+}
+
+/* A row: its sign or the picture of its design, its words, and a dot while it is unread. */
+.nh-notice {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: calc(100% + 12px);
+  margin: 0 -6px;
+  padding: 11px 6px;
+  border-radius: 12px;
+  text-align: left;
+}
+.nh-notice:hover {
+  background: var(--wash);
+}
+.nh-notice:has(.nh-dot) {
+  padding-right: 28px;
+}
+.nh-notice > span:last-child {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.nh-notice :is(b, small, time) {
+  display: block;
+}
+.nh-notice b {
+  font-weight: 540;
+}
+.nh-notice :is(small, time) {
+  margin-top: 3px;
+}
+/* The full date is the app's own sentence, longer than the reference's "2 h ago": it keeps to one line where it can. */
+.nh-notice time {
+  font-size: 12px;
+  text-wrap: pretty;
+}
+.nh-notice .nh-amount {
+  color: var(--sub);
+  font-weight: 540;
+}
+.nh-notice .nh-dot {
+  position: absolute;
+  top: calc(50% - 3.5px);
+  right: 9px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--blue);
+}
+.nh-notice .nh-thumb {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 46px;
+  height: 46px;
+  padding: 5px;
+  border-radius: 12px;
+  color: var(--blue);
+  background: color-mix(in srgb, var(--blue) 10%, var(--paper));
+}
+.nh-thumb :is(img, .nv-paper) {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.nh-notices .nh-foot {
+  margin-top: 6px;
+  padding-top: 5px;
+  border-top: 1px solid var(--line);
+}
+
+/* Signed out: the panel's one filled button. */
+.nh-notices .nh-primary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 44px;
+  margin-bottom: 6px;
+  border-radius: 30px;
+  background: var(--ink);
+  color: var(--paper);
+  font-weight: 570;
+}
+.nh-notices button:disabled {
+  opacity: 0.65;
+  cursor: default;
+}

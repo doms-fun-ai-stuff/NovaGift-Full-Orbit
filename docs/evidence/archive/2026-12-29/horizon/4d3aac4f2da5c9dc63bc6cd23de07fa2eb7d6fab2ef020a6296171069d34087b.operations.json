@@ -1,0 +1,47 @@
+{
+  "_links": {
+    "self": {
+      "href": "https://horizon-testnet.stellar.org/transactions/4d3aac4f2da5c9dc63bc6cd23de07fa2eb7d6fab2ef020a6296171069d34087b/operations?cursor=&limit=200&order=asc"
+    },
+    "next": {
+      "href": "https://horizon-testnet.stellar.org/transactions/4d3aac4f2da5c9dc63bc6cd23de07fa2eb7d6fab2ef020a6296171069d34087b/operations?cursor=27964849891848193&limit=200&order=asc"
+    },
+    "prev": {
+      "href": "https://horizon-testnet.stellar.org/transactions/4d3aac4f2da5c9dc63bc6cd23de07fa2eb7d6fab2ef020a6296171069d34087b/operations?cursor=27964849891848193&limit=200&order=desc"
+    }
+  },
+  "_embedded": {
+    "records": [
+      {
+        "_links": {
+          "self": {
+            "href": "https://horizon-testnet.stellar.org/operations/27964849891848193"
+          },
+          "transaction": {
+            "href": "https://horizon-testnet.stellar.org/transactions/4d3aac4f2da5c9dc63bc6cd23de07fa2eb7d6fab2ef020a6296171069d34087b"
+          },
+          "effects": {
+            "href": "https://horizon-testnet.stellar.org/operations/27964849891848193/effects"
+          },
+          "succeeds": {
+            "href": "https://horizon-testnet.stellar.org/effects?order=desc&cursor=27964849891848193"
+          },
+          "precedes": {
+            "href": "https://horizon-testnet.stellar.org/effects?order=asc&cursor=27964849891848193"
+          }
+        },
+        "id": "27964849891848193",
+        "paging_token": "27964849891848193",
+        "transaction_successful": true,
+        "source_account": "GAIH3ULLFQ4DGSECF2AR555KZ4KNDGEKN4AFI4SU2M7B43MGK3QJZNSR",
+        "type": "create_account",
+        "type_i": 0,
+        "created_at": "2026-12-29T21:17:11Z",
+        "transaction_hash": "4d3aac4f2da5c9dc63bc6cd23de07fa2eb7d6fab2ef020a6296171069d34087b",
+        "starting_balance": "10000.0000000",
+        "funder": "GAIH3ULLFQ4DGSECF2AR555KZ4KNDGEKN4AFI4SU2M7B43MGK3QJZNSR",
+        "account": "GBA62A322PSZLO32WFLSJPCDLE2FGCWXWNTFJWOPJMB5T43XTYGBA7WX"
+      }
+    ]
+  }
+}

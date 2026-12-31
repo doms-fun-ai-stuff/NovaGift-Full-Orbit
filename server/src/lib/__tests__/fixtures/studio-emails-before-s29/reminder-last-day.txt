@@ -1,0 +1,18 @@
+NovaGift
+
+Last day to collect your gift
+Volunteer Night
+
+Your gift from Volunteer Night is still reserved for you, but only until Thursday, December 24, 2026 at 9:00 PM EST.
+
+Gift: 3 XLM
+Collect by: Thursday, December 24, 2026 at 9:00 PM EST
+Time zone: America/New York
+
+Collect your gift: http://127.0.0.1:25173/claim-pass/4d5e6f708192a3b44d5e6f708192a3b44d5e6f708192a3b44d5e6f708192a3b4
+
+You will need a Stellar wallet address when you collect. This link is personal: anyone who has it can collect your gift, so please do not forward it.
+
+--
+You asked NovaGift to save your spot with this address.
+This gift was sent on a local simulation of Stellar. No real money moved.

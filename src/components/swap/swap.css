@@ -1,0 +1,60 @@
+/* The Swap page: one centred panel in the app's existing form style. */
+.nv-swap {
+  display: grid;
+  gap: 18px;
+  width: min(100%, 34rem);
+  margin: 0 auto;
+}
+/* Same title scale as Gift Studio. */
+.nv-swap h1 {
+  font-size: clamp(30px, 2.6vw, 42px);
+  font-weight: 680;
+  line-height: 1.19;
+  letter-spacing: -0.05em;
+}
+.nv-swap header p {
+  margin-top: 6px;
+  font-size: 14px;
+}
+.nv-swap-panel {
+  padding: 22px;
+}
+.nv-swap-tokens {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 10px;
+}
+.nv-swap-tokens small {
+  display: block;
+  margin-top: 6px;
+  font-size: 12px;
+}
+.nv-swap-quote,
+.nv-swap-result {
+  display: grid;
+  gap: 4px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--nv-fill);
+  font-size: 14px;
+}
+.nv-swap-result {
+  background: var(--nv-tint);
+}
+.nv-swap-result a:not(.nv-link),
+.nv-swap-error a {
+  color: var(--nv-ink);
+  font: 500 12px ui-monospace, monospace;
+  overflow-wrap: anywhere;
+}
+.nv-swap-error {
+  display: grid;
+  gap: 8px;
+  font-size: 14px;
+}
+@media (max-width: 520px) {
+  .nv-swap-tokens {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

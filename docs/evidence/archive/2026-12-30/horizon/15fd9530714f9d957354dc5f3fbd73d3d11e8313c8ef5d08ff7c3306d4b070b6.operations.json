@@ -1,0 +1,47 @@
+{
+  "_links": {
+    "self": {
+      "href": "https://horizon-testnet.stellar.org/transactions/15fd9530714f9d957354dc5f3fbd73d3d11e8313c8ef5d08ff7c3306d4b070b6/operations?cursor=&limit=200&order=asc"
+    },
+    "next": {
+      "href": "https://horizon-testnet.stellar.org/transactions/15fd9530714f9d957354dc5f3fbd73d3d11e8313c8ef5d08ff7c3306d4b070b6/operations?cursor=28025335916273665&limit=200&order=asc"
+    },
+    "prev": {
+      "href": "https://horizon-testnet.stellar.org/transactions/15fd9530714f9d957354dc5f3fbd73d3d11e8313c8ef5d08ff7c3306d4b070b6/operations?cursor=28025335916273665&limit=200&order=desc"
+    }
+  },
+  "_embedded": {
+    "records": [
+      {
+        "_links": {
+          "self": {
+            "href": "https://horizon-testnet.stellar.org/operations/28025335916273665"
+          },
+          "transaction": {
+            "href": "https://horizon-testnet.stellar.org/transactions/15fd9530714f9d957354dc5f3fbd73d3d11e8313c8ef5d08ff7c3306d4b070b6"
+          },
+          "effects": {
+            "href": "https://horizon-testnet.stellar.org/operations/28025335916273665/effects"
+          },
+          "succeeds": {
+            "href": "https://horizon-testnet.stellar.org/effects?order=desc&cursor=28025335916273665"
+          },
+          "precedes": {
+            "href": "https://horizon-testnet.stellar.org/effects?order=asc&cursor=28025335916273665"
+          }
+        },
+        "id": "28025335916273665",
+        "paging_token": "28025335916273665",
+        "transaction_successful": true,
+        "source_account": "GAJZCWAWMSYC523WUFRJ3LOHKB3WPDI5N3UHL7PZ3K6QRTWQR7E5SMIV",
+        "type": "create_account",
+        "type_i": 0,
+        "created_at": "2026-12-30T16:50:47Z",
+        "transaction_hash": "15fd9530714f9d957354dc5f3fbd73d3d11e8313c8ef5d08ff7c3306d4b070b6",
+        "starting_balance": "2.0000000",
+        "funder": "GAJZCWAWMSYC523WUFRJ3LOHKB3WPDI5N3UHL7PZ3K6QRTWQR7E5SMIV",
+        "account": "GBANOHWJDH25IZ3XS2W6JC67SHDWRSSMRKJUM5M75R5BF3CLUE442QBT"
+      }
+    ]
+  }
+}

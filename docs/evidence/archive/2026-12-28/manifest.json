@@ -1,0 +1,125 @@
+{
+  "generatedAt": "2026-12-29T13:50:49.235Z",
+  "horizon": "https://horizon-testnet.stellar.org",
+  "horizonRequests": 0,
+  "horizonRequestsTotal": 82,
+  "runs": [
+    {
+      "generatedAt": "2026-12-29T13:09:50.902Z",
+      "horizonRequests": 82
+    },
+    {
+      "generatedAt": "2026-12-29T13:10:41.385Z",
+      "horizonRequests": 0
+    },
+    {
+      "generatedAt": "2026-12-29T13:44:17.543Z",
+      "horizonRequests": 0
+    },
+    {
+      "generatedAt": "2026-12-29T13:50:49.235Z",
+      "horizonRequests": 0
+    }
+  ],
+  "hashes": [
+    "96de45431d9a8e0be77438c3f1523f9cd6846b83fae87e74459258d9d191cf9a",
+    "d53e707533030aa7245e4adef8384313c952d8860789fcd2d70cf7a0518b9982",
+    "1acff233ca3ea16b5fb6b340315ce7887f30347055e57d5d57519b96a80a5cc2",
+    "1febd8302d6bbe3e639e74f90c5cc29c4a53c6fd1bf9f97cf0e096d8b0693848",
+    "4d6017c7f76ae30e1c92985aa275693ce5317ad4d9b32af731f24eb204e15f25",
+    "8f523ceddf212247ad910872925661b2088808b9c3e0aba794c7813962777eaa",
+    "9bd76b0c44df8f2c9f7035408205fc794fb5c67e98581b3ff6b7485ab7edd7a6",
+    "7512848244ea7339be41d042eaab869a97c1e050ee303ad017e3629177199173",
+    "a098804eefef1e303f58f4b43e17a97f1d8d6a9f8acdf757c038f829a544b9ec",
+    "176d3e9839135c27baa1cbf4293a0e599acb689a2ed19ceed72365904f6cc339",
+    "d3dbdef8e1365b5fb76dc1a25f1e14b3e411c0ccc854f3ed2bfc1b3dae0fcbc3",
+    "851edaa2859bf660d4c0c2ea528c1d4991b347b300b8abf8a99f4c53a0a19722",
+    "c4c0571f790200f6a4f517d4aad121e6241f791c763cbb7a18c5531e9defeb29",
+    "c0719296c34ad877a4cdacccd1ea22c86b0a2a2a118deec8db9a5f563f837b3b",
+    "44d303a1bbff4751d1a2a4f33e1f3a1a15b2851dcf82d88b38a4a4ddbb89eff9",
+    "d51d4a848fcf2aebf8d6a5568c976a3360ec647474cb75291c4e68771664f503",
+    "6dce9da896198ea52df4ef340e98d2e5861600af36e4f7f42ce7fc008f6723af",
+    "3253cf98331def6402d245aaeace79db3175fd2de43cea2f98f3d170ce4bde82",
+    "2f4ac6d91752c0e6d5f106023dd1f7c636b7b9af77504f8eea885e894b5a01cc",
+    "9e1e6bb4daed2e77bc8afaf5a367c5b475047d569efec31a7baff0372d722720",
+    "2355afe433ec23560243aa401e070c8082775931ed6afbc99082bdbb71c9846d",
+    "e73c38b4e3701c5d5a450a137b7c51256f0d96930cf98e6a568dceb75502d2dc",
+    "b1f651b2231b4cbe33f74868587e9f8563038f27cd6f288d96afd3e3a91c2010",
+    "806420b243acea89173e553855524747f925912ce56109e9d74b5560cbd55ef3",
+    "07e5693b44809fd2cbbdbee42913901210a095172cd4fc72bda87600409fbd66",
+    "55c8c2a581f3aaa64de60faae94a8872d926eb23820d41f73ff45966d7695e97",
+    "e35978e81dee6ce10f7001f4d9755e1589d8ee5592bb632e04830808aa83d342",
+    "7e103e1b7075abed09b116aebaac1842af40bea8d38fdfdda2ce260c99563b32",
+    "bd048bd658340ed2ca444125df8b164cc2f84fa84a3b746f1772b9d815668f29",
+    "0bfcbdfdb5b65d432e7f6a4efe095e9a7eb7f884d6ba1322105f5a468ff4e292",
+    "c0b451a7703efdff550b237a31e1e05ea1a54af4e3b7da2b11882bbf9423ce72",
+    "a129d6904beb418b872eab185b7f55ff7589af83951de2d518a70654d4a9cd79",
+    "2046a980e718c21fe0200f4d26e65df7f19385865cf21f633428c279e4b2f2dd",
+    "3122f2d42a59121d2019d2581023cb8e8b22d2e5b2d0e01e8c7dff07510f2ad1",
+    "ac6e683aa9f0fc03daad6144ef3faf10ed3f02e9d25284dbf09493446622b7bd",
+    "6d9e2a4f3b27f90afbbe85f033151a2204a5fa931545b51d67801a7ce0eecf25",
+    "0d11cae547973feb2c7a2c2844c7aff787daaa232f644869d26d10f842b8d2dc",
+    "b0a96a77b5c393d05a7901cd417856153faf852f6f285fca00ab436c7a82fb64",
+    "17d4e65dbb9cbbc96bb17a600e0a5706c242fa5a89395b3cdba58e2eb32fafc1",
+    "5b373cc32f41a6aa12a478ec7c74c13f7f853e7c1ba8f9274c6bd25aa18ce1d4",
+    "dcae7cb4c4ee841e43225f7ffb85f3722aa38bcdc708adf2cbd330bf7fc94438"
+  ],
+  "archived": 41,
+  "missing": [],
+  "sources": [
+    {
+      "file": "runs/run-1-keepsake-first-collection.json",
+      "network": "testnet",
+      "role": "supplement",
+      "sha256": "2520998486dce61afa38d61fa54cc8d48defe1217a9de3db646c3f6753e6f5a9",
+      "hashes": 5,
+      "copied": true,
+      "to": "sources/runs/run-1-keepsake-first-collection.json"
+    },
+    {
+      "file": "runs/run-2-usdc-stopped-itself.json",
+      "network": "testnet",
+      "role": "supplement",
+      "sha256": "8cfb98a6470d03ff13c34dab748412992fa52b1f60c5daa0c8aa64ccc4295f0c",
+      "hashes": 2,
+      "copied": true,
+      "to": "sources/runs/run-2-usdc-stopped-itself.json"
+    },
+    {
+      "file": "runs/run-3-usdc-journey.json",
+      "network": "testnet",
+      "role": "supplement",
+      "sha256": "a19fef0a99e9ba236c79d130f3fdcc608aa0cfe1c58430d0fb70d710e7e90bdd",
+      "hashes": 12,
+      "copied": true,
+      "to": "sources/runs/run-3-usdc-journey.json"
+    },
+    {
+      "file": "runs/run-4-ordinary-gift.json",
+      "network": "testnet",
+      "role": "supplement",
+      "sha256": "a5e71cfa8054ec3a557ef31f60fe26e71991357a3b116c480c47d68e6e28e0ed",
+      "hashes": 5,
+      "copied": true,
+      "to": "sources/runs/run-4-ordinary-gift.json"
+    },
+    {
+      "file": "runs/run-5-keepsake-second-collection.json",
+      "network": "testnet",
+      "role": "supplement",
+      "sha256": "6d5b875ace485ff946dd5bb9f326f48a7caf347b5e587f5972bb366d04bc920b",
+      "hashes": 5,
+      "copied": true,
+      "to": "sources/runs/run-5-keepsake-second-collection.json"
+    },
+    {
+      "file": "runs/run-6-usdc-journey-again.json",
+      "network": "testnet",
+      "role": "supplement",
+      "sha256": "23ba893618b3b3f44f046dec924f8e434c5fef3292b4c8093f97a14051a6e9f1",
+      "hashes": 12,
+      "copied": true,
+      "to": "sources/runs/run-6-usdc-journey-again.json"
+    }
+  ]
+}

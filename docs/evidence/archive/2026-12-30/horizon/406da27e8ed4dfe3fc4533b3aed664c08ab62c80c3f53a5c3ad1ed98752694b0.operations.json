@@ -1,0 +1,47 @@
+{
+  "_links": {
+    "self": {
+      "href": "https://horizon-testnet.stellar.org/transactions/406da27e8ed4dfe3fc4533b3aed664c08ab62c80c3f53a5c3ad1ed98752694b0/operations?cursor=&limit=200&order=asc"
+    },
+    "next": {
+      "href": "https://horizon-testnet.stellar.org/transactions/406da27e8ed4dfe3fc4533b3aed664c08ab62c80c3f53a5c3ad1ed98752694b0/operations?cursor=28020594272423937&limit=200&order=asc"
+    },
+    "prev": {
+      "href": "https://horizon-testnet.stellar.org/transactions/406da27e8ed4dfe3fc4533b3aed664c08ab62c80c3f53a5c3ad1ed98752694b0/operations?cursor=28020594272423937&limit=200&order=desc"
+    }
+  },
+  "_embedded": {
+    "records": [
+      {
+        "_links": {
+          "self": {
+            "href": "https://horizon-testnet.stellar.org/operations/28020594272423937"
+          },
+          "transaction": {
+            "href": "https://horizon-testnet.stellar.org/transactions/406da27e8ed4dfe3fc4533b3aed664c08ab62c80c3f53a5c3ad1ed98752694b0"
+          },
+          "effects": {
+            "href": "https://horizon-testnet.stellar.org/operations/28020594272423937/effects"
+          },
+          "succeeds": {
+            "href": "https://horizon-testnet.stellar.org/effects?order=desc&cursor=28020594272423937"
+          },
+          "precedes": {
+            "href": "https://horizon-testnet.stellar.org/effects?order=asc&cursor=28020594272423937"
+          }
+        },
+        "id": "28020594272423937",
+        "paging_token": "28020594272423937",
+        "transaction_successful": true,
+        "source_account": "GAIH3ULLFQ4DGSECF2AR555KZ4KNDGEKN4AFI4SU2M7B43MGK3QJZNSR",
+        "type": "create_account",
+        "type_i": 0,
+        "created_at": "2026-12-30T15:18:47Z",
+        "transaction_hash": "406da27e8ed4dfe3fc4533b3aed664c08ab62c80c3f53a5c3ad1ed98752694b0",
+        "starting_balance": "10000.0000000",
+        "funder": "GAIH3ULLFQ4DGSECF2AR555KZ4KNDGEKN4AFI4SU2M7B43MGK3QJZNSR",
+        "account": "GCI2I2IWPQPQQDWWJL4W3NMPEFVF77ERFYVFG2UOEIBNDNUBFNHMIKYQ"
+      }
+    ]
+  }
+}

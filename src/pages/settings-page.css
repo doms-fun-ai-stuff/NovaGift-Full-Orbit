@@ -1,0 +1,224 @@
+/* Settings in the new look: from the design reference's pages/settings-page.css (d81cee9), for the controls this app
+   has. Left out: the banner and its orrery, the small renderings of the workspace and the design thumbnail (their
+   pictures are not in this app), and the styles of controls that would do nothing here. The switch, the compact
+   select and the pill buttons are in components/untitled-ui/fields.css, the dialog in components/ui/modal.css. */
+.ns-settings,
+.ns-dialog {
+  --ns-blue: var(--nv-ink);
+  --ns-blue-fill: var(--nv-logo-blue);
+  color: var(--nv-text);
+  font:
+    480 14px/1.4 'Inter Variable',
+    sans-serif;
+  letter-spacing: -0.014em;
+}
+.light :is(.ns-settings, .ns-dialog) {
+  --ns-blue: #182feb;
+}
+.ns-settings {
+  container: settings / inline-size;
+  --ns-gap: clamp(16px, 1.45vw, 24px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--ns-gap);
+}
+.ns-settings :is(h1, h2, p),
+.ns-dialog p {
+  margin: 0;
+  font-family: inherit;
+  color: inherit;
+}
+.ns-settings h1 {
+  font-size: clamp(28px, 3.4cqi, 40px);
+  font-weight: 690;
+  letter-spacing: -0.05em;
+  line-height: 1.1;
+}
+.ns-settings > header p {
+  margin-top: 6px;
+  color: var(--nv-muted);
+  font-size: 15px;
+}
+.ns-settings svg {
+  flex-shrink: 0;
+  stroke-width: 1.8;
+}
+.ns-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--ns-gap);
+}
+.ns-card {
+  background: var(--nv-panel);
+  border: 1px solid var(--nv-line);
+  border-radius: 21px;
+  padding: clamp(17px, 2cqi, 27px) clamp(19px, 2.35cqi, 32px) 5px;
+  box-shadow:
+    0 2px 4px #07153604,
+    0 1px 2px #07153604;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.ns-card h2 {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  font-size: clamp(18px, 1.84cqi, 22px);
+  font-weight: 655;
+  line-height: 1.18;
+  letter-spacing: -0.043em;
+  margin-bottom: 6px;
+}
+.ns-card h2 > span {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 11px;
+  background: var(--nv-tint);
+  color: var(--ns-blue);
+}
+.ns-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-block: 13px;
+  min-height: 60px;
+  min-width: 0;
+  width: 100%;
+  text-align: left;
+  color: inherit;
+  line-height: 1.35;
+}
+.ns-row + .ns-row,
+.ns-also + .ns-row {
+  border-top: 1px solid var(--nv-line);
+}
+/* One more sentence for the row above it. */
+.ns-row + .ns-also {
+  padding-bottom: 13px;
+  color: var(--nv-muted);
+  font-size: 12.5px;
+  line-height: 1.45;
+  letter-spacing: -0.01em;
+}
+.ns-row > div:not(:last-child) {
+  min-width: 0;
+}
+.ns-row > :last-child:not(:only-child) {
+  margin-left: auto;
+}
+.ns-row > :is(.studio-toggle, .ns-options, .u-compact, svg) {
+  flex-shrink: 0;
+}
+.ns-row strong {
+  display: block;
+  font-weight: 565;
+  color: inherit;
+  font-size: 14px;
+}
+.ns-row small {
+  display: block;
+  color: var(--nv-muted);
+  font-size: 12.5px;
+  line-height: 1.45;
+  margin-top: 3px;
+  letter-spacing: -0.01em;
+  font-weight: 440;
+}
+.ns-row small a {
+  color: var(--ns-blue);
+  font-weight: 560;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.ns-row > svg {
+  color: var(--nv-muted);
+  width: 19px;
+}
+.ns-row .studio-toggle {
+  min-height: 40px;
+  min-width: 42px;
+}
+.ns-row .studio-toggle[aria-checked='true'] > span {
+  background: var(--ns-blue-fill);
+}
+.dark .ns-row .studio-toggle[aria-checked='true'] > span {
+  background: #506eff;
+}
+.ns-row .u-control {
+  min-width: 112px;
+  padding-inline: 15px 12px;
+}
+.ns-row .u-control::after {
+  content: '';
+  flex: none;
+  width: 6px;
+  height: 6px;
+  margin: -4px 2px 0 0;
+  border: solid var(--nv-muted);
+  border-width: 0 1.6px 1.6px 0;
+  transform: rotate(45deg);
+  pointer-events: none;
+}
+.ns-options {
+  display: flex;
+  gap: 3px;
+  padding: 3px;
+  background: var(--nv-fill);
+  border: 1px solid var(--nv-line);
+  border-radius: 100px;
+}
+.ns-options button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 34px;
+  font-size: 12.5px;
+  font-weight: 550;
+  border-radius: 100px;
+  color: var(--nv-muted);
+  padding: 7px 13px;
+}
+.ns-options button[aria-pressed='true'] {
+  color: var(--nv-text);
+  background: var(--nv-panel);
+  box-shadow:
+    0 1px 4px #0c123f22,
+    0 0 0 1px #14132e08;
+}
+.dark .ns-options button[aria-pressed='true'] {
+  background: color-mix(in srgb, var(--nv-panel) 82%, white);
+}
+.ns-dialog {
+  display: grid;
+  gap: 12px;
+}
+.ns-dialog p {
+  color: var(--nv-muted);
+}
+@media (hover: hover) {
+  button.ns-row:hover,
+  button.ns-row:hover svg,
+  .ns-options button:hover {
+    color: var(--ns-blue);
+  }
+}
+@container settings (max-width: 660px) {
+  .ns-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ns-card {
+    border-radius: 18px;
+  }
+}
+@container settings (max-width: 420px) {
+  .ns-card {
+    padding-inline: 16px;
+  }
+  .ns-row {
+    gap: 9px;
+  }
+}

@@ -1,0 +1,109 @@
+{
+  "mode": "testnet",
+  "network": "Test SDF Network ; September 2015",
+  "horizon": "https://horizon-testnet.stellar.org",
+  "startedAt": "2026-12-20T05:25:46.455Z",
+  "finishedAt": "2026-12-20T05:28:40.284Z",
+  "durationSeconds": 174,
+  "stepSeconds": {
+    "1. activation waits for this event's own verified 6 XLM": 15,
+    "2. an emailed invitation and two distinct QR tickets": 2,
+    "3. guest A scans on a phone and is paid exactly 3 XLM, once": 19,
+    "4. guest B saves a spot; the ticket is held for B alone": 2,
+    "4b. a guest whose wallet holds USDC takes Other Night's ticket as USDC; that event pays exactly 3 XLM": 17,
+    "5. after the event the scheduler reminds B once; B claims from the inbox": 117
+  },
+  "event": {
+    "name": "Volunteer Night",
+    "memo": "NG-NAUE6XA455",
+    "createdInWizardAt": "2026-12-20T05:25:46.773Z",
+    "endAt": "2026-12-20T05:28:00.000Z",
+    "minutesFromWizardToEnd": 2.2,
+    "graceMinutes": 0,
+    "reminderReceivedAt": "2026-12-20T05:28:05.754Z",
+    "reminderSecondsAfterEnd": 6
+  },
+  "accounts": {
+    "host": "GDPFEKGEQLDUKSREAFJGVJ4KS2BW2TSPAHPBWJHZK3CCWXB5NRTFSJFI",
+    "distribution": "GD247GT4AXBZMOSTT75TM6QAIZNGBYY2UMSPEVEYLKTLQZZ66GMKE4QR",
+    "guestA": "GCLUB3H45ESEKNET2ZT2WRDVPVWBLMGZUUFCJKOQ4VQWSF4C2ASLI7FF",
+    "guestB": "GBPNGR6GTOQ5H36ZCSHAVKVM2VER5FPIEGHS2ME7HFMF2PRDBJZ4EOY7"
+  },
+  "deposits": [
+    {
+      "label": "partial deposit, pasted hash",
+      "hash": "72a4649ac14e497c8341d2d09f135e0ba57feb86bbde5086d4f0d324f180552e",
+      "ledger": 6344139,
+      "source": "GDPFEKGEQLDUKSREAFJGVJ4KS2BW2TSPAHPBWJHZK3CCWXB5NRTFSJFI",
+      "operation": "payment",
+      "destination": "GD247GT4AXBZMOSTT75TM6QAIZNGBYY2UMSPEVEYLKTLQZZ66GMKE4QR",
+      "amount": "2 XLM",
+      "memo": "NG-NAUE6XA455",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/72a4649ac14e497c8341d2d09f135e0ba57feb86bbde5086d4f0d324f180552e"
+    },
+    {
+      "label": "Fund with wallet",
+      "hash": "5afd1f8484c46780258c927a544ad03f3b2b3c6b4ed264e4fac565d01e59e651",
+      "ledger": 6344141,
+      "source": "GDPFEKGEQLDUKSREAFJGVJ4KS2BW2TSPAHPBWJHZK3CCWXB5NRTFSJFI",
+      "operation": "payment",
+      "destination": "GD247GT4AXBZMOSTT75TM6QAIZNGBYY2UMSPEVEYLKTLQZZ66GMKE4QR",
+      "amount": "4 XLM",
+      "memo": "NG-NAUE6XA455",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/5afd1f8484c46780258c927a544ad03f3b2b3c6b4ed264e4fac565d01e59e651"
+    }
+  ],
+  "refusedDeposit": {
+    "label": "deposit made for another event, refused for Volunteer Night",
+    "hash": "72f68cfb48cafa5c5ab96660acfbdee4b38cb1283bcab09ee3d2c39a77253f44",
+    "ledger": 6344140,
+    "source": "GDPFEKGEQLDUKSREAFJGVJ4KS2BW2TSPAHPBWJHZK3CCWXB5NRTFSJFI",
+    "operation": "payment",
+    "destination": "GD247GT4AXBZMOSTT75TM6QAIZNGBYY2UMSPEVEYLKTLQZZ66GMKE4QR",
+    "amount": "4 XLM",
+    "memo": "NG-L2NJAKCQHB",
+    "explorer": "https://stellar.expert/explorer/testnet/tx/72f68cfb48cafa5c5ab96660acfbdee4b38cb1283bcab09ee3d2c39a77253f44"
+  },
+  "payouts": [
+    {
+      "label": "guest A, existing account",
+      "hash": "0c7d327bde3b074be724238ab2962f605909eeb9863bb559ca361bb1619254b1",
+      "ledger": 6344143,
+      "source": "GD247GT4AXBZMOSTT75TM6QAIZNGBYY2UMSPEVEYLKTLQZZ66GMKE4QR",
+      "operation": "payment",
+      "destination": "GCLUB3H45ESEKNET2ZT2WRDVPVWBLMGZUUFCJKOQ4VQWSF4C2ASLI7FF",
+      "amount": "3 XLM",
+      "memo": null,
+      "explorer": "https://stellar.expert/explorer/testnet/tx/0c7d327bde3b074be724238ab2962f605909eeb9863bb559ca361bb1619254b1"
+    },
+    {
+      "label": "guest B, account created by the payout",
+      "hash": "0361eefaa5d85c83a16c8cd7f730f73fb7d61b9c16dfb1549dc51567cfe43cd4",
+      "ledger": 6344170,
+      "source": "GD247GT4AXBZMOSTT75TM6QAIZNGBYY2UMSPEVEYLKTLQZZ66GMKE4QR",
+      "operation": "create_account",
+      "destination": "GBPNGR6GTOQ5H36ZCSHAVKVM2VER5FPIEGHS2ME7HFMF2PRDBJZ4EOY7",
+      "amount": "3 XLM",
+      "memo": null,
+      "explorer": "https://stellar.expert/explorer/testnet/tx/0361eefaa5d85c83a16c8cd7f730f73fb7d61b9c16dfb1549dc51567cfe43cd4"
+    }
+  ],
+  "usdcPayout": {
+    "label": "Other Night's ticket taken as USDC by a wallet with a USDC trustline",
+    "hash": "aa1c93f99df2609cb5b7ffe95eb21b17dd0154b2d74d58257f1bf667099a5898",
+    "ledger": 6344149,
+    "source": "GD247GT4AXBZMOSTT75TM6QAIZNGBYY2UMSPEVEYLKTLQZZ66GMKE4QR",
+    "operation": "path_payment_strict_send",
+    "destination": "GAPU5VZGL5Q2URROUC6IJNVYLCPWGLV4MSZ36TWXP42OSDTKXY4SNII7",
+    "sent": "3 XLM",
+    "delivered": "6.6240857 USDC",
+    "minimumPromised": "6.5578448 USDC",
+    "usdcIssuer": "GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5",
+    "explorer": "https://stellar.expert/explorer/testnet/tx/aa1c93f99df2609cb5b7ffe95eb21b17dd0154b2d74d58257f1bf667099a5898"
+  },
+  "balances": {
+    "guestABefore": "100019999800",
+    "guestAAfter": "100049999800",
+    "guestBAfter": "30000000"
+  }
+}

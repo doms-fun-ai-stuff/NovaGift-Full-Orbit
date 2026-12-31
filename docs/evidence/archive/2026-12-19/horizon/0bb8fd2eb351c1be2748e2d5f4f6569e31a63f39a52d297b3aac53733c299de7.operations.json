@@ -1,0 +1,47 @@
+{
+  "_links": {
+    "self": {
+      "href": "https://horizon-testnet.stellar.org/transactions/0bb8fd2eb351c1be2748e2d5f4f6569e31a63f39a52d297b3aac53733c299de7/operations?cursor=&limit=200&order=asc"
+    },
+    "next": {
+      "href": "https://horizon-testnet.stellar.org/transactions/0bb8fd2eb351c1be2748e2d5f4f6569e31a63f39a52d297b3aac53733c299de7/operations?cursor=27227631640395777&limit=200&order=asc"
+    },
+    "prev": {
+      "href": "https://horizon-testnet.stellar.org/transactions/0bb8fd2eb351c1be2748e2d5f4f6569e31a63f39a52d297b3aac53733c299de7/operations?cursor=27227631640395777&limit=200&order=desc"
+    }
+  },
+  "_embedded": {
+    "records": [
+      {
+        "_links": {
+          "self": {
+            "href": "https://horizon-testnet.stellar.org/operations/27227631640395777"
+          },
+          "transaction": {
+            "href": "https://horizon-testnet.stellar.org/transactions/0bb8fd2eb351c1be2748e2d5f4f6569e31a63f39a52d297b3aac53733c299de7"
+          },
+          "effects": {
+            "href": "https://horizon-testnet.stellar.org/operations/27227631640395777/effects"
+          },
+          "succeeds": {
+            "href": "https://horizon-testnet.stellar.org/effects?order=desc&cursor=27227631640395777"
+          },
+          "precedes": {
+            "href": "https://horizon-testnet.stellar.org/effects?order=asc&cursor=27227631640395777"
+          }
+        },
+        "id": "27227631640395777",
+        "paging_token": "27227631640395777",
+        "transaction_successful": true,
+        "source_account": "GDNEF52CIM57L3OPQNYHOYCVKFIRBCUKFWK34YKBAZIWXI5FVHLOFPDA",
+        "type": "create_account",
+        "type_i": 0,
+        "created_at": "2026-12-19T22:53:11Z",
+        "transaction_hash": "0bb8fd2eb351c1be2748e2d5f4f6569e31a63f39a52d297b3aac53733c299de7",
+        "starting_balance": "3.0000000",
+        "funder": "GDNEF52CIM57L3OPQNYHOYCVKFIRBCUKFWK34YKBAZIWXI5FVHLOFPDA",
+        "account": "GB2UDMN6GSWOYNDANZSB6EPZSGPCYDWEDLTIHFNNJH2OXVNL5V4THADR"
+      }
+    ]
+  }
+}

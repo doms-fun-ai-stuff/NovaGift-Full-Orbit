@@ -1,0 +1,285 @@
+{
+  "version": 1,
+  "kind": "novagift-rehearsal-run",
+  "startedAt": "2026-12-24T23:34:40.827Z",
+  "finishedAt": "2026-12-24T23:43:38.500Z",
+  "accounts": {
+    "persona.host": "GAKUDRBJXOUHAL5HNXIL4OUT7EFWVXDNWKVBA5MKNBXZQFZQQ2WDFKPU",
+    "persona.guestA": "GDBI4OH6UKICICM7JV72HJORDXHVKFJULRNY7QMRHQ4Z6SKKDPEYJBLK",
+    "persona.guestB": "GCDPY4SWW4PXQMSHGPS26TGYKXNOGBDLTYTSVWRTNIQMZLN62D3EJ535",
+    "persona.guestC": "GAOM46HXGSW4Y4KVGNIUPM37BX2A3BF7FOZAHPNZCHCWC26VNKD2KKD3",
+    "design-status.host": "GAKUDRBJXOUHAL5HNXIL4OUT7EFWVXDNWKVBA5MKNBXZQFZQQ2WDFKPU"
+  },
+  "balancesStart": {
+    "GAKUDRBJXOUHAL5HNXIL4OUT7EFWVXDNWKVBA5MKNBXZQFZQQ2WDFKPU": "100000000000",
+    "GDBI4OH6UKICICM7JV72HJORDXHVKFJULRNY7QMRHQ4Z6SKKDPEYJBLK": "100000000000",
+    "GCDPY4SWW4PXQMSHGPS26TGYKXNOGBDLTYTSVWRTNIQMZLN62D3EJ535": null,
+    "GAOM46HXGSW4Y4KVGNIUPM37BX2A3BF7FOZAHPNZCHCWC26VNKD2KKD3": null
+  },
+  "balancesEnd": {
+    "GAKUDRBJXOUHAL5HNXIL4OUT7EFWVXDNWKVBA5MKNBXZQFZQQ2WDFKPU": "99929999800",
+    "GDBI4OH6UKICICM7JV72HJORDXHVKFJULRNY7QMRHQ4Z6SKKDPEYJBLK": "100019999800",
+    "GCDPY4SWW4PXQMSHGPS26TGYKXNOGBDLTYTSVWRTNIQMZLN62D3EJ535": "39999900",
+    "GAOM46HXGSW4Y4KVGNIUPM37BX2A3BF7FOZAHPNZCHCWC26VNKD2KKD3": null
+  },
+  "transactions": [
+    {
+      "label": "persona: host funds Volunteer Night, 6 XLM with the event memo",
+      "kind": "gift-funding",
+      "hash": "e0c4c4aa1e42750becc135fb33766116ca3371876560056f3cef7e070d52af33",
+      "status": "confirmed",
+      "ledger": 6426326,
+      "source": "GAKUDRBJXOUHAL5HNXIL4OUT7EFWVXDNWKVBA5MKNBXZQFZQQ2WDFKPU",
+      "destination": "GC7GF2QE6LWOGQV4ZWURPSBCRE35PPIKMNTM6M6ZGK276Q5SB3V6MIBQ",
+      "operation": "payment",
+      "amountStroops": "60000000",
+      "feeCharged": "100",
+      "opIndex": 0,
+      "memo": "NG-8L4PGQ6S4Q",
+      "signedByRunner": false,
+      "spec": "persona"
+    },
+    {
+      "label": "persona: payout of ticket 1 to guest A",
+      "kind": "gift-payout",
+      "hash": "d8c230722dc58cdc3290acdca416706901ab292c040e237e417a8bea35249c52",
+      "status": "confirmed",
+      "ledger": 6426328,
+      "source": "GC7GF2QE6LWOGQV4ZWURPSBCRE35PPIKMNTM6M6ZGK276Q5SB3V6MIBQ",
+      "destination": "GDBI4OH6UKICICM7JV72HJORDXHVKFJULRNY7QMRHQ4Z6SKKDPEYJBLK",
+      "operation": "payment",
+      "amountStroops": "30000000",
+      "feeCharged": "100",
+      "opIndex": 0,
+      "giftId": "persona-my277xji-ticket-1",
+      "signedByRunner": false,
+      "spec": "persona"
+    },
+    {
+      "label": "persona: payout of ticket 2 to guest B (creates the account)",
+      "kind": "gift-payout",
+      "hash": "46d7ac7a0d4caedb31521a17b5115f2d591e33c937e19ba2f4821225c81239a9",
+      "status": "confirmed",
+      "ledger": 6426405,
+      "source": "GC7GF2QE6LWOGQV4ZWURPSBCRE35PPIKMNTM6M6ZGK276Q5SB3V6MIBQ",
+      "destination": "GCDPY4SWW4PXQMSHGPS26TGYKXNOGBDLTYTSVWRTNIQMZLN62D3EJ535",
+      "operation": "create_account",
+      "amountStroops": "30000000",
+      "feeCharged": "100",
+      "opIndex": 0,
+      "giftId": "persona-my277xji-ticket-2",
+      "signedByRunner": false,
+      "spec": "persona"
+    },
+    {
+      "label": "persona: guest A, now a host, funds a 1 XLM gift with its event memo",
+      "kind": "gift-funding",
+      "hash": "bded893e4866a8502c319492d85dbe7e3ff6bc049f44a4b16cfb0f4b6e4594c6",
+      "status": "confirmed",
+      "ledger": 6426410,
+      "source": "GDBI4OH6UKICICM7JV72HJORDXHVKFJULRNY7QMRHQ4Z6SKKDPEYJBLK",
+      "destination": "GC7GF2QE6LWOGQV4ZWURPSBCRE35PPIKMNTM6M6ZGK276Q5SB3V6MIBQ",
+      "operation": "payment",
+      "amountStroops": "10000000",
+      "feeCharged": "100",
+      "opIndex": 0,
+      "memo": "NG-DG8KH5V5RD",
+      "signedByRunner": false,
+      "spec": "persona"
+    },
+    {
+      "label": "persona: payout of the role-swap ticket to guest B",
+      "kind": "gift-payout",
+      "hash": "96deeef03015e5a05b033cfc55b2a27acc08fa5e66bccc783d50cf62eec5cb07",
+      "status": "confirmed",
+      "ledger": 6426412,
+      "source": "GC7GF2QE6LWOGQV4ZWURPSBCRE35PPIKMNTM6M6ZGK276Q5SB3V6MIBQ",
+      "destination": "GCDPY4SWW4PXQMSHGPS26TGYKXNOGBDLTYTSVWRTNIQMZLN62D3EJ535",
+      "operation": "payment",
+      "amountStroops": "10000000",
+      "feeCharged": "100",
+      "opIndex": 0,
+      "giftId": "persona-my277xji-role-swap-ticket",
+      "signedByRunner": false,
+      "spec": "persona"
+    },
+    {
+      "label": "persona: Guest A pays for a 1 XLM front-door gift (Red Seal)",
+      "kind": "gift-funding",
+      "hash": "b11f36c70a0231370dab76ae8c9701336424e44e41673b6daf79bd995c77ea10",
+      "status": "confirmed",
+      "ledger": 6426416,
+      "source": "GDBI4OH6UKICICM7JV72HJORDXHVKFJULRNY7QMRHQ4Z6SKKDPEYJBLK",
+      "destination": "GC7GF2QE6LWOGQV4ZWURPSBCRE35PPIKMNTM6M6ZGK276Q5SB3V6MIBQ",
+      "operation": "payment",
+      "amountStroops": "10000000",
+      "feeCharged": "100",
+      "opIndex": 0,
+      "memo": "NG-JHBHD65UMT",
+      "signedByRunner": false,
+      "spec": "persona"
+    },
+    {
+      "label": "persona: payout of the front-door gift from Guest A",
+      "kind": "gift-payout",
+      "hash": "f6265d59e63c57f789e4effb312973f3af4959fe77faa72a06d8f2d98593b25a",
+      "status": "confirmed",
+      "ledger": 6426417,
+      "source": "GC7GF2QE6LWOGQV4ZWURPSBCRE35PPIKMNTM6M6ZGK276Q5SB3V6MIBQ",
+      "destination": "GCDPY4SWW4PXQMSHGPS26TGYKXNOGBDLTYTSVWRTNIQMZLN62D3EJ535",
+      "operation": "payment",
+      "amountStroops": "10000000",
+      "feeCharged": "100",
+      "opIndex": 0,
+      "giftId": "persona-my277xji-front-door-a-to-b",
+      "signedByRunner": false,
+      "spec": "persona"
+    },
+    {
+      "label": "persona: Guest B pays for a 1 XLM front-door gift (Red Seal)",
+      "kind": "gift-funding",
+      "hash": "2618927a6b66cd88f0f8ed8832de584ad91a254a654c7b774a7d881cc4f369c7",
+      "status": "confirmed",
+      "ledger": 6426420,
+      "source": "GCDPY4SWW4PXQMSHGPS26TGYKXNOGBDLTYTSVWRTNIQMZLN62D3EJ535",
+      "destination": "GC7GF2QE6LWOGQV4ZWURPSBCRE35PPIKMNTM6M6ZGK276Q5SB3V6MIBQ",
+      "operation": "payment",
+      "amountStroops": "10000000",
+      "feeCharged": "100",
+      "opIndex": 0,
+      "memo": "NG-HPC2LTR25S",
+      "signedByRunner": false,
+      "spec": "persona"
+    },
+    {
+      "label": "persona: payout of the front-door gift from Guest B",
+      "kind": "gift-payout",
+      "hash": "a5d0b231a6a1f68f619a1de20cb6edec0343fd8261f1e05a6cd55766ca3723cd",
+      "status": "confirmed",
+      "ledger": 6426421,
+      "source": "GC7GF2QE6LWOGQV4ZWURPSBCRE35PPIKMNTM6M6ZGK276Q5SB3V6MIBQ",
+      "destination": "GDBI4OH6UKICICM7JV72HJORDXHVKFJULRNY7QMRHQ4Z6SKKDPEYJBLK",
+      "operation": "payment",
+      "amountStroops": "10000000",
+      "feeCharged": "100",
+      "opIndex": 0,
+      "giftId": "persona-my277xji-front-door-b-to-a",
+      "signedByRunner": false,
+      "spec": "persona"
+    },
+    {
+      "label": "design-status: host funds Design Night, 1 XLM with the event memo",
+      "kind": "gift-funding",
+      "hash": "2bcd6b418fca6705129ff9c9ddd35c98ba9e919aee42f1be24dc0db6cab2b55b",
+      "status": "confirmed",
+      "ledger": 6426430,
+      "source": "GAKUDRBJXOUHAL5HNXIL4OUT7EFWVXDNWKVBA5MKNBXZQFZQQ2WDFKPU",
+      "destination": "GC7GF2QE6LWOGQV4ZWURPSBCRE35PPIKMNTM6M6ZGK276Q5SB3V6MIBQ",
+      "operation": "payment",
+      "amountStroops": "10000000",
+      "feeCharged": "100",
+      "opIndex": 0,
+      "memo": "NG-XMPAFJ92EB",
+      "signedByRunner": false,
+      "spec": "design-status"
+    }
+  ],
+  "gifts": [
+    {
+      "id": "persona-my277xji-ticket-1",
+      "label": "Volunteer Night ticket 1 (MAQ…), guest A's",
+      "amountStroops": "30000000",
+      "recipient": "GDBI4OH6UKICICM7JV72HJORDXHVKFJULRNY7QMRHQ4Z6SKKDPEYJBLK",
+      "refusedClaimants": [
+        "GAOM46HXGSW4Y4KVGNIUPM37BX2A3BF7FOZAHPNZCHCWC26VNKD2KKD3"
+      ],
+      "spec": "persona"
+    },
+    {
+      "id": "persona-my277xji-ticket-2",
+      "label": "Volunteer Night ticket 2 (AGW…), guest B's saved spot",
+      "amountStroops": "30000000",
+      "recipient": "GCDPY4SWW4PXQMSHGPS26TGYKXNOGBDLTYTSVWRTNIQMZLN62D3EJ535",
+      "refusedClaimants": [
+        "GAOM46HXGSW4Y4KVGNIUPM37BX2A3BF7FOZAHPNZCHCWC26VNKD2KKD3"
+      ],
+      "spec": "persona"
+    },
+    {
+      "id": "persona-my277xji-c-takes-held-ticket-2",
+      "label": "guest C claims, then saves a spot on, B's held ticket 2: refused, never paid",
+      "amountStroops": "30000000",
+      "recipient": "GAOM46HXGSW4Y4KVGNIUPM37BX2A3BF7FOZAHPNZCHCWC26VNKD2KKD3",
+      "expectedPayouts": 0,
+      "spec": "persona"
+    },
+    {
+      "id": "persona-my277xji-c-repeats-on-used-tickets",
+      "label": "guest C repeats claims on both used tickets and replays B's reminder: refused, never paid",
+      "amountStroops": "30000000",
+      "recipient": "GAOM46HXGSW4Y4KVGNIUPM37BX2A3BF7FOZAHPNZCHCWC26VNKD2KKD3",
+      "expectedPayouts": 0,
+      "spec": "persona"
+    },
+    {
+      "id": "persona-my277xji-role-swap-ticket",
+      "label": "guest A's role-swap ticket (MLX…)",
+      "amountStroops": "10000000",
+      "recipient": "GCDPY4SWW4PXQMSHGPS26TGYKXNOGBDLTYTSVWRTNIQMZLN62D3EJ535",
+      "spec": "persona"
+    },
+    {
+      "id": "persona-my277xji-front-door-a-to-b",
+      "label": "front-door gift from Guest A",
+      "amountStroops": "10000000",
+      "recipient": "GCDPY4SWW4PXQMSHGPS26TGYKXNOGBDLTYTSVWRTNIQMZLN62D3EJ535",
+      "refusedClaimants": [
+        "GAOM46HXGSW4Y4KVGNIUPM37BX2A3BF7FOZAHPNZCHCWC26VNKD2KKD3"
+      ],
+      "spec": "persona"
+    },
+    {
+      "id": "persona-my277xji-front-door-a-to-b-replayed-by-c",
+      "label": "guest C replays the front-door link from Guest A: refused, never paid",
+      "amountStroops": "10000000",
+      "recipient": "GAOM46HXGSW4Y4KVGNIUPM37BX2A3BF7FOZAHPNZCHCWC26VNKD2KKD3",
+      "expectedPayouts": 0,
+      "spec": "persona"
+    },
+    {
+      "id": "persona-my277xji-front-door-b-to-a",
+      "label": "front-door gift from Guest B",
+      "amountStroops": "10000000",
+      "recipient": "GDBI4OH6UKICICM7JV72HJORDXHVKFJULRNY7QMRHQ4Z6SKKDPEYJBLK",
+      "refusedClaimants": [
+        "GAOM46HXGSW4Y4KVGNIUPM37BX2A3BF7FOZAHPNZCHCWC26VNKD2KKD3"
+      ],
+      "spec": "persona"
+    },
+    {
+      "id": "persona-my277xji-front-door-b-to-a-replayed-by-c",
+      "label": "guest C replays the front-door link from Guest B: refused, never paid",
+      "amountStroops": "10000000",
+      "recipient": "GAOM46HXGSW4Y4KVGNIUPM37BX2A3BF7FOZAHPNZCHCWC26VNKD2KKD3",
+      "expectedPayouts": 0,
+      "spec": "persona"
+    },
+    {
+      "id": "design-cmy27jg3-ticket",
+      "label": "Design Night ticket (9AT…): opened by a guest to check the design, never claimed",
+      "amountStroops": "10000000",
+      "expectedPayouts": 0,
+      "spec": "design-status"
+    }
+  ],
+  "runId": "rehearsal-browser-2026-12-24T23-34-40-827Z",
+  "label": "browser persona rehearsal (testnet)",
+  "mode": "testnet",
+  "network": "Test SDF Network ; September 2015",
+  "horizonUrl": "https://horizon-testnet.stellar.org",
+  "startLedger": 6426323,
+  "specs": [
+    "persona",
+    "design-status"
+  ]
+}

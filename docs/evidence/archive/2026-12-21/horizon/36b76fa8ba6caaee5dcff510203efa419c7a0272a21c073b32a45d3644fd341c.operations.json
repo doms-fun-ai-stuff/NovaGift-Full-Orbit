@@ -1,0 +1,47 @@
+{
+  "_links": {
+    "self": {
+      "href": "https://horizon-testnet.stellar.org/transactions/36b76fa8ba6caaee5dcff510203efa419c7a0272a21c073b32a45d3644fd341c/operations?cursor=&limit=200&order=asc"
+    },
+    "next": {
+      "href": "https://horizon-testnet.stellar.org/transactions/36b76fa8ba6caaee5dcff510203efa419c7a0272a21c073b32a45d3644fd341c/operations?cursor=27317203183362049&limit=200&order=asc"
+    },
+    "prev": {
+      "href": "https://horizon-testnet.stellar.org/transactions/36b76fa8ba6caaee5dcff510203efa419c7a0272a21c073b32a45d3644fd341c/operations?cursor=27317203183362049&limit=200&order=desc"
+    }
+  },
+  "_embedded": {
+    "records": [
+      {
+        "_links": {
+          "self": {
+            "href": "https://horizon-testnet.stellar.org/operations/27317203183362049"
+          },
+          "transaction": {
+            "href": "https://horizon-testnet.stellar.org/transactions/36b76fa8ba6caaee5dcff510203efa419c7a0272a21c073b32a45d3644fd341c"
+          },
+          "effects": {
+            "href": "https://horizon-testnet.stellar.org/operations/27317203183362049/effects"
+          },
+          "succeeds": {
+            "href": "https://horizon-testnet.stellar.org/effects?order=desc&cursor=27317203183362049"
+          },
+          "precedes": {
+            "href": "https://horizon-testnet.stellar.org/effects?order=asc&cursor=27317203183362049"
+          }
+        },
+        "id": "27317203183362049",
+        "paging_token": "27317203183362049",
+        "transaction_successful": true,
+        "source_account": "GD247GT4AXBZMOSTT75TM6QAIZNGBYY2UMSPEVEYLKTLQZZ66GMKE4QR",
+        "type": "create_account",
+        "type_i": 0,
+        "created_at": "2026-12-21T03:51:06Z",
+        "transaction_hash": "36b76fa8ba6caaee5dcff510203efa419c7a0272a21c073b32a45d3644fd341c",
+        "starting_balance": "5.0000000",
+        "funder": "GD247GT4AXBZMOSTT75TM6QAIZNGBYY2UMSPEVEYLKTLQZZ66GMKE4QR",
+        "account": "GCGNM6RIODS3NO7KU33R3UUXEY2TVHTV5GYJQ2WDVTB47DORKXKGPPDB"
+      }
+    ]
+  }
+}

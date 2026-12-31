@@ -1,0 +1,4 @@
+# Build output and the snapshot files the Soroban test library writes beside the source.
+target/
+test_snapshots/
+built/

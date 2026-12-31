@@ -1,0 +1,47 @@
+{
+  "_links": {
+    "self": {
+      "href": "https://horizon-testnet.stellar.org/transactions/2cce96c1d9288ef6ff49c0a89a329dfddd984e25919d2c613c525320126b41cf/operations?cursor=&limit=200&order=asc"
+    },
+    "next": {
+      "href": "https://horizon-testnet.stellar.org/transactions/2cce96c1d9288ef6ff49c0a89a329dfddd984e25919d2c613c525320126b41cf/operations?cursor=27227580100780033&limit=200&order=asc"
+    },
+    "prev": {
+      "href": "https://horizon-testnet.stellar.org/transactions/2cce96c1d9288ef6ff49c0a89a329dfddd984e25919d2c613c525320126b41cf/operations?cursor=27227580100780033&limit=200&order=desc"
+    }
+  },
+  "_embedded": {
+    "records": [
+      {
+        "_links": {
+          "self": {
+            "href": "https://horizon-testnet.stellar.org/operations/27227580100780033"
+          },
+          "transaction": {
+            "href": "https://horizon-testnet.stellar.org/transactions/2cce96c1d9288ef6ff49c0a89a329dfddd984e25919d2c613c525320126b41cf"
+          },
+          "effects": {
+            "href": "https://horizon-testnet.stellar.org/operations/27227580100780033/effects"
+          },
+          "succeeds": {
+            "href": "https://horizon-testnet.stellar.org/effects?order=desc&cursor=27227580100780033"
+          },
+          "precedes": {
+            "href": "https://horizon-testnet.stellar.org/effects?order=asc&cursor=27227580100780033"
+          }
+        },
+        "id": "27227580100780033",
+        "paging_token": "27227580100780033",
+        "transaction_successful": true,
+        "source_account": "GAQHNSTZUPRL3BXIUEQ3QRMXXAL2B4VDL5Q6QXOYS42WDE7I7AOIYTP3",
+        "type": "create_account",
+        "type_i": 0,
+        "created_at": "2026-12-19T22:52:11Z",
+        "transaction_hash": "2cce96c1d9288ef6ff49c0a89a329dfddd984e25919d2c613c525320126b41cf",
+        "starting_balance": "5.0000000",
+        "funder": "GAQHNSTZUPRL3BXIUEQ3QRMXXAL2B4VDL5Q6QXOYS42WDE7I7AOIYTP3",
+        "account": "GDNEF52CIM57L3OPQNYHOYCVKFIRBCUKFWK34YKBAZIWXI5FVHLOFPDA"
+      }
+    ]
+  }
+}

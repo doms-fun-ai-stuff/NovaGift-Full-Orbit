@@ -1,0 +1,49 @@
+{
+  "_links": {
+    "self": {
+      "href": "https://horizon-testnet.stellar.org/transactions/867c3d12696f483e21751f7c4b8980221aca1ef60621b8a70121c483ce377333/operations?cursor=&limit=200&order=asc"
+    },
+    "next": {
+      "href": "https://horizon-testnet.stellar.org/transactions/867c3d12696f483e21751f7c4b8980221aca1ef60621b8a70121c483ce377333/operations?cursor=28026985183748097&limit=200&order=asc"
+    },
+    "prev": {
+      "href": "https://horizon-testnet.stellar.org/transactions/867c3d12696f483e21751f7c4b8980221aca1ef60621b8a70121c483ce377333/operations?cursor=28026985183748097&limit=200&order=desc"
+    }
+  },
+  "_embedded": {
+    "records": [
+      {
+        "_links": {
+          "self": {
+            "href": "https://horizon-testnet.stellar.org/operations/28026985183748097"
+          },
+          "transaction": {
+            "href": "https://horizon-testnet.stellar.org/transactions/867c3d12696f483e21751f7c4b8980221aca1ef60621b8a70121c483ce377333"
+          },
+          "effects": {
+            "href": "https://horizon-testnet.stellar.org/operations/28026985183748097/effects"
+          },
+          "succeeds": {
+            "href": "https://horizon-testnet.stellar.org/effects?order=desc&cursor=28026985183748097"
+          },
+          "precedes": {
+            "href": "https://horizon-testnet.stellar.org/effects?order=asc&cursor=28026985183748097"
+          }
+        },
+        "id": "28026985183748097",
+        "paging_token": "28026985183748097",
+        "transaction_successful": true,
+        "source_account": "GCREMQIQXJC37EKORVYSJSXGEVNJV2HJ2VGWPOYJ25JYPR37FD7S3L2L",
+        "type": "invoke_host_function",
+        "type_i": 24,
+        "created_at": "2026-12-30T17:22:47Z",
+        "transaction_hash": "867c3d12696f483e21751f7c4b8980221aca1ef60621b8a70121c483ce377333",
+        "function": "HostFunctionTypeHostFunctionTypeUploadContractWasm",
+        "parameters": null,
+        "address": "",
+        "salt": "",
+        "asset_balance_changes": null
+      }
+    ]
+  }
+}

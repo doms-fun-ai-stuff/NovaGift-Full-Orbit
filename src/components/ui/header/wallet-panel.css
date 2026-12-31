@@ -1,0 +1,141 @@
+/* "My wallet" (WalletPanel.tsx), in the look of the design reference's wallet menu. The palette and the panel's frame are
+   controls.css's. Not taken: the moving button that opened it, the total, and its own word for the network. */
+@media (min-width: 602px) {
+  .nh-menu:has(.nh-my-wallet) {
+    width: 372px !important;
+    margin-left: 128px;
+    max-height: min(740px, 100dvh - 90px) !important;
+  }
+}
+.nh-my-wallet {
+  outline: none;
+  font:
+    500 14px/1.42 'Inter Variable',
+    Inter,
+    sans-serif;
+  letter-spacing: -0.02em;
+}
+.nh-my-wallet h3 {
+  margin: 0;
+  color: var(--ink);
+  font:
+    650 19px/1.25 'Inter Variable',
+    Inter,
+    sans-serif;
+  letter-spacing: -0.045em;
+}
+.nh-my-wallet :is(a, button) {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: left;
+  text-decoration: none;
+  border-radius: 12px;
+  cursor: pointer;
+}
+.nh-my-wallet :is(a, button):hover {
+  background: var(--wash);
+}
+.nh-my-wallet :is(a, button):focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: -2px;
+}
+.nh-my-wallet svg {
+  flex-shrink: 0;
+  stroke-width: 1.65;
+}
+.nh-my-wallet .nh-copy {
+  gap: 7px;
+  margin: 0 -8px 4px;
+  padding: 0 8px;
+  color: var(--blue);
+  font-size: 13px;
+  font-weight: 560;
+}
+.nh-my-wallet :is(p, small) {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 450;
+}
+.nh-my-wallet p {
+  margin: 10px 0;
+  line-height: 1.55;
+}
+.nh-my-wallet .nh-lead {
+  margin-bottom: 0;
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 600;
+}
+.nh-my-wallet .nh-lead + p {
+  margin-top: 2px;
+}
+.nh-my-wallet ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.nh-my-wallet li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1px 14px;
+  align-items: baseline;
+  padding: 10px 0;
+  border-top: 1px solid var(--line);
+}
+.nh-my-wallet li > span {
+  color: var(--ink);
+  font-weight: 600;
+}
+.nh-my-wallet li > span small {
+  margin-left: 6px;
+  font-size: 12px;
+}
+.nh-my-wallet li b {
+  color: var(--ink);
+  font-size: 17px;
+  font-weight: 640;
+  font-variant-numeric: tabular-nums;
+  margin-left: auto;
+}
+.nh-my-wallet li > small {
+  flex-basis: 100%;
+}
+.nh-my-wallet .nh-note {
+  margin: 0 0 12px;
+  font-size: 12px;
+}
+.nh-my-wallet .nh-failed {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.nh-my-wallet .nh-failed button {
+  padding: 0 14px;
+  color: var(--blue);
+  font-weight: 560;
+}
+.nh-my-wallet .nh-actions {
+  padding-top: 5px;
+  border-top: 1px solid var(--line);
+}
+.nh-my-wallet .nh-actions :is(a, button) {
+  width: calc(100% + 16px);
+  margin: 0 -8px;
+  padding: 0 8px;
+  color: var(--ink);
+}
+.nh-my-wallet .nh-actions a svg:last-child {
+  margin-left: auto;
+  color: var(--muted);
+}
+.nh-my-wallet .nh-actions .nh-leave {
+  color: #b92d41;
+}
+.dark .nh-my-wallet .nh-actions .nh-leave {
+  color: #ff98a5;
+}

@@ -1,0 +1,1491 @@
+/* Studio pages in the new look. From the design reference's studio/dashboard.css (d81cee9), rule for rule and in
+   its order, for the pages restyled so far: Activity (the page frame, the banner with its buttons, a panel, a
+   table, the status pill, the empty state, the Activity table's phone layout), the projects list (the four
+   figures, the list's tools, the project rows and their phone layout, the refresh line) and the project page (at the
+   end). The reference's container queries are taken whole, so they name a few classes that are not used here. The pill buttons themselves (.st-btn) are in untitled-ui/fields.css. The
+   banners' pictures (/gifts/*-banner.webp) arrive with the art step; until then a banner shows its own
+   background. Rules that are not the reference's are at the end, each under a note that says why. */
+.st-dashboard {
+  --accent: var(--project, #6759e9);
+  --soft: color-mix(in srgb, var(--accent) 11%, var(--nv-panel));
+  --ink: color-mix(in srgb, var(--accent) 67%, var(--nv-text));
+  --space: clamp(16px, 1.65vw, 26px);
+  container: dashboard / inline-size;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+  color: var(--nv-text);
+  font:
+    14px/1.5 'Inter Variable',
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+.st-dashboard :is(h1, h2, h3, button, input, select) {
+  font-family: inherit;
+}
+.st-dashboard :is(h1, h2, h3) {
+  margin: 0;
+  line-height: 1.24;
+  font-weight: 660;
+  color: inherit;
+}
+.st-banner {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  min-height: clamp(182px, 18.5cqi, 257px);
+  padding: clamp(22px, 2.5cqi, 40px) clamp(24px, 4.4cqi, 66px);
+  border-radius: clamp(16px, 1.65cqi, 25px);
+  background: radial-gradient(ellipse at 55% 100%, #0d2861, transparent 56%), #040b1d;
+  box-shadow:
+    inset 0 0 0 1px #c5caff3b,
+    0 6px 18px -12px #15132d3d;
+}
+.st-banner-body {
+  width: 53%;
+  min-width: 0;
+}
+.st-banner h1 {
+  color: #fff;
+  font-size: clamp(31px, 3.72cqi, 55px);
+  letter-spacing: -0.05em;
+  line-height: 1.09;
+  font-weight: 730;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.st-banner-body > p {
+  margin-top: 8px;
+  font-size: clamp(13px, 1.35cqi, 18px);
+  color: #d4e7ff;
+}
+.st-banner .st-status {
+  font-size: 14px;
+  font-weight: 560;
+  padding: 0;
+  box-shadow: none;
+  background: none;
+  color: white;
+  gap: 9px;
+  margin: 0 0 12px;
+}
+.st-banner .st-status::before {
+  height: 9px;
+  width: 9px;
+  box-shadow: 0 0 12px var(--tone);
+}
+.st-banner .st-status[data-status='draft'] {
+  --tone: #ad70ff;
+}
+.st-banner-actions {
+  margin-top: 18px;
+  gap: 12px;
+}
+.st-banner-actions > .st-btn,
+.st-banner .st-picker > .st-btn {
+  min-height: 40px;
+  padding-inline: 18px;
+}
+.st-banner-actions > .st-btn:not(.st-primary),
+.st-banner .st-picker > .st-btn {
+  color: white;
+  background: #ffffff0b;
+  border: 1px solid #c3caff70;
+  backdrop-filter: blur(8px);
+}
+.st-banner-actions > .st-btn:not(.st-primary):hover,
+.st-banner .st-picker > .st-btn:hover {
+  background: #ffffff1a;
+}
+.st-banner-actions > .st-btn svg,
+.st-banner .st-picker > .st-btn svg {
+  color: inherit;
+}
+/* The banner's picture: the reference keeps these two rules, unscoped, in styles/gift.css. */
+.st-banner .nv-banner-art {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: -1;
+}
+.st-banner .nv-banner-art img {
+  position: absolute;
+  top: 50%;
+  right: -2%;
+  transform: translateY(-50%);
+  height: 168%;
+  width: auto;
+  min-width: 90%;
+  max-width: 106%;
+  mask-image: linear-gradient(
+    90deg,
+    transparent var(--fade-start, 33%),
+    black var(--fade-end, 48%)
+  );
+}
+/* Both directory banners include lettering in the source. Only show the illustration. */
+.nv-directory .st-banner {
+  --fade-start: 39%;
+  --fade-end: 46%;
+  background: #010e20;
+}
+.nv-directory .st-banner-body {
+  width: 48%;
+}
+.nv-directory .st-banner-actions > .st-btn:not(.st-primary) {
+  border-color: #9db9ffb8;
+}
+.nv-activity .st-banner-actions > .st-btn {
+  min-width: 74px;
+}
+@container dashboard (min-width: 581px) and (max-width: 875px) {
+  .nv-directory .st-banner .nv-banner-art {
+    top: 50%;
+    transform: translateY(-50%);
+    height: 21cqi;
+    mask-image: linear-gradient(transparent, black 7%, black 93%, transparent);
+  }
+  .nv-directory .st-banner-body {
+    width: 57%;
+  }
+  .nv-directory .st-banner-actions > .st-btn {
+    padding-inline: 13px;
+    min-width: 58px;
+  }
+  .nv-directory .st-banner-body > p {
+    max-width: 42cqi;
+  }
+}
+@container dashboard (max-width: 580px) {
+  .nv-directory .st-banner .st-banner-body {
+    width: 100%;
+  }
+  .nv-directory .st-banner .nv-banner-art {
+    height: 24cqi;
+    top: 11%;
+  }
+  .nv-directory .st-banner .st-banner-body > p {
+    max-width: 48%;
+    text-wrap: balance;
+    font-size: 12px;
+    line-height: 1.45;
+  }
+  .nv-directory .st-banner .st-banner-actions > .st-btn {
+    padding-inline: 11px;
+    min-width: 52px;
+    font-size: 12px;
+    gap: 4px;
+  }
+}
+@container dashboard (max-width: 335px) {
+  .nv-directory .st-banner .st-banner-actions > .st-btn {
+    padding-inline: 8px;
+    min-width: 42px;
+  }
+}
+.nv-activity-table td:nth-child(3) {
+  max-width: 26cqi;
+}
+.nv-activity-table td:nth-child(2) strong {
+  color: var(--nv-text);
+}
+.nv-activity .st-status[data-status='completed'] {
+  --tone: #04a476;
+}
+.nv-activity .st-status[data-status='pending'] {
+  --tone: #dc830b;
+}
+@container dashboard (max-width: 760px) {
+  .nv-activity-table,
+  .nv-activity-table tbody {
+    display: block;
+  }
+  .nv-activity-table thead {
+    display: none;
+  }
+  .nv-activity-table tr {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 9px;
+    padding: 16px var(--space);
+    align-items: center;
+  }
+  .nv-activity-table tr + tr {
+    border-top: 1px solid var(--nv-line);
+  }
+  .nv-activity .st-table.nv-activity-table td {
+    padding: 0;
+    border: 0;
+  }
+  .nv-activity-table td:nth-child(2),
+  .nv-activity-table td:last-child {
+    text-align: right;
+  }
+  .nv-activity-table td:nth-child(3) {
+    max-width: none;
+    overflow-wrap: anywhere;
+  }
+  .nv-activity-table td:nth-child(3)::before {
+    content: attr(data-label) ' ';
+  }
+  .nv-activity-table td:nth-child(5) {
+    grid-area: 3 / 2;
+    text-align: right;
+    font-size: 12px;
+  }
+  .nv-activity-table td:nth-child(4) {
+    grid-area: 3 / 1;
+  }
+  .nv-activity-table td:last-child {
+    grid-area: 2 / 2;
+  }
+  .nv-activity-table .st-inline-action {
+    justify-content: flex-end;
+    margin-left: auto;
+  }
+}
+.st-dashboard h2 {
+  font-size: 17px;
+  letter-spacing: -0.025em;
+}
+.st-row,
+.st-between {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.st-between {
+  justify-content: space-between;
+  gap: 16px;
+}
+.st-refresh {
+  justify-content: end;
+  gap: 15px;
+}
+.st-note,
+.st-table small {
+  color: var(--nv-muted);
+  font-size: 12px;
+  font-weight: 450;
+}
+/* The reference gives the search box the neutral pill's surface in one rule with .st-btn, which is in
+   untitled-ui/fields.css here; the same declarations, for the search box alone. */
+.st-search {
+  background: var(--nv-panel);
+  border: 1px solid color-mix(in srgb, var(--nv-line) 85%, var(--nv-muted));
+  min-height: 38px;
+  border-radius: 99px;
+  color: var(--nv-text);
+  box-shadow: 0 1px 2px #1018280e;
+  font-size: 13px;
+  font-weight: 560;
+}
+.st-filter svg {
+  color: var(--nv-muted);
+  flex-shrink: 0;
+}
+.st-panel {
+  min-width: 0;
+  border-radius: 15px;
+  border: 1px solid var(--nv-line);
+  background: var(--nv-panel);
+  box-shadow:
+    0 1px 3px #10182808,
+    0 1px 2px #10182804;
+}
+.st-metrics,
+.st-split {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.st-metrics {
+  margin: 3px 0 6px;
+  row-gap: 20px;
+}
+.st-overview {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.st-split {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.st-metric {
+  position: relative;
+  padding: 0 clamp(16px, 3cqi, 44px);
+}
+.st-metric:first-child {
+  padding-left: clamp(8px, 1.65cqi, 24px);
+}
+.st-metric + .st-metric {
+  border-left: 1px solid var(--nv-line);
+}
+.st-metric .st-row {
+  font-size: 14px;
+  font-weight: 520;
+  color: var(--nv-muted);
+  flex-wrap: nowrap;
+  gap: 12px;
+}
+.studio-featured {
+  display: grid;
+  place-items: center;
+  color: var(--nv-text);
+  flex: none;
+  width: 22px;
+  height: 22px;
+}
+.studio-featured svg {
+  width: 21px;
+  height: 21px;
+  stroke-width: 1.7;
+}
+.st-value {
+  margin: 5px 0 0 34px;
+  font-size: clamp(20px, 2.22cqi, 30px);
+  line-height: 1.18;
+  font-weight: 660;
+  letter-spacing: -0.04em;
+  overflow-wrap: anywhere;
+}
+.st-unit {
+  font-size: 0.72em;
+  letter-spacing: -0.01em;
+  color: var(--nv-muted);
+  font-weight: 540;
+}
+.st-metric .st-note {
+  display: block;
+  margin: 4px 0 0 34px;
+}
+.studio-circle {
+  position: absolute;
+  right: var(--space);
+  top: 50%;
+  transform: translateY(-50%);
+  display: grid;
+  place-items: center;
+  width: clamp(42px, 4.6cqi, 60px);
+  color: var(--accent);
+}
+.studio-circle span {
+  position: absolute;
+  font-size: 12px;
+  font-weight: 650;
+  color: var(--nv-text);
+}
+.studio-circle svg {
+  width: 100%;
+  rotate: -90deg;
+}
+.st-list {
+  overflow: hidden;
+}
+.st-tools {
+  padding: 18px var(--space);
+}
+.st-dashboard h2 > span {
+  display: inline-block;
+  color: var(--ink);
+  background: var(--soft);
+  font-size: 12px;
+  border-radius: 20px;
+  font-weight: 560;
+  padding: 3px 8px;
+  margin-left: 4px;
+  vertical-align: 2px;
+}
+.st-filter {
+  flex-wrap: nowrap;
+  min-width: 0;
+}
+.st-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 11px;
+  width: min(228px, 25cqi);
+  min-width: 0;
+}
+.st-search input {
+  padding: 0;
+  font-size: 13px;
+  font-weight: 450;
+  min-width: 0;
+  width: 100%;
+  background: transparent;
+  border: 0;
+}
+.st-search:focus-within {
+  outline: 2px solid var(--nv-action);
+}
+.st-search input:focus-visible {
+  outline: none;
+}
+.st-table {
+  width: 100%;
+  text-align: left;
+  border-collapse: collapse;
+  color: var(--nv-muted);
+  font-size: 13px;
+}
+.st-table :is(th, td) {
+  padding: 14px 12px;
+  border-top: 1px solid var(--nv-line);
+}
+.st-table :is(th, td):first-child {
+  padding-left: var(--space);
+  color: var(--nv-text);
+}
+.st-table :is(th, td):last-child {
+  padding-right: var(--space);
+}
+.st-table thead th {
+  color: var(--nv-muted) !important;
+  padding-block: 10px;
+  font-weight: 550;
+  font-size: 12px;
+  background: var(--nv-fill);
+}
+.st-table td {
+  overflow-wrap: anywhere;
+}
+.st-table small {
+  display: block;
+  margin-top: 2px;
+}
+.st-table strong {
+  font-size: 14px;
+  font-weight: 570;
+}
+.st-table .st-unit {
+  font-size: inherit;
+  font-weight: 450;
+}
+.st-projects tr {
+  position: relative;
+}
+.st-projects tbody tr:is(:hover, :focus-within) {
+  background: var(--nv-fill);
+}
+.st-project-link,
+.st-person {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.st-project-link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+.st-project-icon,
+.st-initials {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  flex: none;
+  border-radius: 11px;
+  background: color-mix(in srgb, var(--project) 12%, var(--nv-panel));
+  color: color-mix(in srgb, var(--project) 75%, var(--nv-text));
+}
+.st-initials {
+  width: 34px;
+  height: 34px;
+  font-size: 12px;
+  font-weight: 640;
+  border-radius: 50%;
+}
+.st-arrow {
+  width: 48px;
+}
+.st-status {
+  --tone: var(--nv-muted);
+  font-size: 12px;
+  line-height: 1.4;
+  font-weight: 550;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border-radius: 20px;
+  padding: 3px 9px;
+  white-space: nowrap;
+  color: color-mix(in srgb, var(--tone) 60%, var(--nv-text));
+  background: color-mix(in srgb, var(--tone) 10%, var(--nv-panel));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--tone) 23%, transparent);
+}
+.st-status::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 100%;
+  background: var(--tone);
+}
+:is(.st-status, .st-dot):is([data-status='active'], [data-status='opened']) {
+  --tone: #04a476;
+}
+:is(.st-status, .st-dot):is(
+  [data-status='funded'],
+  [data-status='issued'],
+  [data-status='upcoming']
+) {
+  --tone: #357bdf;
+}
+:is(.st-status, .st-dot):is([data-status='expired'], [data-status='grace']) {
+  --tone: #dc830b;
+}
+:is(.st-status, .st-dot)[data-status='canceled'] {
+  --tone: #e54960;
+}
+.st-inline-action {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  color: var(--nv-ink);
+  font-size: 13px;
+  font-weight: 580;
+}
+.st-empty {
+  padding: 32px 12px;
+  text-align: center;
+  color: var(--nv-muted);
+}
+@container dashboard (max-width: 910px) {
+  .st-split {
+    gap: 12px;
+  }
+  .st-table :is(th, td) {
+    padding-inline: 8px;
+  }
+  .st-projects td:first-child {
+    width: 32%;
+  }
+  .st-metric {
+    padding: 0 16px;
+  }
+  .st-metric .st-row {
+    font-size: 13px;
+    gap: 8px;
+  }
+  .st-value,
+  .st-metric .st-note {
+    margin-left: 0;
+  }
+  .studio-circle {
+    right: 12px;
+    top: 65%;
+    width: 42px;
+  }
+  .studio-circle span {
+    font-size: 10px;
+  }
+}
+@container dashboard (max-width: 755px) {
+  .st-banner {
+    min-height: 184px;
+    padding: 25px;
+  }
+  .st-banner-body {
+    width: 60%;
+  }
+  .st-banner .nv-banner-art img {
+    right: -5%;
+    mask-image: linear-gradient(90deg, transparent 42%, black 58%);
+  }
+  .st-banner-actions > .st-btn,
+  .st-banner .st-picker > .st-btn {
+    padding-inline: 12px;
+    font-size: 12px;
+  }
+  .st-banner .st-picker .st-palette {
+    right: 0;
+  }
+  .st-overview .st-metric:nth-child(3) {
+    border-left: 0;
+    padding-left: clamp(8px, 1.65cqi, 24px);
+  }
+  .st-first form {
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .st-first form .u-field:first-child {
+    grid-column: 1/-1;
+  }
+  .st-first .st-primary {
+    padding-inline: 10px;
+  }
+  .st-overview {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .st-split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .st-projects,
+  .st-projects :is(tbody, tr, td) {
+    display: block;
+    width: 100%;
+  }
+  .st-projects thead {
+    display: none;
+  }
+  .st-projects tbody tr {
+    display: grid;
+    gap: 8px;
+    padding: 16px;
+    border-top: 1px solid var(--nv-line);
+    grid-template-columns: 1fr auto;
+  }
+  .st-projects tbody td {
+    border: 0;
+    padding: 0;
+  }
+  .st-table.st-projects tbody td:first-child {
+    padding: 0;
+    grid-column: 1/-1;
+    width: 100%;
+    margin-bottom: 5px;
+  }
+  .st-projects tbody td[data-label] {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    grid-column: 1/-1;
+    gap: 4px;
+  }
+  .st-projects td[data-label]::before {
+    content: attr(data-label);
+    font-size: 12px;
+    margin-right: auto;
+  }
+  .st-projects .st-arrow {
+    position: absolute;
+    top: 24px;
+    right: 16px;
+    width: auto;
+    pointer-events: none;
+  }
+  .st-project-link {
+    padding-right: 27px;
+  }
+  .st-filter {
+    flex: 1 1 300px;
+  }
+  .st-search {
+    flex: 1;
+  }
+}
+@container dashboard (max-width: 580px) {
+  .st-refresh .st-note {
+    display: none;
+  }
+  .st-banner {
+    padding: 21px 18px;
+    min-height: 182px;
+    border-radius: 18px;
+  }
+  .st-banner-body {
+    width: 100%;
+  }
+  .st-banner h1 {
+    font-size: clamp(24px, 6.8cqi, 31px);
+    max-width: 61%;
+  }
+  .st-banner-body > p {
+    margin-top: 8px;
+    font-size: clamp(13px, 1.35cqi, 18px);
+    color: #d4e7ff;
+  }
+  .st-banner .st-status {
+    font-size: 12px;
+    margin-bottom: 6px;
+  }
+  .st-banner .nv-banner-art {
+    height: min(61%, 29cqi);
+    top: 4%;
+    mask-image: linear-gradient(transparent, black 13%, black 80%, transparent);
+  }
+  .st-banner .nv-banner-art img {
+    min-width: 100%;
+    max-width: 108%;
+    right: -6%;
+    mask-image: linear-gradient(90deg, transparent 44%, black 57%);
+  }
+  .st-banner-actions {
+    margin-top: 24px;
+    gap: 8px;
+  }
+  .st-banner-actions > .st-btn,
+  .st-banner .st-picker > .st-btn {
+    padding-inline: 12px;
+    min-height: 37px;
+  }
+  .st-banner .st-picker > .st-btn {
+    background: #10142782;
+  }
+  .st-metrics:not(.st-overview) {
+    grid-template-columns: 1fr 1fr;
+  }
+  .st-metrics:not(.st-overview) > :last-child {
+    grid-column: 1/-1;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    border-left: 0;
+    padding-left: 8px;
+  }
+  .st-metrics:not(.st-overview) > :last-child .st-value {
+    margin: 0 0 0 auto;
+    font-size: 16px;
+  }
+  .st-metrics {
+    row-gap: 16px;
+    margin: 0;
+  }
+  .st-metric {
+    padding: 0 10px;
+  }
+  .st-metric .st-row {
+    font-size: 12px;
+    gap: 6px;
+  }
+  .studio-featured,
+  .studio-featured svg {
+    width: 16px;
+    height: 16px;
+  }
+  .st-sections-head,
+  .st-sections-head [role='tablist'] {
+    gap: 16px;
+    font-size: 13px;
+  }
+  .st-first h2 {
+    font-size: 17px;
+  }
+  .st-btn {
+    padding: 8px 10px;
+    gap: 6px;
+    font-size: 12px;
+  }
+  .st-tools {
+    padding: 15px;
+  }
+  .st-refresh {
+    gap: 9px;
+  }
+  .st-crumbs {
+    font-size: 12px;
+  }
+  .st-detail-top .st-kind {
+    display: none;
+  }
+}
+@container dashboard (max-width: 380px) {
+  .studio-circle {
+    width: 35px;
+    right: 2px;
+  }
+  .st-value {
+    font-size: 18px;
+  }
+  .st-banner {
+    padding-inline: 12px;
+  }
+  .st-banner .st-banner-actions > .st-btn,
+  .st-banner .st-picker > .st-btn {
+    padding-inline: 10px;
+    gap: 4px;
+  }
+  .st-banner .st-picker > .st-btn svg {
+    display: none;
+  }
+  .st-first form {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .st-first .st-between {
+    gap: 6px;
+  }
+  .st-banner .st-picker .st-palette {
+    right: -6px;
+    max-width: 82vw;
+  }
+  .st-tools {
+    gap: 10px;
+  }
+}
+
+/* Not in the reference. Its neutral pill's hover rule (here in untitled-ui/fields.css) weighs the same as the
+   banner's and would turn a banner button nearly white under its white label: the banner's hover is stated above it. */
+.st-banner .st-banner-actions > .st-btn:not(.st-primary):hover {
+  background: #ffffff1a;
+  border-color: #c3caffb8;
+}
+/* Not in the reference: what the verified projects list has and the reference's does not.
+   The three gift counts that the journeys read (overview-opened, -pending, -expired), as one line of pills. */
+.st-gift-status {
+  gap: 8px 12px;
+  padding: 0 clamp(8px, 1.65cqi, 24px);
+}
+.st-gift-status ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.st-gift-status .st-status > span:last-child {
+  font-weight: 650;
+}
+.st-gift-status .st-status[data-status='pending'] {
+  --tone: #357bdf;
+}
+/* The verified list keeps a real checkbox for Auto-refresh and a Refresh button with its word (the journeys ask
+   for both by role and name); the reference has a switch and an icon. */
+.st-refresh label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 520;
+  color: var(--nv-muted);
+  cursor: pointer;
+}
+.st-refresh input[type='checkbox'] {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--nv-logo-blue, #0500f1);
+}
+/* The row itself opens the project in the verified list (it takes the focus and answers Enter), so the whole row
+   shows the hand, and its name does not run under the arrow. */
+.st-projects tbody tr {
+  cursor: pointer;
+}
+.st-project-link > div {
+  min-width: 0;
+}
+/* The reference stretches the project's link over its whole row with an empty box. Here the row itself opens the
+   project (its own click and key handlers), and that box would lie over the project's name, which is pressed by
+   its text in the journeys. So the box is not drawn on this page. */
+.st-projects-page .st-project-link::after {
+  content: none;
+}
+.st-project-link strong {
+  display: block;
+  overflow-wrap: anywhere;
+}
+/* The reference tints a project's icon with the colour chosen for that project; this app has no colour store, so
+   every icon takes the page's accent. */
+.st-projects tbody tr {
+  --project: var(--accent);
+}
+/* The verified list's banner has a line under its heading; on a phone it stays clear of the picture. */
+@container dashboard (max-width: 580px) {
+  .st-projects-page .st-banner-body > p {
+    max-width: 58%;
+    text-wrap: balance;
+  }
+}
+
+/* ---------- The project page (S15) ----------
+   From the reference: the line of crumbs, the tickets beside the poster, the steps of the timeline, the chart's
+   switch, a recipient's row on a phone. The rest is this app's: its page has the money panels, the event window,
+   saved spots, payouts and tickets that the reference's page does not have, all in the reference's panel. */
+.st-detail-top {
+  gap: 10px 16px;
+}
+.st-crumbs {
+  gap: 6px 8px;
+  min-width: 0;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--nv-muted);
+}
+.st-crumbs > button:not(.st-btn):hover {
+  color: var(--nv-ink);
+}
+.st-crumbs > .st-btn {
+  margin-right: 6px;
+}
+.st-crumbs > span {
+  min-width: 0;
+  color: var(--nv-text);
+  overflow-wrap: anywhere;
+}
+.st-updated {
+  font-size: 12px;
+  font-weight: 450;
+  color: var(--nv-muted);
+}
+/* The small print was slate on both themes, too dim to read on the dark one. */
+.nv-project .text-slate-500 {
+  color: var(--nv-muted);
+}
+/* The project's own line under its name, with the mark that a status has in the reference's banner. */
+.st-banner .st-state::before {
+  content: '';
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  margin-right: 9px;
+  border-radius: 50%;
+  background: var(--tone, #ad70ff);
+  box-shadow: 0 0 12px var(--tone, #ad70ff);
+}
+.st-state[data-status='funded'] {
+  --tone: #5b9bff;
+}
+.st-state[data-status='active'] {
+  --tone: #12c98f;
+}
+.st-state[data-status='ended'] {
+  --tone: #aab4cc;
+}
+.st-card {
+  padding: var(--space);
+}
+.st-narrow {
+  width: min(100%, 460px);
+  margin-inline: auto;
+}
+.st-label {
+  color: var(--nv-muted);
+  font-size: 12px;
+  font-weight: 620;
+  letter-spacing: 0.045em;
+}
+.st-timeline .st-label {
+  text-transform: uppercase;
+}
+.st-figure {
+  font-size: clamp(19px, 2.1cqi, 26px);
+  line-height: 1.2;
+  font-weight: 660;
+  letter-spacing: -0.035em;
+  color: var(--nv-text);
+  overflow-wrap: anywhere;
+}
+/* What asks for care: an unfinished draft, a question before something is taken back. */
+.st-caution {
+  background: color-mix(in srgb, #dc830b 9%, var(--nv-panel));
+  border-color: color-mix(in srgb, #dc830b 34%, var(--nv-panel));
+}
+.st-note-box {
+  padding: 12px 14px;
+  border: 1px solid var(--nv-line);
+  border-radius: 11px;
+}
+.st-note-box:not(.st-caution) {
+  background: var(--nv-fill);
+  color: var(--nv-text);
+}
+/* The pills' tones by name; without one a pill is grey. */
+.st-tone-ok {
+  --tone: #04a476;
+}
+.st-tone-info {
+  --tone: #357bdf;
+}
+.st-tone-held {
+  --tone: #8b5cf6;
+}
+.st-tone-wait {
+  --tone: #dc830b;
+}
+.st-tone-bad {
+  --tone: #e54960;
+}
+.st-status:is([data-state='open'], [data-state='upcoming'], [data-state='grace'], [data-state='closed']) {
+  --tone: #04a476;
+}
+.st-status[data-state='upcoming'] {
+  --tone: #357bdf;
+}
+.st-status[data-state='grace'] {
+  --tone: #dc830b;
+}
+.st-status[data-state='closed'] {
+  --tone: #8b5cf6;
+}
+.nv-project .st-status {
+  white-space: normal;
+}
+.st-tile {
+  min-width: 0;
+  padding: 10px 11px;
+  border-radius: 11px;
+  background: color-mix(in srgb, var(--tone, var(--nv-muted)) 8%, var(--nv-panel));
+}
+.st-tiles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.st-tiles > :last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+.st-tile[class*='st-tone'] .st-figure {
+  color: color-mix(in srgb, var(--tone) 64%, var(--nv-text));
+}
+.st-small.st-btn {
+  min-height: 30px;
+  padding: 4px 12px;
+  font-size: 12px;
+}
+.st-danger.st-btn {
+  color: color-mix(in srgb, #e02f49 78%, var(--nv-text));
+  border-color: color-mix(in srgb, #e02f49 42%, var(--nv-line));
+}
+.st-input {
+  display: block;
+  width: 100%;
+  min-height: 42px;
+  padding: 9px 12px;
+  border: 1px solid color-mix(in srgb, var(--nv-line) 80%, var(--nv-muted));
+  border-radius: 11px;
+  background: var(--nv-panel);
+  color: var(--nv-text);
+  font-size: 14px;
+}
+.st-input.st-inline {
+  display: inline-block;
+  min-height: 36px;
+  padding: 5px 10px;
+}
+.st-input.st-inline:not(.w-full) {
+  width: auto;
+}
+.st-input.st-inline.w-20 {
+  width: 80px;
+}
+.st-input:focus-visible {
+  outline: 2px solid var(--nv-action);
+  outline-offset: 0;
+}
+.st-input:disabled {
+  opacity: 0.6;
+}
+
+/* The steps: a mark for each, joined by a line that is coloured as far as the project has come. */
+.st-timeline ol {
+  display: flex;
+  justify-content: space-between;
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.st-timeline li {
+  display: grid;
+  place-items: center;
+  position: relative;
+  flex: 1;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--nv-muted);
+}
+.st-timeline li i {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border: 1px solid var(--nv-line);
+  border-radius: 50%;
+  background: var(--nv-fill);
+  font-size: 12px;
+  font-style: normal;
+  font-weight: 620;
+}
+.st-timeline li[data-done='true'] {
+  color: var(--ink);
+}
+.st-timeline li[data-done='true'] i {
+  border-color: transparent;
+  background: var(--soft);
+}
+.st-timeline li[aria-current] {
+  font-weight: 640;
+}
+.st-timeline li[aria-current] i {
+  background: var(--accent);
+  color: #fff;
+  box-shadow: 0 0 0 4px var(--soft);
+}
+.st-timeline li:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  top: 13px;
+  left: calc(50% + 21px);
+  width: calc(100% - 42px);
+  height: 2px;
+  background: var(--nv-line);
+}
+.st-timeline li[data-done='true']:not([aria-current])::after {
+  background: var(--accent);
+}
+
+/* The chart's switch keeps its words. */
+.st-chart-controls {
+  display: flex;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 99px;
+  background: var(--nv-fill);
+}
+.st-chart-controls button {
+  padding: 4px 10px;
+  border-radius: 99px;
+  font-size: 12px;
+  font-weight: 540;
+  color: var(--nv-muted);
+}
+.st-chart-controls [aria-pressed='true'] {
+  color: var(--nv-text);
+  background: var(--nv-panel);
+  box-shadow: 0 1px 3px #10182824;
+}
+
+/* The page's columns. They follow the width of the page itself, not of the window, so nothing is squeezed beside the
+   sidebar ("Completion" and "Redeemed" stood out of their boxes in a window of 1024). */
+.st-facts,
+.st-money,
+.st-qr {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+.st-facts {
+  align-items: stretch;
+}
+.st-details {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 14px;
+  font-size: 13px;
+}
+.st-counts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.st-counts .st-tile {
+  padding-inline: 3px;
+}
+@container dashboard (min-width: 420px) {
+  .st-counts {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+@container dashboard (min-width: 581px) {
+  /* The budget over the schedule, and the progress beside them both. */
+  .st-facts {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+  }
+  .st-facts > :last-child {
+    grid-area: 1 / 2 / span 2;
+  }
+  /* Before the event opens the progress is one sentence: it goes under them. */
+  .st-facts[data-open='false'] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .st-facts[data-open='false'] > :last-child {
+    grid-area: 2 / 1 / auto / span 2;
+  }
+}
+@container dashboard (min-width: 756px) {
+  .st-money {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  }
+}
+/* The poster stands beside the tickets only where their table still fits (a window of 1440 with the wide rail). In a
+   smaller one, 1366 say, it goes below them, as on every narrower page. */
+@container dashboard (min-width: 1040px) {
+  .st-qr {
+    grid-template-columns: minmax(0, 1fr) minmax(290px, 31%);
+  }
+}
+.st-poster > .st-btn {
+  display: flex;
+  max-width: 340px;
+  margin-inline: auto;
+}
+.st-poster {
+  padding: var(--space);
+  border-radius: 15px;
+  background: radial-gradient(ellipse at 55% 100%, #16399a, transparent 62%), #071233;
+}
+
+/* A table inside a panel that has its own padding. */
+.st-table-flush :is(th, td):first-child {
+  padding-left: 0;
+}
+.st-table-flush :is(th, td):last-child {
+  padding-right: 0;
+}
+.st-table-flush thead th {
+  background: none;
+}
+.st-table-flush thead th {
+  border-top: 0;
+}
+/* These tables scroll sideways when they do not fit, so their words are not cut into letters. */
+.nv-project .st-table td {
+  overflow-wrap: break-word;
+}
+.nv-project .st-table td.st-wrap {
+  min-width: 170px;
+  overflow-wrap: anywhere;
+}
+/* Beside the poster (.st-qr) the seven columns of the tickets were wider than their frame at 1440, and the last one, which
+   stays in sight (.st-stay), lay over "Claimed to". Closer together, and with a narrower address, they fit. */
+@container dashboard (min-width: 921px) {
+  .st-tickets :is(th, td) {
+    padding-inline: 8px;
+  }
+  .nv-project .st-tickets td.st-wrap {
+    min-width: 130px;
+  }
+}
+/* What only some hosts ask for, closed until it is wanted. */
+.st-more summary {
+  width: fit-content;
+  cursor: pointer;
+  color: var(--nv-muted);
+  font-size: 12px;
+  font-weight: 550;
+}
+.st-more[open] > * + * {
+  margin-top: 8px;
+}
+/* A cell of several short pieces: the line may break between them, never inside one. */
+.st-table td.st-parts > * {
+  display: inline-block;
+  margin-right: 4px;
+  white-space: nowrap;
+}
+.st-table td.st-parts > .st-breaks {
+  white-space: normal;
+}
+/* The cell with the row's button stays in sight when the table is wider than its frame. */
+.st-table .st-stay {
+  position: sticky;
+  right: 0;
+  background: var(--nv-panel);
+}
+.st-table thead .st-stay {
+  background: linear-gradient(var(--nv-fill), var(--nv-fill)), var(--nv-panel);
+}
+.st-asking td {
+  border-top: 0;
+  padding-top: 0;
+}
+/* A recipient or a saved spot on a phone, as in the reference: who and how much, then the state of it. */
+@container dashboard (max-width: 580px) {
+  .st-people,
+  .st-people tbody {
+    display: block;
+  }
+  .st-people thead {
+    display: none;
+  }
+  .st-people tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 5px 10px;
+    align-items: center;
+    padding: 13px 15px;
+  }
+  .st-people tr + tr:not(.st-asking) {
+    border-top: 1px solid var(--nv-line);
+  }
+  .st-people .st-asking {
+    padding-top: 0;
+  }
+  .nv-project .st-table.st-people td {
+    min-width: 0;
+    padding: 0;
+    border: 0;
+  }
+  .st-people tr:not(.st-editing, .st-asking) > :nth-child(1) {
+    font-weight: 600;
+  }
+  .st-people td[data-label]:not(:empty)::before {
+    content: attr(data-label) ' ';
+    font:
+      450 12px/1.5 'Inter Variable',
+      sans-serif;
+  }
+  /* With its label a date is longer than half the row: it takes a second line. */
+  .st-people td[data-label] {
+    white-space: normal;
+  }
+  .st-people.st-table-flush tr {
+    padding-inline: 0;
+  }
+  .st-people tr:not(.st-editing, .st-asking) > :nth-child(2) {
+    grid-area: 2 / 1;
+    font-size: 12px;
+  }
+  .st-people tr:not(.st-editing, .st-asking) > :nth-child(3) {
+    grid-area: 1 / 2;
+    text-align: right;
+  }
+  .st-people tr:not(.st-editing, .st-asking) > :nth-child(4) {
+    grid-area: 2 / 2;
+    max-width: 44cqi;
+    text-align: right;
+  }
+  .st-people :is(.st-editing, .st-asking) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 9px;
+  }
+  /* The way to Projects is one button; the trail beside it leads to the same page, and the name is in the banner. */
+  .st-crumbs > :not(.st-btn) {
+    display: none;
+  }
+  .nv-project .st-banner-body > p {
+    max-width: 62%;
+    text-wrap: balance;
+  }
+  .nv-project .st-btn {
+    white-space: normal;
+  }
+}
+
+/* The Studio's own sign-in control (ConnectWalletPanel) takes the pill here, as on Contacts. */
+.nv-project .btn-granite-primary {
+  min-height: 44px;
+  padding: 10px 24px;
+  border: 0;
+  border-radius: 999px;
+  font:
+    650 14px/1.4 'Inter Variable',
+    sans-serif;
+  color: #fff;
+  background: var(--nv-action-fill) 65% center / 120% 100% var(--nv-logo-blue);
+  box-shadow: var(--nv-action-shadow);
+  animation: none;
+  transform: none;
+}
+
+/* The funding panel (FundingPanel.tsx) is dressed from here: another change is being made in that file, so its own
+   classes stay as they are. Each rule names the look it replaces, and one that no longer matches does nothing. */
+.st-funding:empty {
+  display: none;
+}
+.st-funding > section {
+  padding: var(--space);
+  border-radius: 15px;
+  border-color: var(--nv-line);
+  background: var(--nv-panel);
+  box-shadow:
+    0 1px 3px #10182808,
+    0 1px 2px #10182804;
+}
+.st-card .st-funding > section {
+  background: color-mix(in srgb, var(--nv-fill) 45%, var(--nv-panel));
+  box-shadow: none;
+}
+.st-funding > section > :first-child > .text-slate-500 {
+  font-size: 12px;
+  font-weight: 620;
+  letter-spacing: 0.045em;
+}
+.st-funding button.border-slate-300,
+.st-funding button.border-amber-300 {
+  min-height: 38px;
+  padding: 8px 15px;
+  border-radius: 99px;
+  font-size: 13px;
+  font-weight: 560;
+}
+.st-funding button.border-slate-300 {
+  border-color: color-mix(in srgb, var(--nv-line) 85%, var(--nv-muted));
+  background: var(--nv-panel);
+  color: var(--nv-text);
+}
+.st-funding button.bg-gradient-to-r {
+  min-height: 40px;
+  padding: 9px 20px;
+  background: var(--nv-action-fill) 65% center / 120% 100% var(--nv-logo-blue);
+  box-shadow: var(--nv-action-shadow);
+  font-size: 13px;
+  font-weight: 650;
+}
+/* The fields a person types in; a radio button or a tick box (paying from USDC) keeps its own size. */
+.st-funding input:not([type='radio'], [type='checkbox']) {
+  min-height: 42px;
+  border-color: color-mix(in srgb, var(--nv-line) 80%, var(--nv-muted));
+  border-radius: 11px;
+  background: var(--nv-panel);
+  color: var(--nv-text);
+}
+/* "All gifts collected": the page's own word for a gift project that is done, beside the status the server gave. In the
+   banner it is a line of its own under the status; in the list it stands under the project's kind. */
+.st-banner .st-state + .st-status {
+  margin: 8px 0 0;
+}
+.st-table .st-all-collected {
+  color: color-mix(in srgb, #04a476 60%, var(--nv-text));
+  font-weight: 600;
+}
+
+/* The card of a Studio page that waits for a sign-in: Contacts, the projects list and a project's page show the same one. */
+.st-signin {
+  display: grid;
+  gap: 14px;
+  max-width: 460px;
+  margin: 40px auto 0;
+  padding: 28px;
+  text-align: center;
+  font-family: 'Inter Variable', sans-serif;
+  color: var(--nv-text);
+  background: var(--nv-panel);
+  border: 1px solid var(--nv-line);
+  border-radius: 21px;
+}
+.st-signin :is(h1, h3) {
+  margin: 0;
+  font: inherit;
+  font-size: 21px;
+  font-weight: 680;
+  line-height: 1.25;
+  letter-spacing: -0.035em;
+  color: inherit;
+  text-wrap: balance;
+}
+.st-signin p {
+  margin: 0;
+}
+/* The sign-in control is the Studio's own (ConnectWalletPanel); here it takes the pill, as on the gift to a wallet. */
+.st-signin .btn-granite-primary {
+  min-height: 44px;
+  padding: 10px 24px;
+  border: 0;
+  border-radius: 999px;
+  font:
+    650 14px/1.4 'Inter Variable',
+    sans-serif;
+  color: #fff;
+  background: var(--nv-action-fill) 65% center / 120% 100% var(--nv-logo-blue);
+  box-shadow: var(--nv-action-shadow);
+  animation: none;
+  transform: none;
+}
+.st-signin .btn-granite-primary:hover {
+  background-position: 0% center;
+  background-size: 120% 100%;
+  transform: none;
+}
+/* Under the banner of the list the page's own gap is enough. */
+.st-projects-page .st-signin {
+  margin-top: 0;
+}
+/* The Auto-refresh box is the browser's own: in the dark it takes the browser's dark box, as the boxes of Contacts do. */
+.dark .st-refresh input[type='checkbox'] {
+  color-scheme: dark;
+}

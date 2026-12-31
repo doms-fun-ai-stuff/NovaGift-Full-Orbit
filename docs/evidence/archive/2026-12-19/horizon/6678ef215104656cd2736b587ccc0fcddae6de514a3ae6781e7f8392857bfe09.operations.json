@@ -1,0 +1,54 @@
+{
+  "_links": {
+    "self": {
+      "href": "https://horizon-testnet.stellar.org/transactions/6678ef215104656cd2736b587ccc0fcddae6de514a3ae6781e7f8392857bfe09/operations?cursor=&limit=200&order=asc"
+    },
+    "next": {
+      "href": "https://horizon-testnet.stellar.org/transactions/6678ef215104656cd2736b587ccc0fcddae6de514a3ae6781e7f8392857bfe09/operations?cursor=27227648820264961&limit=200&order=asc"
+    },
+    "prev": {
+      "href": "https://horizon-testnet.stellar.org/transactions/6678ef215104656cd2736b587ccc0fcddae6de514a3ae6781e7f8392857bfe09/operations?cursor=27227648820264961&limit=200&order=desc"
+    }
+  },
+  "_embedded": {
+    "records": [
+      {
+        "_links": {
+          "self": {
+            "href": "https://horizon-testnet.stellar.org/operations/27227648820264961"
+          },
+          "transaction": {
+            "href": "https://horizon-testnet.stellar.org/transactions/6678ef215104656cd2736b587ccc0fcddae6de514a3ae6781e7f8392857bfe09"
+          },
+          "effects": {
+            "href": "https://horizon-testnet.stellar.org/operations/27227648820264961/effects"
+          },
+          "succeeds": {
+            "href": "https://horizon-testnet.stellar.org/effects?order=desc&cursor=27227648820264961"
+          },
+          "precedes": {
+            "href": "https://horizon-testnet.stellar.org/effects?order=asc&cursor=27227648820264961"
+          }
+        },
+        "id": "27227648820264961",
+        "paging_token": "27227648820264961",
+        "transaction_successful": true,
+        "source_account": "GDNEF52CIM57L3OPQNYHOYCVKFIRBCUKFWK34YKBAZIWXI5FVHLOFPDA",
+        "type": "path_payment_strict_send",
+        "type_i": 13,
+        "created_at": "2026-12-19T22:53:31Z",
+        "transaction_hash": "6678ef215104656cd2736b587ccc0fcddae6de514a3ae6781e7f8392857bfe09",
+        "asset_type": "credit_alphanum4",
+        "asset_code": "USDC",
+        "asset_issuer": "GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5",
+        "from": "GDNEF52CIM57L3OPQNYHOYCVKFIRBCUKFWK34YKBAZIWXI5FVHLOFPDA",
+        "to": "GDT76RDWKYQW6GJPOS2GMPTU533GQO3YJ6BCFB7VONLLIQXQ2UUSVJZC",
+        "amount": "6.6421693",
+        "path": [],
+        "source_amount": "3.0000000",
+        "destination_min": "6.5757476",
+        "source_asset_type": "native"
+      }
+    ]
+  }
+}

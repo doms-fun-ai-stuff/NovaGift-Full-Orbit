@@ -1,0 +1,66 @@
+{
+  "_links": {
+    "self": {
+      "href": "https://horizon-testnet.stellar.org/transactions/4d6017c7f76ae30e1c92985aa275693ce5317ad4d9b32af731f24eb204e15f25/operations?cursor=&limit=200&order=asc"
+    },
+    "next": {
+      "href": "https://horizon-testnet.stellar.org/transactions/4d6017c7f76ae30e1c92985aa275693ce5317ad4d9b32af731f24eb204e15f25/operations?cursor=27887574840365057&limit=200&order=asc"
+    },
+    "prev": {
+      "href": "https://horizon-testnet.stellar.org/transactions/4d6017c7f76ae30e1c92985aa275693ce5317ad4d9b32af731f24eb204e15f25/operations?cursor=27887574840365057&limit=200&order=desc"
+    }
+  },
+  "_embedded": {
+    "records": [
+      {
+        "_links": {
+          "self": {
+            "href": "https://horizon-testnet.stellar.org/operations/27887574840365057"
+          },
+          "transaction": {
+            "href": "https://horizon-testnet.stellar.org/transactions/4d6017c7f76ae30e1c92985aa275693ce5317ad4d9b32af731f24eb204e15f25"
+          },
+          "effects": {
+            "href": "https://horizon-testnet.stellar.org/operations/27887574840365057/effects"
+          },
+          "succeeds": {
+            "href": "https://horizon-testnet.stellar.org/effects?order=desc&cursor=27887574840365057"
+          },
+          "precedes": {
+            "href": "https://horizon-testnet.stellar.org/effects?order=asc&cursor=27887574840365057"
+          }
+        },
+        "id": "27887574840365057",
+        "paging_token": "27887574840365057",
+        "transaction_successful": true,
+        "source_account": "GA4OCLI5FJD3RGUAPXBKSRG7BWVLBQPF4RKY5WJP7ZJUNTDC7CXJQJCK",
+        "type": "invoke_host_function",
+        "type_i": 24,
+        "created_at": "2026-12-28T20:17:51Z",
+        "transaction_hash": "4d6017c7f76ae30e1c92985aa275693ce5317ad4d9b32af731f24eb204e15f25",
+        "function": "HostFunctionTypeHostFunctionTypeInvokeContract",
+        "parameters": [
+          {
+            "value": "AAAAEgAAAAGSvf3B1cqbyRIfCNcRvjDEIJQMRELj1/LpX3PrVuAS1Q==",
+            "type": "Address"
+          },
+          {
+            "value": "AAAADwAAAARtaW50",
+            "type": "Sym"
+          },
+          {
+            "value": "AAAAEgAAAAAAAAAA/jj+ps7eNGb99wBpTCnmnVOZmt5wPmw/yK9GTjMpqmE=",
+            "type": "Address"
+          },
+          {
+            "value": "AAAAAwAAAAI=",
+            "type": "U32"
+          }
+        ],
+        "address": "",
+        "salt": "",
+        "asset_balance_changes": null
+      }
+    ]
+  }
+}

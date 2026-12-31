@@ -1,0 +1,54 @@
+{
+  "_links": {
+    "self": {
+      "href": "https://horizon-testnet.stellar.org/transactions/8c1c2576d94a45d9ed2c01eb742416c8732b70d19bfb11a937a4bbf4b432c2a7/operations?cursor=&limit=200&order=asc"
+    },
+    "next": {
+      "href": "https://horizon-testnet.stellar.org/transactions/8c1c2576d94a45d9ed2c01eb742416c8732b70d19bfb11a937a4bbf4b432c2a7/operations?cursor=27978310319349761&limit=200&order=asc"
+    },
+    "prev": {
+      "href": "https://horizon-testnet.stellar.org/transactions/8c1c2576d94a45d9ed2c01eb742416c8732b70d19bfb11a937a4bbf4b432c2a7/operations?cursor=27978310319349761&limit=200&order=desc"
+    }
+  },
+  "_embedded": {
+    "records": [
+      {
+        "_links": {
+          "self": {
+            "href": "https://horizon-testnet.stellar.org/operations/27978310319349761"
+          },
+          "transaction": {
+            "href": "https://horizon-testnet.stellar.org/transactions/8c1c2576d94a45d9ed2c01eb742416c8732b70d19bfb11a937a4bbf4b432c2a7"
+          },
+          "effects": {
+            "href": "https://horizon-testnet.stellar.org/operations/27978310319349761/effects"
+          },
+          "succeeds": {
+            "href": "https://horizon-testnet.stellar.org/effects?order=desc&cursor=27978310319349761"
+          },
+          "precedes": {
+            "href": "https://horizon-testnet.stellar.org/effects?order=asc&cursor=27978310319349761"
+          }
+        },
+        "id": "27978310319349761",
+        "paging_token": "27978310319349761",
+        "transaction_successful": true,
+        "source_account": "GBTWD7UPECZ7U3JZV7LKJRWBW4AVTZJ55GZ73CISUPH23GI2GLKD7CMD",
+        "type": "path_payment_strict_receive",
+        "type_i": 2,
+        "created_at": "2026-12-30T01:38:22Z",
+        "transaction_hash": "8c1c2576d94a45d9ed2c01eb742416c8732b70d19bfb11a937a4bbf4b432c2a7",
+        "asset_type": "native",
+        "from": "GBTWD7UPECZ7U3JZV7LKJRWBW4AVTZJ55GZ73CISUPH23GI2GLKD7CMD",
+        "to": "GBTWD7UPECZ7U3JZV7LKJRWBW4AVTZJ55GZ73CISUPH23GI2GLKD7CMD",
+        "amount": "6.0000000",
+        "path": [],
+        "source_amount": "8.4739281",
+        "source_max": "8.5162978",
+        "source_asset_type": "credit_alphanum4",
+        "source_asset_code": "USDC",
+        "source_asset_issuer": "GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5"
+      }
+    ]
+  }
+}

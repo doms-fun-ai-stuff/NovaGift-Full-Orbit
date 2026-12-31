@@ -1,0 +1,9 @@
+{
+  "watch": ["server/src", "node_modules/@prisma/client"],
+  "ext": "ts,js",
+  "exec": "tsx server/src/server.ts",
+  "ignore": ["dist/**", ".prisma/**", "**/*.test.ts", "**/*.spec.ts"],
+  "env": {
+    "NODE_ENV": "development"
+  }
+}

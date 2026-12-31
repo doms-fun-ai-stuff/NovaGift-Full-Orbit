@@ -1,0 +1,36 @@
+[package]
+name = "novapass-keepsake"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+publish = false
+description = "NovaPass After Hours keepsake: an optional NFT of a stamped concert stub. Private pilot NG-PASS-001."
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+doctest = false
+
+# Exact pins. OpenZeppelin Stellar Contracts release v0.8.0 requires soroban-sdk ^28.0.0.
+[dependencies]
+soroban-sdk = "=28.0.0"
+stellar-access = "=0.8.0"
+stellar-macros = "=0.8.0"
+stellar-tokens = "=0.8.0"
+
+[features]
+# Compiles src/test/built.rs: tests that load built/novapass_keepsake.wasm, the built program,
+# instead of the Rust code. Off by default; the file must exist when it is on.
+built-program = []
+
+[dev-dependencies]
+soroban-sdk = { version = "=28.0.0", features = ["testutils"] }
+
+[profile.release]
+opt-level = "z"
+overflow-checks = true
+debug = 0
+strip = "symbols"
+debug-assertions = false
+panic = "abort"
+codegen-units = 1
+lto = true

@@ -1,0 +1,189 @@
+/* The dialog frame of the new look (the design reference's projects/new-project.css, frame rules only, for the
+   Radix Dialog this app already uses). Adapted from Untitled UI React's modal: MIT, see ../untitled-ui/LICENSE.
+   Left out: the art banner in the title, the wizard's step line and the map variant. */
+.np-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 110;
+  display: grid;
+  /* One column as wide as the window, so that the frame's own width (a share of it) can be worked out. */
+  grid-template-columns: minmax(0, 1fr);
+  place-items: center;
+  padding: 16px;
+  overflow-y: auto;
+  background: #0809255e;
+  backdrop-filter: blur(7px);
+}
+.np-modal {
+  --np-pad: clamp(20px, 3vw, 32px);
+  --np-accent: color-mix(in srgb, var(--nv-action) 64%, #be36ff);
+  width: min(100%, 590px);
+  min-width: 0;
+  font:
+    500 14px/1.45 'Inter Variable',
+    sans-serif;
+  color: var(--nv-text);
+  background: var(--nv-panel);
+  border: 1px solid var(--nv-line);
+  border-radius: 23px;
+  box-shadow:
+    0 28px 76px #0d0b4140,
+    0 4px 24px #2a176822;
+}
+.np-modal[data-wide='true'] {
+  width: min(100%, 964px);
+}
+.np-dialog {
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100dvh - 36px);
+  outline: 0;
+}
+.np-top {
+  padding: 22px var(--np-pad) 0;
+}
+.np-title,
+.np-footer,
+.np-footer button {
+  display: flex;
+  align-items: center;
+}
+.np-title {
+  gap: 12px;
+}
+.np-title > span {
+  display: grid;
+  place-items: center;
+  flex: none;
+  color: var(--np-accent);
+  background: color-mix(in srgb, var(--np-accent) 12%, var(--nv-panel));
+  border-radius: 13px;
+  width: 44px;
+  height: 44px;
+}
+.np-heading {
+  min-width: 0;
+}
+.np-title h2 {
+  color: inherit;
+  font: inherit;
+  font-weight: 700;
+  font-size: 24px;
+  line-height: 1.18;
+  letter-spacing: -0.04em;
+  overflow-wrap: anywhere;
+  outline: 0;
+}
+/* The title takes focus when the dialog opens, so that it is read first; it is not a control and shows no ring. */
+.np-title h2:focus-visible {
+  box-shadow: none;
+}
+.np-heading p {
+  margin-top: 4px;
+  font-size: 13px;
+  font-weight: 450;
+  color: var(--nv-muted);
+}
+.np-title button {
+  display: grid;
+  place-items: center;
+  flex: none;
+  margin-left: auto;
+  border-radius: 50%;
+  height: 34px;
+  width: 34px;
+}
+.np-title button:enabled:hover,
+.np-footer :is(.np-cancel, .np-back):hover {
+  background: var(--nv-fill);
+}
+.np-title button:disabled,
+.np-footer .np-cancel:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.np-body {
+  padding: 26px var(--np-pad) 30px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  min-height: 0;
+}
+.np-error {
+  margin: 0 var(--np-pad) 14px;
+}
+.np-footer {
+  padding: 16px var(--np-pad);
+  gap: 12px;
+  border-top: 1px solid var(--nv-line);
+}
+.np-footer button {
+  gap: 8px;
+  min-height: 40px;
+  justify-content: center;
+  padding: 9px 14px;
+  border-radius: 999px;
+  font-weight: 550;
+  font-size: 14px;
+}
+.np-footer .np-cancel {
+  margin-left: auto;
+}
+.np-footer .np-back {
+  margin-left: -10px;
+}
+.np-footer .st-primary {
+  padding-inline: 21px;
+  font-weight: 630;
+}
+@media (max-width: 540px) {
+  .np-overlay {
+    padding: 8px;
+  }
+  .np-dialog {
+    max-height: calc(100dvh - 20px);
+  }
+  .np-modal {
+    --np-pad: 16px;
+    border-radius: 18px;
+  }
+  .np-title h2 {
+    font-size: 20px;
+  }
+  .np-title > span {
+    height: 36px;
+    width: 36px;
+    border-radius: 11px;
+  }
+  .np-top {
+    padding-top: 15px;
+  }
+  .np-body {
+    padding-block: 19px;
+  }
+  .np-footer {
+    gap: 5px;
+    padding-block: 12px;
+  }
+  .np-footer button {
+    font-size: 12px;
+    gap: 5px;
+    padding: 8px;
+  }
+  .np-footer .st-primary {
+    padding-inline: 13px;
+  }
+  .np-footer .np-back {
+    margin-left: -4px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .np-modal {
+    animation: np-in 0.22s ease-out;
+  }
+}
+@keyframes np-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}

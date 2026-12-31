@@ -1,0 +1,77 @@
+{
+  "version": 1,
+  "kind": "novagift-rehearsal-snapshot",
+  "takenAt": "2026-12-24T23:33:02.602Z",
+  "mode": "testnet",
+  "networkPassphrase": "Test SDF Network ; September 2015",
+  "horizonUrl": "https://horizon-testnet.stellar.org",
+  "ledger": {
+    "sequence": 6426303,
+    "closedAt": "2026-12-24T23:32:54Z",
+    "baseReserveStroops": "5000000"
+  },
+  "accounts": {
+    "host": {
+      "publicKey": "GAKUDRBJXOUHAL5HNXIL4OUT7EFWVXDNWKVBA5MKNBXZQFZQQ2WDFKPU",
+      "exists": true,
+      "balanceStroops": "100000000000",
+      "sequence": "27600735449382912",
+      "subentries": 0,
+      "lastModifiedLedger": 6426297,
+      "trustlines": {}
+    },
+    "distribution": {
+      "publicKey": "GC7GF2QE6LWOGQV4ZWURPSBCRE35PPIKMNTM6M6ZGK276Q5SB3V6MIBQ",
+      "exists": true,
+      "balanceStroops": "100000000000",
+      "sequence": "27600739744350208",
+      "subentries": 0,
+      "lastModifiedLedger": 6426298,
+      "trustlines": {}
+    },
+    "guestA": {
+      "publicKey": "GDBI4OH6UKICICM7JV72HJORDXHVKFJULRNY7QMRHQ4Z6SKKDPEYJBLK",
+      "exists": true,
+      "balanceStroops": "100000000000",
+      "sequence": "27600744039317504",
+      "subentries": 0,
+      "lastModifiedLedger": 6426299,
+      "trustlines": {}
+    },
+    "guestB": {
+      "publicKey": "GCDPY4SWW4PXQMSHGPS26TGYKXNOGBDLTYTSVWRTNIQMZLN62D3EJ535",
+      "exists": false
+    },
+    "webAuth": {
+      "publicKey": "GC2TGPVGWVVRMGL3DRQXUQYRPXUPHD7IO6TVIFJMOZPJRRLYJSVT2TUY",
+      "exists": false
+    },
+    "guestC": {
+      "publicKey": "GBB7ZNENKORONYHU4VHX35SYQLJETZ53X46SIWL6SD4L57V6QCGU6AGI",
+      "exists": true,
+      "balanceStroops": "100000000000",
+      "sequence": "27600748334284800",
+      "subentries": 0,
+      "lastModifiedLedger": 6426300,
+      "trustlines": {}
+    },
+    "roundTripA": {
+      "publicKey": "GAGFN7CD767YUALXW6RRPCNDZBK3AOPGPET25TLBOSCXIBA3FRSHJ7QN",
+      "exists": true,
+      "balanceStroops": "100000000000",
+      "sequence": "27600752629252096",
+      "subentries": 0,
+      "lastModifiedLedger": 6426301,
+      "trustlines": {}
+    },
+    "roundTripB": {
+      "publicKey": "GAZN6IBPOL35QU3ASJKEGJ2DPF4ASMZQ2ZHH2J5524R4ZRXNJU6F3CC6",
+      "exists": true,
+      "balanceStroops": "100000000000",
+      "sequence": "27600756924219392",
+      "subentries": 0,
+      "lastModifiedLedger": 6426302,
+      "trustlines": {}
+    }
+  }
+}

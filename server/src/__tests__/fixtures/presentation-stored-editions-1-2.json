@@ -1,0 +1,1280 @@
+{
+ "about": "What readPresentation returned for stored gift metadata BEFORE the design contract learned editions 3 to 5 (step S19). Built from the schema at the commit named in builtFrom, never edited by hand. \"stored\" is the metadata as the database returns it; \"returned\" is the exact JSON the server answered with. A later contract must return the same bytes.",
+ "builtFrom": "server/src/shared/presentation.ts at f97481a (git blob 7ad4909cf1ed)",
+ "acceptedDesigns": {
+  "edition 1": 65,
+  "edition 2": 20
+ },
+ "samples": [
+  {
+   "about": "edition 1, no wrap, silver",
+   "stored": "{\"presentation\":{\"skin\":\"silver\",\"reveal\":\"unfold\",\"version\":1,\"celebration\":\"starlight\",\"assetVersion\":1},\"note\":\"Enjoy!\",\"senderName\":\"Dana\"}",
+   "returned": "{\"version\":1,\"assetVersion\":1,\"skin\":\"silver\",\"reveal\":\"unfold\",\"celebration\":\"starlight\"}"
+  },
+  {
+   "about": "edition 1, no wrap, silver, inside pixelMint",
+   "stored": "{\"presentation\":{\"skin\":\"silver\",\"inside\":\"pixelMint\",\"reveal\":\"unfold\",\"version\":1,\"celebration\":\"confetti\",\"assetVersion\":1},\"note\":\"Enjoy!\",\"senderName\":\"Dana\"}",
+   "returned": "{\"version\":1,\"assetVersion\":1,\"skin\":\"silver\",\"inside\":\"pixelMint\",\"reveal\":\"unfold\",\"celebration\":\"confetti\"}"
+  },
+  {
+   "about": "edition 1, envelope, silver",
+   "stored": "{\"presentation\":{\"skin\":\"silver\",\"wrap\":\"envelope\",\"reveal\":\"unfold\",\"version\":1,\"celebration\":\"none\",\"assetVersion\":1},\"note\":\"Enjoy!\",\"senderName\":\"Dana\"}",
+   "returned": "{\"version\":1,\"assetVersion\":1,\"skin\":\"silver\",\"wrap\":\"envelope\",\"reveal\":\"unfold\",\"celebration\":\"none\"}"
+  },
+  {
+   "about": "edition 1, envelope, silver, inside pixelMint",
+   "stored": "{\"presentation\":{\"skin\":\"silver\",\"wrap\":\"envelope\",\"inside\":\"pixelMint\",\"reveal\":\"instant\",\"version\":1,\"celebration\":\"starlight\",\"assetVersion\":1},\"note\":\"Enjoy!\",\"senderName\":\"Dana\"}",
+   "returned": "{\"version\":1,\"assetVersion\":1,\"skin\":\"silver\",\"wrap\":\"envelope\",\"inside\":\"pixelMint\",\"reveal\":\"instant\",\"celebration\":\"starlight\"}"
+  },
+  {
+   "about": "edition 1, wax, silver",
+   "stored": "{\"presentation\":{\"skin\":\"silver\",\"wrap\":\"wax\",\"reveal\":\"instant\",\"version\":1,\"celebration\":\"confetti\",\"assetVersion\":1},\"note\":\"Enjoy!\",\"senderName\":\"Dana\"}",
+   "returned": "{\"version\":1,\"assetVersion\":1,\"skin\":\"silver\",\"wrap\":\"wax\",\"reveal\":\"instant\",\"celebration\":\"confetti\"}"
+  },
+  {
+   "about": "edition 1, wax, silver, inside pixelMint",
+   "stored": "{\"presentation\":{\"skin\":\"silver\",\"wrap\":\"wax\",\"inside\":\"pixelMint\",\"reveal\":\"instant\",\"version\":1,\"celebration\":\"none\",\"assetVersion\":1},\"note\":\"Enjoy!\",\"senderName\":\"Dana\"}",
+   "returned": "{\"version\":1,\"assetVersion\":1,\"skin\":\"silver\",\"wrap\":\"wax\",\"inside\":\"pixelMint\",\"reveal\":\"instant\",\"celebration\":\"none\"}"
+  },
+  {
+   "about": "edition 1, present, silver",
+   "stored": "{\"presentation\":{\"skin\":\"silver\",\"wrap\":\"present\",\"reveal\":\"unfold\",\"version\":1,\"celebration\":\"starlight\",\"assetVersion\":1},\"note\":\"Enjoy!\",\"senderName\":\"Dana\"}",
+   "returned": "{\"version\":1,\"assetVersion\":1,\"skin\":\"silver\",\"wrap\":\"present\",\"reveal\":\"unfold\",\"celebration\":\"starlight\"}"
+  },
+  {
+   "about": "edition 1, present, silver, inside pixelMint",
+   "stored": "{\"presentation\":{\"skin\":\"silver\",\"wrap\":\"present\",\"inside\":\"pixelMint\",\"reveal\":\"unfold\",\"version\":1,\"celebration\":\"confetti\",\"assetVersion\":1},\"note\":\"Enjoy!\",\"senderName\":\"Dana\"}",
+   "returned": "{\"version\":1,\"assetVersion\":1,\"skin\":\"silver\",\"wrap\":\"present\",\"inside\":\"pixelMint\",\"reveal\":\"unfold\",\"celebration\":\"confetti\"}"
+  },
+  {
+   "about": "edition 1, no wrap, amethyst",
+   "stored": "{\"presentation\":{\"skin\":\"amethyst\",\"reveal\":\"unfold\",\"version\":1,\"celebration\":\"none\",\"assetVersion\":1},\"note\":\"Enjoy!\",\"senderName\":\"Dana\"}",
+   "returned": "{\"version\":1,\"assetVersion\":1,\"skin\":\"amethyst\",\"reveal\":\"unfold\",\"celebration\":\"none\"}"
+  },
+  {
+   "about": "edition 1, no wrap, amethyst, inside signature",
+   "stored": "{\"presentation\":{\"skin\":\"amethyst\",\"inside\":\"signature\",\"reveal\":\"instant\",\"version\":1,\"celebration\":\"starlight\",\"assetVersion\":1},\"note\":\"Enjoy!\",\"senderName\":\"Dana\"}",
+   "returned": "{\"version\":1,\"assetVersion\":1,\"skin\":\"amethyst\",\"inside\":\"signature\",\"reveal\":\"instant\",\"celebration\":\"starlight\"}"
+  },
+  {
+   "about": "edition 1, envelope, amethyst",
+   "stored": "{\"presentation\":{\"skin\":\"amethyst\",\"wrap\":\"envelope\",\"reveal\":\"instant\",\"version\":1,\"celebration\":\"confetti\",\"assetVersion\":1},\"note\":\"Enjoy!\",\"senderName\":\"Dana\"}",
+   "returned": "{\"version\":1,\"assetVersion\":1,\"skin\":\"amethyst\",\"wrap\":\"envelope\",\"reveal\":\"instant\",\"celebration\":\"confetti\"}"
+  },
+  {
+   "about": "edition 1, envelope, amethyst, inside signature",
+   "stored": "{\"presentation\":{\"skin\":\"amethyst\",\"wrap\":\"envelope\",\"inside\":\"signature\",\"reveal\":\"instant\",\"version\":1,\"celebration\":\"none\",\"assetVersion\":1},\"note\":\"Enjoy!\",\"senderName\":\"Dana\"}",
+   "returned": "{\"version\":1,\"assetVersion\":1,\"skin\":\"amethyst\",\"wrap\":\"envelope\",\"inside\":\"signature\",\"reveal\":\"instant\",\"celebration\":\"none\"}"
+  },
+  {
+   "about": "edition 1, wax, amethyst",
+   "stored": "{\"presentation\":{\"skin\":\"amethyst\",\"wrap\":\"wax\",\"reveal\":\"unfold\",\"version\":1,\"celebration\":\"starlight\",\"assetVersion\":1},\"note\":\"Enjoy!\",\"senderName\":\"Dana\"}",
+   "returned": "{\"version\":1,\"assetVersion\":1,\"skin\":\"amethyst\",\"wrap\":\"wax\",\"reveal\":\"unfold\",\"celebration\":\"starlight\"}"
+  },
+  {
+   "about": "edition 1, wax, amethyst, inside signature",
+   "stored": "{\"presentation\":{\"skin\":\"amethyst\",\"wrap\":\"wax\",\"inside\":\"signature\",\"reveal\":\"unfold\",\"version\":1,\"celebration\":\"confetti\",\"assetVersion\":1},\"note\":\"Enjoy!\",\"senderName\":\"Dana\"}",
+   "returned": "{\"version\":1,\"assetVersion\":1,\"skin\":\"amethyst\",\"wrap\":\"wax\",\"inside\":\"signature\",\"reveal\":\"unfold\",\"celebration\":\"confetti\"}"
+  },
+  {
+   "about": "edition 1, present, amethyst",
+   "stored": "{\"presentation\":{\"skin\":\"amethyst\",\"wrap\":\"present\",\"reveal\":\"unfold\",\"version\":1,\"celebration\":\"none\",\"assetVersion\":1},\"note\":\"Enjoy!\",\"senderName\":\"Dana\"}",
+   "returned": "{\"version\":1,\"assetVersion\":1,\"skin\":\"amethyst\",\"wrap\":\"present\",\"reveal\":\"unfold\",\"celebration\":\"none\"}"
+  },
+  {
+   "about": "edition 1, present, amethyst, inside signature",
+   "stored": "{\"presentation\":{\"skin\":\"amethyst\",\"wrap\":\"present\",\"inside\":\"signature\",\"reveal\":\"instant\",\"version\":1,\"celebration\":\"starlight\",\"assetVersion\":1},\"note\":\"Enjoy!\",\"senderName\":\"Dana\"}",
+   "returned": "{\"version\":1,\"assetVersion\":1,\"skin\":\"amethyst\",\"wrap\":\"present\",\"inside\":\"signature\",\"reveal\":\"instant\",\"celebration\":\"starlight\"}"
+  },
+  {
+   "about": "edition 1, no wrap, vaporwave",
+   "stored": "{\"presentation\":{\"skin\":\"vaporwave\",\"reveal\":\"instant\",\"version\":1,\"celebration\":\"confetti\",\"assetVersion\":1},\"note\":\"Enjoy!\",\"senderName\":\"Dana\"}",
+   "returned": "{\"version\":1,\"assetVersion\":1,\"skin\":\"vaporwave\",\"reveal\":\"instant\",\"celebration\":\"confetti\"}"
+  },
+  {
+   "about": "edition 1, no wrap, vaporwave, inside heirloom",
+   "stored": "{\"presentation\":{\"skin\":\"vaporwave\",\"inside\":\"heirloom\",\"reveal\":\"instant\",\"version\":1,\"celebration\":\"none\",\"assetVersion\":1},\"note\":\"Enjoy!\",\"senderName\":\"Dana\"}",
+   "returned": "{\"version\":1,\"assetVersion\":1,\"skin\":\"vaporwave\",\"inside\":\"heirloom\",\"reveal\":\"instant\",\"celebration\":\"none\"}"
+  },
+  {
+   "about": "edition 1, envelope, vaporwave",
+   "stored": "{\"presentation\":{\"skin\":\"vaporwave\",\"wrap\":\"envelope\",\"reveal\":\"unfold\",\"version\":1,\"celebration\":\"starlight\",\"assetVersion\":1},\"note\":\"Enjoy!\",\"senderName\":\"Dana\"}",
+   "returned": "{\"version\":1,\"assetVersion\":1,\"skin\":\"vaporwave\",\"wrap\":\"envelope\",\"reveal\":\"unfold\",\"celebration\":\"starlight\"}"
+  },
+  {
+   "about": "edition 1, envelope, vaporwave, inside heirloom",
+   "stored": "{\"presentation\":{\"skin\":\"vaporwave\",\"wrap\":\"envelope\",\"inside\":\"heirloom\",\"reveal\":\"unfold\",\"version\":1,\"celebration\":\"confetti\",\"assetVersion\":1},\"note\":\"Enjoy!\",\"senderName\":\"Dana\"}",
+   "returned": "{\"version\":1,\"assetVersion\":1,\"skin\":\"vaporwave\",\"wrap\":\"envelope\",\"inside\":\"heirloom\",\"reveal\":\"unfold\",\"celebration\":\"confetti\"}"
+  },
+  {
+   "about": "edition 1, wax, vaporwave",
+   "stored": "{\"presentation\":{\"skin\":\"vaporwave\",\"wrap\":\"wax\",\"reveal\":\"unfold\",\"version\":1,\"celebration\":\"none\",\"assetVersion\":1},\"note\":\"Enjoy!\",\"senderName\":\"Dana\"}",
+   "returned": "{\"version\":1,\"assetVersion\":1,\"skin\":\"vaporwave\",\"wrap\":\"wax\",\"reveal\":\"unfold\",\"celebration\":\"none\"}"
+  },
+  {
+   "about": "edition 1, wax, vaporwave, inside heirloom",
+   "stored": "{\"presentation\":{\"skin\":\"vaporwave\",\"wrap\":\"wax\",\"inside\":\"heirloom\",\"reveal\":\"instant\",\"version\":1,\"celebration\":\"starlight\",\"assetVersion\":1},\"note\":\"Enjoy!\",\"senderName\":\"Dana\"}",
+   "returned": "{\"version\":1,\"assetVersion\":1,\"skin\":\"vaporwave\",\"wrap\":\"wax\",\"inside\":\"heirloom\",\"reveal\":\"instant\",\"celebration\":\"starlight\"}"
+  },
+  {
+   "about": "edition 1, present, vaporwave",
+   "stored": "{\"presentation\":{\"skin\":\"vaporwave\",\"wrap\":\"present\",\"reveal\":\"instant\",\"version\":1,\"celebration\":\"confetti\",\"assetVersion\":1},\"note\":\"Enjoy!\",\"senderName\":\"Dana\"}",
+   "returned": "{\"version\":1,\"assetVersion\":1,\"skin\":\"vaporwave\",\"wrap\":\"present\",\"reveal\":\"instant\",\"celebration\":\"confetti\"}"
+  },
+  {
+   "about": "edition 1, present, vaporwave, inside heirloom",
+   "stored": "{\"presentation\":{\"skin\":\"vaporwave\",\"wrap\":\"present\",\"inside\":\"heirloom\",\"reveal\":\"instant\",\"version\":1,\"celebration\":\"none\",\"assetVersion\":1},\"note\":\"Enjoy!\",\"senderName\":\"Dana\"}",
+   "returned": "{\"version\":1,\"assetVersion\":1,\"skin\":\"vaporwave\",\"wrap\":\"present\",\"inside\":\"heirloom\",\"reveal\":\"instant\",\"celebration\":\"none\"}"
+  },
+  {
+   "about": "edition 1, no wrap, coral",
+   "stored": "{\"presentation\":{\"skin\":\"coral\",\"reveal\":\"unfold\",\"version\":1,\"celebration\":\"starlight\",\"assetVersion\":1},\"note\":\"Enjoy!\",\"senderName\":\"Dana\"}",
+   "returned": "{\"version\":1,\"assetVersion\":1,\"skin\":\"coral\",\"reveal\":\"unfold\",\"celebration\":\"starlight\"}"
+  },
+  {
+   "about": "edition 1, no wrap, coral, inside holoBlue",
+   "stored": "{\"presentation\":{\"skin\":\"coral\",\"inside\":\"holoBlue\",\"reveal\":\"unfold\",\"version\":1,\"celebration\":\"confetti\",\"assetVersion\":1},\"note\":\"Enjoy!\",\"senderName\":\"Dana\"}",
+   "returned": "{\"version\":1,\"assetVersion\":1,\"skin\":\"coral\",\"inside\":\"holoBlue\",\"reveal\":\"unfold\",\"celebration\":\"confetti\"}"
+  },
+  {
+   "about": "edition 1, envelope, coral",
+   "stored": "{\"presentation\":{\"skin\":\"coral\",\"wrap\":\"envelope\",\"reveal\":\"unfold\",\"version\":1,\"celebration\":\"none\",\"assetVersion\":1},\"note\":\"Enjoy!\",\"senderName\":\"Dana\"}",
+   "returned": "{\"version\":1,\"assetVersion\":1,\"skin\":\"coral\",\"wrap\":\"envelope\",\"reveal\":\"unfold\",\"celebration\":\"none\"}"
+  },
+  {
+   "about": "edition 1, envelope, coral, inside holoBlue",
+   "stored": "{\"presentation\":{\"skin\":\"coral\",\"wrap\":\"envelope\",\"inside\":\"holoBlue\",\"reveal\":\"instant\",\"version\":1,\"celebration\":\"starlight\",\"assetVersion\":1},\"note\":\"Enjoy!\",\"senderName\":\"Dana\"}",
+   "returned": "{\"version\":1,\"assetVersion\":1,\"skin\":\"coral\",\"wrap\":\"envelope\",\"inside\":\"holoBlue\",\"reveal\":\"instant\",\"celebration\":\"starlight\"}"
+  },
+  {
+   "about": "edition 1, wax, coral",
+   "stored": "{\"presentation\":{\"skin\":\"coral\",\"wrap\":\"wax\",\"reveal\":\"instant\",\"version\":1,\"celebration\":\"confetti\",\"assetVersion\":1},\"note\":\"Enjoy!\",\"senderName\":\"Dana\"}",
+   "returned": "{\"version\":1,\"assetVersion\":1,\"skin\":\"coral\",\"wrap\":\"wax\",\"reveal\":\"instant\",\"celebration\":\"confetti\"}"
+  },
+  {
+   "about": "edition 1, wax, coral, inside holoBlue",
+   "stored": "{\"presentation\":{\"skin\":\"coral\",\"wrap\":\"wax\",\"inside\":\"holoBlue\",\"reveal\":\"instant\",\"version\":1,\"celebration\":\"none\",\"assetVersion\":1},\"note\":\"Enjoy!\",\"senderName\":\"Dana\"}",
+   "returned": "{\"version\":1,\"assetVersion\":1,\"skin\":\"coral\",\"wrap\":\"wax\",\"inside\":\"holoBlue\",\"reveal\":\"instant\",\"celebration\":\"none\"}"
+  },
+  {
+   "about": "edition 1, present, coral",
+   "stored": "{\"presentation\":{\"skin\":\"coral\",\"wrap\":\"present\",\"reveal\":\"unfold\",\"version\":1,\"celebration\":\"starlight\",\"assetVersion\":1},\"note\":\"Enjoy!\",\"senderName\":\"Dana\"}",
+   "returned": "{\"version\":1,\"assetVersion\":1,\"skin\":\"coral\",\"wrap\":\"present\",\"reveal\":\"unfold\",\"celebration\":\"starlight\"}"
+  },
+  {
+   "about": "edition 1, present, coral, inside holoBlue",
+   "stored": "{\"presentation\":{\"skin\":\"coral\",\"wrap\":\"present\",\"inside\":\"holoBlue\",\"reveal\":\"unfold\",\"version\":1,\"celebration\":\"confetti\",\"assetVersion\":1},\"note\":\"Enjoy!\",\"senderName\":\"Dana\"}",
+   "returned": "{\"version\":1,\"assetVersion\":1,\"skin\":\"coral\",\"wrap\":\"present\",\"inside\":\"holoBlue\",\"reveal\":\"unfold\",\"celebration\":\"confetti\"}"
+  },
+  {
+   "about": "edition 1, no wrap, iceglass",
+   "stored": "{\"presentation\":{\"skin\":\"iceglass\",\"reveal\":\"unfold\",\"version\":1,\"celebration\":\"none\",\"assetVersion\":1},\"note\":\"Enjoy!\",\"senderName\":\"Dana\"}",
+   "returned": "{\"version\":1,\"assetVersion\":1,\"skin\":\"iceglass\",\"reveal\":\"unfold\",\"celebration\":\"none\"}"
+  },
+  {
+   "about": "edition 1, no wrap, iceglass, inside cameo",
+   "stored": "{\"presentation\":{\"skin\":\"iceglass\",\"inside\":\"cameo\",\"reveal\":\"instant\",\"version\":1,\"celebration\":\"starlight\",\"assetVersion\":1},\"note\":\"Enjoy!\",\"senderName\":\"Dana\"}",
+   "returned": "{\"version\":1,\"assetVersion\":1,\"skin\":\"iceglass\",\"inside\":\"cameo\",\"reveal\":\"instant\",\"celebration\":\"starlight\"}"
+  },
+  {
+   "about": "edition 1, envelope, iceglass",
+   "stored": "{\"presentation\":{\"skin\":\"iceglass\",\"wrap\":\"envelope\",\"reveal\":\"instant\",\"version\":1,\"celebration\":\"confetti\",\"assetVersion\":1},\"note\":\"Enjoy!\",\"senderName\":\"Dana\"}",
+   "returned": "{\"version\":1,\"assetVersion\":1,\"skin\":\"iceglass\",\"wrap\":\"envelope\",\"reveal\":\"instant\",\"celebration\":\"confetti\"}"
+  },
+  {
+   "about": "edition 1, envelope, iceglass, inside cameo",
+   "stored": "{\"presentation\":{\"skin\":\"iceglass\",\"wrap\":\"envelope\",\"inside\":\"cameo\",\"reveal\":\"instant\",\"version\":1,\"celebration\":\"none\",\"assetVersion\":1},\"note\":\"Enjoy!\",\"senderName\":\"Dana\"}",
+   "returned": "{\"version\":1,\"assetVersion\":1,\"skin\":\"iceglass\",\"wrap\":\"envelope\",\"inside\":\"cameo\",\"reveal\":\"instant\",\"celebration\":\"none\"}"
+  },
+  {
+   "about": "edition 1, wax, iceglass",
+   "stored": "{\"presentation\":{\"skin\":\"iceglass\",\"wrap\":\"wax\",\"reveal\":\"unfold\",\"version\":1,\"celebration\":\"starlight\",\"assetVersion\":1},\"note\":\"Enjoy!\",\"senderName\":\"Dana\"}",
+   "returned": "{\"version\":1,\"assetVersion\":1,\"skin\":\"iceglass\",\"wrap\":\"wax\",\"reveal\":\"unfold\",\"celebration\":\"starlight\"}"
+  },
+  {
+   "about": "edition 1, wax, iceglass, inside cameo",
+   "stored": "{\"presentation\":{\"skin\":\"iceglass\",\"wrap\":\"wax\",\"inside\":\"cameo\",\"reveal\":\"unfold\",\"version\":1,\"celebration\":\"confetti\",\"assetVersion\":1},\"note\":\"Enjoy!\",\"senderName\":\"Dana\"}",
+   "returned": "{\"version\":1,\"assetVersion\":1,\"skin\":\"iceglass\",\"wrap\":\"wax\",\"inside\":\"cameo\",\"reveal\":\"unfold\",\"celebration\":\"confetti\"}"
+  },
+  {
+   "about": "edition 1, present, iceglass",
+   "stored": "{\"presentation\":{\"skin\":\"iceglass\",\"wrap\":\"present\",\"reveal\":\"unfold\",\"version\":1,\"celebration\":\"none\",\"assetVersion\":1},\"note\":\"Enjoy!\",\"senderName\":\"Dana\"}",
+   "returned": "{\"version\":1,\"assetVersion\":1,\"skin\":\"iceglass\",\"wrap\":\"present\",\"reveal\":\"unfold\",\"celebration\":\"none\"}"
+  },
+  {
+   "about": "edition 1, present, iceglass, inside cameo",
+   "stored": "{\"presentation\":{\"skin\":\"iceglass\",\"wrap\":\"present\",\"inside\":\"cameo\",\"reveal\":\"instant\",\"version\":1,\"celebration\":\"starlight\",\"assetVersion\":1},\"note\":\"Enjoy!\",\"senderName\":\"Dana\"}",
+   "returned": "{\"version\":1,\"assetVersion\":1,\"skin\":\"iceglass\",\"wrap\":\"present\",\"inside\":\"cameo\",\"reveal\":\"instant\",\"celebration\":\"starlight\"}"
+  },
+  {
+   "about": "edition 1, no wrap, pixelMint",
+   "stored": "{\"presentation\":{\"skin\":\"pixelMint\",\"reveal\":\"instant\",\"version\":1,\"celebration\":\"confetti\",\"assetVersion\":1},\"note\":\"Enjoy!\",\"senderName\":\"Dana\"}",
+   "returned": "{\"version\":1,\"assetVersion\":1,\"skin\":\"pixelMint\",\"reveal\":\"instant\",\"celebration\":\"confetti\"}"
+  },
+  {
+   "about": "edition 1, no wrap, pixelMint, inside emerald",
+   "stored": "{\"presentation\":{\"skin\":\"pixelMint\",\"inside\":\"emerald\",\"reveal\":\"instant\",\"version\":1,\"celebration\":\"none\",\"assetVersion\":1},\"note\":\"Enjoy!\",\"senderName\":\"Dana\"}",
+   "returned": "{\"version\":1,\"assetVersion\":1,\"skin\":\"pixelMint\",\"inside\":\"emerald\",\"reveal\":\"instant\",\"celebration\":\"none\"}"
+  },
+  {
+   "about": "edition 1, envelope, pixelMint",
+   "stored": "{\"presentation\":{\"skin\":\"pixelMint\",\"wrap\":\"envelope\",\"reveal\":\"unfold\",\"version\":1,\"celebration\":\"starlight\",\"assetVersion\":1},\"note\":\"Enjoy!\",\"senderName\":\"Dana\"}",
+   "returned": "{\"version\":1,\"assetVersion\":1,\"skin\":\"pixelMint\",\"wrap\":\"envelope\",\"reveal\":\"unfold\",\"celebration\":\"starlight\"}"
+  },
+  {
+   "about": "edition 1, envelope, pixelMint, inside emerald",
+   "stored": "{\"presentation\":{\"skin\":\"pixelMint\",\"wrap\":\"envelope\",\"inside\":\"emerald\",\"reveal\":\"unfold\",\"version\":1,\"celebration\":\"confetti\",\"assetVersion\":1},\"note\":\"Enjoy!\",\"senderName\":\"Dana\"}",
+   "returned": "{\"version\":1,\"assetVersion\":1,\"skin\":\"pixelMint\",\"wrap\":\"envelope\",\"inside\":\"emerald\",\"reveal\":\"unfold\",\"celebration\":\"confetti\"}"
+  },
+  {
+   "about": "edition 1, wax, pixelMint",
+   "stored": "{\"presentation\":{\"skin\":\"pixelMint\",\"wrap\":\"wax\",\"reveal\":\"unfold\",\"version\":1,\"celebration\":\"none\",\"assetVersion\":1},\"note\":\"Enjoy!\",\"senderName\":\"Dana\"}",
+   "returned": "{\"version\":1,\"assetVersion\":1,\"skin\":\"pixelMint\",\"wrap\":\"wax\",\"reveal\":\"unfold\",\"celebration\":\"none\"}"
+  },
+  {
+   "about": "edition 1, wax, pixelMint, inside emerald",
+   "stored": "{\"presentation\":{\"skin\":\"pixelMint\",\"wrap\":\"wax\",\"inside\":\"emerald\",\"reveal\":\"instant\",\"version\":1,\"celebration\":\"starlight\",\"assetVersion\":1},\"note\":\"Enjoy!\",\"senderName\":\"Dana\"}",
+   "returned": "{\"version\":1,\"assetVersion\":1,\"skin\":\"pixelMint\",\"wrap\":\"wax\",\"inside\":\"emerald\",\"reveal\":\"instant\",\"celebration\":\"starlight\"}"
+  },
+  {
+   "about": "edition 1, present, pixelMint",
+   "stored": "{\"presentation\":{\"skin\":\"pixelMint\",\"wrap\":\"present\",\"reveal\":\"instant\",\"version\":1,\"celebration\":\"confetti\",\"assetVersion\":1},\"note\":\"Enjoy!\",\"senderName\":\"Dana\"}",
+   "returned": "{\"version\":1,\"assetVersion\":1,\"skin\":\"pixelMint\",\"wrap\":\"present\",\"reveal\":\"instant\",\"celebration\":\"confetti\"}"
+  },
+  {
+   "about": "edition 1, present, pixelMint, inside emerald",
+   "stored": "{\"presentation\":{\"skin\":\"pixelMint\",\"wrap\":\"present\",\"inside\":\"emerald\",\"reveal\":\"instant\",\"version\":1,\"celebration\":\"none\",\"assetVersion\":1},\"note\":\"Enjoy!\",\"senderName\":\"Dana\"}",
+   "returned": "{\"version\":1,\"assetVersion\":1,\"skin\":\"pixelMint\",\"wrap\":\"present\",\"inside\":\"emerald\",\"reveal\":\"instant\",\"celebration\":\"none\"}"
+  },
+  {
+   "about": "edition 1, no wrap, signature",
+   "stored": "{\"presentation\":{\"skin\":\"signature\",\"reveal\":\"unfold\",\"version\":1,\"celebration\":\"starlight\",\"assetVersion\":1},\"note\":\"Enjoy!\",\"senderName\":\"Dana\"}",
+   "returned": "{\"version\":1,\"assetVersion\":1,\"skin\":\"signature\",\"reveal\":\"unfold\",\"celebration\":\"starlight\"}"
+  },
+  {
+   "about": "edition 1, no wrap, signature, inside sunset",
+   "stored": "{\"presentation\":{\"skin\":\"signature\",\"inside\":\"sunset\",\"reveal\":\"unfold\",\"version\":1,\"celebration\":\"confetti\",\"assetVersion\":1},\"note\":\"Enjoy!\",\"senderName\":\"Dana\"}",
+   "returned": "{\"version\":1,\"assetVersion\":1,\"skin\":\"signature\",\"inside\":\"sunset\",\"reveal\":\"unfold\",\"celebration\":\"confetti\"}"
+  },
+  {
+   "about": "edition 1, envelope, signature",
+   "stored": "{\"presentation\":{\"skin\":\"signature\",\"wrap\":\"envelope\",\"reveal\":\"unfold\",\"version\":1,\"celebration\":\"none\",\"assetVersion\":1},\"note\":\"Enjoy!\",\"senderName\":\"Dana\"}",
+   "returned": "{\"version\":1,\"assetVersion\":1,\"skin\":\"signature\",\"wrap\":\"envelope\",\"reveal\":\"unfold\",\"celebration\":\"none\"}"
+  },
+  {
+   "about": "edition 1, envelope, signature, inside sunset",
+   "stored": "{\"presentation\":{\"skin\":\"signature\",\"wrap\":\"envelope\",\"inside\":\"sunset\",\"reveal\":\"instant\",\"version\":1,\"celebration\":\"starlight\",\"assetVersion\":1},\"note\":\"Enjoy!\",\"senderName\":\"Dana\"}",
+   "returned": "{\"version\":1,\"assetVersion\":1,\"skin\":\"signature\",\"wrap\":\"envelope\",\"inside\":\"sunset\",\"reveal\":\"instant\",\"celebration\":\"starlight\"}"
+  },
+  {
+   "about": "edition 1, wax, signature",
+   "stored": "{\"presentation\":{\"skin\":\"signature\",\"wrap\":\"wax\",\"reveal\":\"instant\",\"version\":1,\"celebration\":\"confetti\",\"assetVersion\":1},\"note\":\"Enjoy!\",\"senderName\":\"Dana\"}",
+   "returned": "{\"version\":1,\"assetVersion\":1,\"skin\":\"signature\",\"wrap\":\"wax\",\"reveal\":\"instant\",\"celebration\":\"confetti\"}"
+  },
+  {
+   "about": "edition 1, wax, signature, inside sunset",
+   "stored": "{\"presentation\":{\"skin\":\"signature\",\"wrap\":\"wax\",\"inside\":\"sunset\",\"reveal\":\"instant\",\"version\":1,\"celebration\":\"none\",\"assetVersion\":1},\"note\":\"Enjoy!\",\"senderName\":\"Dana\"}",
+   "returned": "{\"version\":1,\"assetVersion\":1,\"skin\":\"signature\",\"wrap\":\"wax\",\"inside\":\"sunset\",\"reveal\":\"instant\",\"celebration\":\"none\"}"
+  },
+  {
+   "about": "edition 1, present, signature",
+   "stored": "{\"presentation\":{\"skin\":\"signature\",\"wrap\":\"present\",\"reveal\":\"unfold\",\"version\":1,\"celebration\":\"starlight\",\"assetVersion\":1},\"note\":\"Enjoy!\",\"senderName\":\"Dana\"}",
+   "returned": "{\"version\":1,\"assetVersion\":1,\"skin\":\"signature\",\"wrap\":\"present\",\"reveal\":\"unfold\",\"celebration\":\"starlight\"}"
+  },
+  {
+   "about": "edition 1, present, signature, inside sunset",
+   "stored": "{\"presentation\":{\"skin\":\"signature\",\"wrap\":\"present\",\"inside\":\"sunset\",\"reveal\":\"unfold\",\"version\":1,\"celebration\":\"confetti\",\"assetVersion\":1},\"note\":\"Enjoy!\",\"senderName\":\"Dana\"}",
+   "returned": "{\"version\":1,\"assetVersion\":1,\"skin\":\"signature\",\"wrap\":\"present\",\"inside\":\"sunset\",\"reveal\":\"unfold\",\"celebration\":\"confetti\"}"
+  },
+  {
+   "about": "edition 1, no wrap, heirloom",
+   "stored": "{\"presentation\":{\"skin\":\"heirloom\",\"reveal\":\"unfold\",\"version\":1,\"celebration\":\"none\",\"assetVersion\":1},\"note\":\"Enjoy!\",\"senderName\":\"Dana\"}",
+   "returned": "{\"version\":1,\"assetVersion\":1,\"skin\":\"heirloom\",\"reveal\":\"unfold\",\"celebration\":\"none\"}"
+  },
+  {
+   "about": "edition 1, no wrap, heirloom, inside starlight",
+   "stored": "{\"presentation\":{\"skin\":\"heirloom\",\"inside\":\"starlight\",\"reveal\":\"instant\",\"version\":1,\"celebration\":\"starlight\",\"assetVersion\":1},\"note\":\"Enjoy!\",\"senderName\":\"Dana\"}",
+   "returned": "{\"version\":1,\"assetVersion\":1,\"skin\":\"heirloom\",\"inside\":\"starlight\",\"reveal\":\"instant\",\"celebration\":\"starlight\"}"
+  },
+  {
+   "about": "edition 1, no wrap, holoBlue",
+   "stored": "{\"presentation\":{\"skin\":\"holoBlue\",\"reveal\":\"instant\",\"version\":1,\"celebration\":\"confetti\",\"assetVersion\":1},\"note\":\"Enjoy!\",\"senderName\":\"Dana\"}",
+   "returned": "{\"version\":1,\"assetVersion\":1,\"skin\":\"holoBlue\",\"reveal\":\"instant\",\"celebration\":\"confetti\"}"
+  },
+  {
+   "about": "edition 1, no wrap, holoBlue, inside auroraUnique",
+   "stored": "{\"presentation\":{\"skin\":\"holoBlue\",\"inside\":\"auroraUnique\",\"reveal\":\"instant\",\"version\":1,\"celebration\":\"none\",\"assetVersion\":1},\"note\":\"Enjoy!\",\"senderName\":\"Dana\"}",
+   "returned": "{\"version\":1,\"assetVersion\":1,\"skin\":\"holoBlue\",\"inside\":\"auroraUnique\",\"reveal\":\"instant\",\"celebration\":\"none\"}"
+  },
+  {
+   "about": "edition 1, envelope, holoBlue",
+   "stored": "{\"presentation\":{\"skin\":\"holoBlue\",\"wrap\":\"envelope\",\"reveal\":\"unfold\",\"version\":1,\"celebration\":\"starlight\",\"assetVersion\":1},\"note\":\"Enjoy!\",\"senderName\":\"Dana\"}",
+   "returned": "{\"version\":1,\"assetVersion\":1,\"skin\":\"holoBlue\",\"wrap\":\"envelope\",\"reveal\":\"unfold\",\"celebration\":\"starlight\"}"
+  },
+  {
+   "about": "edition 1, envelope, holoBlue, inside auroraUnique",
+   "stored": "{\"presentation\":{\"skin\":\"holoBlue\",\"wrap\":\"envelope\",\"inside\":\"auroraUnique\",\"reveal\":\"unfold\",\"version\":1,\"celebration\":\"confetti\",\"assetVersion\":1},\"note\":\"Enjoy!\",\"senderName\":\"Dana\"}",
+   "returned": "{\"version\":1,\"assetVersion\":1,\"skin\":\"holoBlue\",\"wrap\":\"envelope\",\"inside\":\"auroraUnique\",\"reveal\":\"unfold\",\"celebration\":\"confetti\"}"
+  },
+  {
+   "about": "edition 1, wax, holoBlue",
+   "stored": "{\"presentation\":{\"skin\":\"holoBlue\",\"wrap\":\"wax\",\"reveal\":\"unfold\",\"version\":1,\"celebration\":\"none\",\"assetVersion\":1},\"note\":\"Enjoy!\",\"senderName\":\"Dana\"}",
+   "returned": "{\"version\":1,\"assetVersion\":1,\"skin\":\"holoBlue\",\"wrap\":\"wax\",\"reveal\":\"unfold\",\"celebration\":\"none\"}"
+  },
+  {
+   "about": "edition 1, wax, holoBlue, inside auroraUnique",
+   "stored": "{\"presentation\":{\"skin\":\"holoBlue\",\"wrap\":\"wax\",\"inside\":\"auroraUnique\",\"reveal\":\"instant\",\"version\":1,\"celebration\":\"starlight\",\"assetVersion\":1},\"note\":\"Enjoy!\",\"senderName\":\"Dana\"}",
+   "returned": "{\"version\":1,\"assetVersion\":1,\"skin\":\"holoBlue\",\"wrap\":\"wax\",\"inside\":\"auroraUnique\",\"reveal\":\"instant\",\"celebration\":\"starlight\"}"
+  },
+  {
+   "about": "edition 1, present, holoBlue",
+   "stored": "{\"presentation\":{\"skin\":\"holoBlue\",\"wrap\":\"present\",\"reveal\":\"instant\",\"version\":1,\"celebration\":\"confetti\",\"assetVersion\":1},\"note\":\"Enjoy!\",\"senderName\":\"Dana\"}",
+   "returned": "{\"version\":1,\"assetVersion\":1,\"skin\":\"holoBlue\",\"wrap\":\"present\",\"reveal\":\"instant\",\"celebration\":\"confetti\"}"
+  },
+  {
+   "about": "edition 1, present, holoBlue, inside auroraUnique",
+   "stored": "{\"presentation\":{\"skin\":\"holoBlue\",\"wrap\":\"present\",\"inside\":\"auroraUnique\",\"reveal\":\"instant\",\"version\":1,\"celebration\":\"none\",\"assetVersion\":1},\"note\":\"Enjoy!\",\"senderName\":\"Dana\"}",
+   "returned": "{\"version\":1,\"assetVersion\":1,\"skin\":\"holoBlue\",\"wrap\":\"present\",\"inside\":\"auroraUnique\",\"reveal\":\"instant\",\"celebration\":\"none\"}"
+  },
+  {
+   "about": "edition 1, no wrap, cameo",
+   "stored": "{\"presentation\":{\"skin\":\"cameo\",\"reveal\":\"unfold\",\"version\":1,\"celebration\":\"starlight\",\"assetVersion\":1},\"note\":\"Enjoy!\",\"senderName\":\"Dana\"}",
+   "returned": "{\"version\":1,\"assetVersion\":1,\"skin\":\"cameo\",\"reveal\":\"unfold\",\"celebration\":\"starlight\"}"
+  },
+  {
+   "about": "edition 1, no wrap, cameo, inside solarFlare",
+   "stored": "{\"presentation\":{\"skin\":\"cameo\",\"inside\":\"solarFlare\",\"reveal\":\"unfold\",\"version\":1,\"celebration\":\"confetti\",\"assetVersion\":1},\"note\":\"Enjoy!\",\"senderName\":\"Dana\"}",
+   "returned": "{\"version\":1,\"assetVersion\":1,\"skin\":\"cameo\",\"inside\":\"solarFlare\",\"reveal\":\"unfold\",\"celebration\":\"confetti\"}"
+  },
+  {
+   "about": "edition 1, envelope, cameo",
+   "stored": "{\"presentation\":{\"skin\":\"cameo\",\"wrap\":\"envelope\",\"reveal\":\"unfold\",\"version\":1,\"celebration\":\"none\",\"assetVersion\":1},\"note\":\"Enjoy!\",\"senderName\":\"Dana\"}",
+   "returned": "{\"version\":1,\"assetVersion\":1,\"skin\":\"cameo\",\"wrap\":\"envelope\",\"reveal\":\"unfold\",\"celebration\":\"none\"}"
+  },
+  {
+   "about": "edition 1, envelope, cameo, inside solarFlare",
+   "stored": "{\"presentation\":{\"skin\":\"cameo\",\"wrap\":\"envelope\",\"inside\":\"solarFlare\",\"reveal\":\"instant\",\"version\":1,\"celebration\":\"starlight\",\"assetVersion\":1},\"note\":\"Enjoy!\",\"senderName\":\"Dana\"}",
+   "returned": "{\"version\":1,\"assetVersion\":1,\"skin\":\"cameo\",\"wrap\":\"envelope\",\"inside\":\"solarFlare\",\"reveal\":\"instant\",\"celebration\":\"starlight\"}"
+  },
+  {
+   "about": "edition 1, wax, cameo",
+   "stored": "{\"presentation\":{\"skin\":\"cameo\",\"wrap\":\"wax\",\"reveal\":\"instant\",\"version\":1,\"celebration\":\"confetti\",\"assetVersion\":1},\"note\":\"Enjoy!\",\"senderName\":\"Dana\"}",
+   "returned": "{\"version\":1,\"assetVersion\":1,\"skin\":\"cameo\",\"wrap\":\"wax\",\"reveal\":\"instant\",\"celebration\":\"confetti\"}"
+  },
+  {
+   "about": "edition 1, wax, cameo, inside solarFlare",
+   "stored": "{\"presentation\":{\"skin\":\"cameo\",\"wrap\":\"wax\",\"inside\":\"solarFlare\",\"reveal\":\"instant\",\"version\":1,\"celebration\":\"none\",\"assetVersion\":1},\"note\":\"Enjoy!\",\"senderName\":\"Dana\"}",
+   "returned": "{\"version\":1,\"assetVersion\":1,\"skin\":\"cameo\",\"wrap\":\"wax\",\"inside\":\"solarFlare\",\"reveal\":\"instant\",\"celebration\":\"none\"}"
+  },
+  {
+   "about": "edition 1, present, cameo",
+   "stored": "{\"presentation\":{\"skin\":\"cameo\",\"wrap\":\"present\",\"reveal\":\"unfold\",\"version\":1,\"celebration\":\"starlight\",\"assetVersion\":1},\"note\":\"Enjoy!\",\"senderName\":\"Dana\"}",
+   "returned": "{\"version\":1,\"assetVersion\":1,\"skin\":\"cameo\",\"wrap\":\"present\",\"reveal\":\"unfold\",\"celebration\":\"starlight\"}"
+  },
+  {
+   "about": "edition 1, present, cameo, inside solarFlare",
+   "stored": "{\"presentation\":{\"skin\":\"cameo\",\"wrap\":\"present\",\"inside\":\"solarFlare\",\"reveal\":\"unfold\",\"version\":1,\"celebration\":\"confetti\",\"assetVersion\":1},\"note\":\"Enjoy!\",\"senderName\":\"Dana\"}",
+   "returned": "{\"version\":1,\"assetVersion\":1,\"skin\":\"cameo\",\"wrap\":\"present\",\"inside\":\"solarFlare\",\"reveal\":\"unfold\",\"celebration\":\"confetti\"}"
+  },
+  {
+   "about": "edition 1, no wrap, emerald",
+   "stored": "{\"presentation\":{\"skin\":\"emerald\",\"reveal\":\"unfold\",\"version\":1,\"celebration\":\"none\",\"assetVersion\":1},\"note\":\"Enjoy!\",\"senderName\":\"Dana\"}",
+   "returned": "{\"version\":1,\"assetVersion\":1,\"skin\":\"emerald\",\"reveal\":\"unfold\",\"celebration\":\"none\"}"
+  },
+  {
+   "about": "edition 1, no wrap, emerald, inside lumenBeam",
+   "stored": "{\"presentation\":{\"skin\":\"emerald\",\"inside\":\"lumenBeam\",\"reveal\":\"instant\",\"version\":1,\"celebration\":\"starlight\",\"assetVersion\":1},\"note\":\"Enjoy!\",\"senderName\":\"Dana\"}",
+   "returned": "{\"version\":1,\"assetVersion\":1,\"skin\":\"emerald\",\"inside\":\"lumenBeam\",\"reveal\":\"instant\",\"celebration\":\"starlight\"}"
+  },
+  {
+   "about": "edition 1, envelope, emerald",
+   "stored": "{\"presentation\":{\"skin\":\"emerald\",\"wrap\":\"envelope\",\"reveal\":\"instant\",\"version\":1,\"celebration\":\"confetti\",\"assetVersion\":1},\"note\":\"Enjoy!\",\"senderName\":\"Dana\"}",
+   "returned": "{\"version\":1,\"assetVersion\":1,\"skin\":\"emerald\",\"wrap\":\"envelope\",\"reveal\":\"instant\",\"celebration\":\"confetti\"}"
+  },
+  {
+   "about": "edition 1, envelope, emerald, inside lumenBeam",
+   "stored": "{\"presentation\":{\"skin\":\"emerald\",\"wrap\":\"envelope\",\"inside\":\"lumenBeam\",\"reveal\":\"instant\",\"version\":1,\"celebration\":\"none\",\"assetVersion\":1},\"note\":\"Enjoy!\",\"senderName\":\"Dana\"}",
+   "returned": "{\"version\":1,\"assetVersion\":1,\"skin\":\"emerald\",\"wrap\":\"envelope\",\"inside\":\"lumenBeam\",\"reveal\":\"instant\",\"celebration\":\"none\"}"
+  },
+  {
+   "about": "edition 1, wax, emerald",
+   "stored": "{\"presentation\":{\"skin\":\"emerald\",\"wrap\":\"wax\",\"reveal\":\"unfold\",\"version\":1,\"celebration\":\"starlight\",\"assetVersion\":1},\"note\":\"Enjoy!\",\"senderName\":\"Dana\"}",
+   "returned": "{\"version\":1,\"assetVersion\":1,\"skin\":\"emerald\",\"wrap\":\"wax\",\"reveal\":\"unfold\",\"celebration\":\"starlight\"}"
+  },
+  {
+   "about": "edition 1, wax, emerald, inside lumenBeam",
+   "stored": "{\"presentation\":{\"skin\":\"emerald\",\"wrap\":\"wax\",\"inside\":\"lumenBeam\",\"reveal\":\"unfold\",\"version\":1,\"celebration\":\"confetti\",\"assetVersion\":1},\"note\":\"Enjoy!\",\"senderName\":\"Dana\"}",
+   "returned": "{\"version\":1,\"assetVersion\":1,\"skin\":\"emerald\",\"wrap\":\"wax\",\"inside\":\"lumenBeam\",\"reveal\":\"unfold\",\"celebration\":\"confetti\"}"
+  },
+  {
+   "about": "edition 1, present, emerald",
+   "stored": "{\"presentation\":{\"skin\":\"emerald\",\"wrap\":\"present\",\"reveal\":\"unfold\",\"version\":1,\"celebration\":\"none\",\"assetVersion\":1},\"note\":\"Enjoy!\",\"senderName\":\"Dana\"}",
+   "returned": "{\"version\":1,\"assetVersion\":1,\"skin\":\"emerald\",\"wrap\":\"present\",\"reveal\":\"unfold\",\"celebration\":\"none\"}"
+  },
+  {
+   "about": "edition 1, present, emerald, inside lumenBeam",
+   "stored": "{\"presentation\":{\"skin\":\"emerald\",\"wrap\":\"present\",\"inside\":\"lumenBeam\",\"reveal\":\"instant\",\"version\":1,\"celebration\":\"starlight\",\"assetVersion\":1},\"note\":\"Enjoy!\",\"senderName\":\"Dana\"}",
+   "returned": "{\"version\":1,\"assetVersion\":1,\"skin\":\"emerald\",\"wrap\":\"present\",\"inside\":\"lumenBeam\",\"reveal\":\"instant\",\"celebration\":\"starlight\"}"
+  },
+  {
+   "about": "edition 1, no wrap, sunset",
+   "stored": "{\"presentation\":{\"skin\":\"sunset\",\"reveal\":\"instant\",\"version\":1,\"celebration\":\"confetti\",\"assetVersion\":1},\"note\":\"Enjoy!\",\"senderName\":\"Dana\"}",
+   "returned": "{\"version\":1,\"assetVersion\":1,\"skin\":\"sunset\",\"reveal\":\"instant\",\"celebration\":\"confetti\"}"
+  },
+  {
+   "about": "edition 1, no wrap, sunset, inside obsidian",
+   "stored": "{\"presentation\":{\"skin\":\"sunset\",\"inside\":\"obsidian\",\"reveal\":\"instant\",\"version\":1,\"celebration\":\"none\",\"assetVersion\":1},\"note\":\"Enjoy!\",\"senderName\":\"Dana\"}",
+   "returned": "{\"version\":1,\"assetVersion\":1,\"skin\":\"sunset\",\"inside\":\"obsidian\",\"reveal\":\"instant\",\"celebration\":\"none\"}"
+  },
+  {
+   "about": "edition 1, envelope, sunset",
+   "stored": "{\"presentation\":{\"skin\":\"sunset\",\"wrap\":\"envelope\",\"reveal\":\"unfold\",\"version\":1,\"celebration\":\"starlight\",\"assetVersion\":1},\"note\":\"Enjoy!\",\"senderName\":\"Dana\"}",
+   "returned": "{\"version\":1,\"assetVersion\":1,\"skin\":\"sunset\",\"wrap\":\"envelope\",\"reveal\":\"unfold\",\"celebration\":\"starlight\"}"
+  },
+  {
+   "about": "edition 1, envelope, sunset, inside obsidian",
+   "stored": "{\"presentation\":{\"skin\":\"sunset\",\"wrap\":\"envelope\",\"inside\":\"obsidian\",\"reveal\":\"unfold\",\"version\":1,\"celebration\":\"confetti\",\"assetVersion\":1},\"note\":\"Enjoy!\",\"senderName\":\"Dana\"}",
+   "returned": "{\"version\":1,\"assetVersion\":1,\"skin\":\"sunset\",\"wrap\":\"envelope\",\"inside\":\"obsidian\",\"reveal\":\"unfold\",\"celebration\":\"confetti\"}"
+  },
+  {
+   "about": "edition 1, wax, sunset",
+   "stored": "{\"presentation\":{\"skin\":\"sunset\",\"wrap\":\"wax\",\"reveal\":\"unfold\",\"version\":1,\"celebration\":\"none\",\"assetVersion\":1},\"note\":\"Enjoy!\",\"senderName\":\"Dana\"}",
+   "returned": "{\"version\":1,\"assetVersion\":1,\"skin\":\"sunset\",\"wrap\":\"wax\",\"reveal\":\"unfold\",\"celebration\":\"none\"}"
+  },
+  {
+   "about": "edition 1, wax, sunset, inside obsidian",
+   "stored": "{\"presentation\":{\"skin\":\"sunset\",\"wrap\":\"wax\",\"inside\":\"obsidian\",\"reveal\":\"instant\",\"version\":1,\"celebration\":\"starlight\",\"assetVersion\":1},\"note\":\"Enjoy!\",\"senderName\":\"Dana\"}",
+   "returned": "{\"version\":1,\"assetVersion\":1,\"skin\":\"sunset\",\"wrap\":\"wax\",\"inside\":\"obsidian\",\"reveal\":\"instant\",\"celebration\":\"starlight\"}"
+  },
+  {
+   "about": "edition 1, present, sunset",
+   "stored": "{\"presentation\":{\"skin\":\"sunset\",\"wrap\":\"present\",\"reveal\":\"instant\",\"version\":1,\"celebration\":\"confetti\",\"assetVersion\":1},\"note\":\"Enjoy!\",\"senderName\":\"Dana\"}",
+   "returned": "{\"version\":1,\"assetVersion\":1,\"skin\":\"sunset\",\"wrap\":\"present\",\"reveal\":\"instant\",\"celebration\":\"confetti\"}"
+  },
+  {
+   "about": "edition 1, present, sunset, inside obsidian",
+   "stored": "{\"presentation\":{\"skin\":\"sunset\",\"wrap\":\"present\",\"inside\":\"obsidian\",\"reveal\":\"instant\",\"version\":1,\"celebration\":\"none\",\"assetVersion\":1},\"note\":\"Enjoy!\",\"senderName\":\"Dana\"}",
+   "returned": "{\"version\":1,\"assetVersion\":1,\"skin\":\"sunset\",\"wrap\":\"present\",\"inside\":\"obsidian\",\"reveal\":\"instant\",\"celebration\":\"none\"}"
+  },
+  {
+   "about": "edition 1, no wrap, starlight",
+   "stored": "{\"presentation\":{\"skin\":\"starlight\",\"reveal\":\"unfold\",\"version\":1,\"celebration\":\"starlight\",\"assetVersion\":1},\"note\":\"Enjoy!\",\"senderName\":\"Dana\"}",
+   "returned": "{\"version\":1,\"assetVersion\":1,\"skin\":\"starlight\",\"reveal\":\"unfold\",\"celebration\":\"starlight\"}"
+  },
+  {
+   "about": "edition 1, no wrap, starlight, inside silver",
+   "stored": "{\"presentation\":{\"skin\":\"starlight\",\"inside\":\"silver\",\"reveal\":\"unfold\",\"version\":1,\"celebration\":\"confetti\",\"assetVersion\":1},\"note\":\"Enjoy!\",\"senderName\":\"Dana\"}",
+   "returned": "{\"version\":1,\"assetVersion\":1,\"skin\":\"starlight\",\"inside\":\"silver\",\"reveal\":\"unfold\",\"celebration\":\"confetti\"}"
+  },
+  {
+   "about": "edition 1, envelope, starlight",
+   "stored": "{\"presentation\":{\"skin\":\"starlight\",\"wrap\":\"envelope\",\"reveal\":\"unfold\",\"version\":1,\"celebration\":\"none\",\"assetVersion\":1},\"note\":\"Enjoy!\",\"senderName\":\"Dana\"}",
+   "returned": "{\"version\":1,\"assetVersion\":1,\"skin\":\"starlight\",\"wrap\":\"envelope\",\"reveal\":\"unfold\",\"celebration\":\"none\"}"
+  },
+  {
+   "about": "edition 1, envelope, starlight, inside silver",
+   "stored": "{\"presentation\":{\"skin\":\"starlight\",\"wrap\":\"envelope\",\"inside\":\"silver\",\"reveal\":\"instant\",\"version\":1,\"celebration\":\"starlight\",\"assetVersion\":1},\"note\":\"Enjoy!\",\"senderName\":\"Dana\"}",
+   "returned": "{\"version\":1,\"assetVersion\":1,\"skin\":\"starlight\",\"wrap\":\"envelope\",\"inside\":\"silver\",\"reveal\":\"instant\",\"celebration\":\"starlight\"}"
+  },
+  {
+   "about": "edition 1, wax, starlight",
+   "stored": "{\"presentation\":{\"skin\":\"starlight\",\"wrap\":\"wax\",\"reveal\":\"instant\",\"version\":1,\"celebration\":\"confetti\",\"assetVersion\":1},\"note\":\"Enjoy!\",\"senderName\":\"Dana\"}",
+   "returned": "{\"version\":1,\"assetVersion\":1,\"skin\":\"starlight\",\"wrap\":\"wax\",\"reveal\":\"instant\",\"celebration\":\"confetti\"}"
+  },
+  {
+   "about": "edition 1, wax, starlight, inside silver",
+   "stored": "{\"presentation\":{\"skin\":\"starlight\",\"wrap\":\"wax\",\"inside\":\"silver\",\"reveal\":\"instant\",\"version\":1,\"celebration\":\"none\",\"assetVersion\":1},\"note\":\"Enjoy!\",\"senderName\":\"Dana\"}",
+   "returned": "{\"version\":1,\"assetVersion\":1,\"skin\":\"starlight\",\"wrap\":\"wax\",\"inside\":\"silver\",\"reveal\":\"instant\",\"celebration\":\"none\"}"
+  },
+  {
+   "about": "edition 1, present, starlight",
+   "stored": "{\"presentation\":{\"skin\":\"starlight\",\"wrap\":\"present\",\"reveal\":\"unfold\",\"version\":1,\"celebration\":\"starlight\",\"assetVersion\":1},\"note\":\"Enjoy!\",\"senderName\":\"Dana\"}",
+   "returned": "{\"version\":1,\"assetVersion\":1,\"skin\":\"starlight\",\"wrap\":\"present\",\"reveal\":\"unfold\",\"celebration\":\"starlight\"}"
+  },
+  {
+   "about": "edition 1, present, starlight, inside silver",
+   "stored": "{\"presentation\":{\"skin\":\"starlight\",\"wrap\":\"present\",\"inside\":\"silver\",\"reveal\":\"unfold\",\"version\":1,\"celebration\":\"confetti\",\"assetVersion\":1},\"note\":\"Enjoy!\",\"senderName\":\"Dana\"}",
+   "returned": "{\"version\":1,\"assetVersion\":1,\"skin\":\"starlight\",\"wrap\":\"present\",\"inside\":\"silver\",\"reveal\":\"unfold\",\"celebration\":\"confetti\"}"
+  },
+  {
+   "about": "edition 1, no wrap, auroraUnique",
+   "stored": "{\"presentation\":{\"skin\":\"auroraUnique\",\"reveal\":\"unfold\",\"version\":1,\"celebration\":\"none\",\"assetVersion\":1},\"note\":\"Enjoy!\",\"senderName\":\"Dana\"}",
+   "returned": "{\"version\":1,\"assetVersion\":1,\"skin\":\"auroraUnique\",\"reveal\":\"unfold\",\"celebration\":\"none\"}"
+  },
+  {
+   "about": "edition 1, no wrap, auroraUnique, inside amethyst",
+   "stored": "{\"presentation\":{\"skin\":\"auroraUnique\",\"inside\":\"amethyst\",\"reveal\":\"instant\",\"version\":1,\"celebration\":\"starlight\",\"assetVersion\":1},\"note\":\"Enjoy!\",\"senderName\":\"Dana\"}",
+   "returned": "{\"version\":1,\"assetVersion\":1,\"skin\":\"auroraUnique\",\"inside\":\"amethyst\",\"reveal\":\"instant\",\"celebration\":\"starlight\"}"
+  },
+  {
+   "about": "edition 1, envelope, auroraUnique",
+   "stored": "{\"presentation\":{\"skin\":\"auroraUnique\",\"wrap\":\"envelope\",\"reveal\":\"instant\",\"version\":1,\"celebration\":\"confetti\",\"assetVersion\":1},\"note\":\"Enjoy!\",\"senderName\":\"Dana\"}",
+   "returned": "{\"version\":1,\"assetVersion\":1,\"skin\":\"auroraUnique\",\"wrap\":\"envelope\",\"reveal\":\"instant\",\"celebration\":\"confetti\"}"
+  },
+  {
+   "about": "edition 1, envelope, auroraUnique, inside amethyst",
+   "stored": "{\"presentation\":{\"skin\":\"auroraUnique\",\"wrap\":\"envelope\",\"inside\":\"amethyst\",\"reveal\":\"instant\",\"version\":1,\"celebration\":\"none\",\"assetVersion\":1},\"note\":\"Enjoy!\",\"senderName\":\"Dana\"}",
+   "returned": "{\"version\":1,\"assetVersion\":1,\"skin\":\"auroraUnique\",\"wrap\":\"envelope\",\"inside\":\"amethyst\",\"reveal\":\"instant\",\"celebration\":\"none\"}"
+  },
+  {
+   "about": "edition 1, wax, auroraUnique",
+   "stored": "{\"presentation\":{\"skin\":\"auroraUnique\",\"wrap\":\"wax\",\"reveal\":\"unfold\",\"version\":1,\"celebration\":\"starlight\",\"assetVersion\":1},\"note\":\"Enjoy!\",\"senderName\":\"Dana\"}",
+   "returned": "{\"version\":1,\"assetVersion\":1,\"skin\":\"auroraUnique\",\"wrap\":\"wax\",\"reveal\":\"unfold\",\"celebration\":\"starlight\"}"
+  },
+  {
+   "about": "edition 1, wax, auroraUnique, inside amethyst",
+   "stored": "{\"presentation\":{\"skin\":\"auroraUnique\",\"wrap\":\"wax\",\"inside\":\"amethyst\",\"reveal\":\"unfold\",\"version\":1,\"celebration\":\"confetti\",\"assetVersion\":1},\"note\":\"Enjoy!\",\"senderName\":\"Dana\"}",
+   "returned": "{\"version\":1,\"assetVersion\":1,\"skin\":\"auroraUnique\",\"wrap\":\"wax\",\"inside\":\"amethyst\",\"reveal\":\"unfold\",\"celebration\":\"confetti\"}"
+  },
+  {
+   "about": "edition 1, present, auroraUnique",
+   "stored": "{\"presentation\":{\"skin\":\"auroraUnique\",\"wrap\":\"present\",\"reveal\":\"unfold\",\"version\":1,\"celebration\":\"none\",\"assetVersion\":1},\"note\":\"Enjoy!\",\"senderName\":\"Dana\"}",
+   "returned": "{\"version\":1,\"assetVersion\":1,\"skin\":\"auroraUnique\",\"wrap\":\"present\",\"reveal\":\"unfold\",\"celebration\":\"none\"}"
+  },
+  {
+   "about": "edition 1, present, auroraUnique, inside amethyst",
+   "stored": "{\"presentation\":{\"skin\":\"auroraUnique\",\"wrap\":\"present\",\"inside\":\"amethyst\",\"reveal\":\"instant\",\"version\":1,\"celebration\":\"starlight\",\"assetVersion\":1},\"note\":\"Enjoy!\",\"senderName\":\"Dana\"}",
+   "returned": "{\"version\":1,\"assetVersion\":1,\"skin\":\"auroraUnique\",\"wrap\":\"present\",\"inside\":\"amethyst\",\"reveal\":\"instant\",\"celebration\":\"starlight\"}"
+  },
+  {
+   "about": "edition 1, no wrap, solarFlare",
+   "stored": "{\"presentation\":{\"skin\":\"solarFlare\",\"reveal\":\"instant\",\"version\":1,\"celebration\":\"confetti\",\"assetVersion\":1},\"note\":\"Enjoy!\",\"senderName\":\"Dana\"}",
+   "returned": "{\"version\":1,\"assetVersion\":1,\"skin\":\"solarFlare\",\"reveal\":\"instant\",\"celebration\":\"confetti\"}"
+  },
+  {
+   "about": "edition 1, no wrap, solarFlare, inside vaporwave",
+   "stored": "{\"presentation\":{\"skin\":\"solarFlare\",\"inside\":\"vaporwave\",\"reveal\":\"instant\",\"version\":1,\"celebration\":\"none\",\"assetVersion\":1},\"note\":\"Enjoy!\",\"senderName\":\"Dana\"}",
+   "returned": "{\"version\":1,\"assetVersion\":1,\"skin\":\"solarFlare\",\"inside\":\"vaporwave\",\"reveal\":\"instant\",\"celebration\":\"none\"}"
+  },
+  {
+   "about": "edition 1, envelope, solarFlare",
+   "stored": "{\"presentation\":{\"skin\":\"solarFlare\",\"wrap\":\"envelope\",\"reveal\":\"unfold\",\"version\":1,\"celebration\":\"starlight\",\"assetVersion\":1},\"note\":\"Enjoy!\",\"senderName\":\"Dana\"}",
+   "returned": "{\"version\":1,\"assetVersion\":1,\"skin\":\"solarFlare\",\"wrap\":\"envelope\",\"reveal\":\"unfold\",\"celebration\":\"starlight\"}"
+  },
+  {
+   "about": "edition 1, envelope, solarFlare, inside vaporwave",
+   "stored": "{\"presentation\":{\"skin\":\"solarFlare\",\"wrap\":\"envelope\",\"inside\":\"vaporwave\",\"reveal\":\"unfold\",\"version\":1,\"celebration\":\"confetti\",\"assetVersion\":1},\"note\":\"Enjoy!\",\"senderName\":\"Dana\"}",
+   "returned": "{\"version\":1,\"assetVersion\":1,\"skin\":\"solarFlare\",\"wrap\":\"envelope\",\"inside\":\"vaporwave\",\"reveal\":\"unfold\",\"celebration\":\"confetti\"}"
+  },
+  {
+   "about": "edition 1, wax, solarFlare",
+   "stored": "{\"presentation\":{\"skin\":\"solarFlare\",\"wrap\":\"wax\",\"reveal\":\"unfold\",\"version\":1,\"celebration\":\"none\",\"assetVersion\":1},\"note\":\"Enjoy!\",\"senderName\":\"Dana\"}",
+   "returned": "{\"version\":1,\"assetVersion\":1,\"skin\":\"solarFlare\",\"wrap\":\"wax\",\"reveal\":\"unfold\",\"celebration\":\"none\"}"
+  },
+  {
+   "about": "edition 1, wax, solarFlare, inside vaporwave",
+   "stored": "{\"presentation\":{\"skin\":\"solarFlare\",\"wrap\":\"wax\",\"inside\":\"vaporwave\",\"reveal\":\"instant\",\"version\":1,\"celebration\":\"starlight\",\"assetVersion\":1},\"note\":\"Enjoy!\",\"senderName\":\"Dana\"}",
+   "returned": "{\"version\":1,\"assetVersion\":1,\"skin\":\"solarFlare\",\"wrap\":\"wax\",\"inside\":\"vaporwave\",\"reveal\":\"instant\",\"celebration\":\"starlight\"}"
+  },
+  {
+   "about": "edition 1, present, solarFlare",
+   "stored": "{\"presentation\":{\"skin\":\"solarFlare\",\"wrap\":\"present\",\"reveal\":\"instant\",\"version\":1,\"celebration\":\"confetti\",\"assetVersion\":1},\"note\":\"Enjoy!\",\"senderName\":\"Dana\"}",
+   "returned": "{\"version\":1,\"assetVersion\":1,\"skin\":\"solarFlare\",\"wrap\":\"present\",\"reveal\":\"instant\",\"celebration\":\"confetti\"}"
+  },
+  {
+   "about": "edition 1, present, solarFlare, inside vaporwave",
+   "stored": "{\"presentation\":{\"skin\":\"solarFlare\",\"wrap\":\"present\",\"inside\":\"vaporwave\",\"reveal\":\"instant\",\"version\":1,\"celebration\":\"none\",\"assetVersion\":1},\"note\":\"Enjoy!\",\"senderName\":\"Dana\"}",
+   "returned": "{\"version\":1,\"assetVersion\":1,\"skin\":\"solarFlare\",\"wrap\":\"present\",\"inside\":\"vaporwave\",\"reveal\":\"instant\",\"celebration\":\"none\"}"
+  },
+  {
+   "about": "edition 1, no wrap, lumenBeam",
+   "stored": "{\"presentation\":{\"skin\":\"lumenBeam\",\"reveal\":\"unfold\",\"version\":1,\"celebration\":\"starlight\",\"assetVersion\":1},\"note\":\"Enjoy!\",\"senderName\":\"Dana\"}",
+   "returned": "{\"version\":1,\"assetVersion\":1,\"skin\":\"lumenBeam\",\"reveal\":\"unfold\",\"celebration\":\"starlight\"}"
+  },
+  {
+   "about": "edition 1, no wrap, lumenBeam, inside coral",
+   "stored": "{\"presentation\":{\"skin\":\"lumenBeam\",\"inside\":\"coral\",\"reveal\":\"unfold\",\"version\":1,\"celebration\":\"confetti\",\"assetVersion\":1},\"note\":\"Enjoy!\",\"senderName\":\"Dana\"}",
+   "returned": "{\"version\":1,\"assetVersion\":1,\"skin\":\"lumenBeam\",\"inside\":\"coral\",\"reveal\":\"unfold\",\"celebration\":\"confetti\"}"
+  },
+  {
+   "about": "edition 1, envelope, lumenBeam",
+   "stored": "{\"presentation\":{\"skin\":\"lumenBeam\",\"wrap\":\"envelope\",\"reveal\":\"unfold\",\"version\":1,\"celebration\":\"none\",\"assetVersion\":1},\"note\":\"Enjoy!\",\"senderName\":\"Dana\"}",
+   "returned": "{\"version\":1,\"assetVersion\":1,\"skin\":\"lumenBeam\",\"wrap\":\"envelope\",\"reveal\":\"unfold\",\"celebration\":\"none\"}"
+  },
+  {
+   "about": "edition 1, envelope, lumenBeam, inside coral",
+   "stored": "{\"presentation\":{\"skin\":\"lumenBeam\",\"wrap\":\"envelope\",\"inside\":\"coral\",\"reveal\":\"instant\",\"version\":1,\"celebration\":\"starlight\",\"assetVersion\":1},\"note\":\"Enjoy!\",\"senderName\":\"Dana\"}",
+   "returned": "{\"version\":1,\"assetVersion\":1,\"skin\":\"lumenBeam\",\"wrap\":\"envelope\",\"inside\":\"coral\",\"reveal\":\"instant\",\"celebration\":\"starlight\"}"
+  },
+  {
+   "about": "edition 1, wax, lumenBeam",
+   "stored": "{\"presentation\":{\"skin\":\"lumenBeam\",\"wrap\":\"wax\",\"reveal\":\"instant\",\"version\":1,\"celebration\":\"confetti\",\"assetVersion\":1},\"note\":\"Enjoy!\",\"senderName\":\"Dana\"}",
+   "returned": "{\"version\":1,\"assetVersion\":1,\"skin\":\"lumenBeam\",\"wrap\":\"wax\",\"reveal\":\"instant\",\"celebration\":\"confetti\"}"
+  },
+  {
+   "about": "edition 1, wax, lumenBeam, inside coral",
+   "stored": "{\"presentation\":{\"skin\":\"lumenBeam\",\"wrap\":\"wax\",\"inside\":\"coral\",\"reveal\":\"instant\",\"version\":1,\"celebration\":\"none\",\"assetVersion\":1},\"note\":\"Enjoy!\",\"senderName\":\"Dana\"}",
+   "returned": "{\"version\":1,\"assetVersion\":1,\"skin\":\"lumenBeam\",\"wrap\":\"wax\",\"inside\":\"coral\",\"reveal\":\"instant\",\"celebration\":\"none\"}"
+  },
+  {
+   "about": "edition 1, present, lumenBeam",
+   "stored": "{\"presentation\":{\"skin\":\"lumenBeam\",\"wrap\":\"present\",\"reveal\":\"unfold\",\"version\":1,\"celebration\":\"starlight\",\"assetVersion\":1},\"note\":\"Enjoy!\",\"senderName\":\"Dana\"}",
+   "returned": "{\"version\":1,\"assetVersion\":1,\"skin\":\"lumenBeam\",\"wrap\":\"present\",\"reveal\":\"unfold\",\"celebration\":\"starlight\"}"
+  },
+  {
+   "about": "edition 1, present, lumenBeam, inside coral",
+   "stored": "{\"presentation\":{\"skin\":\"lumenBeam\",\"wrap\":\"present\",\"inside\":\"coral\",\"reveal\":\"unfold\",\"version\":1,\"celebration\":\"confetti\",\"assetVersion\":1},\"note\":\"Enjoy!\",\"senderName\":\"Dana\"}",
+   "returned": "{\"version\":1,\"assetVersion\":1,\"skin\":\"lumenBeam\",\"wrap\":\"present\",\"inside\":\"coral\",\"reveal\":\"unfold\",\"celebration\":\"confetti\"}"
+  },
+  {
+   "about": "edition 1, no wrap, obsidian",
+   "stored": "{\"presentation\":{\"skin\":\"obsidian\",\"reveal\":\"unfold\",\"version\":1,\"celebration\":\"none\",\"assetVersion\":1},\"note\":\"Enjoy!\",\"senderName\":\"Dana\"}",
+   "returned": "{\"version\":1,\"assetVersion\":1,\"skin\":\"obsidian\",\"reveal\":\"unfold\",\"celebration\":\"none\"}"
+  },
+  {
+   "about": "edition 1, no wrap, obsidian, inside iceglass",
+   "stored": "{\"presentation\":{\"skin\":\"obsidian\",\"inside\":\"iceglass\",\"reveal\":\"instant\",\"version\":1,\"celebration\":\"starlight\",\"assetVersion\":1},\"note\":\"Enjoy!\",\"senderName\":\"Dana\"}",
+   "returned": "{\"version\":1,\"assetVersion\":1,\"skin\":\"obsidian\",\"inside\":\"iceglass\",\"reveal\":\"instant\",\"celebration\":\"starlight\"}"
+  },
+  {
+   "about": "edition 1, envelope, obsidian",
+   "stored": "{\"presentation\":{\"skin\":\"obsidian\",\"wrap\":\"envelope\",\"reveal\":\"instant\",\"version\":1,\"celebration\":\"confetti\",\"assetVersion\":1},\"note\":\"Enjoy!\",\"senderName\":\"Dana\"}",
+   "returned": "{\"version\":1,\"assetVersion\":1,\"skin\":\"obsidian\",\"wrap\":\"envelope\",\"reveal\":\"instant\",\"celebration\":\"confetti\"}"
+  },
+  {
+   "about": "edition 1, envelope, obsidian, inside iceglass",
+   "stored": "{\"presentation\":{\"skin\":\"obsidian\",\"wrap\":\"envelope\",\"inside\":\"iceglass\",\"reveal\":\"instant\",\"version\":1,\"celebration\":\"none\",\"assetVersion\":1},\"note\":\"Enjoy!\",\"senderName\":\"Dana\"}",
+   "returned": "{\"version\":1,\"assetVersion\":1,\"skin\":\"obsidian\",\"wrap\":\"envelope\",\"inside\":\"iceglass\",\"reveal\":\"instant\",\"celebration\":\"none\"}"
+  },
+  {
+   "about": "edition 1, wax, obsidian",
+   "stored": "{\"presentation\":{\"skin\":\"obsidian\",\"wrap\":\"wax\",\"reveal\":\"unfold\",\"version\":1,\"celebration\":\"starlight\",\"assetVersion\":1},\"note\":\"Enjoy!\",\"senderName\":\"Dana\"}",
+   "returned": "{\"version\":1,\"assetVersion\":1,\"skin\":\"obsidian\",\"wrap\":\"wax\",\"reveal\":\"unfold\",\"celebration\":\"starlight\"}"
+  },
+  {
+   "about": "edition 1, wax, obsidian, inside iceglass",
+   "stored": "{\"presentation\":{\"skin\":\"obsidian\",\"wrap\":\"wax\",\"inside\":\"iceglass\",\"reveal\":\"unfold\",\"version\":1,\"celebration\":\"confetti\",\"assetVersion\":1},\"note\":\"Enjoy!\",\"senderName\":\"Dana\"}",
+   "returned": "{\"version\":1,\"assetVersion\":1,\"skin\":\"obsidian\",\"wrap\":\"wax\",\"inside\":\"iceglass\",\"reveal\":\"unfold\",\"celebration\":\"confetti\"}"
+  },
+  {
+   "about": "edition 1, present, obsidian",
+   "stored": "{\"presentation\":{\"skin\":\"obsidian\",\"wrap\":\"present\",\"reveal\":\"unfold\",\"version\":1,\"celebration\":\"none\",\"assetVersion\":1},\"note\":\"Enjoy!\",\"senderName\":\"Dana\"}",
+   "returned": "{\"version\":1,\"assetVersion\":1,\"skin\":\"obsidian\",\"wrap\":\"present\",\"reveal\":\"unfold\",\"celebration\":\"none\"}"
+  },
+  {
+   "about": "edition 1, present, obsidian, inside iceglass",
+   "stored": "{\"presentation\":{\"skin\":\"obsidian\",\"wrap\":\"present\",\"inside\":\"iceglass\",\"reveal\":\"instant\",\"version\":1,\"celebration\":\"starlight\",\"assetVersion\":1},\"note\":\"Enjoy!\",\"senderName\":\"Dana\"}",
+   "returned": "{\"version\":1,\"assetVersion\":1,\"skin\":\"obsidian\",\"wrap\":\"present\",\"inside\":\"iceglass\",\"reveal\":\"instant\",\"celebration\":\"starlight\"}"
+  },
+  {
+   "about": "edition 2, present, silver",
+   "stored": "{\"presentation\":{\"skin\":\"silver\",\"wrap\":\"present\",\"reveal\":\"instant\",\"version\":1,\"celebration\":\"confetti\",\"assetVersion\":2},\"note\":\"Enjoy!\",\"senderName\":\"Dana\"}",
+   "returned": "{\"version\":1,\"assetVersion\":2,\"skin\":\"silver\",\"wrap\":\"present\",\"reveal\":\"instant\",\"celebration\":\"confetti\"}"
+  },
+  {
+   "about": "edition 2, present, silver, inside pixelMint",
+   "stored": "{\"presentation\":{\"skin\":\"silver\",\"wrap\":\"present\",\"inside\":\"pixelMint\",\"reveal\":\"instant\",\"version\":1,\"celebration\":\"none\",\"assetVersion\":2},\"note\":\"Enjoy!\",\"senderName\":\"Dana\"}",
+   "returned": "{\"version\":1,\"assetVersion\":2,\"skin\":\"silver\",\"wrap\":\"present\",\"inside\":\"pixelMint\",\"reveal\":\"instant\",\"celebration\":\"none\"}"
+  },
+  {
+   "about": "edition 2, heirloom, amethyst",
+   "stored": "{\"presentation\":{\"skin\":\"amethyst\",\"wrap\":\"heirloom\",\"reveal\":\"unfold\",\"version\":1,\"celebration\":\"starlight\",\"assetVersion\":2},\"note\":\"Enjoy!\",\"senderName\":\"Dana\"}",
+   "returned": "{\"version\":1,\"assetVersion\":2,\"skin\":\"amethyst\",\"wrap\":\"heirloom\",\"reveal\":\"unfold\",\"celebration\":\"starlight\"}"
+  },
+  {
+   "about": "edition 2, heirloom, amethyst, inside signature",
+   "stored": "{\"presentation\":{\"skin\":\"amethyst\",\"wrap\":\"heirloom\",\"inside\":\"signature\",\"reveal\":\"unfold\",\"version\":1,\"celebration\":\"confetti\",\"assetVersion\":2},\"note\":\"Enjoy!\",\"senderName\":\"Dana\"}",
+   "returned": "{\"version\":1,\"assetVersion\":2,\"skin\":\"amethyst\",\"wrap\":\"heirloom\",\"inside\":\"signature\",\"reveal\":\"unfold\",\"celebration\":\"confetti\"}"
+  },
+  {
+   "about": "edition 2, wax, vaporwave",
+   "stored": "{\"presentation\":{\"skin\":\"vaporwave\",\"wrap\":\"wax\",\"reveal\":\"unfold\",\"version\":1,\"celebration\":\"none\",\"assetVersion\":2},\"note\":\"Enjoy!\",\"senderName\":\"Dana\"}",
+   "returned": "{\"version\":1,\"assetVersion\":2,\"skin\":\"vaporwave\",\"wrap\":\"wax\",\"reveal\":\"unfold\",\"celebration\":\"none\"}"
+  },
+  {
+   "about": "edition 2, wax, vaporwave, inside heirloom",
+   "stored": "{\"presentation\":{\"skin\":\"vaporwave\",\"wrap\":\"wax\",\"inside\":\"heirloom\",\"reveal\":\"instant\",\"version\":1,\"celebration\":\"starlight\",\"assetVersion\":2},\"note\":\"Enjoy!\",\"senderName\":\"Dana\"}",
+   "returned": "{\"version\":1,\"assetVersion\":2,\"skin\":\"vaporwave\",\"wrap\":\"wax\",\"inside\":\"heirloom\",\"reveal\":\"instant\",\"celebration\":\"starlight\"}"
+  },
+  {
+   "about": "edition 2, present, vaporwave",
+   "stored": "{\"presentation\":{\"skin\":\"vaporwave\",\"wrap\":\"present\",\"reveal\":\"instant\",\"version\":1,\"celebration\":\"confetti\",\"assetVersion\":2},\"note\":\"Enjoy!\",\"senderName\":\"Dana\"}",
+   "returned": "{\"version\":1,\"assetVersion\":2,\"skin\":\"vaporwave\",\"wrap\":\"present\",\"reveal\":\"instant\",\"celebration\":\"confetti\"}"
+  },
+  {
+   "about": "edition 2, present, vaporwave, inside heirloom",
+   "stored": "{\"presentation\":{\"skin\":\"vaporwave\",\"wrap\":\"present\",\"inside\":\"heirloom\",\"reveal\":\"instant\",\"version\":1,\"celebration\":\"none\",\"assetVersion\":2},\"note\":\"Enjoy!\",\"senderName\":\"Dana\"}",
+   "returned": "{\"version\":1,\"assetVersion\":2,\"skin\":\"vaporwave\",\"wrap\":\"present\",\"inside\":\"heirloom\",\"reveal\":\"instant\",\"celebration\":\"none\"}"
+  },
+  {
+   "about": "edition 2, card, vaporwave",
+   "stored": "{\"presentation\":{\"skin\":\"vaporwave\",\"wrap\":\"card\",\"reveal\":\"unfold\",\"version\":1,\"celebration\":\"starlight\",\"assetVersion\":2},\"note\":\"Enjoy!\",\"senderName\":\"Dana\"}",
+   "returned": "{\"version\":1,\"assetVersion\":2,\"skin\":\"vaporwave\",\"wrap\":\"card\",\"reveal\":\"unfold\",\"celebration\":\"starlight\"}"
+  },
+  {
+   "about": "edition 2, card, vaporwave, inside heirloom",
+   "stored": "{\"presentation\":{\"skin\":\"vaporwave\",\"wrap\":\"card\",\"inside\":\"heirloom\",\"reveal\":\"unfold\",\"version\":1,\"celebration\":\"confetti\",\"assetVersion\":2},\"note\":\"Enjoy!\",\"senderName\":\"Dana\"}",
+   "returned": "{\"version\":1,\"assetVersion\":2,\"skin\":\"vaporwave\",\"wrap\":\"card\",\"inside\":\"heirloom\",\"reveal\":\"unfold\",\"celebration\":\"confetti\"}"
+  },
+  {
+   "about": "edition 2, present, coral",
+   "stored": "{\"presentation\":{\"skin\":\"coral\",\"wrap\":\"present\",\"reveal\":\"unfold\",\"version\":1,\"celebration\":\"none\",\"assetVersion\":2},\"note\":\"Enjoy!\",\"senderName\":\"Dana\"}",
+   "returned": "{\"version\":1,\"assetVersion\":2,\"skin\":\"coral\",\"wrap\":\"present\",\"reveal\":\"unfold\",\"celebration\":\"none\"}"
+  },
+  {
+   "about": "edition 2, present, coral, inside holoBlue",
+   "stored": "{\"presentation\":{\"skin\":\"coral\",\"wrap\":\"present\",\"inside\":\"holoBlue\",\"reveal\":\"instant\",\"version\":1,\"celebration\":\"starlight\",\"assetVersion\":2},\"note\":\"Enjoy!\",\"senderName\":\"Dana\"}",
+   "returned": "{\"version\":1,\"assetVersion\":2,\"skin\":\"coral\",\"wrap\":\"present\",\"inside\":\"holoBlue\",\"reveal\":\"instant\",\"celebration\":\"starlight\"}"
+  },
+  {
+   "about": "edition 2, heirloom, coral",
+   "stored": "{\"presentation\":{\"skin\":\"coral\",\"wrap\":\"heirloom\",\"reveal\":\"instant\",\"version\":1,\"celebration\":\"confetti\",\"assetVersion\":2},\"note\":\"Enjoy!\",\"senderName\":\"Dana\"}",
+   "returned": "{\"version\":1,\"assetVersion\":2,\"skin\":\"coral\",\"wrap\":\"heirloom\",\"reveal\":\"instant\",\"celebration\":\"confetti\"}"
+  },
+  {
+   "about": "edition 2, heirloom, coral, inside holoBlue",
+   "stored": "{\"presentation\":{\"skin\":\"coral\",\"wrap\":\"heirloom\",\"inside\":\"holoBlue\",\"reveal\":\"instant\",\"version\":1,\"celebration\":\"none\",\"assetVersion\":2},\"note\":\"Enjoy!\",\"senderName\":\"Dana\"}",
+   "returned": "{\"version\":1,\"assetVersion\":2,\"skin\":\"coral\",\"wrap\":\"heirloom\",\"inside\":\"holoBlue\",\"reveal\":\"instant\",\"celebration\":\"none\"}"
+  },
+  {
+   "about": "edition 2, card, coral",
+   "stored": "{\"presentation\":{\"skin\":\"coral\",\"wrap\":\"card\",\"reveal\":\"unfold\",\"version\":1,\"celebration\":\"starlight\",\"assetVersion\":2},\"note\":\"Enjoy!\",\"senderName\":\"Dana\"}",
+   "returned": "{\"version\":1,\"assetVersion\":2,\"skin\":\"coral\",\"wrap\":\"card\",\"reveal\":\"unfold\",\"celebration\":\"starlight\"}"
+  },
+  {
+   "about": "edition 2, card, coral, inside holoBlue",
+   "stored": "{\"presentation\":{\"skin\":\"coral\",\"wrap\":\"card\",\"inside\":\"holoBlue\",\"reveal\":\"unfold\",\"version\":1,\"celebration\":\"confetti\",\"assetVersion\":2},\"note\":\"Enjoy!\",\"senderName\":\"Dana\"}",
+   "returned": "{\"version\":1,\"assetVersion\":2,\"skin\":\"coral\",\"wrap\":\"card\",\"inside\":\"holoBlue\",\"reveal\":\"unfold\",\"celebration\":\"confetti\"}"
+  },
+  {
+   "about": "edition 2, wax, iceglass",
+   "stored": "{\"presentation\":{\"skin\":\"iceglass\",\"wrap\":\"wax\",\"reveal\":\"unfold\",\"version\":1,\"celebration\":\"none\",\"assetVersion\":2},\"note\":\"Enjoy!\",\"senderName\":\"Dana\"}",
+   "returned": "{\"version\":1,\"assetVersion\":2,\"skin\":\"iceglass\",\"wrap\":\"wax\",\"reveal\":\"unfold\",\"celebration\":\"none\"}"
+  },
+  {
+   "about": "edition 2, wax, iceglass, inside cameo",
+   "stored": "{\"presentation\":{\"skin\":\"iceglass\",\"wrap\":\"wax\",\"inside\":\"cameo\",\"reveal\":\"instant\",\"version\":1,\"celebration\":\"starlight\",\"assetVersion\":2},\"note\":\"Enjoy!\",\"senderName\":\"Dana\"}",
+   "returned": "{\"version\":1,\"assetVersion\":2,\"skin\":\"iceglass\",\"wrap\":\"wax\",\"inside\":\"cameo\",\"reveal\":\"instant\",\"celebration\":\"starlight\"}"
+  },
+  {
+   "about": "edition 2, wax, signature",
+   "stored": "{\"presentation\":{\"skin\":\"signature\",\"wrap\":\"wax\",\"reveal\":\"instant\",\"version\":1,\"celebration\":\"confetti\",\"assetVersion\":2},\"note\":\"Enjoy!\",\"senderName\":\"Dana\"}",
+   "returned": "{\"version\":1,\"assetVersion\":2,\"skin\":\"signature\",\"wrap\":\"wax\",\"reveal\":\"instant\",\"celebration\":\"confetti\"}"
+  },
+  {
+   "about": "edition 2, wax, signature, inside sunset",
+   "stored": "{\"presentation\":{\"skin\":\"signature\",\"wrap\":\"wax\",\"inside\":\"sunset\",\"reveal\":\"instant\",\"version\":1,\"celebration\":\"none\",\"assetVersion\":2},\"note\":\"Enjoy!\",\"senderName\":\"Dana\"}",
+   "returned": "{\"version\":1,\"assetVersion\":2,\"skin\":\"signature\",\"wrap\":\"wax\",\"inside\":\"sunset\",\"reveal\":\"instant\",\"celebration\":\"none\"}"
+  },
+  {
+   "about": "edition 2, heirloom, signature",
+   "stored": "{\"presentation\":{\"skin\":\"signature\",\"wrap\":\"heirloom\",\"reveal\":\"unfold\",\"version\":1,\"celebration\":\"starlight\",\"assetVersion\":2},\"note\":\"Enjoy!\",\"senderName\":\"Dana\"}",
+   "returned": "{\"version\":1,\"assetVersion\":2,\"skin\":\"signature\",\"wrap\":\"heirloom\",\"reveal\":\"unfold\",\"celebration\":\"starlight\"}"
+  },
+  {
+   "about": "edition 2, heirloom, signature, inside sunset",
+   "stored": "{\"presentation\":{\"skin\":\"signature\",\"wrap\":\"heirloom\",\"inside\":\"sunset\",\"reveal\":\"unfold\",\"version\":1,\"celebration\":\"confetti\",\"assetVersion\":2},\"note\":\"Enjoy!\",\"senderName\":\"Dana\"}",
+   "returned": "{\"version\":1,\"assetVersion\":2,\"skin\":\"signature\",\"wrap\":\"heirloom\",\"inside\":\"sunset\",\"reveal\":\"unfold\",\"celebration\":\"confetti\"}"
+  },
+  {
+   "about": "edition 2, card, signature",
+   "stored": "{\"presentation\":{\"skin\":\"signature\",\"wrap\":\"card\",\"reveal\":\"unfold\",\"version\":1,\"celebration\":\"none\",\"assetVersion\":2},\"note\":\"Enjoy!\",\"senderName\":\"Dana\"}",
+   "returned": "{\"version\":1,\"assetVersion\":2,\"skin\":\"signature\",\"wrap\":\"card\",\"reveal\":\"unfold\",\"celebration\":\"none\"}"
+  },
+  {
+   "about": "edition 2, card, signature, inside sunset",
+   "stored": "{\"presentation\":{\"skin\":\"signature\",\"wrap\":\"card\",\"inside\":\"sunset\",\"reveal\":\"instant\",\"version\":1,\"celebration\":\"starlight\",\"assetVersion\":2},\"note\":\"Enjoy!\",\"senderName\":\"Dana\"}",
+   "returned": "{\"version\":1,\"assetVersion\":2,\"skin\":\"signature\",\"wrap\":\"card\",\"inside\":\"sunset\",\"reveal\":\"instant\",\"celebration\":\"starlight\"}"
+  },
+  {
+   "about": "edition 2, heirloom, heirloom",
+   "stored": "{\"presentation\":{\"skin\":\"heirloom\",\"wrap\":\"heirloom\",\"reveal\":\"instant\",\"version\":1,\"celebration\":\"confetti\",\"assetVersion\":2},\"note\":\"Enjoy!\",\"senderName\":\"Dana\"}",
+   "returned": "{\"version\":1,\"assetVersion\":2,\"skin\":\"heirloom\",\"wrap\":\"heirloom\",\"reveal\":\"instant\",\"celebration\":\"confetti\"}"
+  },
+  {
+   "about": "edition 2, heirloom, heirloom, inside starlight",
+   "stored": "{\"presentation\":{\"skin\":\"heirloom\",\"wrap\":\"heirloom\",\"inside\":\"starlight\",\"reveal\":\"instant\",\"version\":1,\"celebration\":\"none\",\"assetVersion\":2},\"note\":\"Enjoy!\",\"senderName\":\"Dana\"}",
+   "returned": "{\"version\":1,\"assetVersion\":2,\"skin\":\"heirloom\",\"wrap\":\"heirloom\",\"inside\":\"starlight\",\"reveal\":\"instant\",\"celebration\":\"none\"}"
+  },
+  {
+   "about": "edition 2, present, emerald",
+   "stored": "{\"presentation\":{\"skin\":\"emerald\",\"wrap\":\"present\",\"reveal\":\"unfold\",\"version\":1,\"celebration\":\"starlight\",\"assetVersion\":2},\"note\":\"Enjoy!\",\"senderName\":\"Dana\"}",
+   "returned": "{\"version\":1,\"assetVersion\":2,\"skin\":\"emerald\",\"wrap\":\"present\",\"reveal\":\"unfold\",\"celebration\":\"starlight\"}"
+  },
+  {
+   "about": "edition 2, present, emerald, inside lumenBeam",
+   "stored": "{\"presentation\":{\"skin\":\"emerald\",\"wrap\":\"present\",\"inside\":\"lumenBeam\",\"reveal\":\"unfold\",\"version\":1,\"celebration\":\"confetti\",\"assetVersion\":2},\"note\":\"Enjoy!\",\"senderName\":\"Dana\"}",
+   "returned": "{\"version\":1,\"assetVersion\":2,\"skin\":\"emerald\",\"wrap\":\"present\",\"inside\":\"lumenBeam\",\"reveal\":\"unfold\",\"celebration\":\"confetti\"}"
+  },
+  {
+   "about": "edition 2, card, emerald",
+   "stored": "{\"presentation\":{\"skin\":\"emerald\",\"wrap\":\"card\",\"reveal\":\"unfold\",\"version\":1,\"celebration\":\"none\",\"assetVersion\":2},\"note\":\"Enjoy!\",\"senderName\":\"Dana\"}",
+   "returned": "{\"version\":1,\"assetVersion\":2,\"skin\":\"emerald\",\"wrap\":\"card\",\"reveal\":\"unfold\",\"celebration\":\"none\"}"
+  },
+  {
+   "about": "edition 2, card, emerald, inside lumenBeam",
+   "stored": "{\"presentation\":{\"skin\":\"emerald\",\"wrap\":\"card\",\"inside\":\"lumenBeam\",\"reveal\":\"instant\",\"version\":1,\"celebration\":\"starlight\",\"assetVersion\":2},\"note\":\"Enjoy!\",\"senderName\":\"Dana\"}",
+   "returned": "{\"version\":1,\"assetVersion\":2,\"skin\":\"emerald\",\"wrap\":\"card\",\"inside\":\"lumenBeam\",\"reveal\":\"instant\",\"celebration\":\"starlight\"}"
+  },
+  {
+   "about": "edition 2, wax, starlight",
+   "stored": "{\"presentation\":{\"skin\":\"starlight\",\"wrap\":\"wax\",\"reveal\":\"instant\",\"version\":1,\"celebration\":\"confetti\",\"assetVersion\":2},\"note\":\"Enjoy!\",\"senderName\":\"Dana\"}",
+   "returned": "{\"version\":1,\"assetVersion\":2,\"skin\":\"starlight\",\"wrap\":\"wax\",\"reveal\":\"instant\",\"celebration\":\"confetti\"}"
+  },
+  {
+   "about": "edition 2, wax, starlight, inside silver",
+   "stored": "{\"presentation\":{\"skin\":\"starlight\",\"wrap\":\"wax\",\"inside\":\"silver\",\"reveal\":\"instant\",\"version\":1,\"celebration\":\"none\",\"assetVersion\":2},\"note\":\"Enjoy!\",\"senderName\":\"Dana\"}",
+   "returned": "{\"version\":1,\"assetVersion\":2,\"skin\":\"starlight\",\"wrap\":\"wax\",\"inside\":\"silver\",\"reveal\":\"instant\",\"celebration\":\"none\"}"
+  },
+  {
+   "about": "edition 2, present, starlight",
+   "stored": "{\"presentation\":{\"skin\":\"starlight\",\"wrap\":\"present\",\"reveal\":\"unfold\",\"version\":1,\"celebration\":\"starlight\",\"assetVersion\":2},\"note\":\"Enjoy!\",\"senderName\":\"Dana\"}",
+   "returned": "{\"version\":1,\"assetVersion\":2,\"skin\":\"starlight\",\"wrap\":\"present\",\"reveal\":\"unfold\",\"celebration\":\"starlight\"}"
+  },
+  {
+   "about": "edition 2, present, starlight, inside silver",
+   "stored": "{\"presentation\":{\"skin\":\"starlight\",\"wrap\":\"present\",\"inside\":\"silver\",\"reveal\":\"unfold\",\"version\":1,\"celebration\":\"confetti\",\"assetVersion\":2},\"note\":\"Enjoy!\",\"senderName\":\"Dana\"}",
+   "returned": "{\"version\":1,\"assetVersion\":2,\"skin\":\"starlight\",\"wrap\":\"present\",\"inside\":\"silver\",\"reveal\":\"unfold\",\"celebration\":\"confetti\"}"
+  },
+  {
+   "about": "edition 2, card, starlight",
+   "stored": "{\"presentation\":{\"skin\":\"starlight\",\"wrap\":\"card\",\"reveal\":\"unfold\",\"version\":1,\"celebration\":\"none\",\"assetVersion\":2},\"note\":\"Enjoy!\",\"senderName\":\"Dana\"}",
+   "returned": "{\"version\":1,\"assetVersion\":2,\"skin\":\"starlight\",\"wrap\":\"card\",\"reveal\":\"unfold\",\"celebration\":\"none\"}"
+  },
+  {
+   "about": "edition 2, card, starlight, inside silver",
+   "stored": "{\"presentation\":{\"skin\":\"starlight\",\"wrap\":\"card\",\"inside\":\"silver\",\"reveal\":\"instant\",\"version\":1,\"celebration\":\"starlight\",\"assetVersion\":2},\"note\":\"Enjoy!\",\"senderName\":\"Dana\"}",
+   "returned": "{\"version\":1,\"assetVersion\":2,\"skin\":\"starlight\",\"wrap\":\"card\",\"inside\":\"silver\",\"reveal\":\"instant\",\"celebration\":\"starlight\"}"
+  },
+  {
+   "about": "edition 2, wax, obsidian",
+   "stored": "{\"presentation\":{\"skin\":\"obsidian\",\"wrap\":\"wax\",\"reveal\":\"instant\",\"version\":1,\"celebration\":\"confetti\",\"assetVersion\":2},\"note\":\"Enjoy!\",\"senderName\":\"Dana\"}",
+   "returned": "{\"version\":1,\"assetVersion\":2,\"skin\":\"obsidian\",\"wrap\":\"wax\",\"reveal\":\"instant\",\"celebration\":\"confetti\"}"
+  },
+  {
+   "about": "edition 2, wax, obsidian, inside iceglass",
+   "stored": "{\"presentation\":{\"skin\":\"obsidian\",\"wrap\":\"wax\",\"inside\":\"iceglass\",\"reveal\":\"instant\",\"version\":1,\"celebration\":\"none\",\"assetVersion\":2},\"note\":\"Enjoy!\",\"senderName\":\"Dana\"}",
+   "returned": "{\"version\":1,\"assetVersion\":2,\"skin\":\"obsidian\",\"wrap\":\"wax\",\"inside\":\"iceglass\",\"reveal\":\"instant\",\"celebration\":\"none\"}"
+  },
+  {
+   "about": "edition 2, heirloom, obsidian",
+   "stored": "{\"presentation\":{\"skin\":\"obsidian\",\"wrap\":\"heirloom\",\"reveal\":\"unfold\",\"version\":1,\"celebration\":\"starlight\",\"assetVersion\":2},\"note\":\"Enjoy!\",\"senderName\":\"Dana\"}",
+   "returned": "{\"version\":1,\"assetVersion\":2,\"skin\":\"obsidian\",\"wrap\":\"heirloom\",\"reveal\":\"unfold\",\"celebration\":\"starlight\"}"
+  },
+  {
+   "about": "edition 2, heirloom, obsidian, inside iceglass",
+   "stored": "{\"presentation\":{\"skin\":\"obsidian\",\"wrap\":\"heirloom\",\"inside\":\"iceglass\",\"reveal\":\"unfold\",\"version\":1,\"celebration\":\"confetti\",\"assetVersion\":2},\"note\":\"Enjoy!\",\"senderName\":\"Dana\"}",
+   "returned": "{\"version\":1,\"assetVersion\":2,\"skin\":\"obsidian\",\"wrap\":\"heirloom\",\"inside\":\"iceglass\",\"reveal\":\"unfold\",\"celebration\":\"confetti\"}"
+  },
+  {
+   "about": "opening unfold and starlight on edition 1, no wrap, silver, keys as sent",
+   "stored": "{\"presentation\":{\"version\":1,\"assetVersion\":1,\"skin\":\"silver\",\"reveal\":\"unfold\",\"celebration\":\"starlight\"}}",
+   "returned": "{\"version\":1,\"assetVersion\":1,\"skin\":\"silver\",\"reveal\":\"unfold\",\"celebration\":\"starlight\"}"
+  },
+  {
+   "about": "opening unfold and starlight on edition 1, no wrap, silver, keys as stored",
+   "stored": "{\"presentation\":{\"skin\":\"silver\",\"reveal\":\"unfold\",\"version\":1,\"celebration\":\"starlight\",\"assetVersion\":1}}",
+   "returned": "{\"version\":1,\"assetVersion\":1,\"skin\":\"silver\",\"reveal\":\"unfold\",\"celebration\":\"starlight\"}"
+  },
+  {
+   "about": "opening unfold and confetti on edition 1, no wrap, silver, keys as sent",
+   "stored": "{\"presentation\":{\"version\":1,\"assetVersion\":1,\"skin\":\"silver\",\"reveal\":\"unfold\",\"celebration\":\"confetti\"}}",
+   "returned": "{\"version\":1,\"assetVersion\":1,\"skin\":\"silver\",\"reveal\":\"unfold\",\"celebration\":\"confetti\"}"
+  },
+  {
+   "about": "opening unfold and confetti on edition 1, no wrap, silver, keys as stored",
+   "stored": "{\"presentation\":{\"skin\":\"silver\",\"reveal\":\"unfold\",\"version\":1,\"celebration\":\"confetti\",\"assetVersion\":1}}",
+   "returned": "{\"version\":1,\"assetVersion\":1,\"skin\":\"silver\",\"reveal\":\"unfold\",\"celebration\":\"confetti\"}"
+  },
+  {
+   "about": "opening unfold and none on edition 1, no wrap, silver, keys as sent",
+   "stored": "{\"presentation\":{\"version\":1,\"assetVersion\":1,\"skin\":\"silver\",\"reveal\":\"unfold\",\"celebration\":\"none\"}}",
+   "returned": "{\"version\":1,\"assetVersion\":1,\"skin\":\"silver\",\"reveal\":\"unfold\",\"celebration\":\"none\"}"
+  },
+  {
+   "about": "opening unfold and none on edition 1, no wrap, silver, keys as stored",
+   "stored": "{\"presentation\":{\"skin\":\"silver\",\"reveal\":\"unfold\",\"version\":1,\"celebration\":\"none\",\"assetVersion\":1}}",
+   "returned": "{\"version\":1,\"assetVersion\":1,\"skin\":\"silver\",\"reveal\":\"unfold\",\"celebration\":\"none\"}"
+  },
+  {
+   "about": "opening instant and starlight on edition 1, no wrap, silver, keys as sent",
+   "stored": "{\"presentation\":{\"version\":1,\"assetVersion\":1,\"skin\":\"silver\",\"reveal\":\"instant\",\"celebration\":\"starlight\"}}",
+   "returned": "{\"version\":1,\"assetVersion\":1,\"skin\":\"silver\",\"reveal\":\"instant\",\"celebration\":\"starlight\"}"
+  },
+  {
+   "about": "opening instant and starlight on edition 1, no wrap, silver, keys as stored",
+   "stored": "{\"presentation\":{\"skin\":\"silver\",\"reveal\":\"instant\",\"version\":1,\"celebration\":\"starlight\",\"assetVersion\":1}}",
+   "returned": "{\"version\":1,\"assetVersion\":1,\"skin\":\"silver\",\"reveal\":\"instant\",\"celebration\":\"starlight\"}"
+  },
+  {
+   "about": "opening instant and confetti on edition 1, no wrap, silver, keys as sent",
+   "stored": "{\"presentation\":{\"version\":1,\"assetVersion\":1,\"skin\":\"silver\",\"reveal\":\"instant\",\"celebration\":\"confetti\"}}",
+   "returned": "{\"version\":1,\"assetVersion\":1,\"skin\":\"silver\",\"reveal\":\"instant\",\"celebration\":\"confetti\"}"
+  },
+  {
+   "about": "opening instant and confetti on edition 1, no wrap, silver, keys as stored",
+   "stored": "{\"presentation\":{\"skin\":\"silver\",\"reveal\":\"instant\",\"version\":1,\"celebration\":\"confetti\",\"assetVersion\":1}}",
+   "returned": "{\"version\":1,\"assetVersion\":1,\"skin\":\"silver\",\"reveal\":\"instant\",\"celebration\":\"confetti\"}"
+  },
+  {
+   "about": "opening instant and none on edition 1, no wrap, silver, keys as sent",
+   "stored": "{\"presentation\":{\"version\":1,\"assetVersion\":1,\"skin\":\"silver\",\"reveal\":\"instant\",\"celebration\":\"none\"}}",
+   "returned": "{\"version\":1,\"assetVersion\":1,\"skin\":\"silver\",\"reveal\":\"instant\",\"celebration\":\"none\"}"
+  },
+  {
+   "about": "opening instant and none on edition 1, no wrap, silver, keys as stored",
+   "stored": "{\"presentation\":{\"skin\":\"silver\",\"reveal\":\"instant\",\"version\":1,\"celebration\":\"none\",\"assetVersion\":1}}",
+   "returned": "{\"version\":1,\"assetVersion\":1,\"skin\":\"silver\",\"reveal\":\"instant\",\"celebration\":\"none\"}"
+  },
+  {
+   "about": "opening unfold and starlight on edition 1, present, iceglass, keys as sent",
+   "stored": "{\"presentation\":{\"version\":1,\"assetVersion\":1,\"skin\":\"iceglass\",\"wrap\":\"present\",\"reveal\":\"unfold\",\"celebration\":\"starlight\"}}",
+   "returned": "{\"version\":1,\"assetVersion\":1,\"skin\":\"iceglass\",\"wrap\":\"present\",\"reveal\":\"unfold\",\"celebration\":\"starlight\"}"
+  },
+  {
+   "about": "opening unfold and starlight on edition 1, present, iceglass, keys as stored",
+   "stored": "{\"presentation\":{\"skin\":\"iceglass\",\"wrap\":\"present\",\"reveal\":\"unfold\",\"version\":1,\"celebration\":\"starlight\",\"assetVersion\":1}}",
+   "returned": "{\"version\":1,\"assetVersion\":1,\"skin\":\"iceglass\",\"wrap\":\"present\",\"reveal\":\"unfold\",\"celebration\":\"starlight\"}"
+  },
+  {
+   "about": "opening unfold and confetti on edition 1, present, iceglass, keys as sent",
+   "stored": "{\"presentation\":{\"version\":1,\"assetVersion\":1,\"skin\":\"iceglass\",\"wrap\":\"present\",\"reveal\":\"unfold\",\"celebration\":\"confetti\"}}",
+   "returned": "{\"version\":1,\"assetVersion\":1,\"skin\":\"iceglass\",\"wrap\":\"present\",\"reveal\":\"unfold\",\"celebration\":\"confetti\"}"
+  },
+  {
+   "about": "opening unfold and confetti on edition 1, present, iceglass, keys as stored",
+   "stored": "{\"presentation\":{\"skin\":\"iceglass\",\"wrap\":\"present\",\"reveal\":\"unfold\",\"version\":1,\"celebration\":\"confetti\",\"assetVersion\":1}}",
+   "returned": "{\"version\":1,\"assetVersion\":1,\"skin\":\"iceglass\",\"wrap\":\"present\",\"reveal\":\"unfold\",\"celebration\":\"confetti\"}"
+  },
+  {
+   "about": "opening unfold and none on edition 1, present, iceglass, keys as sent",
+   "stored": "{\"presentation\":{\"version\":1,\"assetVersion\":1,\"skin\":\"iceglass\",\"wrap\":\"present\",\"reveal\":\"unfold\",\"celebration\":\"none\"}}",
+   "returned": "{\"version\":1,\"assetVersion\":1,\"skin\":\"iceglass\",\"wrap\":\"present\",\"reveal\":\"unfold\",\"celebration\":\"none\"}"
+  },
+  {
+   "about": "opening unfold and none on edition 1, present, iceglass, keys as stored",
+   "stored": "{\"presentation\":{\"skin\":\"iceglass\",\"wrap\":\"present\",\"reveal\":\"unfold\",\"version\":1,\"celebration\":\"none\",\"assetVersion\":1}}",
+   "returned": "{\"version\":1,\"assetVersion\":1,\"skin\":\"iceglass\",\"wrap\":\"present\",\"reveal\":\"unfold\",\"celebration\":\"none\"}"
+  },
+  {
+   "about": "opening instant and starlight on edition 1, present, iceglass, keys as sent",
+   "stored": "{\"presentation\":{\"version\":1,\"assetVersion\":1,\"skin\":\"iceglass\",\"wrap\":\"present\",\"reveal\":\"instant\",\"celebration\":\"starlight\"}}",
+   "returned": "{\"version\":1,\"assetVersion\":1,\"skin\":\"iceglass\",\"wrap\":\"present\",\"reveal\":\"instant\",\"celebration\":\"starlight\"}"
+  },
+  {
+   "about": "opening instant and starlight on edition 1, present, iceglass, keys as stored",
+   "stored": "{\"presentation\":{\"skin\":\"iceglass\",\"wrap\":\"present\",\"reveal\":\"instant\",\"version\":1,\"celebration\":\"starlight\",\"assetVersion\":1}}",
+   "returned": "{\"version\":1,\"assetVersion\":1,\"skin\":\"iceglass\",\"wrap\":\"present\",\"reveal\":\"instant\",\"celebration\":\"starlight\"}"
+  },
+  {
+   "about": "opening instant and confetti on edition 1, present, iceglass, keys as sent",
+   "stored": "{\"presentation\":{\"version\":1,\"assetVersion\":1,\"skin\":\"iceglass\",\"wrap\":\"present\",\"reveal\":\"instant\",\"celebration\":\"confetti\"}}",
+   "returned": "{\"version\":1,\"assetVersion\":1,\"skin\":\"iceglass\",\"wrap\":\"present\",\"reveal\":\"instant\",\"celebration\":\"confetti\"}"
+  },
+  {
+   "about": "opening instant and confetti on edition 1, present, iceglass, keys as stored",
+   "stored": "{\"presentation\":{\"skin\":\"iceglass\",\"wrap\":\"present\",\"reveal\":\"instant\",\"version\":1,\"celebration\":\"confetti\",\"assetVersion\":1}}",
+   "returned": "{\"version\":1,\"assetVersion\":1,\"skin\":\"iceglass\",\"wrap\":\"present\",\"reveal\":\"instant\",\"celebration\":\"confetti\"}"
+  },
+  {
+   "about": "opening instant and none on edition 1, present, iceglass, keys as sent",
+   "stored": "{\"presentation\":{\"version\":1,\"assetVersion\":1,\"skin\":\"iceglass\",\"wrap\":\"present\",\"reveal\":\"instant\",\"celebration\":\"none\"}}",
+   "returned": "{\"version\":1,\"assetVersion\":1,\"skin\":\"iceglass\",\"wrap\":\"present\",\"reveal\":\"instant\",\"celebration\":\"none\"}"
+  },
+  {
+   "about": "opening instant and none on edition 1, present, iceglass, keys as stored",
+   "stored": "{\"presentation\":{\"skin\":\"iceglass\",\"wrap\":\"present\",\"reveal\":\"instant\",\"version\":1,\"celebration\":\"none\",\"assetVersion\":1}}",
+   "returned": "{\"version\":1,\"assetVersion\":1,\"skin\":\"iceglass\",\"wrap\":\"present\",\"reveal\":\"instant\",\"celebration\":\"none\"}"
+  },
+  {
+   "about": "opening unfold and starlight on edition 2, wax, signature, keys as sent",
+   "stored": "{\"presentation\":{\"version\":1,\"assetVersion\":2,\"skin\":\"signature\",\"wrap\":\"wax\",\"reveal\":\"unfold\",\"celebration\":\"starlight\"}}",
+   "returned": "{\"version\":1,\"assetVersion\":2,\"skin\":\"signature\",\"wrap\":\"wax\",\"reveal\":\"unfold\",\"celebration\":\"starlight\"}"
+  },
+  {
+   "about": "opening unfold and starlight on edition 2, wax, signature, keys as stored",
+   "stored": "{\"presentation\":{\"skin\":\"signature\",\"wrap\":\"wax\",\"reveal\":\"unfold\",\"version\":1,\"celebration\":\"starlight\",\"assetVersion\":2}}",
+   "returned": "{\"version\":1,\"assetVersion\":2,\"skin\":\"signature\",\"wrap\":\"wax\",\"reveal\":\"unfold\",\"celebration\":\"starlight\"}"
+  },
+  {
+   "about": "opening unfold and confetti on edition 2, wax, signature, keys as sent",
+   "stored": "{\"presentation\":{\"version\":1,\"assetVersion\":2,\"skin\":\"signature\",\"wrap\":\"wax\",\"reveal\":\"unfold\",\"celebration\":\"confetti\"}}",
+   "returned": "{\"version\":1,\"assetVersion\":2,\"skin\":\"signature\",\"wrap\":\"wax\",\"reveal\":\"unfold\",\"celebration\":\"confetti\"}"
+  },
+  {
+   "about": "opening unfold and confetti on edition 2, wax, signature, keys as stored",
+   "stored": "{\"presentation\":{\"skin\":\"signature\",\"wrap\":\"wax\",\"reveal\":\"unfold\",\"version\":1,\"celebration\":\"confetti\",\"assetVersion\":2}}",
+   "returned": "{\"version\":1,\"assetVersion\":2,\"skin\":\"signature\",\"wrap\":\"wax\",\"reveal\":\"unfold\",\"celebration\":\"confetti\"}"
+  },
+  {
+   "about": "opening unfold and none on edition 2, wax, signature, keys as sent",
+   "stored": "{\"presentation\":{\"version\":1,\"assetVersion\":2,\"skin\":\"signature\",\"wrap\":\"wax\",\"reveal\":\"unfold\",\"celebration\":\"none\"}}",
+   "returned": "{\"version\":1,\"assetVersion\":2,\"skin\":\"signature\",\"wrap\":\"wax\",\"reveal\":\"unfold\",\"celebration\":\"none\"}"
+  },
+  {
+   "about": "opening unfold and none on edition 2, wax, signature, keys as stored",
+   "stored": "{\"presentation\":{\"skin\":\"signature\",\"wrap\":\"wax\",\"reveal\":\"unfold\",\"version\":1,\"celebration\":\"none\",\"assetVersion\":2}}",
+   "returned": "{\"version\":1,\"assetVersion\":2,\"skin\":\"signature\",\"wrap\":\"wax\",\"reveal\":\"unfold\",\"celebration\":\"none\"}"
+  },
+  {
+   "about": "opening instant and starlight on edition 2, wax, signature, keys as sent",
+   "stored": "{\"presentation\":{\"version\":1,\"assetVersion\":2,\"skin\":\"signature\",\"wrap\":\"wax\",\"reveal\":\"instant\",\"celebration\":\"starlight\"}}",
+   "returned": "{\"version\":1,\"assetVersion\":2,\"skin\":\"signature\",\"wrap\":\"wax\",\"reveal\":\"instant\",\"celebration\":\"starlight\"}"
+  },
+  {
+   "about": "opening instant and starlight on edition 2, wax, signature, keys as stored",
+   "stored": "{\"presentation\":{\"skin\":\"signature\",\"wrap\":\"wax\",\"reveal\":\"instant\",\"version\":1,\"celebration\":\"starlight\",\"assetVersion\":2}}",
+   "returned": "{\"version\":1,\"assetVersion\":2,\"skin\":\"signature\",\"wrap\":\"wax\",\"reveal\":\"instant\",\"celebration\":\"starlight\"}"
+  },
+  {
+   "about": "opening instant and confetti on edition 2, wax, signature, keys as sent",
+   "stored": "{\"presentation\":{\"version\":1,\"assetVersion\":2,\"skin\":\"signature\",\"wrap\":\"wax\",\"reveal\":\"instant\",\"celebration\":\"confetti\"}}",
+   "returned": "{\"version\":1,\"assetVersion\":2,\"skin\":\"signature\",\"wrap\":\"wax\",\"reveal\":\"instant\",\"celebration\":\"confetti\"}"
+  },
+  {
+   "about": "opening instant and confetti on edition 2, wax, signature, keys as stored",
+   "stored": "{\"presentation\":{\"skin\":\"signature\",\"wrap\":\"wax\",\"reveal\":\"instant\",\"version\":1,\"celebration\":\"confetti\",\"assetVersion\":2}}",
+   "returned": "{\"version\":1,\"assetVersion\":2,\"skin\":\"signature\",\"wrap\":\"wax\",\"reveal\":\"instant\",\"celebration\":\"confetti\"}"
+  },
+  {
+   "about": "opening instant and none on edition 2, wax, signature, keys as sent",
+   "stored": "{\"presentation\":{\"version\":1,\"assetVersion\":2,\"skin\":\"signature\",\"wrap\":\"wax\",\"reveal\":\"instant\",\"celebration\":\"none\"}}",
+   "returned": "{\"version\":1,\"assetVersion\":2,\"skin\":\"signature\",\"wrap\":\"wax\",\"reveal\":\"instant\",\"celebration\":\"none\"}"
+  },
+  {
+   "about": "opening instant and none on edition 2, wax, signature, keys as stored",
+   "stored": "{\"presentation\":{\"skin\":\"signature\",\"wrap\":\"wax\",\"reveal\":\"instant\",\"version\":1,\"celebration\":\"none\",\"assetVersion\":2}}",
+   "returned": "{\"version\":1,\"assetVersion\":2,\"skin\":\"signature\",\"wrap\":\"wax\",\"reveal\":\"instant\",\"celebration\":\"none\"}"
+  },
+  {
+   "about": "opening unfold and starlight on edition 2, heirloom, heirloom, keys as sent",
+   "stored": "{\"presentation\":{\"version\":1,\"assetVersion\":2,\"skin\":\"heirloom\",\"wrap\":\"heirloom\",\"reveal\":\"unfold\",\"celebration\":\"starlight\"}}",
+   "returned": "{\"version\":1,\"assetVersion\":2,\"skin\":\"heirloom\",\"wrap\":\"heirloom\",\"reveal\":\"unfold\",\"celebration\":\"starlight\"}"
+  },
+  {
+   "about": "opening unfold and starlight on edition 2, heirloom, heirloom, keys as stored",
+   "stored": "{\"presentation\":{\"skin\":\"heirloom\",\"wrap\":\"heirloom\",\"reveal\":\"unfold\",\"version\":1,\"celebration\":\"starlight\",\"assetVersion\":2}}",
+   "returned": "{\"version\":1,\"assetVersion\":2,\"skin\":\"heirloom\",\"wrap\":\"heirloom\",\"reveal\":\"unfold\",\"celebration\":\"starlight\"}"
+  },
+  {
+   "about": "opening unfold and confetti on edition 2, heirloom, heirloom, keys as sent",
+   "stored": "{\"presentation\":{\"version\":1,\"assetVersion\":2,\"skin\":\"heirloom\",\"wrap\":\"heirloom\",\"reveal\":\"unfold\",\"celebration\":\"confetti\"}}",
+   "returned": "{\"version\":1,\"assetVersion\":2,\"skin\":\"heirloom\",\"wrap\":\"heirloom\",\"reveal\":\"unfold\",\"celebration\":\"confetti\"}"
+  },
+  {
+   "about": "opening unfold and confetti on edition 2, heirloom, heirloom, keys as stored",
+   "stored": "{\"presentation\":{\"skin\":\"heirloom\",\"wrap\":\"heirloom\",\"reveal\":\"unfold\",\"version\":1,\"celebration\":\"confetti\",\"assetVersion\":2}}",
+   "returned": "{\"version\":1,\"assetVersion\":2,\"skin\":\"heirloom\",\"wrap\":\"heirloom\",\"reveal\":\"unfold\",\"celebration\":\"confetti\"}"
+  },
+  {
+   "about": "opening unfold and none on edition 2, heirloom, heirloom, keys as sent",
+   "stored": "{\"presentation\":{\"version\":1,\"assetVersion\":2,\"skin\":\"heirloom\",\"wrap\":\"heirloom\",\"reveal\":\"unfold\",\"celebration\":\"none\"}}",
+   "returned": "{\"version\":1,\"assetVersion\":2,\"skin\":\"heirloom\",\"wrap\":\"heirloom\",\"reveal\":\"unfold\",\"celebration\":\"none\"}"
+  },
+  {
+   "about": "opening unfold and none on edition 2, heirloom, heirloom, keys as stored",
+   "stored": "{\"presentation\":{\"skin\":\"heirloom\",\"wrap\":\"heirloom\",\"reveal\":\"unfold\",\"version\":1,\"celebration\":\"none\",\"assetVersion\":2}}",
+   "returned": "{\"version\":1,\"assetVersion\":2,\"skin\":\"heirloom\",\"wrap\":\"heirloom\",\"reveal\":\"unfold\",\"celebration\":\"none\"}"
+  },
+  {
+   "about": "opening instant and starlight on edition 2, heirloom, heirloom, keys as sent",
+   "stored": "{\"presentation\":{\"version\":1,\"assetVersion\":2,\"skin\":\"heirloom\",\"wrap\":\"heirloom\",\"reveal\":\"instant\",\"celebration\":\"starlight\"}}",
+   "returned": "{\"version\":1,\"assetVersion\":2,\"skin\":\"heirloom\",\"wrap\":\"heirloom\",\"reveal\":\"instant\",\"celebration\":\"starlight\"}"
+  },
+  {
+   "about": "opening instant and starlight on edition 2, heirloom, heirloom, keys as stored",
+   "stored": "{\"presentation\":{\"skin\":\"heirloom\",\"wrap\":\"heirloom\",\"reveal\":\"instant\",\"version\":1,\"celebration\":\"starlight\",\"assetVersion\":2}}",
+   "returned": "{\"version\":1,\"assetVersion\":2,\"skin\":\"heirloom\",\"wrap\":\"heirloom\",\"reveal\":\"instant\",\"celebration\":\"starlight\"}"
+  },
+  {
+   "about": "opening instant and confetti on edition 2, heirloom, heirloom, keys as sent",
+   "stored": "{\"presentation\":{\"version\":1,\"assetVersion\":2,\"skin\":\"heirloom\",\"wrap\":\"heirloom\",\"reveal\":\"instant\",\"celebration\":\"confetti\"}}",
+   "returned": "{\"version\":1,\"assetVersion\":2,\"skin\":\"heirloom\",\"wrap\":\"heirloom\",\"reveal\":\"instant\",\"celebration\":\"confetti\"}"
+  },
+  {
+   "about": "opening instant and confetti on edition 2, heirloom, heirloom, keys as stored",
+   "stored": "{\"presentation\":{\"skin\":\"heirloom\",\"wrap\":\"heirloom\",\"reveal\":\"instant\",\"version\":1,\"celebration\":\"confetti\",\"assetVersion\":2}}",
+   "returned": "{\"version\":1,\"assetVersion\":2,\"skin\":\"heirloom\",\"wrap\":\"heirloom\",\"reveal\":\"instant\",\"celebration\":\"confetti\"}"
+  },
+  {
+   "about": "opening instant and none on edition 2, heirloom, heirloom, keys as sent",
+   "stored": "{\"presentation\":{\"version\":1,\"assetVersion\":2,\"skin\":\"heirloom\",\"wrap\":\"heirloom\",\"reveal\":\"instant\",\"celebration\":\"none\"}}",
+   "returned": "{\"version\":1,\"assetVersion\":2,\"skin\":\"heirloom\",\"wrap\":\"heirloom\",\"reveal\":\"instant\",\"celebration\":\"none\"}"
+  },
+  {
+   "about": "opening instant and none on edition 2, heirloom, heirloom, keys as stored",
+   "stored": "{\"presentation\":{\"skin\":\"heirloom\",\"wrap\":\"heirloom\",\"reveal\":\"instant\",\"version\":1,\"celebration\":\"none\",\"assetVersion\":2}}",
+   "returned": "{\"version\":1,\"assetVersion\":2,\"skin\":\"heirloom\",\"wrap\":\"heirloom\",\"reveal\":\"instant\",\"celebration\":\"none\"}"
+  },
+  {
+   "about": "opening unfold and starlight on edition 2, present, emerald, keys as sent",
+   "stored": "{\"presentation\":{\"version\":1,\"assetVersion\":2,\"skin\":\"emerald\",\"wrap\":\"present\",\"reveal\":\"unfold\",\"celebration\":\"starlight\"}}",
+   "returned": "{\"version\":1,\"assetVersion\":2,\"skin\":\"emerald\",\"wrap\":\"present\",\"reveal\":\"unfold\",\"celebration\":\"starlight\"}"
+  },
+  {
+   "about": "opening unfold and starlight on edition 2, present, emerald, keys as stored",
+   "stored": "{\"presentation\":{\"skin\":\"emerald\",\"wrap\":\"present\",\"reveal\":\"unfold\",\"version\":1,\"celebration\":\"starlight\",\"assetVersion\":2}}",
+   "returned": "{\"version\":1,\"assetVersion\":2,\"skin\":\"emerald\",\"wrap\":\"present\",\"reveal\":\"unfold\",\"celebration\":\"starlight\"}"
+  },
+  {
+   "about": "opening unfold and confetti on edition 2, present, emerald, keys as sent",
+   "stored": "{\"presentation\":{\"version\":1,\"assetVersion\":2,\"skin\":\"emerald\",\"wrap\":\"present\",\"reveal\":\"unfold\",\"celebration\":\"confetti\"}}",
+   "returned": "{\"version\":1,\"assetVersion\":2,\"skin\":\"emerald\",\"wrap\":\"present\",\"reveal\":\"unfold\",\"celebration\":\"confetti\"}"
+  },
+  {
+   "about": "opening unfold and confetti on edition 2, present, emerald, keys as stored",
+   "stored": "{\"presentation\":{\"skin\":\"emerald\",\"wrap\":\"present\",\"reveal\":\"unfold\",\"version\":1,\"celebration\":\"confetti\",\"assetVersion\":2}}",
+   "returned": "{\"version\":1,\"assetVersion\":2,\"skin\":\"emerald\",\"wrap\":\"present\",\"reveal\":\"unfold\",\"celebration\":\"confetti\"}"
+  },
+  {
+   "about": "opening unfold and none on edition 2, present, emerald, keys as sent",
+   "stored": "{\"presentation\":{\"version\":1,\"assetVersion\":2,\"skin\":\"emerald\",\"wrap\":\"present\",\"reveal\":\"unfold\",\"celebration\":\"none\"}}",
+   "returned": "{\"version\":1,\"assetVersion\":2,\"skin\":\"emerald\",\"wrap\":\"present\",\"reveal\":\"unfold\",\"celebration\":\"none\"}"
+  },
+  {
+   "about": "opening unfold and none on edition 2, present, emerald, keys as stored",
+   "stored": "{\"presentation\":{\"skin\":\"emerald\",\"wrap\":\"present\",\"reveal\":\"unfold\",\"version\":1,\"celebration\":\"none\",\"assetVersion\":2}}",
+   "returned": "{\"version\":1,\"assetVersion\":2,\"skin\":\"emerald\",\"wrap\":\"present\",\"reveal\":\"unfold\",\"celebration\":\"none\"}"
+  },
+  {
+   "about": "opening instant and starlight on edition 2, present, emerald, keys as sent",
+   "stored": "{\"presentation\":{\"version\":1,\"assetVersion\":2,\"skin\":\"emerald\",\"wrap\":\"present\",\"reveal\":\"instant\",\"celebration\":\"starlight\"}}",
+   "returned": "{\"version\":1,\"assetVersion\":2,\"skin\":\"emerald\",\"wrap\":\"present\",\"reveal\":\"instant\",\"celebration\":\"starlight\"}"
+  },
+  {
+   "about": "opening instant and starlight on edition 2, present, emerald, keys as stored",
+   "stored": "{\"presentation\":{\"skin\":\"emerald\",\"wrap\":\"present\",\"reveal\":\"instant\",\"version\":1,\"celebration\":\"starlight\",\"assetVersion\":2}}",
+   "returned": "{\"version\":1,\"assetVersion\":2,\"skin\":\"emerald\",\"wrap\":\"present\",\"reveal\":\"instant\",\"celebration\":\"starlight\"}"
+  },
+  {
+   "about": "opening instant and confetti on edition 2, present, emerald, keys as sent",
+   "stored": "{\"presentation\":{\"version\":1,\"assetVersion\":2,\"skin\":\"emerald\",\"wrap\":\"present\",\"reveal\":\"instant\",\"celebration\":\"confetti\"}}",
+   "returned": "{\"version\":1,\"assetVersion\":2,\"skin\":\"emerald\",\"wrap\":\"present\",\"reveal\":\"instant\",\"celebration\":\"confetti\"}"
+  },
+  {
+   "about": "opening instant and confetti on edition 2, present, emerald, keys as stored",
+   "stored": "{\"presentation\":{\"skin\":\"emerald\",\"wrap\":\"present\",\"reveal\":\"instant\",\"version\":1,\"celebration\":\"confetti\",\"assetVersion\":2}}",
+   "returned": "{\"version\":1,\"assetVersion\":2,\"skin\":\"emerald\",\"wrap\":\"present\",\"reveal\":\"instant\",\"celebration\":\"confetti\"}"
+  },
+  {
+   "about": "opening instant and none on edition 2, present, emerald, keys as sent",
+   "stored": "{\"presentation\":{\"version\":1,\"assetVersion\":2,\"skin\":\"emerald\",\"wrap\":\"present\",\"reveal\":\"instant\",\"celebration\":\"none\"}}",
+   "returned": "{\"version\":1,\"assetVersion\":2,\"skin\":\"emerald\",\"wrap\":\"present\",\"reveal\":\"instant\",\"celebration\":\"none\"}"
+  },
+  {
+   "about": "opening instant and none on edition 2, present, emerald, keys as stored",
+   "stored": "{\"presentation\":{\"skin\":\"emerald\",\"wrap\":\"present\",\"reveal\":\"instant\",\"version\":1,\"celebration\":\"none\",\"assetVersion\":2}}",
+   "returned": "{\"version\":1,\"assetVersion\":2,\"skin\":\"emerald\",\"wrap\":\"present\",\"reveal\":\"instant\",\"celebration\":\"none\"}"
+  },
+  {
+   "about": "opening unfold and starlight on edition 2, card, coral, keys as sent",
+   "stored": "{\"presentation\":{\"version\":1,\"assetVersion\":2,\"skin\":\"coral\",\"wrap\":\"card\",\"reveal\":\"unfold\",\"celebration\":\"starlight\"}}",
+   "returned": "{\"version\":1,\"assetVersion\":2,\"skin\":\"coral\",\"wrap\":\"card\",\"reveal\":\"unfold\",\"celebration\":\"starlight\"}"
+  },
+  {
+   "about": "opening unfold and starlight on edition 2, card, coral, keys as stored",
+   "stored": "{\"presentation\":{\"skin\":\"coral\",\"wrap\":\"card\",\"reveal\":\"unfold\",\"version\":1,\"celebration\":\"starlight\",\"assetVersion\":2}}",
+   "returned": "{\"version\":1,\"assetVersion\":2,\"skin\":\"coral\",\"wrap\":\"card\",\"reveal\":\"unfold\",\"celebration\":\"starlight\"}"
+  },
+  {
+   "about": "opening unfold and confetti on edition 2, card, coral, keys as sent",
+   "stored": "{\"presentation\":{\"version\":1,\"assetVersion\":2,\"skin\":\"coral\",\"wrap\":\"card\",\"reveal\":\"unfold\",\"celebration\":\"confetti\"}}",
+   "returned": "{\"version\":1,\"assetVersion\":2,\"skin\":\"coral\",\"wrap\":\"card\",\"reveal\":\"unfold\",\"celebration\":\"confetti\"}"
+  },
+  {
+   "about": "opening unfold and confetti on edition 2, card, coral, keys as stored",
+   "stored": "{\"presentation\":{\"skin\":\"coral\",\"wrap\":\"card\",\"reveal\":\"unfold\",\"version\":1,\"celebration\":\"confetti\",\"assetVersion\":2}}",
+   "returned": "{\"version\":1,\"assetVersion\":2,\"skin\":\"coral\",\"wrap\":\"card\",\"reveal\":\"unfold\",\"celebration\":\"confetti\"}"
+  },
+  {
+   "about": "opening unfold and none on edition 2, card, coral, keys as sent",
+   "stored": "{\"presentation\":{\"version\":1,\"assetVersion\":2,\"skin\":\"coral\",\"wrap\":\"card\",\"reveal\":\"unfold\",\"celebration\":\"none\"}}",
+   "returned": "{\"version\":1,\"assetVersion\":2,\"skin\":\"coral\",\"wrap\":\"card\",\"reveal\":\"unfold\",\"celebration\":\"none\"}"
+  },
+  {
+   "about": "opening unfold and none on edition 2, card, coral, keys as stored",
+   "stored": "{\"presentation\":{\"skin\":\"coral\",\"wrap\":\"card\",\"reveal\":\"unfold\",\"version\":1,\"celebration\":\"none\",\"assetVersion\":2}}",
+   "returned": "{\"version\":1,\"assetVersion\":2,\"skin\":\"coral\",\"wrap\":\"card\",\"reveal\":\"unfold\",\"celebration\":\"none\"}"
+  },
+  {
+   "about": "opening instant and starlight on edition 2, card, coral, keys as sent",
+   "stored": "{\"presentation\":{\"version\":1,\"assetVersion\":2,\"skin\":\"coral\",\"wrap\":\"card\",\"reveal\":\"instant\",\"celebration\":\"starlight\"}}",
+   "returned": "{\"version\":1,\"assetVersion\":2,\"skin\":\"coral\",\"wrap\":\"card\",\"reveal\":\"instant\",\"celebration\":\"starlight\"}"
+  },
+  {
+   "about": "opening instant and starlight on edition 2, card, coral, keys as stored",
+   "stored": "{\"presentation\":{\"skin\":\"coral\",\"wrap\":\"card\",\"reveal\":\"instant\",\"version\":1,\"celebration\":\"starlight\",\"assetVersion\":2}}",
+   "returned": "{\"version\":1,\"assetVersion\":2,\"skin\":\"coral\",\"wrap\":\"card\",\"reveal\":\"instant\",\"celebration\":\"starlight\"}"
+  },
+  {
+   "about": "opening instant and confetti on edition 2, card, coral, keys as sent",
+   "stored": "{\"presentation\":{\"version\":1,\"assetVersion\":2,\"skin\":\"coral\",\"wrap\":\"card\",\"reveal\":\"instant\",\"celebration\":\"confetti\"}}",
+   "returned": "{\"version\":1,\"assetVersion\":2,\"skin\":\"coral\",\"wrap\":\"card\",\"reveal\":\"instant\",\"celebration\":\"confetti\"}"
+  },
+  {
+   "about": "opening instant and confetti on edition 2, card, coral, keys as stored",
+   "stored": "{\"presentation\":{\"skin\":\"coral\",\"wrap\":\"card\",\"reveal\":\"instant\",\"version\":1,\"celebration\":\"confetti\",\"assetVersion\":2}}",
+   "returned": "{\"version\":1,\"assetVersion\":2,\"skin\":\"coral\",\"wrap\":\"card\",\"reveal\":\"instant\",\"celebration\":\"confetti\"}"
+  },
+  {
+   "about": "opening instant and none on edition 2, card, coral, keys as sent",
+   "stored": "{\"presentation\":{\"version\":1,\"assetVersion\":2,\"skin\":\"coral\",\"wrap\":\"card\",\"reveal\":\"instant\",\"celebration\":\"none\"}}",
+   "returned": "{\"version\":1,\"assetVersion\":2,\"skin\":\"coral\",\"wrap\":\"card\",\"reveal\":\"instant\",\"celebration\":\"none\"}"
+  },
+  {
+   "about": "opening instant and none on edition 2, card, coral, keys as stored",
+   "stored": "{\"presentation\":{\"skin\":\"coral\",\"wrap\":\"card\",\"reveal\":\"instant\",\"version\":1,\"celebration\":\"none\",\"assetVersion\":2}}",
+   "returned": "{\"version\":1,\"assetVersion\":2,\"skin\":\"coral\",\"wrap\":\"card\",\"reveal\":\"instant\",\"celebration\":\"none\"}"
+  },
+  {
+   "about": "no readable design: nothing stored",
+   "stored": "null",
+   "returned": "{\"version\":1,\"assetVersion\":1,\"skin\":\"silver\",\"reveal\":\"instant\",\"celebration\":\"none\"}"
+  },
+  {
+   "about": "no readable design: empty metadata",
+   "stored": "{}",
+   "returned": "{\"version\":1,\"assetVersion\":1,\"skin\":\"silver\",\"reveal\":\"instant\",\"celebration\":\"none\"}"
+  },
+  {
+   "about": "no readable design: no design, a note only",
+   "stored": "{\"note\":\"Enjoy!\"}",
+   "returned": "{\"version\":1,\"assetVersion\":1,\"skin\":\"silver\",\"reveal\":\"instant\",\"celebration\":\"none\"}"
+  },
+  {
+   "about": "no readable design: design is null",
+   "stored": "{\"presentation\":null}",
+   "returned": "{\"version\":1,\"assetVersion\":1,\"skin\":\"silver\",\"reveal\":\"instant\",\"celebration\":\"none\"}"
+  },
+  {
+   "about": "no readable design: a legacy skin id only",
+   "stored": "{\"skinId\":\"coral\"}",
+   "returned": "{\"version\":1,\"assetVersion\":1,\"skin\":\"coral\",\"reveal\":\"instant\",\"celebration\":\"none\"}"
+  },
+  {
+   "about": "no readable design: a legacy locked skin id only",
+   "stored": "{\"skinId\":\"obsidian\"}",
+   "returned": "{\"version\":1,\"assetVersion\":1,\"skin\":\"obsidian\",\"reveal\":\"instant\",\"celebration\":\"none\"}"
+  },
+  {
+   "about": "no readable design: an unknown legacy skin id",
+   "stored": "{\"skinId\":\"not-a-skin\"}",
+   "returned": "{\"version\":1,\"assetVersion\":1,\"skin\":\"silver\",\"reveal\":\"instant\",\"celebration\":\"none\"}"
+  },
+  {
+   "about": "no readable design: a design of an unknown version",
+   "stored": "{\"presentation\":{\"version\":2,\"assetVersion\":1,\"skin\":\"silver\",\"reveal\":\"unfold\",\"celebration\":\"starlight\"}}",
+   "returned": "{\"version\":1,\"assetVersion\":1,\"skin\":\"silver\",\"reveal\":\"instant\",\"celebration\":\"none\"}"
+  },
+  {
+   "about": "no readable design: a design of an unknown edition",
+   "stored": "{\"presentation\":{\"version\":1,\"assetVersion\":55,\"skin\":\"obsidian\",\"reveal\":\"instant\",\"celebration\":\"none\"}}",
+   "returned": "{\"version\":1,\"assetVersion\":1,\"skin\":\"silver\",\"reveal\":\"instant\",\"celebration\":\"none\"}"
+  },
+  {
+   "about": "no readable design: a design with an unknown field",
+   "stored": "{\"presentation\":{\"version\":1,\"assetVersion\":1,\"skin\":\"silver\",\"charm\":\"heart\",\"reveal\":\"unfold\",\"celebration\":\"starlight\"}}",
+   "returned": "{\"version\":1,\"assetVersion\":1,\"skin\":\"silver\",\"reveal\":\"instant\",\"celebration\":\"none\"}"
+  },
+  {
+   "about": "no readable design: an unreadable design beside a legacy skin id",
+   "stored": "{\"presentation\":{\"version\":1,\"assetVersion\":2,\"skin\":\"silver\",\"wrap\":\"card\",\"reveal\":\"unfold\",\"celebration\":\"none\"},\"skinId\":\"amethyst\"}",
+   "returned": "{\"version\":1,\"assetVersion\":1,\"skin\":\"amethyst\",\"reveal\":\"instant\",\"celebration\":\"none\"}"
+  },
+  {
+   "about": "no readable design: a design that is a string",
+   "stored": "{\"presentation\":\"holoBlue\"}",
+   "returned": "{\"version\":1,\"assetVersion\":1,\"skin\":\"silver\",\"reveal\":\"instant\",\"celebration\":\"none\"}"
+  }
+ ]
+}

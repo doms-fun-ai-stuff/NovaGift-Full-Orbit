@@ -1,0 +1,279 @@
+/* The Aura clover in the header and its panel (S24), from the design reference's ui/header/controls.css: the clover,
+   the pale card with its wave, the meter and the grid of designs. The palette (--ink, --line, --blue and the rest) and
+   the panel's frame are controls.css's. Not taken: the reference's recent deliveries (the server sends none), its
+   tooltip, and its place under the clover (every panel here opens at the end of the control group). */
+
+/* The clover: a quiet icon, then the figure and its unit. */
+.nh-controls .nh-clover {
+  width: 26px;
+  height: 26px;
+  flex-shrink: 0;
+}
+.nh-controls .nova-wallet .nova-aura {
+  gap: 6px;
+  padding-inline: 8px;
+}
+.nh-controls .nova-wallet .nova-aura[aria-expanded] .nova-signal {
+  order: 1;
+}
+.nh-controls .nova-wallet .nova-aura[aria-expanded] .nova-total {
+  order: 2;
+}
+.nh-controls .nova-wallet button.nova-aura[aria-expanded] > :not(.nova-signal, .nova-total) {
+  color: var(--ink);
+}
+.nh-controls .nova-wallet button.nova-aura[aria-expanded] > .nova-total {
+  color: var(--sub);
+}
+.nh-controls .nova-wallet .nova-aura[aria-expanded='true'] {
+  background-color: var(--pale);
+}
+
+/* A phone keeps the clover: it opens the panel, which has the figures. The mark beside the menu gives it the room,
+   as in the reference. Below 351 px there is none left, and the prices panel still carries the points. */
+@media (max-width: 725px) {
+  .nh-controls .nova-wallet .nova-aura {
+    display: inline-flex;
+    padding-inline: 5px;
+    gap: 4px;
+  }
+  /* Out of sight, still part of the button's name. */
+  .nh-controls .nova-wallet .nova-aura > .nova-signal {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+@media (max-width: 519px) {
+  .nh-controls .nova-wallet .nova-aura {
+    padding-inline: 0;
+  }
+  .nh-controls .nova-wallet .nova-aura > :not(.nh-clover) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .nova-mobile:has(~ .nh-controls .nova-aura) .nova-brand img {
+    width: 60px;
+  }
+}
+@media (max-width: 385px) {
+  .nova-mobile:has(~ .nh-controls .nova-aura) .nova-brand img {
+    width: 44px;
+  }
+  .nh-controls .nova-wallet :is(.nova-price, .nova-aura) {
+    min-width: 40px;
+  }
+}
+@media (max-width: 350px) {
+  .nh-controls .nova-wallet .nova-aura {
+    display: none;
+  }
+}
+
+/* The panel: narrower than the others, its end kept in line with theirs. */
+.nh-menu:has(.nh-aura-panel) {
+  padding: 12px 16px 14px;
+}
+@media (min-width: 602px) {
+  .nh-menu:has(.nh-aura-panel) {
+    width: 372px !important;
+    margin-left: 128px;
+    max-height: min(740px, 100dvh - 90px) !important;
+  }
+}
+.nh-aura-panel {
+  outline: none;
+  font:
+    500 14px/1.42 'Inter Variable',
+    Inter,
+    sans-serif;
+  letter-spacing: -0.02em;
+}
+.nh-aura-panel :is(button, a) {
+  font: inherit;
+  color: inherit;
+  letter-spacing: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+.nh-aura-panel :is(button, a):focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+.nh-aura-panel svg {
+  flex-shrink: 0;
+  stroke-width: 1.65;
+}
+.nh-aura-panel .nh-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+.nh-aura-panel :is(h2, h3) {
+  margin: 0;
+  color: var(--ink);
+  font:
+    650 19px/1.25 'Inter Variable',
+    Inter,
+    sans-serif;
+  letter-spacing: -0.045em;
+}
+.nh-aura-panel h3 {
+  margin: 16px 0 8px;
+  font-size: 15px;
+  font-weight: 610;
+  letter-spacing: -0.03em;
+}
+.nh-aura-panel .nh-icon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-right: -10px;
+  border-radius: 50%;
+  color: var(--muted);
+}
+.nh-aura-panel .nh-icon:hover {
+  background: var(--wash);
+}
+.nh-aura-panel p {
+  margin: 14px 0;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 450;
+  line-height: 1.55;
+}
+.nh-aura-panel .nh-aura-rule {
+  margin: 14px 0 0;
+  font-size: 12px;
+}
+
+/* The card is pale in both themes, as in the reference. */
+.nh-aura {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  justify-content: center;
+  gap: 8px;
+  min-height: 146px;
+  padding: 18px 20px;
+  border-radius: 15px;
+  color: #152149;
+  background: #e4edff url('./aura-wave.svg') center/100% 100% no-repeat;
+}
+.nh-aura img {
+  position: absolute;
+  top: 14px;
+  right: 18px;
+  width: 62px;
+  pointer-events: none;
+}
+.nh-aura strong {
+  max-width: calc(100% - 57px);
+  overflow-wrap: anywhere;
+  font-size: 36px;
+  font-weight: 650;
+  line-height: 1.1;
+  letter-spacing: -0.045em;
+  font-variant-numeric: tabular-nums;
+}
+.nh-aura strong[data-long='true'] {
+  font-size: 23px;
+}
+.nh-aura strong small {
+  font-size: 16px;
+  font-weight: 550;
+  letter-spacing: -0.025em;
+}
+.nh-aura a {
+  font-weight: 560;
+}
+.nh-aura a:hover {
+  text-decoration: underline;
+}
+.nh-aura a:focus-visible {
+  outline-color: #244ff4;
+}
+.nh-meter {
+  width: 100%;
+  overflow: hidden;
+  border-radius: 20px;
+  background: #5c88d834;
+}
+.nh-meter i {
+  display: block;
+  height: 6px;
+  border-radius: inherit;
+  background: #244ff4;
+}
+.nh-rewards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+.nh-rewards a {
+  min-width: 0;
+  padding: 8px 6px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  text-align: center;
+  font-size: 12px;
+  color: var(--ink);
+}
+.nh-rewards a:hover {
+  background: var(--wash);
+}
+.nh-rewards :is(img, .nv-paper) {
+  display: block;
+  width: 100%;
+  height: 62px;
+  margin-bottom: 5px;
+  object-fit: contain;
+}
+.nh-rewards span {
+  display: block;
+}
+.nh-rewards small {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: 11.5px;
+  font-weight: 500;
+}
+.nh-rewards [data-unlocked='true'] small {
+  color: var(--blue);
+}
+
+/* Signed out: the header's own sign-in, drawn as the panel's one action. */
+.nh-aura-panel :is(.nh-primary, .nova-aura) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 44px;
+  border-radius: 30px;
+  background: var(--ink);
+  color: var(--paper);
+  font-weight: 570;
+}
+.nh-aura-panel .nova-aura > :is(.nh-clover, .nova-signal) {
+  display: none;
+}
+.nh-aura-panel .nova-aura > span {
+  font: inherit;
+  letter-spacing: inherit;
+}
+.nh-aura-panel button:disabled {
+  opacity: 0.65;
+  cursor: default;
+}

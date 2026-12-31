@@ -1,0 +1,50 @@
+{
+  "mode": "testnet",
+  "journey": "front-door-gift",
+  "network": "Test SDF Network ; September 2015",
+  "horizon": "https://horizon-testnet.stellar.org",
+  "startedAt": "2026-12-25T00:05:09.788Z",
+  "finishedAt": "2026-12-25T00:05:43.943Z",
+  "durationSeconds": 34,
+  "accounts": {
+    "sender": "GAKUDRBJXOUHAL5HNXIL4OUT7EFWVXDNWKVBA5MKNBXZQFZQQ2WDFKPU",
+    "distribution": "GC7GF2QE6LWOGQV4ZWURPSBCRE35PPIKMNTM6M6ZGK276Q5SB3V6MIBQ",
+    "recipient": "GC6MCES6HGE5YYCP2PPLFCVDT2LEM6JLHP7VLHTJOVB5TAT2KRJDI4DT"
+  },
+  "deposits": [
+    {
+      "label": "first gift, 5 XLM, one payment after a double click",
+      "hash": "2f3b5e680b60c8b106076248d72d612b1d53bb47084e1675a3188ad63918dc94",
+      "ledger": 6426692,
+      "source": "GAKUDRBJXOUHAL5HNXIL4OUT7EFWVXDNWKVBA5MKNBXZQFZQQ2WDFKPU",
+      "operation": "payment",
+      "destination": "GC7GF2QE6LWOGQV4ZWURPSBCRE35PPIKMNTM6M6ZGK276Q5SB3V6MIBQ",
+      "amount": "5 XLM",
+      "memo": "NG-2PG65G8QMR",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/2f3b5e680b60c8b106076248d72d612b1d53bb47084e1675a3188ad63918dc94"
+    },
+    {
+      "label": "second gift, 3 XLM, one payment across a reload",
+      "hash": "574b8407c8e223bb11628c694c3823fca4d81c12a299391dfe34c8af183bda36",
+      "ledger": 6426696,
+      "source": "GAKUDRBJXOUHAL5HNXIL4OUT7EFWVXDNWKVBA5MKNBXZQFZQQ2WDFKPU",
+      "operation": "payment",
+      "destination": "GC7GF2QE6LWOGQV4ZWURPSBCRE35PPIKMNTM6M6ZGK276Q5SB3V6MIBQ",
+      "amount": "3 XLM",
+      "memo": "NG-KHME48BVET",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/574b8407c8e223bb11628c694c3823fca4d81c12a299391dfe34c8af183bda36"
+    }
+  ],
+  "payout": {
+    "label": "first gift claimed to a new account",
+    "hash": "a764e8b30154bce1593cfb3fafaeb7c2d91cd26bf044f9ebe88f46b7d63bf3d5",
+    "ledger": 6426694,
+    "source": "GC7GF2QE6LWOGQV4ZWURPSBCRE35PPIKMNTM6M6ZGK276Q5SB3V6MIBQ",
+    "operation": "create_account",
+    "destination": "GC6MCES6HGE5YYCP2PPLFCVDT2LEM6JLHP7VLHTJOVB5TAT2KRJDI4DT",
+    "amount": "5 XLM",
+    "memo": null,
+    "explorer": "https://stellar.expert/explorer/testnet/tx/a764e8b30154bce1593cfb3fafaeb7c2d91cd26bf044f9ebe88f46b7d63bf3d5"
+  },
+  "notRun": "expiry and take-back of the second gift (the front door's shortest expiry is one hour)"
+}

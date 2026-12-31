@@ -1,0 +1,136 @@
+/* Create a gift in the new look: the design reference's rules for this page (styles/gift.css and the shared pill rule
+   of styles/showroom.css at d81cee9), kept beside the page and under .nv-create, so that no other page changes.
+   One thing is not the reference's: the sentences about the sender's money stand above the button they are about,
+   where the reference has them under it. The page itself is written in that order. */
+.nv-create {
+  container: create-gift / inline-size;
+}
+
+/* The banner over a blank form. A started gift keeps the plain title (.nv-title). */
+.nv-create-banner {
+  display: flex;
+  align-items: center;
+  position: relative;
+  isolation: isolate;
+  min-height: clamp(160px, 17cqi, 216px);
+  margin-bottom: clamp(16px, 2cqi, 26px);
+  padding: 2cqi 4.1cqi;
+  border-radius: clamp(16px, 1.65cqi, 25px);
+  background: #010b20;
+  box-shadow: 0 6px 18px -12px #1e37605e;
+}
+.nv-create-banner::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 0 auto;
+  z-index: -1;
+  height: 100%;
+  aspect-ratio: 3;
+  max-width: 100%;
+  border-radius: inherit;
+  background: url('/gifts/create-banner.webp') right center / auto 100% no-repeat;
+  mask-image: linear-gradient(to right, transparent, black 30%);
+}
+.nv-create-banner h1 {
+  margin: 0;
+  color: white;
+  font-size: clamp(30px, 3.8cqi, 50px);
+  font-weight: 700;
+  line-height: 1.04;
+  letter-spacing: -0.05em;
+}
+@container create-gift (max-width: 540px) {
+  .nv-create-banner {
+    min-height: 33.33cqi;
+    padding-left: 6cqi;
+  }
+  .nv-create-banner h1 {
+    font-size: 7.4cqi;
+  }
+  .nv-create-banner h1 span {
+    display: block;
+  }
+}
+
+/* Pills. The primary button wears the logo blue in both themes, the others keep their neutral surface. */
+.nv-create :is(.nv-button, .nv-options button, .nv-stage-top button, .nv-controls div, .nv-controls button) {
+  border-radius: 999px;
+}
+.nv-create .nv-button:not(.secondary) {
+  border: 0;
+  background: var(--nv-action-fill) 65% center / 120% 100% var(--nv-logo-blue);
+  box-shadow: var(--nv-action-shadow);
+  color: #fff;
+  font-weight: 650;
+  transition:
+    background-position 0.3s ease,
+    box-shadow 0.2s;
+}
+.nv-create :is(.nv-button, .nv-link):focus-visible {
+  outline: 2px solid #668aff;
+  outline-offset: 3px;
+}
+@media (hover: hover) {
+  .nv-create .nv-button:not(.secondary, :disabled):hover {
+    background-position: 0% center;
+    box-shadow:
+      inset 0 1px 0 #ffffff59,
+      0 5px 14px #0500f13b;
+  }
+}
+
+/* The form. */
+.nv-create form.nv-form,
+.nv-create form.nv-form > fieldset {
+  gap: 24px;
+}
+.nv-create form.nv-form .nv-actions {
+  margin-top: 0;
+}
+.nv-create form.nv-form .nv-muted {
+  font-size: 13px;
+}
+.nv-create form.nv-form > .nv-hint {
+  padding: 11px 14px;
+  border-radius: 13px;
+  background: var(--nv-fill);
+  color: var(--nv-muted);
+  font-size: 13px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.nv-create .nv-form p a {
+  color: var(--nv-ink);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+/* Send goes to the first field that needs something: it comes into view with room above it and for its message below. */
+.nv-create form.nv-form label {
+  scroll-margin: 96px 0 84px;
+}
+/* A field and its own message belong together: closer than two fields are. The message to the recipient has none:
+   an alert after it is about the last try to send. */
+.nv-create form.nv-form :is(.nv-pair, label:not(:has(textarea))) + :is([role='alert'], .nv-muted:is([data-testid='gift-min-warning'], [data-testid='gift-balance-warning'], [data-testid='gift-wallet-only'])) {
+  margin-top: -13px;
+}
+@container create-gift (max-width: 760px) {
+  .nv-create form.nv-form,
+  .nv-create form.nv-form > fieldset {
+    gap: 16px;
+  }
+  .nv-create form.nv-form :is(.nv-pair, label:not(:has(textarea))) + :is([role='alert'], .nv-muted:is([data-testid='gift-min-warning'], [data-testid='gift-balance-warning'], [data-testid='gift-wallet-only'])) {
+    margin-top: -7px;
+  }
+}
+
+/* What was confirmed at review, over a started gift to a username. */
+.nv-create-note {
+  padding: 12px 16px;
+  border: 1px solid var(--nv-line);
+  border-radius: 16px;
+  background: var(--nv-panel);
+  color: var(--nv-text);
+  font-size: 14px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}

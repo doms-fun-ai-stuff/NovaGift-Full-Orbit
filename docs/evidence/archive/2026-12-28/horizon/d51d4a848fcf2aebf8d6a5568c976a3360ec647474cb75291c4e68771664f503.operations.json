@@ -1,0 +1,47 @@
+{
+  "_links": {
+    "self": {
+      "href": "https://horizon-testnet.stellar.org/transactions/d51d4a848fcf2aebf8d6a5568c976a3360ec647474cb75291c4e68771664f503/operations?cursor=&limit=200&order=asc"
+    },
+    "next": {
+      "href": "https://horizon-testnet.stellar.org/transactions/d51d4a848fcf2aebf8d6a5568c976a3360ec647474cb75291c4e68771664f503/operations?cursor=27912356801552385&limit=200&order=asc"
+    },
+    "prev": {
+      "href": "https://horizon-testnet.stellar.org/transactions/d51d4a848fcf2aebf8d6a5568c976a3360ec647474cb75291c4e68771664f503/operations?cursor=27912356801552385&limit=200&order=desc"
+    }
+  },
+  "_embedded": {
+    "records": [
+      {
+        "_links": {
+          "self": {
+            "href": "https://horizon-testnet.stellar.org/operations/27912356801552385"
+          },
+          "transaction": {
+            "href": "https://horizon-testnet.stellar.org/transactions/d51d4a848fcf2aebf8d6a5568c976a3360ec647474cb75291c4e68771664f503"
+          },
+          "effects": {
+            "href": "https://horizon-testnet.stellar.org/operations/27912356801552385/effects"
+          },
+          "succeeds": {
+            "href": "https://horizon-testnet.stellar.org/effects?order=desc&cursor=27912356801552385"
+          },
+          "precedes": {
+            "href": "https://horizon-testnet.stellar.org/effects?order=asc&cursor=27912356801552385"
+          }
+        },
+        "id": "27912356801552385",
+        "paging_token": "27912356801552385",
+        "transaction_successful": true,
+        "source_account": "GAIH3ULLFQ4DGSECF2AR555KZ4KNDGEKN4AFI4SU2M7B43MGK3QJZNSR",
+        "type": "create_account",
+        "type_i": 0,
+        "created_at": "2026-12-29T04:18:41Z",
+        "transaction_hash": "d51d4a848fcf2aebf8d6a5568c976a3360ec647474cb75291c4e68771664f503",
+        "starting_balance": "10000.0000000",
+        "funder": "GAIH3ULLFQ4DGSECF2AR555KZ4KNDGEKN4AFI4SU2M7B43MGK3QJZNSR",
+        "account": "GDNAWB2KZOEMW6FCVOIEMIW535SVVC4NGKFXL4MKQUOA5HMTY3BMK5YC"
+      }
+    ]
+  }
+}

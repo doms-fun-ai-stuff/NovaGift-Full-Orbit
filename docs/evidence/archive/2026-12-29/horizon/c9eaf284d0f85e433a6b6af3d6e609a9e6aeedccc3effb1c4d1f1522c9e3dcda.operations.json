@@ -1,0 +1,66 @@
+{
+  "_links": {
+    "self": {
+      "href": "https://horizon-testnet.stellar.org/transactions/c9eaf284d0f85e433a6b6af3d6e609a9e6aeedccc3effb1c4d1f1522c9e3dcda/operations?cursor=&limit=200&order=asc"
+    },
+    "next": {
+      "href": "https://horizon-testnet.stellar.org/transactions/c9eaf284d0f85e433a6b6af3d6e609a9e6aeedccc3effb1c4d1f1522c9e3dcda/operations?cursor=27969690320035841&limit=200&order=asc"
+    },
+    "prev": {
+      "href": "https://horizon-testnet.stellar.org/transactions/c9eaf284d0f85e433a6b6af3d6e609a9e6aeedccc3effb1c4d1f1522c9e3dcda/operations?cursor=27969690320035841&limit=200&order=desc"
+    }
+  },
+  "_embedded": {
+    "records": [
+      {
+        "_links": {
+          "self": {
+            "href": "https://horizon-testnet.stellar.org/operations/27969690320035841"
+          },
+          "transaction": {
+            "href": "https://horizon-testnet.stellar.org/transactions/c9eaf284d0f85e433a6b6af3d6e609a9e6aeedccc3effb1c4d1f1522c9e3dcda"
+          },
+          "effects": {
+            "href": "https://horizon-testnet.stellar.org/operations/27969690320035841/effects"
+          },
+          "succeeds": {
+            "href": "https://horizon-testnet.stellar.org/effects?order=desc&cursor=27969690320035841"
+          },
+          "precedes": {
+            "href": "https://horizon-testnet.stellar.org/effects?order=asc&cursor=27969690320035841"
+          }
+        },
+        "id": "27969690320035841",
+        "paging_token": "27969690320035841",
+        "transaction_successful": true,
+        "source_account": "GCSQTQIO64ALCOCEITXNW233JQYRWV2ASOAT6WW5VIBVT6HBRF4OEX6H",
+        "type": "invoke_host_function",
+        "type_i": 24,
+        "created_at": "2026-12-29T22:51:07Z",
+        "transaction_hash": "c9eaf284d0f85e433a6b6af3d6e609a9e6aeedccc3effb1c4d1f1522c9e3dcda",
+        "function": "HostFunctionTypeHostFunctionTypeInvokeContract",
+        "parameters": [
+          {
+            "value": "AAAAEgAAAAFNystgLJg6UU72eqM8GCzrq/kkqJqXRiRb66VZGlNg/g==",
+            "type": "Address"
+          },
+          {
+            "value": "AAAADwAAAARtaW50",
+            "type": "Sym"
+          },
+          {
+            "value": "AAAAEgAAAAAAAAAAsxKGAeFg+OaK45ebcSeGtZOmhF7/pCesgdupHAy2vPM=",
+            "type": "Address"
+          },
+          {
+            "value": "AAAAAwAAAAE=",
+            "type": "U32"
+          }
+        ],
+        "address": "",
+        "salt": "",
+        "asset_balance_changes": null
+      }
+    ]
+  }
+}

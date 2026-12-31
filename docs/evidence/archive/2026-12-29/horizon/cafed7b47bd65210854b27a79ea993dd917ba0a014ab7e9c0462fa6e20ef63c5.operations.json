@@ -1,0 +1,47 @@
+{
+  "_links": {
+    "self": {
+      "href": "https://horizon-testnet.stellar.org/transactions/cafed7b47bd65210854b27a79ea993dd917ba0a014ab7e9c0462fa6e20ef63c5/operations?cursor=&limit=200&order=asc"
+    },
+    "next": {
+      "href": "https://horizon-testnet.stellar.org/transactions/cafed7b47bd65210854b27a79ea993dd917ba0a014ab7e9c0462fa6e20ef63c5/operations?cursor=27964854186831873&limit=200&order=asc"
+    },
+    "prev": {
+      "href": "https://horizon-testnet.stellar.org/transactions/cafed7b47bd65210854b27a79ea993dd917ba0a014ab7e9c0462fa6e20ef63c5/operations?cursor=27964854186831873&limit=200&order=desc"
+    }
+  },
+  "_embedded": {
+    "records": [
+      {
+        "_links": {
+          "self": {
+            "href": "https://horizon-testnet.stellar.org/operations/27964854186831873"
+          },
+          "transaction": {
+            "href": "https://horizon-testnet.stellar.org/transactions/cafed7b47bd65210854b27a79ea993dd917ba0a014ab7e9c0462fa6e20ef63c5"
+          },
+          "effects": {
+            "href": "https://horizon-testnet.stellar.org/operations/27964854186831873/effects"
+          },
+          "succeeds": {
+            "href": "https://horizon-testnet.stellar.org/effects?order=desc&cursor=27964854186831873"
+          },
+          "precedes": {
+            "href": "https://horizon-testnet.stellar.org/effects?order=asc&cursor=27964854186831873"
+          }
+        },
+        "id": "27964854186831873",
+        "paging_token": "27964854186831873",
+        "transaction_successful": true,
+        "source_account": "GAIH3ULLFQ4DGSECF2AR555KZ4KNDGEKN4AFI4SU2M7B43MGK3QJZNSR",
+        "type": "create_account",
+        "type_i": 0,
+        "created_at": "2026-12-29T21:17:16Z",
+        "transaction_hash": "cafed7b47bd65210854b27a79ea993dd917ba0a014ab7e9c0462fa6e20ef63c5",
+        "starting_balance": "10000.0000000",
+        "funder": "GAIH3ULLFQ4DGSECF2AR555KZ4KNDGEKN4AFI4SU2M7B43MGK3QJZNSR",
+        "account": "GDW56GWV657ILJLFWNISR7J7NAPJKKQMANDS6EZASDRVHIGLCYEN3RGJ"
+      }
+    ]
+  }
+}

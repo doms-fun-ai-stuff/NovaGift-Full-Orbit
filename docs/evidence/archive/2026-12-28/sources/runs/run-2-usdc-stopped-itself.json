@@ -1,0 +1,66 @@
+{
+ "version": 1,
+ "kind": "novagift-rehearsal-run",
+ "label": "run 2: The first attempt with USDC at both ends, which stopped itself",
+ "mode": "testnet",
+ "networkPassphrase": "Test SDF Network ; September 2015",
+ "writtenAfterRun": {
+  "at": "2026-12-29",
+  "by": "a reading program of this project, after the run",
+  "from": "public answers of the Testnet services, asked without a key",
+  "note": "The reading program kept these facts and the SHA-256 of each envelope, not the envelopes themselves."
+ },
+ "firstTransactionAt": "2026-12-29T03:40:06Z",
+ "lastTransactionAt": "2026-12-29T03:40:11Z",
+ "accounts": {
+  "host": "GDSARP5UGXVKSC4QMKHQ77SPLV7AU7EZT5WCTMBSXRROHO7Q7SUNJICG",
+  "payout account": "GD7HB2EL5RLFM57F5ACHRSQKVQ5HA2R74AJONQMGTTAG4NOHRFRU3IRB"
+ },
+ "contracts": {},
+ "transactions": [
+  {
+   "no": 1,
+   "label": "run 2, 1: The faucet opens the host account",
+   "kind": "friendbot",
+   "hash": "8f523ceddf212247ad910872925661b2088808b9c3e0aba794c7813962777eaa",
+   "ledger": 6498389,
+   "envelopeSha256": "b0ba02de3e57f7ccddb455772f1a81a42542d850907a88212766fd78f5522856",
+   "feeChargedStroops": 100,
+   "resultCode": 0,
+   "source": "GDQYJDRG4PJQAG7HBIIGBY3VO2PCUKV5ABXR7OHTYHZMPXOKNMLORD6C",
+   "sequence": "25793288657174925",
+   "feeMaxStroops": 1000000,
+   "at": "2026-12-29T03:40:06Z"
+  },
+  {
+   "no": 2,
+   "label": "run 2, 2: The host opens the payout account",
+   "kind": "transaction",
+   "hash": "9bd76b0c44df8f2c9f7035408205fc794fb5c67e98581b3ff6b7485ab7edd7a6",
+   "ledger": 6498390,
+   "envelopeSha256": "179a047fc2ffe711c01aed9fb0f0cb2eba629e739a735a51cffd3da796daa87d",
+   "feeChargedStroops": 100,
+   "resultCode": 0,
+   "source": "GDSARP5UGXVKSC4QMKHQ77SPLV7AU7EZT5WCTMBSXRROHO7Q7SUNJICG",
+   "sequence": "27910368231686145",
+   "feeMaxStroops": 100,
+   "at": "2026-12-29T03:40:11Z"
+  }
+ ],
+ "balancesReadAfterTheRun": {
+  "GDSARP5UGXVKSC4QMKHQ77SPLV7AU7EZT5WCTMBSXRROHO7Q7SUNJICG": {
+   "role": "host",
+   "readAtLedger": 6498500,
+   "exists": true,
+   "xlmStroops": "99988999900",
+   "sequence": "27910368231686145"
+  },
+  "GD7HB2EL5RLFM57F5ACHRSQKVQ5HA2R74AJONQMGTTAG4NOHRFRU3IRB": {
+   "role": "payout account",
+   "readAtLedger": 6498500,
+   "exists": true,
+   "xlmStroops": "11000000",
+   "sequence": "27910372526653440"
+  }
+ }
+}

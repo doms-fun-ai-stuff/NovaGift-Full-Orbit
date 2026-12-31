@@ -1,0 +1,48 @@
+{
+  "_links": {
+    "self": {
+      "href": "https://horizon-testnet.stellar.org/transactions/0319a00fe8929fa1d6f989a15880c8a2f648bedc8ea736fbfcaa2066910dd250/operations?cursor=&limit=200&order=asc"
+    },
+    "next": {
+      "href": "https://horizon-testnet.stellar.org/transactions/0319a00fe8929fa1d6f989a15880c8a2f648bedc8ea736fbfcaa2066910dd250/operations?cursor=28022359503945729&limit=200&order=asc"
+    },
+    "prev": {
+      "href": "https://horizon-testnet.stellar.org/transactions/0319a00fe8929fa1d6f989a15880c8a2f648bedc8ea736fbfcaa2066910dd250/operations?cursor=28022359503945729&limit=200&order=desc"
+    }
+  },
+  "_embedded": {
+    "records": [
+      {
+        "_links": {
+          "self": {
+            "href": "https://horizon-testnet.stellar.org/operations/28022359503945729"
+          },
+          "transaction": {
+            "href": "https://horizon-testnet.stellar.org/transactions/0319a00fe8929fa1d6f989a15880c8a2f648bedc8ea736fbfcaa2066910dd250"
+          },
+          "effects": {
+            "href": "https://horizon-testnet.stellar.org/operations/28022359503945729/effects"
+          },
+          "succeeds": {
+            "href": "https://horizon-testnet.stellar.org/effects?order=desc&cursor=28022359503945729"
+          },
+          "precedes": {
+            "href": "https://horizon-testnet.stellar.org/effects?order=asc&cursor=28022359503945729"
+          }
+        },
+        "id": "28022359503945729",
+        "paging_token": "28022359503945729",
+        "transaction_successful": true,
+        "source_account": "GABGJWKYQTVP7WSAT3YWL5FRXUBWO2UE2QRXP7JH6UGH64D5NW46FZDB",
+        "type": "payment",
+        "type_i": 1,
+        "created_at": "2026-12-30T15:53:02Z",
+        "transaction_hash": "0319a00fe8929fa1d6f989a15880c8a2f648bedc8ea736fbfcaa2066910dd250",
+        "asset_type": "native",
+        "from": "GABGJWKYQTVP7WSAT3YWL5FRXUBWO2UE2QRXP7JH6UGH64D5NW46FZDB",
+        "to": "GAPYLHGVA7SG4IUIIWKPOMPBU5RE2RFD5LIQ7RBCQLJTCKPH2UCTJO3F",
+        "amount": "1.0000000"
+      }
+    ]
+  }
+}

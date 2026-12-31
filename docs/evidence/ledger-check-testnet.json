@@ -1,0 +1,1441 @@
+{
+  "generatedAt": "2026-12-25T00:10:06.265Z",
+  "mode": "testnet",
+  "result": "PASS",
+  "failure": null,
+  "events": [
+    {
+      "id": "cmy2789450004je1qoaaus8iw",
+      "name": "Volunteer Night my277xji",
+      "kind": "QR event, POOL",
+      "sheet": {
+        "funded": "60000000",
+        "paid": "60000000",
+        "reserved": "0",
+        "available": "0",
+        "excess": "0",
+        "refunded": "0",
+        "refundRequested": "0",
+        "refundConfirmed": "0",
+        "gifts": 2,
+        "usdcGifts": 0,
+        "usdcDelivered": "0"
+      },
+      "identityHolds": true,
+      "checks": [
+        {
+          "id": "funded",
+          "status": "PASS",
+          "detail": "Volunteer Night my277xji: 1 deposit(s) total 6 XLM, as recorded"
+        },
+        {
+          "id": "paid",
+          "status": "PASS",
+          "detail": "Volunteer Night my277xji: 2 confirmed payout(s) total 6 XLM, as recorded"
+        },
+        {
+          "id": "identity",
+          "status": "PASS",
+          "detail": "Volunteer Night my277xji: funded = paid + reserved + available + excess + refunded"
+        },
+        {
+          "id": "deposit",
+          "status": "PASS",
+          "detail": "Volunteer Night my277xji: deposit e0c4c4aa1e42 of 6 XLM is on the ledger: one payment from the project owner, with the event memo"
+        },
+        {
+          "id": "spending",
+          "status": "PASS",
+          "detail": "Volunteer Night my277xji: recorded spending 6 XLM equals its 2 payout job(s)"
+        },
+        {
+          "id": "payout-job",
+          "status": "PASS",
+          "detail": "Volunteer Night my277xji: 1 used ticket, 1 redeemed pass; each with exactly one payout job (2 confirmed, 0 in flight, 0 failed)"
+        },
+        {
+          "id": "payout",
+          "status": "PASS",
+          "detail": "Volunteer Night my277xji: scan of 3 XLM to GDBI4OH6UKICICM7JV72HJORDXHVKFJULRNY7QMRHQ4Z6SKKDPEYJBLK is on the ledger"
+        },
+        {
+          "id": "payout",
+          "status": "PASS",
+          "detail": "Volunteer Night my277xji: saved spot of 3 XLM to GCDPY4SWW4PXQMSHGPS26TGYKXNOGBDLTYTSVWRTNIQMZLN62D3EJ535 is on the ledger"
+        }
+      ]
+    },
+    {
+      "id": "cmy27hc5a000kje1qe5rpj5fd",
+      "name": "A hosts my277xji",
+      "kind": "QR event, POOL",
+      "sheet": {
+        "funded": "10000000",
+        "paid": "10000000",
+        "reserved": "0",
+        "available": "0",
+        "excess": "0",
+        "refunded": "0",
+        "refundRequested": "0",
+        "refundConfirmed": "0",
+        "gifts": 1,
+        "usdcGifts": 0,
+        "usdcDelivered": "0"
+      },
+      "identityHolds": true,
+      "checks": [
+        {
+          "id": "funded",
+          "status": "PASS",
+          "detail": "A hosts my277xji: 1 deposit(s) total 1 XLM, as recorded"
+        },
+        {
+          "id": "paid",
+          "status": "PASS",
+          "detail": "A hosts my277xji: 1 confirmed payout(s) total 1 XLM, as recorded"
+        },
+        {
+          "id": "identity",
+          "status": "PASS",
+          "detail": "A hosts my277xji: funded = paid + reserved + available + excess + refunded"
+        },
+        {
+          "id": "deposit",
+          "status": "PASS",
+          "detail": "A hosts my277xji: deposit bded893e4866 of 1 XLM is on the ledger: one payment from the project owner, with the event memo"
+        },
+        {
+          "id": "spending",
+          "status": "PASS",
+          "detail": "A hosts my277xji: recorded spending 1 XLM equals its 1 payout job(s)"
+        },
+        {
+          "id": "payout-job",
+          "status": "PASS",
+          "detail": "A hosts my277xji: 1 used ticket; each with exactly one payout job (1 confirmed, 0 in flight, 0 failed)"
+        },
+        {
+          "id": "payout",
+          "status": "PASS",
+          "detail": "A hosts my277xji: scan of 1 XLM to GCDPY4SWW4PXQMSHGPS26TGYKXNOGBDLTYTSVWRTNIQMZLN62D3EJ535 is on the ledger"
+        }
+      ]
+    },
+    {
+      "id": "cmy27hwa1000vje1qg7yg2ygk",
+      "name": "[removed: email address]",
+      "kind": "standard gifts",
+      "sheet": {
+        "funded": "10000000",
+        "paid": "10000000",
+        "reserved": "0",
+        "available": "0",
+        "excess": "0",
+        "refunded": "0",
+        "refundRequested": "0",
+        "refundConfirmed": "0",
+        "gifts": 1,
+        "usdcGifts": 0,
+        "usdcDelivered": "0"
+      },
+      "identityHolds": true,
+      "checks": [
+        {
+          "id": "funded",
+          "status": "PASS",
+          "detail": "[removed: email address]"
+        },
+        {
+          "id": "paid",
+          "status": "PASS",
+          "detail": "[removed: email address]"
+        },
+        {
+          "id": "identity",
+          "status": "PASS",
+          "detail": "[removed: email address]"
+        },
+        {
+          "id": "deposit",
+          "status": "PASS",
+          "detail": "[removed: email address]"
+        },
+        {
+          "id": "spending",
+          "status": "PASS",
+          "detail": "[removed: email address]"
+        },
+        {
+          "id": "payout-job",
+          "status": "PASS",
+          "detail": "[removed: email address]"
+        },
+        {
+          "id": "payout",
+          "status": "PASS",
+          "detail": "[removed: email address]"
+        }
+      ]
+    },
+    {
+      "id": "cmy27id150017je1qhuuqrk26",
+      "name": "[removed: email address]",
+      "kind": "standard gifts",
+      "sheet": {
+        "funded": "10000000",
+        "paid": "10000000",
+        "reserved": "0",
+        "available": "0",
+        "excess": "0",
+        "refunded": "0",
+        "refundRequested": "0",
+        "refundConfirmed": "0",
+        "gifts": 1,
+        "usdcGifts": 0,
+        "usdcDelivered": "0"
+      },
+      "identityHolds": true,
+      "checks": [
+        {
+          "id": "funded",
+          "status": "PASS",
+          "detail": "[removed: email address]"
+        },
+        {
+          "id": "paid",
+          "status": "PASS",
+          "detail": "[removed: email address]"
+        },
+        {
+          "id": "identity",
+          "status": "PASS",
+          "detail": "[removed: email address]"
+        },
+        {
+          "id": "deposit",
+          "status": "PASS",
+          "detail": "[removed: email address]"
+        },
+        {
+          "id": "spending",
+          "status": "PASS",
+          "detail": "[removed: email address]"
+        },
+        {
+          "id": "payout-job",
+          "status": "PASS",
+          "detail": "[removed: email address]"
+        },
+        {
+          "id": "payout",
+          "status": "PASS",
+          "detail": "[removed: email address]"
+        }
+      ]
+    },
+    {
+      "id": "cmy27jg420004jewp4c93ks9t",
+      "name": "Design Night my27jezx",
+      "kind": "QR event, POOL",
+      "sheet": {
+        "funded": "10000000",
+        "paid": "0",
+        "reserved": "0",
+        "available": "10000000",
+        "excess": "0",
+        "refunded": "0",
+        "refundRequested": "0",
+        "refundConfirmed": "0",
+        "gifts": 0,
+        "usdcGifts": 0,
+        "usdcDelivered": "0"
+      },
+      "identityHolds": true,
+      "checks": [
+        {
+          "id": "funded",
+          "status": "PASS",
+          "detail": "Design Night my27jezx: 1 deposit(s) total 1 XLM, as recorded"
+        },
+        {
+          "id": "paid",
+          "status": "PASS",
+          "detail": "Design Night my27jezx: 0 confirmed payout(s) total 0 XLM, as recorded"
+        },
+        {
+          "id": "identity",
+          "status": "PASS",
+          "detail": "Design Night my27jezx: funded = paid + reserved + available + excess + refunded"
+        },
+        {
+          "id": "deposit",
+          "status": "PASS",
+          "detail": "Design Night my27jezx: deposit 2bcd6b418fca of 1 XLM is on the ledger: one payment from the project owner, with the event memo"
+        },
+        {
+          "id": "spending",
+          "status": "PASS",
+          "detail": "Design Night my27jezx: recorded spending 0 XLM equals its 0 payout job(s)"
+        },
+        {
+          "id": "payout-job",
+          "status": "PASS",
+          "detail": "Design Night my27jezx: nothing consumed, and no payout job"
+        }
+      ]
+    },
+    {
+      "id": "cmy27lneu0006jecpfhkqzeir",
+      "name": "Open and track my27lchm",
+      "kind": "standard gifts",
+      "sheet": {
+        "funded": "60000000",
+        "paid": "30000000",
+        "reserved": "0",
+        "available": "0",
+        "excess": "0",
+        "refunded": "30000000",
+        "refundRequested": "30000000",
+        "refundConfirmed": "30000000",
+        "gifts": 1,
+        "usdcGifts": 0,
+        "usdcDelivered": "0"
+      },
+      "identityHolds": true,
+      "checks": [
+        {
+          "id": "funded",
+          "status": "PASS",
+          "detail": "Open and track my27lchm: 1 deposit(s) total 6 XLM, as recorded"
+        },
+        {
+          "id": "paid",
+          "status": "PASS",
+          "detail": "Open and track my27lchm: 1 confirmed payout(s) total 3 XLM, as recorded"
+        },
+        {
+          "id": "refunds",
+          "status": "PASS",
+          "detail": "Open and track my27lchm: 3 XLM refunded and confirmed"
+        },
+        {
+          "id": "identity",
+          "status": "PASS",
+          "detail": "Open and track my27lchm: funded = paid + reserved + available + excess + refunded"
+        },
+        {
+          "id": "deposit",
+          "status": "PASS",
+          "detail": "Open and track my27lchm: deposit 6b25aea02ee0 of 6 XLM is on the ledger: one payment from the project owner, with the event memo"
+        },
+        {
+          "id": "spending",
+          "status": "PASS",
+          "detail": "Open and track my27lchm: recorded spending 3 XLM equals its 1 payout job(s)"
+        },
+        {
+          "id": "payout-job",
+          "status": "PASS",
+          "detail": "Open and track my27lchm: 1 claimed emailed gift; each with exactly one payout job (1 confirmed, 0 in flight, 0 failed)"
+        },
+        {
+          "id": "payout",
+          "status": "PASS",
+          "detail": "Open and track my27lchm: gift of 3 XLM to GD6DN2HP3J4RZGKYZO5VJL4RVG653JSNORUZHQPPNDJ4QG352SSXD732 is on the ledger"
+        },
+        {
+          "id": "payout",
+          "status": "PASS",
+          "detail": "Open and track my27lchm: refund of 3 XLM to GAKUDRBJXOUHAL5HNXIL4OUT7EFWVXDNWKVBA5MKNBXZQFZQQ2WDFKPU is on the ledger"
+        }
+      ]
+    },
+    {
+      "id": "cmy27usgn000dje64ysgtzbo1",
+      "name": "Other Night my27ukun",
+      "kind": "QR event, POOL",
+      "sheet": {
+        "funded": "40000000",
+        "paid": "30000000",
+        "reserved": "0",
+        "available": "0",
+        "excess": "10000000",
+        "refunded": "0",
+        "refundRequested": "0",
+        "refundConfirmed": "0",
+        "gifts": 1,
+        "usdcGifts": 1,
+        "usdcDelivered": "57416539"
+      },
+      "identityHolds": true,
+      "checks": [
+        {
+          "id": "funded",
+          "status": "PASS",
+          "detail": "Other Night my27ukun: 1 deposit(s) total 4 XLM, as recorded"
+        },
+        {
+          "id": "paid",
+          "status": "PASS",
+          "detail": "Other Night my27ukun: 1 confirmed payout(s) total 3 XLM, as recorded"
+        },
+        {
+          "id": "identity",
+          "status": "PASS",
+          "detail": "Other Night my27ukun: funded = paid + reserved + available + excess + refunded"
+        },
+        {
+          "id": "deposit",
+          "status": "PASS",
+          "detail": "Other Night my27ukun: deposit 530583fe683c of 4 XLM is on the ledger: one payment from the project owner, with the event memo"
+        },
+        {
+          "id": "spending",
+          "status": "PASS",
+          "detail": "Other Night my27ukun: recorded spending 3 XLM equals its 1 payout job(s)"
+        },
+        {
+          "id": "payout-job",
+          "status": "PASS",
+          "detail": "Other Night my27ukun: 1 used ticket; each with exactly one payout job (1 confirmed, 0 in flight, 0 failed)"
+        },
+        {
+          "id": "payout",
+          "status": "PASS",
+          "detail": "Other Night my27ukun: scan of 3 XLM as 5.7416539 USDC to GBZV4L23253CLCNQF5W23LBC4GCY6CGUULYB2D5PGDJUV2SQF2HWNRXR is on the ledger"
+        }
+      ]
+    },
+    {
+      "id": "cmy27soix000ljecp2ayawuf5",
+      "name": "Open ticket my27lchm",
+      "kind": "QR event, POOL",
+      "sheet": {
+        "funded": "0",
+        "paid": "0",
+        "reserved": "0",
+        "available": "0",
+        "excess": "0",
+        "refunded": "0",
+        "refundRequested": "0",
+        "refundConfirmed": "0",
+        "gifts": 0,
+        "usdcGifts": 0,
+        "usdcDelivered": "0"
+      },
+      "identityHolds": true,
+      "checks": [
+        {
+          "id": "funded",
+          "status": "PASS",
+          "detail": "Open ticket my27lchm: 0 deposit(s) total 0 XLM, as recorded"
+        },
+        {
+          "id": "paid",
+          "status": "PASS",
+          "detail": "Open ticket my27lchm: 0 confirmed payout(s) total 0 XLM, as recorded"
+        },
+        {
+          "id": "identity",
+          "status": "PASS",
+          "detail": "Open ticket my27lchm: funded = paid + reserved + available + excess + refunded"
+        },
+        {
+          "id": "spending",
+          "status": "PASS",
+          "detail": "Open ticket my27lchm: recorded spending 0 XLM equals its 0 payout job(s)"
+        },
+        {
+          "id": "payout-job",
+          "status": "PASS",
+          "detail": "Open ticket my27lchm: nothing consumed, and no payout job"
+        }
+      ]
+    },
+    {
+      "id": "cmy27umue0004je645x01fyr1",
+      "name": "Volunteer Night",
+      "kind": "QR event, POOL",
+      "sheet": {
+        "funded": "60000000",
+        "paid": "60000000",
+        "reserved": "0",
+        "available": "0",
+        "excess": "0",
+        "refunded": "0",
+        "refundRequested": "0",
+        "refundConfirmed": "0",
+        "gifts": 2,
+        "usdcGifts": 0,
+        "usdcDelivered": "0"
+      },
+      "identityHolds": true,
+      "checks": [
+        {
+          "id": "funded",
+          "status": "PASS",
+          "detail": "Volunteer Night: 2 deposit(s) total 6 XLM, as recorded"
+        },
+        {
+          "id": "paid",
+          "status": "PASS",
+          "detail": "Volunteer Night: 2 confirmed payout(s) total 6 XLM, as recorded"
+        },
+        {
+          "id": "identity",
+          "status": "PASS",
+          "detail": "Volunteer Night: funded = paid + reserved + available + excess + refunded"
+        },
+        {
+          "id": "deposit",
+          "status": "PASS",
+          "detail": "Volunteer Night: deposit 8cf34e998707 of 2 XLM is on the ledger: one payment from the project owner, with the event memo"
+        },
+        {
+          "id": "deposit",
+          "status": "PASS",
+          "detail": "Volunteer Night: deposit 063f95df93e9 of 4 XLM is on the ledger: one payment from the project owner, with the event memo"
+        },
+        {
+          "id": "spending",
+          "status": "PASS",
+          "detail": "Volunteer Night: recorded spending 6 XLM equals its 2 payout job(s)"
+        },
+        {
+          "id": "payout-job",
+          "status": "PASS",
+          "detail": "Volunteer Night: 1 used ticket, 1 redeemed pass; each with exactly one payout job (2 confirmed, 0 in flight, 0 failed)"
+        },
+        {
+          "id": "payout",
+          "status": "PASS",
+          "detail": "Volunteer Night: scan of 3 XLM to GDBI4OH6UKICICM7JV72HJORDXHVKFJULRNY7QMRHQ4Z6SKKDPEYJBLK is on the ledger"
+        },
+        {
+          "id": "payout",
+          "status": "PASS",
+          "detail": "Volunteer Night: saved spot of 3 XLM to GAXOREJNDI7XGDXQTQWF4IE4R46VHAG2J5FUPLHDVR2CRLCDFW4NTGAF is on the ledger"
+        }
+      ]
+    },
+    {
+      "id": "cmy284eh70007jemxseu1cfi7",
+      "name": "Thank-you gifts",
+      "kind": "standard gifts",
+      "sheet": {
+        "funded": "90000000",
+        "paid": "60000000",
+        "reserved": "0",
+        "available": "0",
+        "excess": "0",
+        "refunded": "30000000",
+        "refundRequested": "30000000",
+        "refundConfirmed": "30000000",
+        "gifts": 2,
+        "usdcGifts": 0,
+        "usdcDelivered": "0"
+      },
+      "identityHolds": true,
+      "checks": [
+        {
+          "id": "funded",
+          "status": "PASS",
+          "detail": "Thank-you gifts: 1 deposit(s) total 9 XLM, as recorded"
+        },
+        {
+          "id": "paid",
+          "status": "PASS",
+          "detail": "Thank-you gifts: 2 confirmed payout(s) total 6 XLM, as recorded"
+        },
+        {
+          "id": "refunds",
+          "status": "PASS",
+          "detail": "Thank-you gifts: 3 XLM refunded and confirmed"
+        },
+        {
+          "id": "identity",
+          "status": "PASS",
+          "detail": "Thank-you gifts: funded = paid + reserved + available + excess + refunded"
+        },
+        {
+          "id": "deposit",
+          "status": "PASS",
+          "detail": "Thank-you gifts: deposit 434481823a14 of 9 XLM is on the ledger: one payment from the project owner, with the event memo"
+        },
+        {
+          "id": "spending",
+          "status": "PASS",
+          "detail": "Thank-you gifts: recorded spending 6 XLM equals its 2 payout job(s)"
+        },
+        {
+          "id": "payout-job",
+          "status": "PASS",
+          "detail": "Thank-you gifts: 2 claimed emailed gifts; each with exactly one payout job (2 confirmed, 0 in flight, 0 failed)"
+        },
+        {
+          "id": "payout",
+          "status": "PASS",
+          "detail": "Thank-you gifts: gift of 3 XLM to GBHASBYD7F5SDD2GBYU24V7AQ3SLI6ESOTAWCHJRHWWOB727BU5ZRJOF is on the ledger"
+        },
+        {
+          "id": "payout",
+          "status": "PASS",
+          "detail": "Thank-you gifts: gift of 3 XLM to GDBI4OH6UKICICM7JV72HJORDXHVKFJULRNY7QMRHQ4Z6SKKDPEYJBLK is on the ledger"
+        },
+        {
+          "id": "payout",
+          "status": "PASS",
+          "detail": "Thank-you gifts: refund of 3 XLM to GAKUDRBJXOUHAL5HNXIL4OUT7EFWVXDNWKVBA5MKNBXZQFZQQ2WDFKPU is on the ledger"
+        }
+      ]
+    },
+    {
+      "id": "cmy28bglp0005jep82uemij6h",
+      "name": "[removed: email address]",
+      "kind": "standard gifts",
+      "sheet": {
+        "funded": "50000000",
+        "paid": "50000000",
+        "reserved": "0",
+        "available": "0",
+        "excess": "0",
+        "refunded": "0",
+        "refundRequested": "0",
+        "refundConfirmed": "0",
+        "gifts": 1,
+        "usdcGifts": 0,
+        "usdcDelivered": "0"
+      },
+      "identityHolds": true,
+      "checks": [
+        {
+          "id": "funded",
+          "status": "PASS",
+          "detail": "[removed: email address]"
+        },
+        {
+          "id": "paid",
+          "status": "PASS",
+          "detail": "[removed: email address]"
+        },
+        {
+          "id": "identity",
+          "status": "PASS",
+          "detail": "[removed: email address]"
+        },
+        {
+          "id": "deposit",
+          "status": "PASS",
+          "detail": "[removed: email address]"
+        },
+        {
+          "id": "spending",
+          "status": "PASS",
+          "detail": "[removed: email address]"
+        },
+        {
+          "id": "payout-job",
+          "status": "PASS",
+          "detail": "[removed: email address]"
+        },
+        {
+          "id": "payout",
+          "status": "PASS",
+          "detail": "[removed: email address]"
+        }
+      ]
+    },
+    {
+      "id": "cmy28bwry000hjep8ofhpe4jg",
+      "name": "[removed: email address]",
+      "kind": "standard gifts",
+      "sheet": {
+        "funded": "30000000",
+        "paid": "0",
+        "reserved": "30000000",
+        "available": "0",
+        "excess": "0",
+        "refunded": "0",
+        "refundRequested": "0",
+        "refundConfirmed": "0",
+        "gifts": 0,
+        "usdcGifts": 0,
+        "usdcDelivered": "0"
+      },
+      "identityHolds": true,
+      "checks": [
+        {
+          "id": "funded",
+          "status": "PASS",
+          "detail": "[removed: email address]"
+        },
+        {
+          "id": "paid",
+          "status": "PASS",
+          "detail": "[removed: email address]"
+        },
+        {
+          "id": "identity",
+          "status": "PASS",
+          "detail": "[removed: email address]"
+        },
+        {
+          "id": "deposit",
+          "status": "PASS",
+          "detail": "[removed: email address]"
+        },
+        {
+          "id": "spending",
+          "status": "PASS",
+          "detail": "[removed: email address]"
+        },
+        {
+          "id": "payout-job",
+          "status": "PASS",
+          "detail": "[removed: email address]"
+        }
+      ]
+    },
+    {
+      "id": "cmy28enpn000gjezgik7ogfjp",
+      "name": "Live evening my28dotf",
+      "kind": "QR event, POOL",
+      "sheet": {
+        "funded": "10000000",
+        "paid": "10000000",
+        "reserved": "0",
+        "available": "0",
+        "excess": "0",
+        "refunded": "0",
+        "refundRequested": "0",
+        "refundConfirmed": "0",
+        "gifts": 1,
+        "usdcGifts": 0,
+        "usdcDelivered": "0"
+      },
+      "identityHolds": true,
+      "checks": [
+        {
+          "id": "funded",
+          "status": "PASS",
+          "detail": "Live evening my28dotf: 1 deposit(s) total 1 XLM, as recorded"
+        },
+        {
+          "id": "paid",
+          "status": "PASS",
+          "detail": "Live evening my28dotf: 1 confirmed payout(s) total 1 XLM, as recorded"
+        },
+        {
+          "id": "identity",
+          "status": "PASS",
+          "detail": "Live evening my28dotf: funded = paid + reserved + available + excess + refunded"
+        },
+        {
+          "id": "deposit",
+          "status": "PASS",
+          "detail": "Live evening my28dotf: deposit 1f4fd3cbcdfd of 1 XLM is on the ledger: one payment from the project owner, with the event memo"
+        },
+        {
+          "id": "spending",
+          "status": "PASS",
+          "detail": "Live evening my28dotf: recorded spending 1 XLM equals its 1 payout job(s)"
+        },
+        {
+          "id": "payout-job",
+          "status": "PASS",
+          "detail": "Live evening my28dotf: 1 used ticket; each with exactly one payout job (1 confirmed, 0 in flight, 0 failed)"
+        },
+        {
+          "id": "payout",
+          "status": "PASS",
+          "detail": "Live evening my28dotf: scan of 1 XLM to GDBI4OH6UKICICM7JV72HJORDXHVKFJULRNY7QMRHQ4Z6SKKDPEYJBLK is on the ledger"
+        }
+      ]
+    },
+    {
+      "id": "cmy28e66z0005jezg7539gkpm",
+      "name": "Gift to a wallet",
+      "kind": "standard gifts",
+      "sheet": {
+        "funded": "10000000",
+        "paid": "10000000",
+        "reserved": "0",
+        "available": "0",
+        "excess": "0",
+        "refunded": "0",
+        "refundRequested": "0",
+        "refundConfirmed": "0",
+        "gifts": 1,
+        "usdcGifts": 0,
+        "usdcDelivered": "0"
+      },
+      "identityHolds": true,
+      "checks": [
+        {
+          "id": "funded",
+          "status": "PASS",
+          "detail": "Gift to a wallet: 1 deposit(s) total 1 XLM, as recorded"
+        },
+        {
+          "id": "paid",
+          "status": "PASS",
+          "detail": "Gift to a wallet: 1 confirmed payout(s) total 1 XLM, as recorded"
+        },
+        {
+          "id": "identity",
+          "status": "PASS",
+          "detail": "Gift to a wallet: funded = paid + reserved + available + excess + refunded"
+        },
+        {
+          "id": "deposit",
+          "status": "PASS",
+          "detail": "Gift to a wallet: deposit 9defed21308f of 1 XLM is on the ledger: one payment from the project owner, with the event memo"
+        },
+        {
+          "id": "spending",
+          "status": "PASS",
+          "detail": "Gift to a wallet: recorded spending 1 XLM equals its 1 payout job(s)"
+        },
+        {
+          "id": "payout-job",
+          "status": "PASS",
+          "detail": "Gift to a wallet: 1 claimed emailed gift; each with exactly one payout job (1 confirmed, 0 in flight, 0 failed)"
+        },
+        {
+          "id": "payout",
+          "status": "PASS",
+          "detail": "Gift to a wallet: gift of 1 XLM to GDBI4OH6UKICICM7JV72HJORDXHVKFJULRNY7QMRHQ4Z6SKKDPEYJBLK is on the ledger"
+        }
+      ]
+    },
+    {
+      "id": "cmy28f3jz000sjezgpvcdts1f",
+      "name": "[removed: email address]",
+      "kind": "standard gifts",
+      "sheet": {
+        "funded": "10000000",
+        "paid": "10000000",
+        "reserved": "0",
+        "available": "0",
+        "excess": "0",
+        "refunded": "0",
+        "refundRequested": "0",
+        "refundConfirmed": "0",
+        "gifts": 1,
+        "usdcGifts": 0,
+        "usdcDelivered": "0"
+      },
+      "identityHolds": true,
+      "checks": [
+        {
+          "id": "funded",
+          "status": "PASS",
+          "detail": "[removed: email address]"
+        },
+        {
+          "id": "paid",
+          "status": "PASS",
+          "detail": "[removed: email address]"
+        },
+        {
+          "id": "identity",
+          "status": "PASS",
+          "detail": "[removed: email address]"
+        },
+        {
+          "id": "deposit",
+          "status": "PASS",
+          "detail": "[removed: email address]"
+        },
+        {
+          "id": "spending",
+          "status": "PASS",
+          "detail": "[removed: email address]"
+        },
+        {
+          "id": "payout-job",
+          "status": "PASS",
+          "detail": "[removed: email address]"
+        },
+        {
+          "id": "payout",
+          "status": "PASS",
+          "detail": "[removed: email address]"
+        }
+      ]
+    }
+  ],
+  "account": {
+    "distribution": "GC7GF2QE6LWOGQV4ZWURPSBCRE35PPIKMNTM6M6ZGK276Q5SB3V6MIBQ",
+    "balance": "100049998300",
+    "floatIn": "100000000000",
+    "floatSenders": [
+      "GAIH3ULLFQ4DGSECF2AR555KZ4KNDGEKN4AFI4SU2M7B43MGK3QJZNSR"
+    ],
+    "funded": "460000000",
+    "paid": "350000000",
+    "refundsConfirmed": "60000000",
+    "fees": "1700",
+    "unrecordedIn": "0",
+    "inFlightOut": "0",
+    "expected": "100049998300",
+    "difference": "0",
+    "unexplained": [],
+    "unmatched": [],
+    "inFlight": []
+  },
+  "checks": [
+    {
+      "id": "funded",
+      "status": "PASS",
+      "detail": "Volunteer Night my277xji: 1 deposit(s) total 6 XLM, as recorded"
+    },
+    {
+      "id": "paid",
+      "status": "PASS",
+      "detail": "Volunteer Night my277xji: 2 confirmed payout(s) total 6 XLM, as recorded"
+    },
+    {
+      "id": "identity",
+      "status": "PASS",
+      "detail": "Volunteer Night my277xji: funded = paid + reserved + available + excess + refunded"
+    },
+    {
+      "id": "deposit",
+      "status": "PASS",
+      "detail": "Volunteer Night my277xji: deposit e0c4c4aa1e42 of 6 XLM is on the ledger: one payment from the project owner, with the event memo"
+    },
+    {
+      "id": "spending",
+      "status": "PASS",
+      "detail": "Volunteer Night my277xji: recorded spending 6 XLM equals its 2 payout job(s)"
+    },
+    {
+      "id": "payout-job",
+      "status": "PASS",
+      "detail": "Volunteer Night my277xji: 1 used ticket, 1 redeemed pass; each with exactly one payout job (2 confirmed, 0 in flight, 0 failed)"
+    },
+    {
+      "id": "payout",
+      "status": "PASS",
+      "detail": "Volunteer Night my277xji: scan of 3 XLM to GDBI4OH6UKICICM7JV72HJORDXHVKFJULRNY7QMRHQ4Z6SKKDPEYJBLK is on the ledger"
+    },
+    {
+      "id": "payout",
+      "status": "PASS",
+      "detail": "Volunteer Night my277xji: saved spot of 3 XLM to GCDPY4SWW4PXQMSHGPS26TGYKXNOGBDLTYTSVWRTNIQMZLN62D3EJ535 is on the ledger"
+    },
+    {
+      "id": "funded",
+      "status": "PASS",
+      "detail": "A hosts my277xji: 1 deposit(s) total 1 XLM, as recorded"
+    },
+    {
+      "id": "paid",
+      "status": "PASS",
+      "detail": "A hosts my277xji: 1 confirmed payout(s) total 1 XLM, as recorded"
+    },
+    {
+      "id": "identity",
+      "status": "PASS",
+      "detail": "A hosts my277xji: funded = paid + reserved + available + excess + refunded"
+    },
+    {
+      "id": "deposit",
+      "status": "PASS",
+      "detail": "A hosts my277xji: deposit bded893e4866 of 1 XLM is on the ledger: one payment from the project owner, with the event memo"
+    },
+    {
+      "id": "spending",
+      "status": "PASS",
+      "detail": "A hosts my277xji: recorded spending 1 XLM equals its 1 payout job(s)"
+    },
+    {
+      "id": "payout-job",
+      "status": "PASS",
+      "detail": "A hosts my277xji: 1 used ticket; each with exactly one payout job (1 confirmed, 0 in flight, 0 failed)"
+    },
+    {
+      "id": "payout",
+      "status": "PASS",
+      "detail": "A hosts my277xji: scan of 1 XLM to GCDPY4SWW4PXQMSHGPS26TGYKXNOGBDLTYTSVWRTNIQMZLN62D3EJ535 is on the ledger"
+    },
+    {
+      "id": "funded",
+      "status": "PASS",
+      "detail": "[removed: email address]"
+    },
+    {
+      "id": "paid",
+      "status": "PASS",
+      "detail": "[removed: email address]"
+    },
+    {
+      "id": "identity",
+      "status": "PASS",
+      "detail": "[removed: email address]"
+    },
+    {
+      "id": "deposit",
+      "status": "PASS",
+      "detail": "[removed: email address]"
+    },
+    {
+      "id": "spending",
+      "status": "PASS",
+      "detail": "[removed: email address]"
+    },
+    {
+      "id": "payout-job",
+      "status": "PASS",
+      "detail": "[removed: email address]"
+    },
+    {
+      "id": "payout",
+      "status": "PASS",
+      "detail": "[removed: email address]"
+    },
+    {
+      "id": "funded",
+      "status": "PASS",
+      "detail": "[removed: email address]"
+    },
+    {
+      "id": "paid",
+      "status": "PASS",
+      "detail": "[removed: email address]"
+    },
+    {
+      "id": "identity",
+      "status": "PASS",
+      "detail": "[removed: email address]"
+    },
+    {
+      "id": "deposit",
+      "status": "PASS",
+      "detail": "[removed: email address]"
+    },
+    {
+      "id": "spending",
+      "status": "PASS",
+      "detail": "[removed: email address]"
+    },
+    {
+      "id": "payout-job",
+      "status": "PASS",
+      "detail": "[removed: email address]"
+    },
+    {
+      "id": "payout",
+      "status": "PASS",
+      "detail": "[removed: email address]"
+    },
+    {
+      "id": "funded",
+      "status": "PASS",
+      "detail": "Design Night my27jezx: 1 deposit(s) total 1 XLM, as recorded"
+    },
+    {
+      "id": "paid",
+      "status": "PASS",
+      "detail": "Design Night my27jezx: 0 confirmed payout(s) total 0 XLM, as recorded"
+    },
+    {
+      "id": "identity",
+      "status": "PASS",
+      "detail": "Design Night my27jezx: funded = paid + reserved + available + excess + refunded"
+    },
+    {
+      "id": "deposit",
+      "status": "PASS",
+      "detail": "Design Night my27jezx: deposit 2bcd6b418fca of 1 XLM is on the ledger: one payment from the project owner, with the event memo"
+    },
+    {
+      "id": "spending",
+      "status": "PASS",
+      "detail": "Design Night my27jezx: recorded spending 0 XLM equals its 0 payout job(s)"
+    },
+    {
+      "id": "payout-job",
+      "status": "PASS",
+      "detail": "Design Night my27jezx: nothing consumed, and no payout job"
+    },
+    {
+      "id": "funded",
+      "status": "PASS",
+      "detail": "Open and track my27lchm: 1 deposit(s) total 6 XLM, as recorded"
+    },
+    {
+      "id": "paid",
+      "status": "PASS",
+      "detail": "Open and track my27lchm: 1 confirmed payout(s) total 3 XLM, as recorded"
+    },
+    {
+      "id": "refunds",
+      "status": "PASS",
+      "detail": "Open and track my27lchm: 3 XLM refunded and confirmed"
+    },
+    {
+      "id": "identity",
+      "status": "PASS",
+      "detail": "Open and track my27lchm: funded = paid + reserved + available + excess + refunded"
+    },
+    {
+      "id": "deposit",
+      "status": "PASS",
+      "detail": "Open and track my27lchm: deposit 6b25aea02ee0 of 6 XLM is on the ledger: one payment from the project owner, with the event memo"
+    },
+    {
+      "id": "spending",
+      "status": "PASS",
+      "detail": "Open and track my27lchm: recorded spending 3 XLM equals its 1 payout job(s)"
+    },
+    {
+      "id": "payout-job",
+      "status": "PASS",
+      "detail": "Open and track my27lchm: 1 claimed emailed gift; each with exactly one payout job (1 confirmed, 0 in flight, 0 failed)"
+    },
+    {
+      "id": "payout",
+      "status": "PASS",
+      "detail": "Open and track my27lchm: gift of 3 XLM to GD6DN2HP3J4RZGKYZO5VJL4RVG653JSNORUZHQPPNDJ4QG352SSXD732 is on the ledger"
+    },
+    {
+      "id": "payout",
+      "status": "PASS",
+      "detail": "Open and track my27lchm: refund of 3 XLM to GAKUDRBJXOUHAL5HNXIL4OUT7EFWVXDNWKVBA5MKNBXZQFZQQ2WDFKPU is on the ledger"
+    },
+    {
+      "id": "funded",
+      "status": "PASS",
+      "detail": "Other Night my27ukun: 1 deposit(s) total 4 XLM, as recorded"
+    },
+    {
+      "id": "paid",
+      "status": "PASS",
+      "detail": "Other Night my27ukun: 1 confirmed payout(s) total 3 XLM, as recorded"
+    },
+    {
+      "id": "identity",
+      "status": "PASS",
+      "detail": "Other Night my27ukun: funded = paid + reserved + available + excess + refunded"
+    },
+    {
+      "id": "deposit",
+      "status": "PASS",
+      "detail": "Other Night my27ukun: deposit 530583fe683c of 4 XLM is on the ledger: one payment from the project owner, with the event memo"
+    },
+    {
+      "id": "spending",
+      "status": "PASS",
+      "detail": "Other Night my27ukun: recorded spending 3 XLM equals its 1 payout job(s)"
+    },
+    {
+      "id": "payout-job",
+      "status": "PASS",
+      "detail": "Other Night my27ukun: 1 used ticket; each with exactly one payout job (1 confirmed, 0 in flight, 0 failed)"
+    },
+    {
+      "id": "payout",
+      "status": "PASS",
+      "detail": "Other Night my27ukun: scan of 3 XLM as 5.7416539 USDC to GBZV4L23253CLCNQF5W23LBC4GCY6CGUULYB2D5PGDJUV2SQF2HWNRXR is on the ledger"
+    },
+    {
+      "id": "funded",
+      "status": "PASS",
+      "detail": "Open ticket my27lchm: 0 deposit(s) total 0 XLM, as recorded"
+    },
+    {
+      "id": "paid",
+      "status": "PASS",
+      "detail": "Open ticket my27lchm: 0 confirmed payout(s) total 0 XLM, as recorded"
+    },
+    {
+      "id": "identity",
+      "status": "PASS",
+      "detail": "Open ticket my27lchm: funded = paid + reserved + available + excess + refunded"
+    },
+    {
+      "id": "spending",
+      "status": "PASS",
+      "detail": "Open ticket my27lchm: recorded spending 0 XLM equals its 0 payout job(s)"
+    },
+    {
+      "id": "payout-job",
+      "status": "PASS",
+      "detail": "Open ticket my27lchm: nothing consumed, and no payout job"
+    },
+    {
+      "id": "funded",
+      "status": "PASS",
+      "detail": "Volunteer Night: 2 deposit(s) total 6 XLM, as recorded"
+    },
+    {
+      "id": "paid",
+      "status": "PASS",
+      "detail": "Volunteer Night: 2 confirmed payout(s) total 6 XLM, as recorded"
+    },
+    {
+      "id": "identity",
+      "status": "PASS",
+      "detail": "Volunteer Night: funded = paid + reserved + available + excess + refunded"
+    },
+    {
+      "id": "deposit",
+      "status": "PASS",
+      "detail": "Volunteer Night: deposit 8cf34e998707 of 2 XLM is on the ledger: one payment from the project owner, with the event memo"
+    },
+    {
+      "id": "deposit",
+      "status": "PASS",
+      "detail": "Volunteer Night: deposit 063f95df93e9 of 4 XLM is on the ledger: one payment from the project owner, with the event memo"
+    },
+    {
+      "id": "spending",
+      "status": "PASS",
+      "detail": "Volunteer Night: recorded spending 6 XLM equals its 2 payout job(s)"
+    },
+    {
+      "id": "payout-job",
+      "status": "PASS",
+      "detail": "Volunteer Night: 1 used ticket, 1 redeemed pass; each with exactly one payout job (2 confirmed, 0 in flight, 0 failed)"
+    },
+    {
+      "id": "payout",
+      "status": "PASS",
+      "detail": "Volunteer Night: scan of 3 XLM to GDBI4OH6UKICICM7JV72HJORDXHVKFJULRNY7QMRHQ4Z6SKKDPEYJBLK is on the ledger"
+    },
+    {
+      "id": "payout",
+      "status": "PASS",
+      "detail": "Volunteer Night: saved spot of 3 XLM to GAXOREJNDI7XGDXQTQWF4IE4R46VHAG2J5FUPLHDVR2CRLCDFW4NTGAF is on the ledger"
+    },
+    {
+      "id": "funded",
+      "status": "PASS",
+      "detail": "Thank-you gifts: 1 deposit(s) total 9 XLM, as recorded"
+    },
+    {
+      "id": "paid",
+      "status": "PASS",
+      "detail": "Thank-you gifts: 2 confirmed payout(s) total 6 XLM, as recorded"
+    },
+    {
+      "id": "refunds",
+      "status": "PASS",
+      "detail": "Thank-you gifts: 3 XLM refunded and confirmed"
+    },
+    {
+      "id": "identity",
+      "status": "PASS",
+      "detail": "Thank-you gifts: funded = paid + reserved + available + excess + refunded"
+    },
+    {
+      "id": "deposit",
+      "status": "PASS",
+      "detail": "Thank-you gifts: deposit 434481823a14 of 9 XLM is on the ledger: one payment from the project owner, with the event memo"
+    },
+    {
+      "id": "spending",
+      "status": "PASS",
+      "detail": "Thank-you gifts: recorded spending 6 XLM equals its 2 payout job(s)"
+    },
+    {
+      "id": "payout-job",
+      "status": "PASS",
+      "detail": "Thank-you gifts: 2 claimed emailed gifts; each with exactly one payout job (2 confirmed, 0 in flight, 0 failed)"
+    },
+    {
+      "id": "payout",
+      "status": "PASS",
+      "detail": "Thank-you gifts: gift of 3 XLM to GBHASBYD7F5SDD2GBYU24V7AQ3SLI6ESOTAWCHJRHWWOB727BU5ZRJOF is on the ledger"
+    },
+    {
+      "id": "payout",
+      "status": "PASS",
+      "detail": "Thank-you gifts: gift of 3 XLM to GDBI4OH6UKICICM7JV72HJORDXHVKFJULRNY7QMRHQ4Z6SKKDPEYJBLK is on the ledger"
+    },
+    {
+      "id": "payout",
+      "status": "PASS",
+      "detail": "Thank-you gifts: refund of 3 XLM to GAKUDRBJXOUHAL5HNXIL4OUT7EFWVXDNWKVBA5MKNBXZQFZQQ2WDFKPU is on the ledger"
+    },
+    {
+      "id": "funded",
+      "status": "PASS",
+      "detail": "[removed: email address]"
+    },
+    {
+      "id": "paid",
+      "status": "PASS",
+      "detail": "[removed: email address]"
+    },
+    {
+      "id": "identity",
+      "status": "PASS",
+      "detail": "[removed: email address]"
+    },
+    {
+      "id": "deposit",
+      "status": "PASS",
+      "detail": "[removed: email address]"
+    },
+    {
+      "id": "spending",
+      "status": "PASS",
+      "detail": "[removed: email address]"
+    },
+    {
+      "id": "payout-job",
+      "status": "PASS",
+      "detail": "[removed: email address]"
+    },
+    {
+      "id": "payout",
+      "status": "PASS",
+      "detail": "[removed: email address]"
+    },
+    {
+      "id": "funded",
+      "status": "PASS",
+      "detail": "[removed: email address]"
+    },
+    {
+      "id": "paid",
+      "status": "PASS",
+      "detail": "[removed: email address]"
+    },
+    {
+      "id": "identity",
+      "status": "PASS",
+      "detail": "[removed: email address]"
+    },
+    {
+      "id": "deposit",
+      "status": "PASS",
+      "detail": "[removed: email address]"
+    },
+    {
+      "id": "spending",
+      "status": "PASS",
+      "detail": "[removed: email address]"
+    },
+    {
+      "id": "payout-job",
+      "status": "PASS",
+      "detail": "[removed: email address]"
+    },
+    {
+      "id": "funded",
+      "status": "PASS",
+      "detail": "Live evening my28dotf: 1 deposit(s) total 1 XLM, as recorded"
+    },
+    {
+      "id": "paid",
+      "status": "PASS",
+      "detail": "Live evening my28dotf: 1 confirmed payout(s) total 1 XLM, as recorded"
+    },
+    {
+      "id": "identity",
+      "status": "PASS",
+      "detail": "Live evening my28dotf: funded = paid + reserved + available + excess + refunded"
+    },
+    {
+      "id": "deposit",
+      "status": "PASS",
+      "detail": "Live evening my28dotf: deposit 1f4fd3cbcdfd of 1 XLM is on the ledger: one payment from the project owner, with the event memo"
+    },
+    {
+      "id": "spending",
+      "status": "PASS",
+      "detail": "Live evening my28dotf: recorded spending 1 XLM equals its 1 payout job(s)"
+    },
+    {
+      "id": "payout-job",
+      "status": "PASS",
+      "detail": "Live evening my28dotf: 1 used ticket; each with exactly one payout job (1 confirmed, 0 in flight, 0 failed)"
+    },
+    {
+      "id": "payout",
+      "status": "PASS",
+      "detail": "Live evening my28dotf: scan of 1 XLM to GDBI4OH6UKICICM7JV72HJORDXHVKFJULRNY7QMRHQ4Z6SKKDPEYJBLK is on the ledger"
+    },
+    {
+      "id": "funded",
+      "status": "PASS",
+      "detail": "Gift to a wallet: 1 deposit(s) total 1 XLM, as recorded"
+    },
+    {
+      "id": "paid",
+      "status": "PASS",
+      "detail": "Gift to a wallet: 1 confirmed payout(s) total 1 XLM, as recorded"
+    },
+    {
+      "id": "identity",
+      "status": "PASS",
+      "detail": "Gift to a wallet: funded = paid + reserved + available + excess + refunded"
+    },
+    {
+      "id": "deposit",
+      "status": "PASS",
+      "detail": "Gift to a wallet: deposit 9defed21308f of 1 XLM is on the ledger: one payment from the project owner, with the event memo"
+    },
+    {
+      "id": "spending",
+      "status": "PASS",
+      "detail": "Gift to a wallet: recorded spending 1 XLM equals its 1 payout job(s)"
+    },
+    {
+      "id": "payout-job",
+      "status": "PASS",
+      "detail": "Gift to a wallet: 1 claimed emailed gift; each with exactly one payout job (1 confirmed, 0 in flight, 0 failed)"
+    },
+    {
+      "id": "payout",
+      "status": "PASS",
+      "detail": "Gift to a wallet: gift of 1 XLM to GDBI4OH6UKICICM7JV72HJORDXHVKFJULRNY7QMRHQ4Z6SKKDPEYJBLK is on the ledger"
+    },
+    {
+      "id": "funded",
+      "status": "PASS",
+      "detail": "[removed: email address]"
+    },
+    {
+      "id": "paid",
+      "status": "PASS",
+      "detail": "[removed: email address]"
+    },
+    {
+      "id": "identity",
+      "status": "PASS",
+      "detail": "[removed: email address]"
+    },
+    {
+      "id": "deposit",
+      "status": "PASS",
+      "detail": "[removed: email address]"
+    },
+    {
+      "id": "spending",
+      "status": "PASS",
+      "detail": "[removed: email address]"
+    },
+    {
+      "id": "payout-job",
+      "status": "PASS",
+      "detail": "[removed: email address]"
+    },
+    {
+      "id": "payout",
+      "status": "PASS",
+      "detail": "[removed: email address]"
+    },
+    {
+      "id": "balance",
+      "status": "PASS",
+      "detail": "ledger balance 10004.99983 XLM equals the expected 10004.99983 XLM"
+    }
+  ],
+  "ok": true,
+  "readings": 1
+}

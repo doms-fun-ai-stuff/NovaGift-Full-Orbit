@@ -1,0 +1,96 @@
+{
+  "version": 1,
+  "kind": "novagift-rehearsal-run",
+  "supplement": "setup found on the ledger",
+  "writtenAfterRun": {
+    "at": "2026-12-25T00:10:04.863Z",
+    "by": "scripts/rehearsal/audit.mjs --setup-supplement",
+    "from": "the audit's read-only Horizon reads (https://horizon-testnet.stellar.org)",
+    "auditReport": "audit-report-2026-12-25T00-10-04-863Z.json",
+    "note": "Written after the run from the ledger. The run's own evidence files did not list these transactions; the audit found them in the accounts' ledger history and accepted them only as setup (an account created by an outside funder, Friendbot; an account adding its own USDC trustline). Nothing here changes an amount, a hash or a result."
+  },
+  "runId": "supplement-setup-2026-12-25",
+  "label": "setup found on the ledger by the audit (written after the run, from the ledger)",
+  "mode": "testnet",
+  "networkPassphrase": "Test SDF Network ; September 2015",
+  "horizonUrl": "https://horizon-testnet.stellar.org",
+  "startLedger": 6426303,
+  "accounts": {
+    "volunteer-night.usdcGuest": "GBZV4L23253CLCNQF5W23LBC4GCY6CGUULYB2D5PGDJUV2SQF2HWNRXR"
+  },
+  "balancesStart": {
+    "GBZV4L23253CLCNQF5W23LBC4GCY6CGUULYB2D5PGDJUV2SQF2HWNRXR": null
+  },
+  "balancesEnd": {
+    "GBZV4L23253CLCNQF5W23LBC4GCY6CGUULYB2D5PGDJUV2SQF2HWNRXR": "99999999900"
+  },
+  "trustlinesStart": {
+    "GBZV4L23253CLCNQF5W23LBC4GCY6CGUULYB2D5PGDJUV2SQF2HWNRXR": {
+      "USDC:GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5": "0"
+    }
+  },
+  "trustlinesEnd": {
+    "GBZV4L23253CLCNQF5W23LBC4GCY6CGUULYB2D5PGDJUV2SQF2HWNRXR": {
+      "USDC:GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5": "57416539"
+    }
+  },
+  "startProofs": {
+    "GBZV4L23253CLCNQF5W23LBC4GCY6CGUULYB2D5PGDJUV2SQF2HWNRXR": {
+      "ok": true,
+      "kind": "created-in-session",
+      "creationHash": "31cf24e0812da4ce5350a58967429701bdf2dc31f26fcf9c75564e698acb150b",
+      "creationLedger": 6426543,
+      "funder": "GAIH3ULLFQ4DGSECF2AR555KZ4KNDGEKN4AFI4SU2M7B43MGK3QJZNSR",
+      "startingBalanceStroops": "100000000000",
+      "sequenceNow": "27601792011337729",
+      "sequenceLedger": 6426543,
+      "funderText": "Friendbot (operation source GAIH...ZNSR)",
+      "text": "its whole history begins with its creation in ledger 6426543 (31cf24e0812d..., 10000 XLM from Friendbot (operation source GAIH...ZNSR)), and its sequence number starts at that ledger"
+    }
+  },
+  "transactions": [
+    {
+      "label": "setup: volunteer-night.usdcGuest adds a USDC trustline",
+      "kind": "setup",
+      "hash": "69da2b8c241da62a8853bd2d4de6bf703e389cddd7a8b9e4a0b2237649e2d7b9",
+      "status": "confirmed",
+      "ledger": 6426544,
+      "source": "GBZV4L23253CLCNQF5W23LBC4GCY6CGUULYB2D5PGDJUV2SQF2HWNRXR",
+      "destination": "GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5",
+      "operation": "change_trust",
+      "asset": "USDC:GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5",
+      "amountStroops": "0",
+      "memo": null,
+      "feeCharged": "100",
+      "opIndex": 0,
+      "transactionSource": "GBZV4L23253CLCNQF5W23LBC4GCY6CGUULYB2D5PGDJUV2SQF2HWNRXR",
+      "feePayer": "GBZV4L23253CLCNQF5W23LBC4GCY6CGUULYB2D5PGDJUV2SQF2HWNRXR"
+    },
+    {
+      "label": "setup: Friendbot (an outside funder) creates volunteer-night.usdcGuest with 10000 XLM",
+      "kind": "friendbot",
+      "hash": "31cf24e0812da4ce5350a58967429701bdf2dc31f26fcf9c75564e698acb150b",
+      "status": "confirmed",
+      "ledger": 6426543,
+      "source": "GAIH3ULLFQ4DGSECF2AR555KZ4KNDGEKN4AFI4SU2M7B43MGK3QJZNSR",
+      "destination": "GBZV4L23253CLCNQF5W23LBC4GCY6CGUULYB2D5PGDJUV2SQF2HWNRXR",
+      "operation": "create_account",
+      "asset": "native",
+      "amountStroops": "100000000000",
+      "memo": null,
+      "feeCharged": "100",
+      "opIndex": 0,
+      "transactionSource": "GDU277FMK2YKAB2GNRUIVNZ4TGODXIYUW2LUAOGEBWDCIQBGZ5E3W3PO",
+      "feePayer": "GDU277FMK2YKAB2GNRUIVNZ4TGODXIYUW2LUAOGEBWDCIQBGZ5E3W3PO"
+    }
+  ],
+  "gifts": [],
+  "alsoListedElsewhere": [
+    {
+      "label": "volunteer-night: Other Night's ticket taken as USDC by a wallet with a USDC trustline",
+      "hash": "d7cd5fed1867dbc9035b44fc49d047674cd9a60342f57d99998e655dc6bbb8fa",
+      "file": "rig-testnet.json",
+      "account": "volunteer-night.usdcGuest"
+    }
+  ]
+}

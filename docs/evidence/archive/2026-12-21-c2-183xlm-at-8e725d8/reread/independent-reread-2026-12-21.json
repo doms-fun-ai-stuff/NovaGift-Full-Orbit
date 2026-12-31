@@ -1,0 +1,40 @@
+{
+  "verifiedAt": "2026-12-21T21:24:31.314Z",
+  "horizonLedgerAtEnd": 6372922,
+  "gets": 192,
+  "waits429": 0,
+  "claimed": {
+    "gifts": 61,
+    "fundHash": "ac0a728c14718b03d1246fe912e6f10898e73e9bfda53af39de9ad736b17970f",
+    "fundLedger": 6371170,
+    "host": "GBAGAKCPHKHVROMLVVAJU3UMZM5XRTHJKHN5WV35FCNY5DOJVB4FSBDL",
+    "dist": "GCHKZBITJZV2KF7XEJOA5STCDAJF64LRSAJL2FXIMF4TCUUGVFKL5I4R",
+    "control": "GCXOYRIX243HV677FVDUCCJVISDPJWRFLZUGQKYH2P3I65BZK6ACYQAI"
+  },
+  "giftsVerifiedExactly": 61,
+  "uniqueRecipients": 61,
+  "uniqueHashes": 61,
+  "totalToRecipientsXlm": 183,
+  "distributionFeesStroops": 6100,
+  "distributionOutgoingSince1830": 61,
+  "distributionFailedSince1830": 0,
+  "unlisted": 0,
+  "missing": 0,
+  "balancesNow": {
+    "host": {
+      "native": "9816.9999900",
+      "lastModifiedLedger": 6371170
+    },
+    "distribution": {
+      "native": "9999.9993900",
+      "lastModifiedLedger": 6371246
+    },
+    "control": {
+      "native": "10000.0000000",
+      "lastModifiedLedger": 6371104
+    }
+  },
+  "recipientsStillExactly3XlmUntouched": 61,
+  "recipientsChanged": [],
+  "issues": []
+}

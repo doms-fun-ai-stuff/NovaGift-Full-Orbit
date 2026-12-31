@@ -1,0 +1,47 @@
+{
+  "_links": {
+    "self": {
+      "href": "https://horizon-testnet.stellar.org/transactions/d02a18f8070ab4b4632acf5e3ecf8da1bf36d68767b7a2fae29366a473dc6a19/operations?cursor=&limit=200&order=asc"
+    },
+    "next": {
+      "href": "https://horizon-testnet.stellar.org/transactions/d02a18f8070ab4b4632acf5e3ecf8da1bf36d68767b7a2fae29366a473dc6a19/operations?cursor=27227373942362113&limit=200&order=asc"
+    },
+    "prev": {
+      "href": "https://horizon-testnet.stellar.org/transactions/d02a18f8070ab4b4632acf5e3ecf8da1bf36d68767b7a2fae29366a473dc6a19/operations?cursor=27227373942362113&limit=200&order=desc"
+    }
+  },
+  "_embedded": {
+    "records": [
+      {
+        "_links": {
+          "self": {
+            "href": "https://horizon-testnet.stellar.org/operations/27227373942362113"
+          },
+          "transaction": {
+            "href": "https://horizon-testnet.stellar.org/transactions/d02a18f8070ab4b4632acf5e3ecf8da1bf36d68767b7a2fae29366a473dc6a19"
+          },
+          "effects": {
+            "href": "https://horizon-testnet.stellar.org/operations/27227373942362113/effects"
+          },
+          "succeeds": {
+            "href": "https://horizon-testnet.stellar.org/effects?order=desc&cursor=27227373942362113"
+          },
+          "precedes": {
+            "href": "https://horizon-testnet.stellar.org/effects?order=asc&cursor=27227373942362113"
+          }
+        },
+        "id": "27227373942362113",
+        "paging_token": "27227373942362113",
+        "transaction_successful": true,
+        "source_account": "GA6OOONP3MUXNJOQ53XY5R35WEGSELNPOG6KSHX44UYQGSCK5QTVGEOO",
+        "type": "create_account",
+        "type_i": 0,
+        "created_at": "2026-12-19T22:48:11Z",
+        "transaction_hash": "d02a18f8070ab4b4632acf5e3ecf8da1bf36d68767b7a2fae29366a473dc6a19",
+        "starting_balance": "3.0000000",
+        "funder": "GA6OOONP3MUXNJOQ53XY5R35WEGSELNPOG6KSHX44UYQGSCK5QTVGEOO",
+        "account": "GC6A7SUA65KUI5SYKFT24NO43WS6VJ3SH4V66A4VJ4BFPBAFGDQ2M4SU"
+      }
+    ]
+  }
+}

@@ -1,0 +1,95 @@
+{
+  "version": 1,
+  "kind": "novagift-rehearsal-run",
+  "startedAt": "2026-12-20T05:43:25.664Z",
+  "finishedAt": "2026-12-20T05:43:25.666Z",
+  "accounts": {
+    "extension.host": "GBC33JOPQBRG5S5XM2ROS536ZJJ2MOH5UJPEZ5KJOZYOEA457PMU57L2",
+    "distribution": "GD247GT4AXBZMOSTT75TM6QAIZNGBYY2UMSPEVEYLKTLQZZ66GMKE4QR",
+    "guestC": "GDZPERJHRI65QWF372WBAFXPPGNL7SNJ3YPYDVXE6XGQPAQSBV5AASGJ"
+  },
+  "balancesStart": {
+    "GBC33JOPQBRG5S5XM2ROS536ZJJ2MOH5UJPEZ5KJOZYOEA457PMU57L2": null,
+    "GD247GT4AXBZMOSTT75TM6QAIZNGBYY2UMSPEVEYLKTLQZZ66GMKE4QR": "100049998800",
+    "GDZPERJHRI65QWF372WBAFXPPGNL7SNJ3YPYDVXE6XGQPAQSBV5AASGJ": "100000000000"
+  },
+  "balancesEnd": {
+    "GBC33JOPQBRG5S5XM2ROS536ZJJ2MOH5UJPEZ5KJOZYOEA457PMU57L2": "99989999900",
+    "GD247GT4AXBZMOSTT75TM6QAIZNGBYY2UMSPEVEYLKTLQZZ66GMKE4QR": "100049998700",
+    "GDZPERJHRI65QWF372WBAFXPPGNL7SNJ3YPYDVXE6XGQPAQSBV5AASGJ": "100010000000"
+  },
+  "transactions": [
+    {
+      "asset": "native",
+      "label": "extension: Friendbot creates the extension wallet (funded by the lead)",
+      "kind": "friendbot",
+      "hash": "a4747c59203cca97af4ed18c00ee7db043bdc58117b3287d18ce70eecb2fc206",
+      "status": "confirmed",
+      "ledger": 6344237,
+      "source": "GAIH3ULLFQ4DGSECF2AR555KZ4KNDGEKN4AFI4SU2M7B43MGK3QJZNSR",
+      "destination": "GBC33JOPQBRG5S5XM2ROS536ZJJ2MOH5UJPEZ5KJOZYOEA457PMU57L2",
+      "operation": "create_account",
+      "amountStroops": "100000000000",
+      "feeCharged": "100",
+      "opIndex": 0
+    },
+    {
+      "asset": "native",
+      "label": "extension: host funds event \"Extension Test\" through Fund with wallet, approved in the extension",
+      "kind": "gift-funding",
+      "hash": "4ed48b56ff362cdb7773d4faed22dc672cd0928e75d597b563c5bce877794cae",
+      "status": "confirmed",
+      "ledger": 6344305,
+      "source": "GBC33JOPQBRG5S5XM2ROS536ZJJ2MOH5UJPEZ5KJOZYOEA457PMU57L2",
+      "destination": "GD247GT4AXBZMOSTT75TM6QAIZNGBYY2UMSPEVEYLKTLQZZ66GMKE4QR",
+      "operation": "payment",
+      "amountStroops": "10000000",
+      "memo": "NG-KCP7342Y5R",
+      "feeCharged": "100",
+      "opIndex": 0
+    },
+    {
+      "asset": "native",
+      "label": "extension: NovaGift pays ticket QR-001 to guest C",
+      "kind": "gift-payout",
+      "giftId": "extension-test.QR-001",
+      "hash": "a7c47d8631fd3a9d823ded508a9dc820b4513d7887fb7bf013b8c6ab68ee5edf",
+      "status": "confirmed",
+      "ledger": 6344331,
+      "source": "GD247GT4AXBZMOSTT75TM6QAIZNGBYY2UMSPEVEYLKTLQZZ66GMKE4QR",
+      "destination": "GDZPERJHRI65QWF372WBAFXPPGNL7SNJ3YPYDVXE6XGQPAQSBV5AASGJ",
+      "operation": "payment",
+      "amountStroops": "10000000",
+      "memo": null,
+      "feeCharged": "100",
+      "opIndex": 0
+    }
+  ],
+  "gifts": [
+    {
+      "id": "extension-test.QR-001",
+      "amountStroops": "10000000",
+      "recipient": "GDZPERJHRI65QWF372WBAFXPPGNL7SNJ3YPYDVXE6XGQPAQSBV5AASGJ",
+      "expectedPayouts": 1
+    }
+  ],
+  "runId": "rehearsal-extension-2026-12-20T05-34-30Z",
+  "label": "genuine wallet extension (Varial 5.54.0, formerly Freighter) on Testnet: connect, sign in, reject, approve, reconnect, guest claim",
+  "mode": "testnet",
+  "network": "Test SDF Network ; September 2015",
+  "networkPassphrase": "Test SDF Network ; September 2015",
+  "horizonUrl": "https://horizon-testnet.stellar.org",
+  "startLedger": 6344236,
+  "facts": {
+    "extension": "Varial Wallet 5.54.0 (formerly Freighter), Chrome Web Store id bcacfldlkkdogcmkkibnjlakofdplcbk, crx sha256 a35f8c7a908ad0d54ee2165b8a19a6682d167c5007f484ab6021dd3689300b33, identical code to stellar/freighter release 5.54.0 (build-5.54.0.zip sha256 5c3d16c34ea1855543bcd9b2fbd243e413c1d16af51c7acefd78ac4cef1f6d84)",
+    "browser": "Playwright Chromium 160.0.8195.19, new headless mode, persistent profile, extension loaded unpacked",
+    "projectId": "cmxvezb250002je5j5vcpv5y0",
+    "eventMemo": "NG-KCP7342Y5R",
+    "rejectedFunding": "Fund with wallet pressed 05:37:40Z; extension showed payment 1.0000000 XLM to GD24...E4QR, memo NG-KCP7342Y5R, fee 0.00001 XLM, sequence 27248290433073153; Cancel pressed 05:39:05Z; nothing signed or submitted: host sequence stayed 27248290433073152, balance 10000 XLM, no distribution operation, event Not funded with verified deposits 0 XLM",
+    "approvedFunding": "Fund with wallet pressed again; same payment shown; Confirm pressed 05:39:36Z; deposit on ledger 6344305 at 05:39:41Z; event Funded, then activated (OPEN)",
+    "signInDeclinedOnce": "first sign-in challenge was dismissed with Escape in the extension window; the app showed that the sign-in was declined and nothing was signed; the second challenge was approved",
+    "reconnect": "Disconnect wallet ended the session (project hidden behind Connect wallet); reconnect needed no new connection grant, one new sign-in approval; project Extension Test still listed, OPEN, funded 1 XLM",
+    "duplicateCheck": "reloading the claim page after the payout showed This ticket has been used with the original hash; no claim button",
+    "notOnLedger": "the two approved and one declined sign-in challenges are SEP-10 challenges, never submitted"
+  }
+}

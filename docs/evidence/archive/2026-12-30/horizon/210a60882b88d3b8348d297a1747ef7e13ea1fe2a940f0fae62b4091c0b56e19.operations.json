@@ -1,0 +1,47 @@
+{
+  "_links": {
+    "self": {
+      "href": "https://horizon-testnet.stellar.org/transactions/210a60882b88d3b8348d297a1747ef7e13ea1fe2a940f0fae62b4091c0b56e19/operations?cursor=&limit=200&order=asc"
+    },
+    "next": {
+      "href": "https://horizon-testnet.stellar.org/transactions/210a60882b88d3b8348d297a1747ef7e13ea1fe2a940f0fae62b4091c0b56e19/operations?cursor=28021109668483073&limit=200&order=asc"
+    },
+    "prev": {
+      "href": "https://horizon-testnet.stellar.org/transactions/210a60882b88d3b8348d297a1747ef7e13ea1fe2a940f0fae62b4091c0b56e19/operations?cursor=28021109668483073&limit=200&order=desc"
+    }
+  },
+  "_embedded": {
+    "records": [
+      {
+        "_links": {
+          "self": {
+            "href": "https://horizon-testnet.stellar.org/operations/28021109668483073"
+          },
+          "transaction": {
+            "href": "https://horizon-testnet.stellar.org/transactions/210a60882b88d3b8348d297a1747ef7e13ea1fe2a940f0fae62b4091c0b56e19"
+          },
+          "effects": {
+            "href": "https://horizon-testnet.stellar.org/operations/28021109668483073/effects"
+          },
+          "succeeds": {
+            "href": "https://horizon-testnet.stellar.org/effects?order=desc&cursor=28021109668483073"
+          },
+          "precedes": {
+            "href": "https://horizon-testnet.stellar.org/effects?order=asc&cursor=28021109668483073"
+          }
+        },
+        "id": "28021109668483073",
+        "paging_token": "28021109668483073",
+        "transaction_successful": true,
+        "source_account": "GAIH3ULLFQ4DGSECF2AR555KZ4KNDGEKN4AFI4SU2M7B43MGK3QJZNSR",
+        "type": "create_account",
+        "type_i": 0,
+        "created_at": "2026-12-30T15:28:47Z",
+        "transaction_hash": "210a60882b88d3b8348d297a1747ef7e13ea1fe2a940f0fae62b4091c0b56e19",
+        "starting_balance": "10000.0000000",
+        "funder": "GAIH3ULLFQ4DGSECF2AR555KZ4KNDGEKN4AFI4SU2M7B43MGK3QJZNSR",
+        "account": "GDTNNLBQW2F737KIDQLSGGYNSJNG4DVRIQC5BZWH4I3INCTKFBHQVNWG"
+      }
+    ]
+  }
+}

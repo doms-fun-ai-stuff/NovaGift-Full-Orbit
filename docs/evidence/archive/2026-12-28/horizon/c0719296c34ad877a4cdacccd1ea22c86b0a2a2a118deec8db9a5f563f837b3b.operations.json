@@ -1,0 +1,54 @@
+{
+  "_links": {
+    "self": {
+      "href": "https://horizon-testnet.stellar.org/transactions/c0719296c34ad877a4cdacccd1ea22c86b0a2a2a118deec8db9a5f563f837b3b/operations?cursor=&limit=200&order=asc"
+    },
+    "next": {
+      "href": "https://horizon-testnet.stellar.org/transactions/c0719296c34ad877a4cdacccd1ea22c86b0a2a2a118deec8db9a5f563f837b3b/operations?cursor=27912335326720001&limit=200&order=asc"
+    },
+    "prev": {
+      "href": "https://horizon-testnet.stellar.org/transactions/c0719296c34ad877a4cdacccd1ea22c86b0a2a2a118deec8db9a5f563f837b3b/operations?cursor=27912335326720001&limit=200&order=desc"
+    }
+  },
+  "_embedded": {
+    "records": [
+      {
+        "_links": {
+          "self": {
+            "href": "https://horizon-testnet.stellar.org/operations/27912335326720001"
+          },
+          "transaction": {
+            "href": "https://horizon-testnet.stellar.org/transactions/c0719296c34ad877a4cdacccd1ea22c86b0a2a2a118deec8db9a5f563f837b3b"
+          },
+          "effects": {
+            "href": "https://horizon-testnet.stellar.org/operations/27912335326720001/effects"
+          },
+          "succeeds": {
+            "href": "https://horizon-testnet.stellar.org/effects?order=desc&cursor=27912335326720001"
+          },
+          "precedes": {
+            "href": "https://horizon-testnet.stellar.org/effects?order=asc&cursor=27912335326720001"
+          }
+        },
+        "id": "27912335326720001",
+        "paging_token": "27912335326720001",
+        "transaction_successful": true,
+        "source_account": "GDOEFDBG6Q6IHDMNTGCXWSP6NY3TLGRHF7O3QIZ635QUNLFUCK4HO7BM",
+        "type": "path_payment_strict_receive",
+        "type_i": 2,
+        "created_at": "2026-12-29T04:18:16Z",
+        "transaction_hash": "c0719296c34ad877a4cdacccd1ea22c86b0a2a2a118deec8db9a5f563f837b3b",
+        "asset_type": "native",
+        "from": "GDOEFDBG6Q6IHDMNTGCXWSP6NY3TLGRHF7O3QIZ635QUNLFUCK4HO7BM",
+        "to": "GDOEFDBG6Q6IHDMNTGCXWSP6NY3TLGRHF7O3QIZ635QUNLFUCK4HO7BM",
+        "amount": "6.0000000",
+        "path": [],
+        "source_amount": "9.4337037",
+        "source_max": "9.4808723",
+        "source_asset_type": "credit_alphanum4",
+        "source_asset_code": "USDC",
+        "source_asset_issuer": "GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5"
+      }
+    ]
+  }
+}

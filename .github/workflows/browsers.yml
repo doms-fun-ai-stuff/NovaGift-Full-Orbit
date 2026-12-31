@@ -1,0 +1,61 @@
+# The browser journeys in Firefox, and in WebKit, the engine of Safari, on every push and pull request. studio.yml runs the
+# same journeys in Chromium. Needs no secrets: they run against a simulated Stellar ledger and a local mail sink, with
+# PostgreSQL in Docker (preinstalled on the runner).
+name: Browsers
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: browsers-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  journeys:
+    name: Browser journeys in ${{ matrix.browser }}
+    runs-on: ubuntu-latest
+    # GitHub's machines differ much in speed, so the limits are wide.
+    timeout-minutes: 75
+    strategy:
+      # What one engine finds does not stop the other.
+      fail-fast: false
+      matrix:
+        browser: [firefox, webkit]
+    env:
+      NO_COLOR: '1'
+      RIG_BROWSER: ${{ matrix.browser }}
+    steps:
+      # Both actions by their exact commit, so that nobody can change what runs here by moving a tag.
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Generate the Prisma client
+        run: npx prisma generate
+
+      - name: Install the browser and its system libraries
+        id: ready
+        run: npx playwright install --with-deps "$RIG_BROWSER"
+
+      # Both steps run whether or not the one before passed, so that one run names everything that is wrong.
+
+      - name: Browser journeys on the simulated rig
+        if: ${{ !cancelled() && steps.ready.outcome == 'success' }}
+        run: npm run demo:verify
+        timeout-minutes: 40
+
+      # The command as the README gives it: a simulation of its own, which it starts, checks for its money and wipes.
+      - name: The first walk of the README, from USDC to the refund
+        if: ${{ !cancelled() && steps.ready.outcome == 'success' }}
+        run: RIG_PORT_OFFSET=3000 npm run test:usdc:judge
+        timeout-minutes: 20

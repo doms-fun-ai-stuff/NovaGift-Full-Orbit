@@ -1,0 +1,47 @@
+{
+  "_links": {
+    "self": {
+      "href": "https://horizon-testnet.stellar.org/transactions/f48efd5bfb49939b9936ee92a874fcbcb238d614c8af8d120c6c6f9a1a0c2e07/operations?cursor=&limit=200&order=asc"
+    },
+    "next": {
+      "href": "https://horizon-testnet.stellar.org/transactions/f48efd5bfb49939b9936ee92a874fcbcb238d614c8af8d120c6c6f9a1a0c2e07/operations?cursor=27973877913141249&limit=200&order=asc"
+    },
+    "prev": {
+      "href": "https://horizon-testnet.stellar.org/transactions/f48efd5bfb49939b9936ee92a874fcbcb238d614c8af8d120c6c6f9a1a0c2e07/operations?cursor=27973877913141249&limit=200&order=desc"
+    }
+  },
+  "_embedded": {
+    "records": [
+      {
+        "_links": {
+          "self": {
+            "href": "https://horizon-testnet.stellar.org/operations/27973877913141249"
+          },
+          "transaction": {
+            "href": "https://horizon-testnet.stellar.org/transactions/f48efd5bfb49939b9936ee92a874fcbcb238d614c8af8d120c6c6f9a1a0c2e07"
+          },
+          "effects": {
+            "href": "https://horizon-testnet.stellar.org/operations/27973877913141249/effects"
+          },
+          "succeeds": {
+            "href": "https://horizon-testnet.stellar.org/effects?order=desc&cursor=27973877913141249"
+          },
+          "precedes": {
+            "href": "https://horizon-testnet.stellar.org/effects?order=asc&cursor=27973877913141249"
+          }
+        },
+        "id": "27973877913141249",
+        "paging_token": "27973877913141249",
+        "transaction_successful": true,
+        "source_account": "GAIH3ULLFQ4DGSECF2AR555KZ4KNDGEKN4AFI4SU2M7B43MGK3QJZNSR",
+        "type": "create_account",
+        "type_i": 0,
+        "created_at": "2026-12-30T00:12:22Z",
+        "transaction_hash": "f48efd5bfb49939b9936ee92a874fcbcb238d614c8af8d120c6c6f9a1a0c2e07",
+        "starting_balance": "10000.0000000",
+        "funder": "GAIH3ULLFQ4DGSECF2AR555KZ4KNDGEKN4AFI4SU2M7B43MGK3QJZNSR",
+        "account": "GBR3TAIBRBIBGXAPQJ4SBC7DER43KR7UI55T25FAAPS2XQYTCSXJFNNP"
+      }
+    ]
+  }
+}

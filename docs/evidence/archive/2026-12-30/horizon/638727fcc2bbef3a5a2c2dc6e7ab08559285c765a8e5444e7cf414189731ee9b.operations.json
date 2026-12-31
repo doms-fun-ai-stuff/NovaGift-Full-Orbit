@@ -1,0 +1,47 @@
+{
+  "_links": {
+    "self": {
+      "href": "https://horizon-testnet.stellar.org/transactions/638727fcc2bbef3a5a2c2dc6e7ab08559285c765a8e5444e7cf414189731ee9b/operations?cursor=&limit=200&order=asc"
+    },
+    "next": {
+      "href": "https://horizon-testnet.stellar.org/transactions/638727fcc2bbef3a5a2c2dc6e7ab08559285c765a8e5444e7cf414189731ee9b/operations?cursor=28013662195167233&limit=200&order=asc"
+    },
+    "prev": {
+      "href": "https://horizon-testnet.stellar.org/transactions/638727fcc2bbef3a5a2c2dc6e7ab08559285c765a8e5444e7cf414189731ee9b/operations?cursor=28013662195167233&limit=200&order=desc"
+    }
+  },
+  "_embedded": {
+    "records": [
+      {
+        "_links": {
+          "self": {
+            "href": "https://horizon-testnet.stellar.org/operations/28013662195167233"
+          },
+          "transaction": {
+            "href": "https://horizon-testnet.stellar.org/transactions/638727fcc2bbef3a5a2c2dc6e7ab08559285c765a8e5444e7cf414189731ee9b"
+          },
+          "effects": {
+            "href": "https://horizon-testnet.stellar.org/operations/28013662195167233/effects"
+          },
+          "succeeds": {
+            "href": "https://horizon-testnet.stellar.org/effects?order=desc&cursor=28013662195167233"
+          },
+          "precedes": {
+            "href": "https://horizon-testnet.stellar.org/effects?order=asc&cursor=28013662195167233"
+          }
+        },
+        "id": "28013662195167233",
+        "paging_token": "28013662195167233",
+        "transaction_successful": true,
+        "source_account": "GAIH3ULLFQ4DGSECF2AR555KZ4KNDGEKN4AFI4SU2M7B43MGK3QJZNSR",
+        "type": "create_account",
+        "type_i": 0,
+        "created_at": "2026-12-30T13:04:17Z",
+        "transaction_hash": "638727fcc2bbef3a5a2c2dc6e7ab08559285c765a8e5444e7cf414189731ee9b",
+        "starting_balance": "10000.0000000",
+        "funder": "GAIH3ULLFQ4DGSECF2AR555KZ4KNDGEKN4AFI4SU2M7B43MGK3QJZNSR",
+        "account": "GAJ3TEXSPIQTAW5PQCFG2WPVGGNUEAICJ5OAVYKTOLFFCUGWC3U32PXD"
+      }
+    ]
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "program": "novapass_keepsake.wasm",
+  "bytes": 16262,
+  "sha256": "a0b38c2b42585d129d25c0a709cfefc31a1a1325e3731c4c12bb7ebebab69bbd",
+  "builtAt": "2026-12-27T21:16:55Z",
+  "sourceRevision": "b47b0b18f0b967650fe03303f3fbded210b1bf97",
+  "toolchain": { "rustc": "1.100.1", "cargo": "1.100.1", "stellarCli": "30.1.0", "target": "wasm32v1-none" },
+  "exports": 15,
+  "unitTests": 65,
+  "builtProgramTests": 9,
+  "note": "One build on one machine. A file with another hash has not passed the gate in README.md."
+}

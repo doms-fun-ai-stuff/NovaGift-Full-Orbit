@@ -1,0 +1,117 @@
+/* The profile (ProfileDialog.tsx) and its two entries: the round button at the end of the header, and on a phone, where the
+   header has no room for it, a row of the drawer. */
+.nh-face {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  overflow: hidden;
+  border-radius: 50%;
+  background: var(--nv-tint);
+  color: var(--nv-ink);
+  font-size: 15px;
+  font-weight: 640;
+}
+.nh-face img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.nh-face svg {
+  width: 55%;
+  height: 55%;
+  stroke-width: 1.8;
+}
+.nh-controls .nh-me {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 40px;
+  height: 44px;
+  border-radius: 99px;
+  cursor: pointer;
+}
+.nh-controls .nh-me:hover .nh-face {
+  box-shadow: 0 0 0 3px var(--wash);
+}
+@media (max-width: 990px) {
+  .nh-controls .nh-me {
+    display: none;
+  }
+}
+/* Room for it beside the rail: what gives way in wallet.css gives way a little earlier here, so that the network's name
+   keeps to one line with the longest figures too. Folding the rail brings all of it back. */
+@media (width > 990px) {
+  @container nova-header (max-width: 940px) {
+    .nh-controls .nova-wallet .nova-total {
+      display: none;
+    }
+  }
+  @container nova-header (max-width: 844px) {
+    .nh-controls .nova-wallet .nova-balance span {
+      display: none;
+    }
+    .nh-controls .nova-wallet .nova-balance svg {
+      display: block;
+    }
+  }
+  @container nova-header (max-width: 790px) {
+    .nh-controls .nh-address {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+  }
+  @container nova-header (max-width: 690px) {
+    .nova-header .nh-controls .nova-wallet .nova-price {
+      padding-inline: 4px;
+    }
+    .nova-header .nh-controls .nova-wallet .nova-aura {
+      padding-inline: 0;
+    }
+    .nova-header .nh-controls .nova-wallet > .nova-wallet-switch {
+      margin-left: 5px;
+    }
+  }
+}
+.ng-row .nh-face {
+  width: 22px;
+  height: 22px;
+  margin: 0 -1px;
+  background: #ffffff24;
+  color: inherit;
+  font-size: 12px;
+}
+
+.nh-photo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.nh-photo .nh-face {
+  width: 72px;
+  height: 72px;
+  margin-right: 8px;
+  font-size: 30px;
+}
+.nh-photo button {
+  min-height: 40px;
+  padding: 0 15px;
+  border: 1px solid var(--nv-line);
+  border-radius: 99px;
+  background: var(--nv-panel);
+  color: var(--nv-text);
+  font-size: 13px;
+  font-weight: 560;
+  cursor: pointer;
+}
+.nh-photo button:hover {
+  background: var(--nv-fill);
+}
+.nh-profile > div:last-child {
+  border-top: 1px solid var(--nv-line);
+}

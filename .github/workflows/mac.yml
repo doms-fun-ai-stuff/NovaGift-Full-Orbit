@@ -1,0 +1,240 @@
+# NovaGift on a Mac. Started by hand only (Actions, Mac, Run workflow): in a private repository GitHub counts a Mac's minutes ten
+# times. No secrets, no artifact: a simulated Stellar ledger, a local mail sink and PostgreSQL in Docker.
+#
+# readme: the README's commands on an Intel Mac, one of the few that can run Docker here. Install, doctor, npm run demo with one
+#   Ctrl-C and what is left after it, then demo:verify in WebKit, the engine of Safari.
+# apple: an Apple processor. GitHub's cannot run Docker, so the demo is not started: install, build, types, frontend tests.
+#
+# Neither shows Safari itself, a closed terminal window, or a person's own Docker: here it comes from an action, in a small
+# machine of its own. When that action fails, it says nothing about NovaGift.
+name: Mac
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  readme:
+    name: The README on an Intel Mac
+    runs-on: macos-15-intel
+    timeout-minutes: 45
+    defaults:
+      run:
+        shell: bash # with pipefail, so that tee does not hide a failure
+    env:
+      NO_COLOR: '1'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 24
+          check-latest: true
+
+      - name: Versions
+        run: |
+          echo "macOS $(sw_vers -productVersion) on $(uname -m), Node $(node --version), npm $(npm --version)" | tee "$RUNNER_TEMP/versions"
+          echo "$(sysctl -n hw.ncpu) processors, $(( $(sysctl -n hw.memsize) / 1073741824 )) GB, open files $(ulimit -n)"
+
+      - id: docker_action
+        name: Docker, which a person has already
+        continue-on-error: true
+        timeout-minutes: 15
+        uses: docker/setup-docker-action@73d4724fbf5a35e09681793722cf06186c27f833 # v5.8.0
+        with:
+          version: v29.10.2
+        env:
+          LIMA_START_ARGS: --cpus 2 --memory 3
+
+      - id: docker
+        name: docker version
+        if: steps.docker_action.outcome == 'success'
+        continue-on-error: true
+        run: docker version
+
+      # The README's own two lines.
+      - id: install
+        name: npm ci --ignore-scripts --no-audit --no-fund
+        continue-on-error: true
+        run: npm ci --ignore-scripts --no-audit --no-fund 2>&1 | grep -v "npm warn deprecated"
+
+      - id: prisma
+        name: npx prisma generate
+        if: steps.install.outcome == 'success'
+        continue-on-error: true
+        run: npx prisma generate
+
+      - id: doctor
+        name: npm run doctor
+        if: steps.prisma.outcome == 'success'
+        continue-on-error: true
+        run: npm run doctor
+
+      # As a person does it: start, wait for the sentence, open the two addresses of the README, press Ctrl-C once.
+      - id: demo
+        name: npm run demo, and one Ctrl-C
+        if: steps.prisma.outcome == 'success' && steps.docker.outcome == 'success'
+        continue-on-error: true
+        timeout-minutes: 8
+        run: |
+          set +e -m # -m: the start is a group of its own, as in a terminal, and hears Ctrl-C
+          log="$RUNNER_TEMP/demo.log"
+          wrong=0
+          tell() { echo "$1: $2"; [ "$2" = yes ] || wrong=1; }
+          # Two looks: at the programs that Node runs, and at the ports that somebody listens on. A look that could not be made, or
+          # that read no more than netstat's two header lines, fails: it is never taken for "nothing is there".
+          nodes() { ps -axo pid=,command= | awk 'tolower($0) ~ /[n]ode|[v]ite|[e]sbuild/ { print $1 } END { exit (NR < 2) }' | sort; }
+          ports() { netstat -an -p tcp | awk '/LISTEN/ { sub(/.*[.:]/, "", $4); print $4 } END { exit (NR < 3) }' | sort; }
+          look() { nodes >"$RUNNER_TEMP/nodes-$1" && ports >"$RUNNER_TEMP/ports-$1"; }
+          could=no; look before && could=yes
+          tell "programs and ports could be read before the start" $could
+          began=$SECONDS
+          npm run demo >"$log" 2>&1 &
+          start=$!
+          while kill -0 $start 2>/dev/null && ! grep -q "NovaGift Studio rig is up" "$log" && [ $((SECONDS - began)) -lt 300 ]; do sleep 1; done
+          up=no; grep -q "NovaGift Studio rig is up" "$log" && up=yes
+          tell "the rig is up, after $((SECONDS - began)) s" $up
+          for address in http://127.0.0.1:25173/landing http://127.0.0.1:24025/; do
+            code=$(curl -s -o /dev/null -m 30 -w '%{http_code}' "$address") || code=000
+            answers=no; [ "$code" = 200 ] && answers=yes
+            tell "$address answers ($code)" $answers
+          done
+          sees=no; look up && added=$(comm -13 "$RUNNER_TEMP/nodes-before" "$RUNNER_TEMP/nodes-up") && [ -n "$added" ] && grep -qx 25173 "$RUNNER_TEMP/ports-up" && sees=yes
+          tell "both looks see it while it is up" $sees
+          pressed=$SECONDS
+          ended=$up # what never came up, or was gone already, was not ended by Ctrl-C
+          kill -0 $start && kill -INT -- -$start || ended=no
+          while kill -0 $start 2>/dev/null && [ $((SECONDS - pressed)) -lt 60 ]; do sleep 1; done
+          kill -0 $start 2>/dev/null && ended=no
+          tell "one Ctrl-C ended it, after $((SECONDS - pressed)) s" $ended
+          said=no; grep -q "Stopped\." "$log" && said=yes
+          tell "it said Stopped" $said
+          sleep 2
+          could=no; look after && could=yes
+          tell "programs and ports could be read again" $could
+          for port in 24000 24002 24003 24025 24080 25173; do
+            grep -qx $port "$RUNNER_TEMP/ports-after"; found=$? # 0: taken, 1: not in the list, 2: no list
+            free=no; [ $could = yes ] && [ $found -eq 1 ] && free=yes
+            tell "port $port is free" $free
+          done
+          none=no; left=$(comm -13 "$RUNNER_TEMP/nodes-before" "$RUNNER_TEMP/nodes-after") && [ $could = yes ] && [ -z "$left" ] && none=yes
+          tell "no program is left" $none
+          for pid in $left; do ps -o pid=,pgid=,command= -p $pid; done
+          down=yes; npm run rig:down || down=no
+          tell "npm run rig:down afterwards has nothing to do and ends well" $down
+          echo "=== what npm run demo said"
+          cut -c1-300 "$log" | head -120
+          exit $wrong
+
+      - id: browser
+        name: npx playwright install webkit
+        if: steps.prisma.outcome == 'success' && steps.docker.outcome == 'success'
+        continue-on-error: true
+        run: npx playwright install webkit
+
+      # The three journeys in the engine of Safari, and the money check.
+      - id: verify
+        name: RIG_BROWSER=webkit npm run demo:verify
+        if: steps.browser.outcome == 'success'
+        continue-on-error: true
+        timeout-minutes: 14
+        run: RIG_BROWSER=webkit npm run demo:verify
+
+      # The steps above do not turn the run red by themselves. This one does, for each that was not passed.
+      - name: What the Mac did
+        if: ${{ !cancelled() }}
+        env:
+          STEPS: ${{ toJSON(steps) }}
+        run: |
+          {
+            echo "### $(cat "$RUNNER_TEMP/versions")"
+            echo
+            echo "| Step | Result |"
+            echo "| --- | --- |"
+            jq -r 'to_entries[] | "| \(.key) | \(.value.outcome) |"' <<<"$STEPS"
+          } | tee -a "$GITHUB_STEP_SUMMARY"
+          jq -e 'all(.[]; .outcome == "success")' <<<"$STEPS"
+
+  apple:
+    name: An Apple processor, all but Docker
+    runs-on: macos-15
+    timeout-minutes: 20
+    defaults:
+      run:
+        shell: bash # with pipefail, so that a pipe does not hide a failure
+    env:
+      NO_COLOR: '1'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 24
+          check-latest: true
+
+      - name: Versions
+        run: |
+          echo "macOS $(sw_vers -productVersion) on $(uname -m), Node $(node --version) for $(node -p process.arch), npm $(npm --version)" | tee "$RUNNER_TEMP/versions"
+          echo "$(sysctl -n hw.ncpu) processors, $(( $(sysctl -n hw.memsize) / 1073741824 )) GB, open files $(ulimit -n)"
+
+      # The README's own two lines.
+      - id: install
+        name: npm ci --ignore-scripts --no-audit --no-fund
+        continue-on-error: true
+        run: npm ci --ignore-scripts --no-audit --no-fund 2>&1 | grep -v "npm warn deprecated"
+
+      - id: prisma
+        name: npx prisma generate
+        if: steps.install.outcome == 'success'
+        continue-on-error: true
+        run: npx prisma generate
+
+      # Its compiled part is made for one kind of processor. No database is here, so "cannot reach" is the good answer.
+      - id: database_client
+        name: The database client loads
+        if: steps.prisma.outcome == 'success'
+        continue-on-error: true
+        env:
+          DATABASE_URL: postgresql://127.0.0.1:9/none
+        run: >-
+          node -e "new (require('@prisma/client').PrismaClient)().\$connect().then(() => process.exit(1),
+          (e) => { console.log(e.errorCode, e.message); process.exit(e.errorCode === 'P1001' ? 0 : 1); })"
+
+      - id: build
+        name: npm run build
+        if: steps.prisma.outcome == 'success'
+        continue-on-error: true
+        run: npm run build
+
+      - id: typecheck
+        name: npm run typecheck
+        if: steps.prisma.outcome == 'success'
+        continue-on-error: true
+        run: npm run typecheck
+
+      - id: test
+        name: npm test
+        if: steps.prisma.outcome == 'success'
+        continue-on-error: true
+        run: npm test
+
+      # The steps above do not turn the run red by themselves. This one does, for each that was not passed.
+      - name: What the Apple processor did
+        if: ${{ !cancelled() }}
+        env:
+          STEPS: ${{ toJSON(steps) }}
+        run: |
+          {
+            echo "### $(cat "$RUNNER_TEMP/versions")"
+            echo
+            echo "| Step | Result |"
+            echo "| --- | --- |"
+            jq -r 'to_entries[] | "| \(.key) | \(.value.outcome) |"' <<<"$STEPS"
+          } | tee -a "$GITHUB_STEP_SUMMARY"
+          jq -e 'all(.[]; .outcome == "success")' <<<"$STEPS"

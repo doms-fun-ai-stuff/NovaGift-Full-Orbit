@@ -1,0 +1,52 @@
+{
+  "completedAt": "2026-12-19T19:52:32.562Z",
+  "mode": "testnet",
+  "result": "PASS",
+  "passed": [
+    "isolated PostgreSQL schema and Prisma",
+    "load NovaGift routers and worker",
+    "three funded wallets and two new destinations",
+    "owner signs the NovaGift login challenge",
+    "Aura Points count only confirmed gift payouts from the wallet's own projects",
+    "operator float opens the shared distribution account",
+    "USDC: a wallet with the USDC trustline is offered USDC; one without is not",
+    "USDC: an event funded in XLM like any other",
+    "USDC: switched off, nothing offers or accepts USDC and nothing is consumed",
+    "USDC: a QR ticket paid in USDC, at least the promised minimum, once; an XLM claim beside it",
+    "USDC: the event was debited exactly the gifts' XLM, and each delivered gift earns Aura Points"
+  ],
+  "capturedEmails": 0,
+  "receipts": [
+    {
+      "label": "operator-float",
+      "hash": "562dc2e8054c15269d284e4ac1d9d97b35669f9c69bb7da81b512c08ce8c305e",
+      "ledger": 6337255,
+      "xlm": "5"
+    },
+    {
+      "label": "usdc-trustline",
+      "hash": "4ed6bc520d86d8a3b4bce892cdd6218be87e921478b089425e04c3f6661a2f59",
+      "ledger": 6337256,
+      "xlm": "0"
+    },
+    {
+      "label": "usdc-deposit",
+      "hash": "414c2a5670a71f5a70d4ffaf1eb142c463831ad01336de95ede6211d588d27dd",
+      "ledger": 6337257,
+      "xlm": "6"
+    },
+    {
+      "label": "usdc-qr",
+      "hash": "21876cf7affc778744463152540740b56ab9b1897b730848dddddfb8acec62dc",
+      "ledger": 6337258,
+      "xlm": "3"
+    },
+    {
+      "label": "usdc-event-xlm",
+      "hash": "96f14b5f6cf67625e8106f32b783331ed0c27ddc90d46263db2bdee3440d9de0",
+      "ledger": 6337259,
+      "xlm": "3"
+    }
+  ],
+  "externalEmail": false
+}

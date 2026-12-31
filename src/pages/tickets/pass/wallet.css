@@ -1,0 +1,701 @@
+@font-face {
+  font-family: PassInter;
+  src: url('/pass-art/inter.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+.pass-wallet {
+  --paper: #f8f8fb;
+  --surf: #fff;
+  --fg: #17171a;
+  --sub: #56565f;
+  --hair: #18181b24;
+  --btn: #161619;
+  --on: #fff;
+  --tone: #5344c9;
+  --gold: #89580a;
+  --wash: #9b8dca26;
+  --space: clamp(18px, 5vw, 88px);
+  color-scheme: light;
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+  color: var(--fg);
+  background: var(--paper);
+  overflow-wrap: anywhere;
+  font:
+    400 16px/1.45 PassInter,
+    Inter,
+    system-ui,
+    sans-serif;
+  letter-spacing: -0.02em;
+}
+.pass-wallet[data-embedded='true'] {
+  min-height: 490px;
+  --space: clamp(16px, 3vw, 42px);
+}
+.pass-wallet[data-embedded='true'] .pw-empty {
+  min-height: 460px;
+  padding: 24px;
+}
+.pass-wallet[data-embedded='true'] .pw-footer {
+  min-height: 64px;
+  border-top: 1px solid var(--hair);
+}
+.pass-wallet[data-ink='true'] {
+  --paper: #131314;
+  --surf: #171719;
+  --fg: #fafafa;
+  --sub: #b8b8bb;
+  --hair: #ffffff24;
+  --btn: #f6f6f6;
+  --on: #141416;
+  --tone: #c1bdff;
+  --gold: #f0cb84;
+  --wash: #77729638;
+  color-scheme: dark;
+}
+.pass-wallet :is(h1, h2, h3) {
+  font-family: inherit;
+  color: inherit;
+  margin: 0;
+  font-weight: 680;
+  line-height: 1.06;
+  letter-spacing: -0.058em;
+}
+.pass-wallet :is(button, a, select) {
+  cursor: pointer;
+  text-decoration: none;
+  transition:
+    background-color 0.2s,
+    box-shadow 0.2s;
+  letter-spacing: inherit;
+  font-family: inherit;
+  touch-action: manipulation;
+}
+.pass-wallet :is(button, a, select):focus-visible {
+  outline: 3px solid var(--tone);
+  outline-offset: 4px;
+}
+.pass-wallet svg {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  stroke-width: 1.75;
+}
+.pw-header {
+  border-bottom: 1px solid var(--hair);
+  background: var(--surf);
+}
+.pw-header > div,
+.pw-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: auto;
+  width: min(100%, 1600px);
+  padding: 0 var(--space);
+  min-height: 80px;
+}
+.pw-footer {
+  margin: 0 auto;
+}
+.pw-brand,
+.pw-label,
+.pw-actions,
+.pw-link,
+.pw-btn,
+.pw-meta p,
+.pw-arrived,
+.pw-row,
+.pw-dialog p,
+.pw-gold,
+.pw-alert,
+.pw-alert button,
+.pw-swatches,
+.pw-paging,
+.pw-paging div,
+.pw-icon {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.pw-brand {
+  gap: 20px;
+  color: var(--sub);
+  font-weight: 500;
+}
+.pw-brand img {
+  width: 100px;
+  height: auto;
+}
+.pw-brand span {
+  border-left: 1px solid var(--hair);
+  padding-left: 20px;
+}
+.pw-main {
+  width: min(100%, 1350px);
+  margin: auto;
+  display: grid;
+  grid-template-columns: minmax(0, 55%) minmax(0, 1fr);
+  align-items: center;
+  gap: 5%;
+  padding: 34px 8% 34px 3%;
+}
+.pw-visual {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  position: relative;
+  isolation: isolate;
+  scroll-margin-top: 12px;
+}
+.pw-visual::before {
+  content: '';
+  position: absolute;
+  inset: -13% -8%;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(ellipse at center, var(--wash), transparent 70%);
+}
+.pw-visual > *:first-child {
+  width: 100%;
+}
+.pw-paging {
+  gap: 16px;
+  padding-top: 4px;
+}
+.pw-paging div {
+  gap: 0;
+}
+.pw-paging div button {
+  padding: 0 6px;
+  min-height: 44px;
+  display: grid;
+  place-items: center;
+}
+.pw-paging i {
+  display: block;
+  border-radius: 6px;
+  width: 7px;
+  height: 7px;
+  background: var(--hair);
+  transition: width 0.3s;
+}
+.pw-paging [aria-pressed='true'] i {
+  width: 26px;
+  background: var(--fg);
+}
+.pass-wallet .pw-link,
+.pw-footer {
+  font-size: 14px;
+  color: var(--sub);
+  font-weight: 500;
+}
+.pass-wallet .pw-link {
+  min-height: 44px;
+  justify-content: center;
+}
+.pw-link:hover {
+  color: var(--fg);
+}
+.pw-footer svg,
+.pw-link svg {
+  width: 16px;
+  height: 16px;
+}
+.pw-info {
+  max-width: 426px;
+}
+.pw-label,
+.pw-gold {
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  font-weight: 650;
+  text-transform: uppercase;
+  color: var(--tone);
+  line-height: 1.35;
+}
+.pw-label {
+  flex-wrap: wrap;
+  row-gap: 4px;
+}
+.pw-label i {
+  width: 22px;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.5;
+  flex-shrink: 0;
+}
+.pass-wallet h1 {
+  font-size: clamp(44px, 5.15vw, 75px);
+  margin: 0.27em 0 0.44em;
+}
+.pw-meta {
+  display: grid;
+  gap: 11px;
+}
+.pw-meta p,
+.pw-dialog p {
+  align-items: flex-start;
+  gap: 13px;
+  font-size: 16px;
+  color: color-mix(in srgb, var(--fg) 87%, transparent);
+  margin: 0;
+}
+.pw-meta svg,
+.pw-dialog p svg {
+  color: var(--sub);
+  margin-top: 1px;
+}
+.pw-arrived,
+.pw-gold {
+  color: var(--gold);
+  margin-top: 17px;
+  font-weight: 600;
+}
+.pw-actions {
+  margin-top: clamp(24px, 2.9vw, 40px);
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.pass-wallet :is(.pw-btn, .pw-icon),
+.pw-select select {
+  justify-content: center;
+  min-height: 54px;
+  background: color-mix(in srgb, var(--fg) 7%, var(--paper));
+  border-radius: 100px;
+  border: 1px solid var(--hair);
+  font-size: 16px;
+  font-weight: 550;
+  padding: 0 24px;
+  color: var(--fg);
+  white-space: nowrap;
+}
+.pass-wallet .pw-icon {
+  padding: 0;
+  width: 44px;
+  min-height: 44px;
+}
+.pass-wallet .pw-header .pw-icon,
+.pass-wallet .pw-dialog .pw-icon {
+  background: none;
+  border-color: transparent;
+}
+.pass-wallet .pw-btn.pw-primary {
+  background: var(--btn);
+  color: var(--on);
+  border-color: transparent;
+  padding: 0 28px;
+}
+.pass-wallet :is(.pw-btn, .pw-icon):hover {
+  box-shadow: 0 0 0 3px var(--hair);
+}
+.pw-custom {
+  margin-top: 32px;
+  border-top: 1px solid var(--hair);
+  padding-top: 23px;
+  display: grid;
+  gap: 14px;
+  font-size: 14px;
+  color: var(--sub);
+}
+.pw-row {
+  justify-content: space-between;
+}
+.pw-row strong {
+  display: block;
+  color: var(--fg);
+  font-weight: 580;
+  font-size: 16px;
+}
+.pw-swatches {
+  gap: 6px;
+}
+.pass-wallet .pw-inspect {
+  gap: 6px;
+  font-size: inherit;
+}
+.pass-wallet .pw-inspect svg {
+  width: 16px;
+  height: 16px;
+}
+.pw-imprints {
+  display: flex;
+  align-items: center;
+  padding: 3px;
+  border-radius: 24px;
+  border: 1px solid var(--hair);
+}
+.pw-imprints button {
+  min-height: 36px;
+  padding: 0 clamp(9px, 2.9vw, 15px);
+  border-radius: 20px;
+  color: var(--sub);
+  font-weight: 550;
+}
+.pw-imprints button:hover {
+  background: var(--hair);
+}
+.pw-imprints button[aria-pressed='true'] {
+  background: var(--btn);
+  color: var(--on);
+}
+.pw-swatches button {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  border: 1px solid transparent;
+}
+.pw-swatches button[aria-pressed='true'] {
+  border-color: var(--fg);
+}
+.pw-swatches i {
+  display: block;
+  width: 35px;
+  height: 35px;
+  border-radius: 100%;
+  background: #1e1f21 10% 73% /490% no-repeat;
+  box-shadow:
+    0 1px 1px #0002,
+    inset 0 0 0 1px #fff3,
+    inset 1px 2px 4px #fff3,
+    inset -3px -4px 8px #0004;
+}
+.pw-swatches button:nth-child(2) i {
+  background-color: #a55329;
+}
+.pw-swatches button:nth-child(3) i {
+  background-color: #163593;
+}
+.pw-select {
+  position: relative;
+  display: flex;
+}
+.pw-select svg {
+  position: absolute;
+  right: 11px;
+  top: 14px;
+  pointer-events: none;
+  width: 16px;
+  height: 16px;
+}
+.pw-select select {
+  appearance: none;
+  border-radius: 14px !important;
+  font-size: 15px !important;
+  padding: 0 34px 0 14px !important;
+  min-height: 44px !important;
+}
+.pw-select option {
+  background: var(--surf);
+}
+.pw-hint {
+  font-size: 14px !important;
+  color: var(--sub) !important;
+  margin-top: 20px;
+}
+.pw-dialog {
+  position: fixed;
+  margin: auto;
+  padding: 0;
+  border: 1px solid var(--hair);
+  background: var(--surf);
+  color: var(--fg);
+  width: min(460px, 94vw);
+  max-height: 90svh;
+  box-shadow: 0 20px 80px #0004;
+  border-radius: 28px;
+}
+.pw-dialog.pw-imprint-dialog {
+  width: min(610px, 94vw);
+}
+.pass-wallet .pw-closeup {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  border-radius: 16px;
+  background: #111016;
+}
+.pw-dialog::backdrop {
+  background: #03030899;
+  backdrop-filter: blur(6px);
+}
+.pw-dialog > div {
+  display: grid;
+  gap: 18px;
+  padding: 26px;
+}
+.pw-dialog h2 {
+  font-size: 28px;
+}
+.pw-dialog h3 {
+  font-size: 24px;
+}
+.pw-dialog .pw-actions {
+  margin-top: 6px;
+}
+.pw-dialog .pw-actions .pw-btn {
+  font-size: 14px;
+  min-height: 46px;
+  padding: 0 15px;
+}
+/* While a browser wallet is being chosen the sheet is open but not modal (nft/SaveAsNft.tsx). */
+.pw-dialog:not(:modal) {
+  inset: 0;
+}
+.pw-nft {
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+  outline: none;
+}
+.pw-nft p {
+  display: block;
+}
+.pw-nft-status {
+  display: grid;
+  gap: 8px;
+}
+.pw-nft-banner {
+  padding: 10px 14px;
+  border: 1px solid var(--gold);
+  border-radius: 14px;
+  font-weight: 600;
+}
+.pw-nft-notice {
+  font-weight: 600;
+}
+.pw-nft-tag {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 1px 9px;
+  border: 1px solid var(--hair);
+  border-radius: 20px;
+  font-size: 13px;
+  color: var(--sub);
+}
+.pw-nft ul {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding-left: 18px;
+  list-style: disc;
+  font-size: 14px;
+  color: var(--sub);
+}
+.pw-nft .pw-hint {
+  margin-top: 0;
+}
+.pw-nft-agree {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  font-size: 15px;
+  cursor: pointer;
+}
+.pw-nft-agree input {
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+  margin: 0;
+  accent-color: var(--tone);
+}
+.pw-nft-agree input:focus-visible {
+  outline: 3px solid var(--tone);
+  outline-offset: 4px;
+}
+.pw-nft .pw-btn {
+  white-space: normal;
+}
+.pw-nft .pw-btn:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.pw-empty {
+  margin: auto;
+  width: min(100%, 600px);
+  text-align: center;
+  padding: 34px var(--space);
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+}
+.pw-empty > svg {
+  color: var(--tone);
+  width: 48px;
+  height: 48px;
+}
+.pw-empty .pw-btn {
+  margin-top: 18px;
+}
+.pw-alert {
+  justify-content: center;
+  padding: 10px var(--space);
+  background: var(--wash);
+  font-size: 14px;
+}
+.pw-alert button {
+  padding: 6px;
+  min-height: 40px;
+}
+@media (min-width: 1450px) {
+  .pw-main {
+    padding-left: 30px;
+    padding-right: 60px;
+  }
+}
+@media (max-width: 1000px) {
+  .pw-main {
+    padding-right: 4%;
+    padding-left: 1%;
+    gap: 2%;
+    grid-template-columns: minmax(0, 54%) minmax(0, 1fr);
+  }
+  .pw-info .pw-btn {
+    padding: 0 18px;
+  }
+}
+@media (max-width: 760px), (max-width: 840px) and (min-height: 930px) {
+  .pw-header > div,
+  .pw-footer {
+    min-height: 64px;
+  }
+  .pw-brand img {
+    width: 80px;
+  }
+  .pw-brand {
+    font-size: 14px;
+    gap: 12px;
+  }
+  .pw-brand span {
+    padding-left: 12px;
+  }
+  .pw-main {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    width: min(100%, 498px);
+    padding: 12px 0 19px;
+    gap: 21px;
+  }
+  .pw-visual::before {
+    inset: -10% 0;
+  }
+  .pw-info {
+    padding: 0 var(--space);
+    max-width: none;
+  }
+  .pw-paging {
+    padding-top: 0;
+    gap: 10px;
+  }
+  .pw-paging i {
+    height: 6px;
+    width: 6px;
+  }
+  .pw-paging div button {
+    padding: 0 5px;
+  }
+  .pw-meta {
+    gap: 8px;
+  }
+  .pw-meta p {
+    font-size: 15px;
+    gap: 10px;
+  }
+  .pw-label {
+    font-size: 11px;
+    gap: 8px;
+  }
+  .pass-wallet h1 {
+    font-size: clamp(36px, 11vw, 54px);
+  }
+  .pw-actions {
+    margin-top: 22px;
+    gap: 9px;
+  }
+  .pw-info .pw-btn {
+    min-height: 51px;
+    padding: 0 17px;
+    font-size: 15px;
+  }
+  .pw-info .pw-primary {
+    flex: 1;
+  }
+  .pw-custom {
+    margin-top: 21px;
+    padding-top: 17px;
+    gap: 10px;
+  }
+  .pw-dialog > div {
+    padding: 19px;
+    gap: 14px;
+  }
+  .pw-footer {
+    font-size: 13px;
+    min-height: 62px;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+}
+@media (max-width: 359px) {
+  .pw-info .pw-btn {
+    font-size: 14px;
+    padding: 0 13px;
+  }
+  .pw-main {
+    gap: 12px;
+  }
+  .pw-custom {
+    font-size: 13px;
+  }
+  .pw-custom .pw-row {
+    gap: 3px;
+  }
+  .pw-select select {
+    font-size: 14px !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pass-wallet * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/* A long venue, gate or action must wrap even at 320px. */
+.pw-info,
+.pw-dialog > div,
+.pw-empty {
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+}
+.pass-wallet .pass-actions .pw-btn,
+.pass-wallet .pw-dialog .pw-btn,
+.pass-wallet .pw-empty .pw-btn {
+  max-width: 100%;
+  white-space: normal;
+  padding: 0.65rem 0.85rem;
+  text-align: center;
+  line-height: 1.3;
+}
+.pw-dialog .pw-icon {
+  flex-shrink: 0;
+}
+@media (max-width: 380px) {
+  .pw-footer,
+  .pw-custom .pw-row,
+  .pw-alert {
+    flex-wrap: wrap;
+    row-gap: 0.5rem;
+  }
+  .pw-select,
+  .pw-select select {
+    min-width: 0;
+    max-width: 100%;
+  }
+}

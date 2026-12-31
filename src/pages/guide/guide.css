@@ -1,0 +1,414 @@
+/* The Guide in the new look: the design reference's pages/guide/guide.css (d81cee9). Differences: the cover has its own
+   dark background (the reference's star field picture is not in this app); there are eleven or twelve topics instead of
+   five or six, so their cards wrap into rows that always fill the width; the two panels keep their own height (the
+   reference stretches the steps to the height of the questions, and there are more questions here); a topic without
+   artwork of its own shows an icon on a blue tile; and the rules for the Pass Wallet picture are gone with its topic. */
+.guide {
+  --guide-blue: var(--nv-ink);
+  --guide-gap: clamp(16px, 1.45vw, 24px);
+  container: guide / inline-size;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--guide-gap);
+  color: var(--nv-text);
+  font: 480 14px/1.45 'Inter Variable', sans-serif;
+  letter-spacing: -.014em;
+}
+.light .guide { --guide-blue: #1934ea; }
+.guide :is(h1, h2, h3, p, ol) {
+  margin: 0;
+  font-family: inherit;
+  color: inherit;
+}
+.guide :is(button, input, a) { font-family: inherit; text-decoration: none; }
+.guide svg { flex-shrink: 0; stroke-width: 1.8; }
+.guide-cover {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 22px;
+  --cover-height: clamp(172px, 18.6cqi, 235px);
+  min-height: var(--cover-height);
+  padding: 26px clamp(25px, 4cqi, 56px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: clamp(16px, 1.8cqi, 24px);
+  background: radial-gradient(ellipse at 54% 100%, #0b3271, transparent 60%), #02071a;
+  box-shadow: 0 4px 12px #0615310a;
+  color: #fff;
+}
+.guide-cover::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 0 auto;
+  width: min(78%, calc(3.1 * var(--cover-height)));
+  background: url('/gifts/guide-banner.webp') right center / 100% auto no-repeat;
+  mask-image: linear-gradient(to right, transparent, black 34%);
+}
+.guide h1 {
+  font-size: clamp(34px, 4.1cqi, 54px);
+  font-weight: 670;
+  line-height: 1.06;
+  letter-spacing: -.055em;
+}
+.guide-search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: min(39cqi, 454px);
+  min-height: 46px;
+  padding: 0 3px 0 17px;
+  background: #fff;
+  box-shadow: 0 3px 16px #0002;
+  color: #53637e;
+  border-radius: 999px;
+}
+.guide-search:focus-within {
+  outline: 3px solid #8eb3ff;
+  outline-offset: 3px;
+}
+.guide-search input {
+  appearance: none;
+  min-width: 0;
+  flex: 1;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  height: 43px;
+  font-size: 14px;
+  letter-spacing: -.014em;
+  color: #13182f;
+}
+.guide-search input::placeholder { color: #5c6980; opacity: 1; }
+.guide-search input::-webkit-search-cancel-button { display: none; }
+.guide .guide-search input:focus-visible { outline: none; }
+.guide-search button {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+}
+.guide-search button:hover { background: #edf1fd; color: #1934ea; }
+
+/* Six in a row; a last row of five shares the width. */
+.guide-topics {
+  --guide-in-row: 6;
+  --guide-between: clamp(10px, 1.32cqi, 18px);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--guide-between);
+}
+.guide-topics button {
+  flex: 1 1 calc((100% - (var(--guide-in-row) - 1) * var(--guide-between)) / var(--guide-in-row) - 0.1px);
+}
+.guide-topics button, .guide-panel {
+  border: 1px solid var(--nv-line);
+  background: var(--nv-panel);
+  box-shadow: 0 1px 2px #07153605, 0 3px 6px #07153603;
+}
+.guide-topics button {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  place-items: center;
+  gap: 8px;
+  padding: 14px 6px 12px;
+  min-width: 0;
+  color: var(--nv-text);
+  font-size: clamp(13px, 1.32cqi, 15px);
+  font-weight: 590;
+  letter-spacing: -.025em;
+  border-radius: 17px;
+}
+.guide-topics button[aria-pressed=true] {
+  background: linear-gradient(to top, var(--nv-tint), var(--nv-panel));
+  border-color: var(--guide-blue);
+  color: var(--guide-blue);
+  box-shadow: 0 0 0 1px var(--guide-blue), 0 3px 8px #1338fe0d;
+}
+.guide-art {
+  position: relative;
+  width: 100%;
+  height: clamp(52px, 6.2cqi, 78px);
+  display: grid;
+  place-items: center;
+  filter: drop-shadow(0 5px 3px #09153822);
+}
+.guide-art > img {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.guide-art[data-art=open] img { height: 94%; transform: rotate(-5deg); }
+.guide-art[data-art=aura] img { height: 86%; transform: rotate(8deg); }
+.guide-tile {
+  display: grid;
+  place-items: center;
+  height: 82%;
+  aspect-ratio: 1;
+  border-radius: 28%;
+  background: linear-gradient(155deg, #92dcff, #4b91fe 40%, #2042d7);
+  box-shadow: inset 0 1px #c9ebff, inset 0 -2px #1e3fc6;
+  color: #fff;
+}
+.guide-tile svg { width: 52%; height: 52%; }
+.guide-folder {
+  position: relative;
+  height: 76%;
+  aspect-ratio: 1.33;
+  transform: rotate(-6deg) translateY(7%);
+  background: linear-gradient(#286af0, #0a28ad);
+  box-shadow: inset 0 1px #88bdff, inset 0 -2px #102b99;
+  border-radius: 12%;
+}
+.guide-folder img {
+  position: absolute;
+  width: 85%;
+  left: 7%;
+  top: -19%;
+  transform: rotate(11deg);
+  filter: drop-shadow(0 1px 2px #0005);
+}
+.guide-folder img + img { top: -3%; transform: rotate(-4deg); }
+.guide-folder::after {
+  content: '';
+  position: absolute;
+  inset: 28% -6% 0 3%;
+  border-radius: 11% 12% 10% 12% / 20%;
+  transform: skewX(-7deg);
+  box-shadow: inset 0 1px #c9ebff, inset 0 -2px #1e3fc6, 0 -2px 3px #1115;
+  background: linear-gradient(155deg,#92dcff, #4b91fe 40%, #2042d7);
+}
+.guide[data-motion=true] .guide-art { transition: transform .22s ease; }
+.guide[data-motion=true] .guide-topics button { transition: border-color .2s ease, color .2s ease; }
+@media (hover:hover) {
+  .guide-topics button:hover { border-color: var(--guide-blue); }
+  .guide[data-motion=true] .guide-topics button:hover .guide-art { transform: translateY(-3px) scale(1.04); }
+}
+
+.guide-columns {
+  display: grid;
+  grid-template-columns: 1.08fr 1fr;
+  align-items: start;
+  gap: var(--guide-gap);
+}
+.guide-panel {
+  min-width: 0;
+  border-radius: 21px;
+  padding: clamp(18px, 2.25cqi, 29px) clamp(19px, 2.5cqi, 34px);
+}
+.guide h2 {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  font-size: clamp(19px, 1.96cqi, 23px);
+  line-height: 1.2;
+  font-weight: 655;
+  letter-spacing: -.043em;
+}
+.guide h2 svg {
+  box-sizing: content-box;
+  width: 19px;
+  height: 19px;
+  color: var(--guide-blue);
+  background: var(--nv-tint);
+  border-radius: 11px;
+  padding: 8px;
+}
+.guide h3 {
+  font-size: 15px;
+  font-weight: 615;
+  line-height: 1.4;
+  letter-spacing: -.024em;
+}
+.guide p {
+  color: var(--nv-muted);
+  font-size: clamp(13px, 1.25cqi, 14px);
+  font-weight: 440;
+  line-height: 1.5;
+  letter-spacing: -.008em;
+  margin-top: 3px;
+}
+.guide-steps { display: flex; flex-direction: column; align-items: flex-start; }
+.guide-steps ol {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 0;
+  margin: 23px 0 22px;
+  list-style: none;
+}
+.guide-steps li {
+  display: flex;
+  gap: 14px;
+  position: relative;
+}
+.guide-steps li:not(:last-child) { flex: 1 0 auto; padding-bottom: 17px; }
+.guide-steps li:not(:last-child)::before {
+  content: '';
+  position: absolute;
+  left: 16px;
+  top: 35px;
+  bottom: 5px;
+  border-left: 1px dashed color-mix(in srgb, var(--guide-blue) 33%, var(--nv-line));
+}
+.guide-steps li > span {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  margin: 0 1px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--nv-tint) 60%, var(--nv-panel));
+  color: var(--guide-blue);
+  border: 1px solid color-mix(in srgb, var(--guide-blue) 19%, var(--nv-panel));
+  font-size: 13px;
+  font-weight: 620;
+}
+.guide-steps .st-btn { padding: 10px 19px; min-height: 42px; font-size: 13.5px; }
+.guide-questions {
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 11px;
+}
+.guide-questions h2 { margin-bottom: 9px; }
+.guide-questions details {
+  flex: 1 0 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.guide-questions details + details { border-top: 1px solid var(--nv-line); }
+.guide-questions summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-weight: 545;
+  min-height: 57px;
+  padding: 14px 0;
+  cursor: pointer;
+  list-style: none;
+  letter-spacing: -.015em;
+  flex: 1 0 auto;
+}
+.guide-questions summary::-webkit-details-marker { display: none; }
+.guide-questions summary span {
+  display: grid;
+  place-items: center;
+  flex: none;
+  overflow: hidden;
+  color: var(--nv-muted);
+  width: 22px;
+  height: 22px;
+  border: 1px solid var(--nv-line);
+  border-radius: 50%;
+}
+.guide[data-motion=true] summary svg { transition: transform .2s ease; }
+.guide-questions details[open] summary,
+.guide-questions summary:hover { color: var(--guide-blue); }
+.guide-questions details[open] span {
+  background: var(--nv-tint);
+  border-color: var(--nv-tint);
+  color: inherit;
+}
+.guide-questions details[open] svg { transform: rotate(45deg); }
+.guide-questions p { margin: -3px 33px 17px 0; }
+
+.guide-footer, .guide-footer > *, .guide-results button, .guide-results > div {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.guide-footer {
+  margin: -7px 4px 0;
+  color: var(--nv-muted);
+  gap: 20px;
+  font-size: 12.5px;
+}
+.guide-footer > span { margin-right: auto; font-weight: 440; }
+.guide-footer > span svg { color: var(--guide-blue); }
+.guide-footer .studio-toggle {
+  min-height: 42px;
+  font-size: 12.5px;
+}
+.light .guide-footer .studio-toggle[aria-checked=true] > span { background: var(--nv-logo-blue); }
+.dark .guide-footer .studio-toggle[aria-checked=true] > span { background: #506eff; }
+.guide-footer a {
+  white-space: nowrap;
+  height: 42px;
+  font-weight: 540;
+  color: inherit;
+}
+.guide-footer a:hover, .guide-results button { color: var(--guide-blue); }
+.guide-results > div { justify-content: space-between; }
+.guide-results button {
+  min-height: 38px;
+  font-size: 13px;
+  font-weight: 570;
+}
+.guide-results button:hover { text-decoration: underline; text-underline-offset: 3px; }
+.guide-results article {
+  margin-top: 11px;
+  padding-top: 19px;
+  border-top: 1px solid var(--nv-line);
+}
+.guide-results article p { max-width: 78ch; margin-block: 5px; }
+@container guide (max-width: 900px) {
+  .guide-search { width: min(42cqi, 350px); }
+  .guide-questions summary { font-size: 13.5px; }
+  .guide-steps li { gap: 10px; }
+  .guide-footer { gap: 12px; }
+}
+@container guide (max-width: 700px) {
+  .guide-columns { grid-template-columns: minmax(0,1fr); }
+  .guide-topics { --guide-in-row: 3; }
+  .guide-topics button { padding: 11px 4px 9px; border-radius: 14px; gap: 6px; }
+  .guide-panel { border-radius: 18px; }
+  .guide-art { height: 49px; }
+  .guide-steps ol { margin: 18px 0; }
+  .guide-steps .st-btn { width: 100%; }
+  .guide-footer { flex-wrap: wrap; justify-content: space-between; gap: 4px; }
+  .guide-footer > span { width: 100%; margin-block: 4px; align-items: flex-start; }
+  .guide-search { width: 45cqi; }
+  .guide-search input { font-size: 13px; }
+  .guide-cover { padding: 20px; min-height: 153px; border-radius: 18px; }
+  .guide h1 { font-size: 30px; }
+}
+@container guide (max-width: 565px) {
+  .guide-cover { padding: 17px; gap: 14px; }
+  .guide-cover::before {
+    width: min(85%, 300px);
+    height: min(28.33cqi, 100px);
+    bottom: auto;
+    top: 0;
+    right: 0;
+    mask-image: linear-gradient(to right, transparent, black 45%), linear-gradient(black 82%, transparent);
+    mask-composite: intersect;
+  }
+  .guide h1 { width: min(44%, 160px); text-wrap: balance; font-size: clamp(26px, 7.8cqi, 32px); }
+  .guide-search { width: 100%; min-height: 42px; gap: 8px; padding-left: 13px; }
+  .guide-search input { font-size: 16px; height: 42px; }
+  .guide-search input::placeholder { font-size: 13px; }
+}
+@container guide (max-width: 390px) {
+  .guide-topics { --guide-between: 8px; }
+  .guide-topics button { font-size: 12px; }
+  .guide-art { height: 44px; }
+  .guide-panel { padding-inline: 16px; }
+  .guide-questions summary { gap: 9px; }
+  .guide-search input::placeholder { font-size: 12px; }
+}
+@container guide (max-width: 330px) {
+  .guide-topics button { font-size: 11px; }
+  .guide-cover { padding-inline: 12px; }
+  .guide h2 { font-size: 17px; gap: 8px; }
+  .guide h3 { font-size: 14px; }
+  .guide-steps li { gap: 8px; }
+  .guide-folder { height: 69%; }
+}

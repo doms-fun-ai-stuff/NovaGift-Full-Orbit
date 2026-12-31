@@ -1,0 +1,47 @@
+{
+  "_links": {
+    "self": {
+      "href": "https://horizon-testnet.stellar.org/transactions/860b8e6788c4cfd7a17a5179b6ef80bd8be97c6feb44637fd2971237a20fd4c3/operations?cursor=&limit=200&order=asc"
+    },
+    "next": {
+      "href": "https://horizon-testnet.stellar.org/transactions/860b8e6788c4cfd7a17a5179b6ef80bd8be97c6feb44637fd2971237a20fd4c3/operations?cursor=28028110465163265&limit=200&order=asc"
+    },
+    "prev": {
+      "href": "https://horizon-testnet.stellar.org/transactions/860b8e6788c4cfd7a17a5179b6ef80bd8be97c6feb44637fd2971237a20fd4c3/operations?cursor=28028110465163265&limit=200&order=desc"
+    }
+  },
+  "_embedded": {
+    "records": [
+      {
+        "_links": {
+          "self": {
+            "href": "https://horizon-testnet.stellar.org/operations/28028110465163265"
+          },
+          "transaction": {
+            "href": "https://horizon-testnet.stellar.org/transactions/860b8e6788c4cfd7a17a5179b6ef80bd8be97c6feb44637fd2971237a20fd4c3"
+          },
+          "effects": {
+            "href": "https://horizon-testnet.stellar.org/operations/28028110465163265/effects"
+          },
+          "succeeds": {
+            "href": "https://horizon-testnet.stellar.org/effects?order=desc&cursor=28028110465163265"
+          },
+          "precedes": {
+            "href": "https://horizon-testnet.stellar.org/effects?order=asc&cursor=28028110465163265"
+          }
+        },
+        "id": "28028110465163265",
+        "paging_token": "28028110465163265",
+        "transaction_successful": true,
+        "source_account": "GD7OZ4BOPKJCWALR2LROWNX3LKXKAKCXNF5KYH7PFXXDV2SIBURH55V4",
+        "type": "create_account",
+        "type_i": 0,
+        "created_at": "2026-12-30T17:44:37Z",
+        "transaction_hash": "860b8e6788c4cfd7a17a5179b6ef80bd8be97c6feb44637fd2971237a20fd4c3",
+        "starting_balance": "3.0000000",
+        "funder": "GD7OZ4BOPKJCWALR2LROWNX3LKXKAKCXNF5KYH7PFXXDV2SIBURH55V4",
+        "account": "GAOU3BEKOCG6KVRLGJLJFBC62P7WYGRYB5QHWV7WNBW4MPTGJFGFHQZ5"
+      }
+    ]
+  }
+}

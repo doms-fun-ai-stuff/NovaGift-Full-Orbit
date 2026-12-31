@@ -1,0 +1,47 @@
+{
+  "_links": {
+    "self": {
+      "href": "https://horizon-testnet.stellar.org/transactions/be137cbcb3703966d21526a7f3cd8247adc799ee2d4334e0879c1f292eaed317/operations?cursor=&limit=200&order=asc"
+    },
+    "next": {
+      "href": "https://horizon-testnet.stellar.org/transactions/be137cbcb3703966d21526a7f3cd8247adc799ee2d4334e0879c1f292eaed317/operations?cursor=27973972402495489&limit=200&order=asc"
+    },
+    "prev": {
+      "href": "https://horizon-testnet.stellar.org/transactions/be137cbcb3703966d21526a7f3cd8247adc799ee2d4334e0879c1f292eaed317/operations?cursor=27973972402495489&limit=200&order=desc"
+    }
+  },
+  "_embedded": {
+    "records": [
+      {
+        "_links": {
+          "self": {
+            "href": "https://horizon-testnet.stellar.org/operations/27973972402495489"
+          },
+          "transaction": {
+            "href": "https://horizon-testnet.stellar.org/transactions/be137cbcb3703966d21526a7f3cd8247adc799ee2d4334e0879c1f292eaed317"
+          },
+          "effects": {
+            "href": "https://horizon-testnet.stellar.org/operations/27973972402495489/effects"
+          },
+          "succeeds": {
+            "href": "https://horizon-testnet.stellar.org/effects?order=desc&cursor=27973972402495489"
+          },
+          "precedes": {
+            "href": "https://horizon-testnet.stellar.org/effects?order=asc&cursor=27973972402495489"
+          }
+        },
+        "id": "27973972402495489",
+        "paging_token": "27973972402495489",
+        "transaction_successful": true,
+        "source_account": "GAIH3ULLFQ4DGSECF2AR555KZ4KNDGEKN4AFI4SU2M7B43MGK3QJZNSR",
+        "type": "create_account",
+        "type_i": 0,
+        "created_at": "2026-12-30T00:14:12Z",
+        "transaction_hash": "be137cbcb3703966d21526a7f3cd8247adc799ee2d4334e0879c1f292eaed317",
+        "starting_balance": "10000.0000000",
+        "funder": "GAIH3ULLFQ4DGSECF2AR555KZ4KNDGEKN4AFI4SU2M7B43MGK3QJZNSR",
+        "account": "GBCZO6H43KXRB53USZFTS6LP4T5VUZPCN3ZGMY7ITCIBC3IXWDMCR5IA"
+      }
+    ]
+  }
+}

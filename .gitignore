@@ -1,0 +1,96 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Testing
+coverage/
+*.lcov
+.nyc_output
+test-output.log
+test-results/
+test-results.json
+playwright-report/
+
+# Production
+dist/
+build/
+
+# Misc
+.DS_Store
+*.log
+
+# Environment / Secrets
+.env
+.env.*
+!.env.example
+server/.env
+server/.env.*
+!server/.env.example
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+lerna-debug.log*
+.pnpm-debug.log*
+
+# Local demo/test rig: generated env files, disposable wallets, captured mail
+.rig/
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+.idea
+*.swp
+*.swo
+*~
+
+# TypeScript
+*.tsbuildinfo
+tsconfig.tsbuildinfo
+
+# Package manager
+package-lock.json
+# Docker and the web toolchain use npm ci from this lockfile.
+!/package-lock.json
+yarn.lock
+pnpm-lock.yaml
+
+# OS Files
+Thumbs.db
+nul
+
+# Temporary
+*.tmp
+*.temp
+*.backup
+*.pem
+*.key
+*.p12
+*.pfx
+*.sqlite
+dump*.sql
+.cache/
+tmpclaude-*
+dom-test-helper/
+*.d.ts
+!src/**/*.d.ts
+!server/**/*.d.ts
+
+# Old/backup directories
+*.old
+novagift/
+
+# Development artifacts
+.devkey
+*.db
+*.db-shm
+*.db-wal
+_salvage/
+contracts/**/target/
+server/**/data/*.db
+prisma/**/data/*.db
+data/*.db
+data/*.db-shm
+data/*.db-wal
+smoke-test.ps1
