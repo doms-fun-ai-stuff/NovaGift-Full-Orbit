@@ -883,13 +883,6 @@
 .st-projects tbody tr {
   --project: var(--accent);
 }
-/* The verified list's banner has a line under its heading; on a phone it stays clear of the picture. */
-@container dashboard (max-width: 580px) {
-  .st-projects-page .st-banner-body > p {
-    max-width: 58%;
-    text-wrap: balance;
-  }
-}
 
 /* ---------- The project page (S15) ----------
    From the reference: the line of crumbs, the tickets beside the poster, the steps of the timeline, the chart's
@@ -1488,4 +1481,216 @@
 /* The Auto-refresh box is the browser's own: in the dark it takes the browser's dark box, as the boxes of Contacts do. */
 .dark .st-refresh input[type='checkbox'] {
   color-scheme: dark;
+}
+
+/* ---------- The projects list's own look ----------
+   A centred serif heading on the page itself, a serif list title, larger names and marks, and on a phone a tile for
+   each project. All of it is held to .st-projects-page: Contacts, Activity and a project's page (its money panels
+   too) keep the rules above. */
+.st-projects-page .st-banner {
+  justify-content: center;
+  min-height: 0;
+  padding: clamp(20px, 3cqi, 40px) 0 clamp(28px, 4.2cqi, 52px);
+  border-bottom: 1px solid var(--nv-line);
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  text-align: center;
+}
+/* The picture is drawn on its own dark ground, which would show as a box on the page. */
+.st-projects-page .st-banner .nv-banner-art {
+  display: none;
+}
+.st-projects-page .st-banner .st-banner-body {
+  width: 100%;
+}
+.st-projects-page .st-banner h1 {
+  max-width: none;
+  font-family: var(--font-display);
+  font-size: clamp(42px, 6.6cqi, 82px);
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: -0.055em;
+  color: var(--nv-text);
+}
+.st-projects-page .st-banner .st-banner-body > p {
+  margin-top: 12px;
+  font-size: clamp(14px, 1.5cqi, 16px);
+  line-height: 1.6;
+  text-wrap: balance;
+  color: var(--nv-muted);
+}
+.st-projects-page .st-banner .st-banner-actions {
+  justify-content: center;
+  margin-top: 24px;
+}
+.st-projects-page .st-banner .st-banner-actions > .st-btn.st-primary {
+  min-height: 50px;
+  padding-inline: 24px;
+  font-size: 15px;
+  color: var(--nv-panel);
+  background: var(--nv-text);
+  box-shadow: 0 5px 14px #0b195a1f;
+}
+/* The shell's ring is a light violet, made for the dark banner: on the light page it takes the theme's own accent. */
+.st-projects-page .st-banner .st-banner-actions > .st-btn:focus-visible {
+  outline-color: var(--nv-action);
+}
+
+.st-projects-page .st-list {
+  border-radius: 20px;
+}
+.st-projects-page .st-tools h2 {
+  font-family: var(--font-display);
+  font-size: clamp(27px, 3.3cqi, 42px);
+  font-weight: 400;
+  line-height: 1.16;
+  letter-spacing: -0.05em;
+}
+.st-projects-page .st-tools h2 em {
+  font-style: italic;
+}
+/* The count beside the title stays a small figure in the page's own type. */
+.st-projects-page .st-tools h2 > span {
+  margin-left: 8px;
+  font-family: 'Inter Variable', sans-serif;
+  letter-spacing: 0;
+  vertical-align: middle;
+}
+.st-projects-page .st-filter :is(.st-search, .u-control) {
+  min-height: 42px;
+}
+
+.st-projects-page .st-projects .st-project-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 16px;
+  background: linear-gradient(
+    145deg,
+    color-mix(in srgb, var(--project) 6%, var(--nv-panel)),
+    color-mix(in srgb, var(--project) 20%, var(--nv-panel))
+  );
+}
+.st-projects-page .st-projects .st-project-link strong {
+  font-family: var(--font-display);
+  font-size: clamp(18px, 1.9cqi, 22px);
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: -0.035em;
+}
+/* Where the rows are blocks already (the phone layout above, with a label before each value), each one is a tile: the
+   project's mark on a tinted field, its status at the field's top right, its name and the arrow below. The arrow's
+   place is the tile's padding, the field's height and the gap under it. */
+@container dashboard (max-width: 755px) {
+  .st-projects-page .st-projects tbody {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr));
+    gap: 14px;
+    padding: 0 14px 14px;
+  }
+  .st-projects-page .st-projects tbody tr {
+    align-content: start;
+    padding: 14px;
+    border: 1px solid var(--nv-line);
+    border-radius: 20px;
+  }
+  .st-projects-page .st-projects .st-project-link {
+    flex-direction: column;
+    align-items: stretch;
+    padding-right: 0;
+  }
+  .st-projects-page .st-projects .st-project-icon {
+    width: 100%;
+    height: 118px;
+  }
+  .st-projects-page .st-projects .st-project-link > div {
+    padding-right: 27px;
+  }
+  .st-projects-page .st-projects .st-project-link strong {
+    font-size: 22px;
+  }
+  .st-projects-page .st-projects tbody td[data-label='Status'] {
+    position: absolute;
+    grid-area: auto;
+    top: 24px;
+    right: 24px;
+    width: auto;
+  }
+  /* The pill says its state by itself; the word "Status" is kept for a screen reader. */
+  .st-projects-page .st-projects td[data-label='Status']::before {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .st-projects-page .st-projects tbody .st-arrow {
+    top: 148px;
+    right: 14px;
+    padding: 0;
+  }
+}
+
+/* ---------- A project page's banner ----------
+   The tinted card and serif name of the other pages, without the picture. Every rule is held to the banner inside
+   .nv-project, which only PageHeader draws: the money panels, the tickets and the lists below it have no .st-banner and
+   keep the rules above. */
+.nv-project .st-banner {
+  color: var(--nv-text);
+  background: linear-gradient(
+    112deg,
+    var(--nv-panel) 12%,
+    color-mix(in srgb, var(--banner-tint) 14%, var(--nv-panel))
+  );
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--banner-tint) 16%, var(--nv-line));
+}
+.nv-project .st-banner .nv-banner-art {
+  display: none;
+}
+.nv-project .st-banner .st-banner-body {
+  width: 100%;
+}
+/* A name the host typed, up to 100 characters: smaller than the other pages' one word, and upright. */
+.nv-project .st-banner h1 {
+  max-width: none;
+  font-family: var(--font-display);
+  font-size: clamp(28px, 5cqi, 60px);
+  font-weight: 400;
+  line-height: 1.12;
+  letter-spacing: -0.045em;
+  color: var(--nv-text);
+}
+/* The status is read here first, so it is in the page's full ink, and its mark is a little deeper than on the dark. */
+.nv-project .st-banner .st-banner-body > p {
+  max-width: none;
+  font-size: clamp(14px, 1.35cqi, 17px);
+  line-height: 1.5;
+  color: var(--nv-text);
+}
+.nv-project .st-banner .st-state::before {
+  background: color-mix(in srgb, var(--tone, #ad70ff) 82%, var(--nv-text));
+  box-shadow: none;
+}
+.nv-project .st-banner .st-status {
+  color: var(--nv-text);
+}
+.nv-project .st-banner .st-status::before {
+  box-shadow: none;
+}
+.nv-project .st-banner .st-banner-actions > .st-btn {
+  color: var(--nv-text);
+  background: var(--nv-panel);
+  border: 1px solid color-mix(in srgb, var(--nv-line) 70%, var(--nv-muted));
+  box-shadow: 0 1px 2px #1018280e;
+  backdrop-filter: none;
+}
+.nv-project .st-banner .st-banner-actions > .st-btn:not(.st-primary):hover {
+  background: var(--nv-fill);
+  border-color: var(--nv-muted);
+}
+/* The shell's ring is a light violet, made for the dark banner: on the light card it takes the theme's own accent. */
+.nv-project .st-banner .st-banner-actions > .st-btn:focus-visible {
+  outline-color: var(--nv-action);
 }

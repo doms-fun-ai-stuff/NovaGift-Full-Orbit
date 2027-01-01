@@ -1,7 +1,8 @@
 /* Create a gift in the new look: the design reference's rules for this page (styles/gift.css and the shared pill rule
    of styles/showroom.css at d81cee9), kept beside the page and under .nv-create, so that no other page changes.
    One thing is not the reference's: the sentences about the sender's money stand above the button they are about,
-   where the reference has them under it. The page itself is written in that order. */
+   where the reference has them under it. The page itself is written in that order.
+   Titles are in the editorial serif, a face every system has: nothing is fetched for it. */
 .nv-create {
   container: create-gift / inline-size;
 }
@@ -15,7 +16,7 @@
   min-height: clamp(160px, 17cqi, 216px);
   margin-bottom: clamp(16px, 2cqi, 26px);
   padding: 2cqi 4.1cqi;
-  border-radius: clamp(16px, 1.65cqi, 25px);
+  border-radius: clamp(18px, 2.2cqi, 28px);
   background: #010b20;
   box-shadow: 0 6px 18px -12px #1e37605e;
 }
@@ -31,25 +32,50 @@
   background: url('/gifts/create-banner.webp') right center / auto 100% no-repeat;
   mask-image: linear-gradient(to right, transparent, black 30%);
 }
-.nv-create-banner h1 {
+/* .nv-create as well: the shared rule for headings (styles/gift.css) must lose whichever stylesheet comes last. */
+.nv-create .nv-create-banner h1 {
   margin: 0;
   color: white;
-  font-size: clamp(30px, 3.8cqi, 50px);
-  font-weight: 700;
+  font-family: var(--font-display);
+  font-size: clamp(40px, 5cqi, 64px);
+  font-weight: 400;
   line-height: 1.04;
   letter-spacing: -0.05em;
 }
-@container create-gift (max-width: 540px) {
+/* The banner is dark in both themes, so the accent is the light blue in both. */
+.nv-create .nv-create-banner h1 span {
+  color: #cfdcff;
+  font-style: italic;
+}
+/* Up to 600: from there on the title fits beside the artwork on one line. */
+@container create-gift (max-width: 600px) {
   .nv-create-banner {
     min-height: 33.33cqi;
     padding-left: 6cqi;
   }
-  .nv-create-banner h1 {
-    font-size: 7.4cqi;
+  /* Two short lines, clear of the streak of light, which begins at a third of the banner. */
+  .nv-create .nv-create-banner h1 {
+    font-size: 7.6cqi;
   }
-  .nv-create-banner h1 span {
+  .nv-create .nv-create-banner h1 span {
     display: block;
   }
+}
+
+/* The plain title of a started gift, and the preview's own: the same serif, their sizes nearly as they were. */
+.nv-create .nv-title h1 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: -0.045em;
+}
+.nv-create .nv-draft .nv-finish h2 {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 400;
+  letter-spacing: -0.035em;
+}
+.nv-create .nv-panel {
+  border-radius: clamp(18px, 2.4cqi, 28px);
 }
 
 /* Pills. The primary button wears the logo blue in both themes, the others keep their neutral surface. */
@@ -108,6 +134,15 @@
 .nv-create form.nv-form label {
   scroll-margin: 96px 0 84px;
 }
+/* Fields are rounded like the buttons under them. Their height, borders and messages stay the shared ones. */
+.nv-create form.nv-form :is(input:not([type='radio'], [type='checkbox']), select) {
+  border-radius: 999px;
+  padding-inline: 18px;
+}
+.nv-create form.nv-form textarea {
+  border-radius: 20px;
+  padding: 13px 18px;
+}
 /* A field and its own message belong together: closer than two fields are. The message to the recipient has none:
    an alert after it is about the last try to send. */
 .nv-create form.nv-form :is(.nv-pair, label:not(:has(textarea))) + :is([role='alert'], .nv-muted:is([data-testid='gift-min-warning'], [data-testid='gift-balance-warning'], [data-testid='gift-wallet-only'])) {
@@ -117,6 +152,14 @@
   .nv-create form.nv-form,
   .nv-create form.nv-form > fieldset {
     gap: 16px;
+  }
+  /* On a phone the text of a field needs the width more than the curve does. */
+  .nv-create form.nv-form :is(input:not([type='radio'], [type='checkbox']), select, textarea) {
+    border-radius: 16px;
+    padding-inline: 12px;
+  }
+  .nv-create form.nv-form .nv-pair select {
+    padding-inline: 8px;
   }
   .nv-create form.nv-form :is(.nv-pair, label:not(:has(textarea))) + :is([role='alert'], .nv-muted:is([data-testid='gift-min-warning'], [data-testid='gift-balance-warning'], [data-testid='gift-wallet-only'])) {
     margin-top: -7px;

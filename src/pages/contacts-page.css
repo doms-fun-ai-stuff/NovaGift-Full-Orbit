@@ -3,9 +3,46 @@
    in components/contacts/names.css, the pill buttons in components/untitled-ui/fields.css, the dialog's frame in
    components/ui/modal.css. Left out: the contact card, the wallet search and the pages of the list (this app has no
    such controls), and the art of the dialog's title. */
-.nv-contacts .st-banner {
-  background: #010e22;
+
+/* The banner: a softly tinted card in the page's own light or dark with a serif heading, as on Activity, and no picture
+   (the picture is drawn on its own dark ground, which would show as a box on the tint). The selectors repeat the shared
+   file's classes so that these rules count whichever of the two files is loaded last. */
+.nv-contacts .nv-directory .st-banner {
+  min-height: clamp(160px, 16cqi, 210px);
+  color: var(--nv-text);
+  background: linear-gradient(
+    112deg,
+    var(--nv-panel) 12%,
+    color-mix(in srgb, var(--banner-tint) 14%, var(--nv-panel))
+  );
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--banner-tint) 16%, var(--nv-line));
 }
+.nv-contacts .nv-directory .st-banner .nv-banner-art {
+  display: none;
+}
+.nv-contacts .nv-directory .st-banner .st-banner-body {
+  width: 100%;
+}
+.nv-contacts .nv-directory .st-banner h1 {
+  max-width: none;
+  font-family: var(--font-display);
+  font-size: clamp(38px, 6.2cqi, 78px);
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: -0.055em;
+  color: var(--nv-text);
+}
+.nv-contacts .nv-directory .st-banner .st-banner-body > p {
+  max-width: none;
+  font-size: clamp(14px, 1.5cqi, 17px);
+  line-height: 1.5;
+  color: var(--nv-muted);
+}
+.nv-contacts .nv-directory .st-panel {
+  border-radius: 20px;
+}
+
 /* The page's own little pictures: the new look has none. The words beside them stay. */
 .nc-emoji {
   display: none;
@@ -75,9 +112,11 @@
   flex: 1 1 210px;
   width: auto;
   max-width: 345px;
+  min-height: 42px;
+  padding-inline: 15px;
 }
 .nc-filters .st-search input {
-  min-height: 36px;
+  min-height: 40px;
   color: inherit;
 }
 .nc-filters .st-row {
@@ -85,6 +124,25 @@
 }
 .nc-filters .st-btn {
   padding-inline: 14px;
+}
+/* No fade between chosen and not chosen: half way, text and ground would be one colour. */
+.nv-contacts .nc-filters .st-btn {
+  transition: none;
+}
+@media (forced-colors: active) {
+  .nv-contacts .nc-filters .st-btn.st-primary {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+  }
+}
+/* The chosen tag is filled with the page's ink, as the chosen filter on Activity; the logo blue is left to Add Contact. */
+.nv-contacts .nc-filters .st-btn.st-primary,
+.nv-contacts .nc-filters .st-btn.st-primary:not(:disabled):hover {
+  color: var(--nv-panel);
+  background: var(--nv-text);
+  border: 1px solid var(--nv-text);
+  box-shadow: 0 1px 2px #1018280e;
 }
 .st-btn.nc-delete {
   color: color-mix(in srgb, #ee344d 75%, var(--nv-text));
@@ -352,7 +410,7 @@
 }
 @container dashboard (max-width: 580px) {
   /* No buttons stand in this banner, so it needs no room for them. */
-  .nv-contacts .st-banner {
+  .nv-contacts .nv-directory .st-banner {
     min-height: 124px;
   }
   .nc-metrics {

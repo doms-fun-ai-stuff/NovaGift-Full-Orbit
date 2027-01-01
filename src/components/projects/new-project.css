@@ -83,13 +83,10 @@
   overscroll-behavior: contain;
 }
 .np-wizard > h2 {
-  margin: 0 0 16px;
+  margin: 0 0 18px;
   color: inherit;
-  font: inherit;
-  font-weight: 700;
-  font-size: 24px;
-  line-height: 1.18;
-  letter-spacing: -0.04em;
+  font: 400 32px/1.12 var(--font-display);
+  letter-spacing: -0.045em;
   outline: 0;
 }
 /* The title takes the focus when the wizard opens and at each step, as in the shared frame; it shows no ring. */
@@ -97,9 +94,8 @@
   box-shadow: none;
 }
 .np-wizard :is(h3, h4) {
-  font-family: inherit;
-  font-weight: 650;
-  letter-spacing: -0.02em;
+  font: 400 19px/1.25 var(--font-display);
+  letter-spacing: -0.03em;
   color: var(--nv-text);
 }
 .np-wizard p {
@@ -116,7 +112,15 @@
   color: var(--nv-text);
 }
 .np-wizard p.np-warning {
-  color: color-mix(in srgb, #d79321 72%, var(--nv-text));
+  /* 65 percent, not 72: on the light dialog 72 gave 4.32 to 1, and 4.5 is asked. */
+  color: color-mix(in srgb, #d79321 65%, var(--nv-text));
+}
+/* In both dialogs the fields of one line are rounded like the buttons. Their borders, focus ring and invalid state are
+   the shared ones. */
+:is(.np-wizard, .np-recipients) :is(input:not([type='radio'], [type='checkbox'], [type='file']), select) {
+  min-height: 44px;
+  border-radius: 999px;
+  padding-inline: 16px;
 }
 /* What went wrong, and the note about a kept draft: the two boxes directly under the heading. */
 .np-wizard > [role='alert'] {
@@ -152,9 +156,9 @@
 .np-card {
   position: relative;
   cursor: pointer;
-  padding: 18px;
+  padding: 20px;
   border: 1px solid var(--nv-line);
-  border-radius: 16px;
+  border-radius: 20px;
   transition:
     border-color 0.14s,
     background-color 0.14s;
@@ -164,6 +168,7 @@
 }
 .np-card-on {
   border-color: var(--nv-action);
+  box-shadow: inset 0 0 0 1px var(--nv-action);
   background: color-mix(in srgb, var(--nv-tint) 65%, var(--nv-panel));
 }
 .np-card[aria-disabled='true'] {
@@ -179,8 +184,8 @@
 /* The card's real radio button: unseen, over the circle the card draws. The card shows where the keyboard is. */
 .np-card > input {
   position: absolute;
-  top: 17px;
-  right: 16px;
+  top: 24px;
+  right: 20px;
   margin: 0;
   opacity: 0;
   cursor: inherit;
@@ -191,8 +196,8 @@
 }
 .np-dot {
   position: absolute;
-  top: 17px;
-  right: 16px;
+  top: 24px;
+  right: 20px;
   width: 16px;
   height: 16px;
   border: 1px solid var(--nv-faint);
@@ -204,25 +209,34 @@
 }
 .np-card h3 {
   padding-right: 26px;
-  font-size: 15px;
-  line-height: 1.3;
 }
 .np-card-on h3 {
   color: var(--nv-ink);
 }
 .np-card p {
-  margin-top: 4px;
+  margin-top: 6px;
   font-size: 13px;
   font-weight: 430;
+  line-height: 1.5;
+}
+/* The third way, a button to another page, under the two cards and framed like them. */
+.np-choice > button {
+  grid-column: 1 / -1;
+  padding: 16px 20px;
+  border: 1px solid var(--nv-line);
+  border-radius: 20px;
+}
+.np-choice > button:hover {
+  border-color: var(--nv-action);
 }
 .np-asset {
   display: flex;
   align-items: center;
   gap: 8px;
-  min-height: 42px;
-  padding: 0 12px;
+  min-height: 44px;
+  padding: 0 16px;
   border: 1px solid var(--nv-line);
-  border-radius: 11px;
+  border-radius: 999px;
   background: var(--nv-fill);
 }
 .np-asset-chip {
@@ -234,15 +248,31 @@
   font-weight: 650;
 }
 .np-review {
-  padding: 16px 18px;
+  padding: 18px 20px;
   border: 1px solid var(--nv-line);
-  border-radius: 14px;
+  border-radius: 20px;
   background: var(--nv-fill);
   overflow-wrap: anywhere;
 }
 .np-review ul {
   color: var(--nv-text);
   font-size: 13px;
+  line-height: 1.55;
+}
+/* The choice of design (DesignPick.tsx) in a frame of its own, in the light blue of the design's gift stage. */
+.np-wizard div:has(> #wizard-skin) {
+  padding: 18px 20px;
+  border: 1px solid var(--nv-line);
+  border-radius: 20px;
+  background: linear-gradient(150deg, var(--nv-panel), color-mix(in srgb, var(--nv-tint) 70%, var(--nv-panel)));
+}
+.np-wizard label[for='wizard-skin'] {
+  margin-bottom: 10px;
+  font: 400 19px/1.25 var(--font-display);
+  letter-spacing: -0.03em;
+}
+.np-wizard #wizard-skin + p {
+  margin-top: 8px;
 }
 /* The wizard has no separate scrolling body: its buttons close the frame, on its edge, and stay there while the step
    scrolls behind them. The frame's own padding would hold them that much higher, so they stick below it. */
@@ -253,9 +283,10 @@
   margin: 24px calc(-1 * var(--np-pad)) calc(-1 * var(--np-pad));
   background: var(--nv-panel);
 }
-/* A field reached with Tab stops above the buttons, not under them. */
+/* A field reached with Tab stops above the buttons, not under them. The title, which takes the focus at each step, stops
+   with the frame's own space over it, not hard against the edge. */
 .np-wizard {
-  scroll-padding-bottom: 84px;
+  scroll-padding-block: 22px 84px;
 }
 .np-footer button:disabled {
   opacity: 0.5;
@@ -264,27 +295,69 @@
 @media (max-width: 540px) {
   .np-wizard {
     padding-top: 15px;
+    scroll-padding-top: 15px;
   }
   .np-wizard > h2 {
-    font-size: 20px;
+    margin-bottom: 14px;
+    font-size: 26px;
+  }
+  /* Less air between the parts, so that the last step fits a phone's height. The text keeps its sizes. */
+  .np-progress {
+    margin-bottom: 18px;
+  }
+  .np-wizard .np-footer {
+    margin-top: 16px;
+  }
+  .np-wizard label[for='wizard-skin'] {
+    margin-bottom: 6px;
+  }
+  .np-wizard #wizard-skin + p {
+    margin-top: 6px;
+  }
+  .np-review ul {
+    line-height: 1.45;
   }
   .np-choice {
     grid-template-columns: minmax(0, 1fr);
     gap: 10px;
   }
   .np-card {
-    padding: 14px 12px;
+    padding: 14px;
+    border-radius: 18px;
   }
-  .np-card h3 {
-    font-size: 14px;
+  .np-card :is(input, .np-dot) {
+    top: 17px;
+    right: 14px;
+  }
+  .np-wizard :is(h3, h4, label[for='wizard-skin']) {
+    font-size: 17px;
   }
   .np-card p {
     font-size: 12px;
+  }
+  .np-choice > button,
+  .np-review,
+  .np-wizard div:has(> #wizard-skin) {
+    padding: 14px;
+    border-radius: 18px;
+  }
+  .np-review,
+  .np-wizard div:has(> #wizard-skin) {
+    padding-block: 12px;
   }
   /* 16px keeps a phone from zooming the page when a field is focused. */
   :is(.np-wizard, .np-recipients) :is(input:not([type='radio'], [type='checkbox'], [type='file']), select, textarea) {
     font-size: 16px;
     padding-inline: 9px;
+  }
+  /* On a phone a date needs the width more than the curve does. */
+  :is(.np-wizard, .np-recipients) :is(input:not([type='radio'], [type='checkbox'], [type='file']), select) {
+    border-radius: 14px;
+    padding-inline: 9px;
+  }
+  .np-asset {
+    padding-inline: 12px;
+    border-radius: 14px;
   }
 }
 
@@ -305,11 +378,8 @@
 }
 .np-recipients-head h2 {
   color: inherit;
-  font: inherit;
-  font-weight: 700;
-  font-size: 24px;
-  line-height: 1.18;
-  letter-spacing: -0.04em;
+  font: 400 32px/1.12 var(--font-display);
+  letter-spacing: -0.045em;
 }
 .np-recipients-head p {
   color: var(--nv-muted);
@@ -324,10 +394,7 @@
 /* A heading inside the body (the check before a wallet is added) is smaller than the dialog's own. */
 .np-recipients-body h2 {
   color: inherit;
-  font: inherit;
-  font-weight: 680;
-  font-size: 18px;
-  line-height: 1.25;
+  font: 400 19px/1.25 var(--font-display);
   letter-spacing: -0.03em;
 }
 .np-recipients .np-footer {
@@ -435,7 +502,7 @@
 }
 @media (max-width: 540px) {
   .np-recipients-head h2 {
-    font-size: 20px;
+    font-size: 26px;
   }
   .np-recipients-head {
     padding-top: 15px;
@@ -456,5 +523,13 @@
   }
   .np-recipients :is(th, td) {
     padding: 6px;
+  }
+}
+
+/* Forced colours take the shadow ring away: a field in focus keeps an outline. */
+@media (forced-colors: active) {
+  :is(.np-wizard, .np-recipients) :is(input:not([type='radio'], [type='checkbox'], [type='file']), select, textarea):focus {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
   }
 }

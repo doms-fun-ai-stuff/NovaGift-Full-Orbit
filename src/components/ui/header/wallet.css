@@ -47,6 +47,12 @@
   padding: 0 15px 0 8px;
   background-color: var(--ink);
   color: var(--paper);
+  box-shadow: 0 5px 14px -6px #0b195a66;
+}
+/* While the wallet is being asked the pill is paler; its words and the turning icon say the rest. */
+.nh-controls .nova-wallet .nova-wallet-switch .nova-connect:disabled:has([data-connected='false']) {
+  background-color: color-mix(in srgb, var(--ink) 76%, var(--paper));
+  box-shadow: none;
 }
 .nh-controls
   .nova-wallet
@@ -114,6 +120,7 @@
     .nova-connect:is(*, :enabled:hover):has([data-connected='false']) {
     padding: 0;
     background: none;
+    box-shadow: none;
   }
   .nova-power[data-connected='false'] {
     width: 36px;

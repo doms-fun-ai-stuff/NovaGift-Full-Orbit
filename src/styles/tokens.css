@@ -5,6 +5,11 @@
   --nv-action-fill: linear-gradient(112deg, #3159ff, #142bfa 38%, var(--nv-logo-blue) 82%);
   --nv-action-shadow: inset 0 1px 0 #ffffff40, 0 3px 8px #0500f129;
 
+  /* The editorial serif of the titles, in both themes: faces the system has, nothing is fetched. */
+  --font-display: Georgia, 'Times New Roman', serif;
+  /* What a light banner's card and edge are tinted with; each theme has its own. */
+  --banner-tint: #54a0ff;
+
   /* Brand Colors */
   --brand-primary: #1d2bff;
   --brand-bg: #0b1020;
@@ -46,6 +51,8 @@
 }
 /* Light theme */
 .light {
+  --banner-tint: #3b82f6;
+
   /* Brand Colors */
   --brand-primary: #1d2bff;
   --brand-bg: #FAF7F9;

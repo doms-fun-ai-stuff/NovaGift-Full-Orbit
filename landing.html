@@ -123,16 +123,20 @@
         transform: translateX(-50%);
         display: flex;
         align-items: center;
-        gap: 18px;
+        gap: 16px;
         height: 44px;
-        padding: 0 14px 0 calc(14px + 0.31em);
+        padding: 0 clamp(14px, 4vw, 26px) 0 calc(clamp(14px, 4vw, 26px) + 0.24em);
         border-radius: 22px;
-        /* Not seen on the dark sky; the introduction begins with a flash, and the words stay readable in it. */
-        background: radial-gradient(closest-side, #01030ac7 58%, #01030a00);
+        /* A pill in the brand's navy. It is nearly solid: the introduction begins with a flash, and the words stay
+           readable in it. Its edge is a shadow, so that it takes no room. */
+        background: linear-gradient(#12277ae0, #081447e0);
+        box-shadow:
+          inset 0 0 0 1px #c2daff66,
+          0 6px 26px #1a3cc766;
         white-space: nowrap;
         font-size: clamp(13px, 0.9vw, 15px);
-        font-weight: 500;
-        letter-spacing: 0.28em;
+        font-weight: 600;
+        letter-spacing: 0.2em;
         text-transform: uppercase;
         color: #edf2ff;
         text-shadow:
@@ -142,7 +146,7 @@
       #prompt i {
         position: relative;
         display: block;
-        width: clamp(24px, 5vw, 90px);
+        width: clamp(18px, 2.4vw, 36px);
         height: 1px;
         background: linear-gradient(90deg, #c2daff00, #d7e6ffab);
       }
@@ -161,6 +165,7 @@
       }
       #enter:is(:hover, :focus-visible) #prompt {
         color: #fff;
+        background: linear-gradient(#1c38a6e6, #0d1f69e6);
       }
       #enter:focus-visible {
         outline: none;
@@ -168,7 +173,7 @@
       #enter:focus-visible #prompt {
         outline: 2px solid #fff;
         outline-offset: 5px;
-        background: #01030ab8;
+        background: #01030ae0;
       }
 
       #foot {
@@ -202,6 +207,7 @@
         grid-column: 3;
         justify-self: end;
         display: flex;
+        gap: 6px;
       }
       #controls[hidden],
       #controls [hidden] {
@@ -215,13 +221,13 @@
         padding: 0;
         border: 0;
         border-radius: 50%;
-        background: transparent;
+        background: #a2c3ff14;
         color: #ced9f0;
         cursor: pointer;
         touch-action: manipulation;
       }
       button:hover {
-        background: #a2c3ff22;
+        background: #a2c3ff33;
         color: white;
       }
       button:focus-visible {

@@ -198,9 +198,15 @@ describe('NewProjectModal event schedule', () => {
     await user.click(screen.getByTestId('wizard-next'));
     const count = screen.getByTestId('wizard-code-count');
     expect(screen.queryByTestId('wizard-code-count-problem')).not.toBeInTheDocument();
+    // Two gifts, three people invited: how to do it is said before a number is refused, and again when it is.
+    expect(count).toHaveAccessibleDescription(
+      "Recommended: 2 (matches pool size). You can add more on the event's page until it ends. Guests can claim gifts or hold them by saving a spot, first come, first served. Holds can expire or be released.",
+    );
     await user.type(count, '{selectall}5');
     expect(screen.getByTestId('wizard-submit')).toBeDisabled();
-    expect(screen.getByTestId('wizard-code-count-problem')).toHaveTextContent('Enter 2 or fewer: this event has 2 gifts.');
+    expect(screen.getByTestId('wizard-code-count-problem')).toHaveTextContent(
+      'Enter 2 or fewer: this event has 2 gifts. To invite more people, create the event first, then add codes on its page.',
+    );
     await user.clear(count);
     expect(screen.getByTestId('wizard-submit')).toBeDisabled();
     expect(screen.getByTestId('wizard-code-count-problem')).toHaveTextContent('Enter at least 1.');

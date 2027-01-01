@@ -12,6 +12,7 @@ import { deviceTimeZone, toInstant, toLocalDateTime, type LocalDateTime } from '
 import { Field, Notice, TButton, ToggleRow, inputClass } from './ticketUi';
 
 import { artworks } from './pass/passModel';
+import './create-ticket-event.css';
 
 const PassPreview = lazy(() => import('./pass/StudioPreview'));
 const HOUR = 60 * 60 * 1000;
@@ -197,7 +198,7 @@ export function CreateTicketEventForm({ onCreated, onCancel }: { onCreated: (eve
   );
 
   return (
-    <form onSubmit={submit} noValidate aria-labelledby="te-create-title" data-testid="ticket-event-create-form" className="space-y-7">
+    <form onSubmit={submit} noValidate aria-labelledby="te-create-title" data-testid="ticket-event-create-form" className="te-create space-y-7">
       <div>
         <h2 id="te-create-title" className="text-[30px] leading-tight tracking-tight text-slate-950 dark:text-white">
           New ticket event
@@ -278,11 +279,11 @@ export function CreateTicketEventForm({ onCreated, onCancel }: { onCreated: (eve
       </div>
 
       <fieldset className="space-y-4 border-t border-slate-200 pt-5 dark:border-white/10">
-        <legend className="pr-4 text-lg font-semibold">Guest pass</legend>
+        <legend className="te-title pr-4 text-lg font-semibold">Guest pass</legend>
         <p className="text-sm text-slate-600 dark:text-slate-300">Suggest an animation. Guests can choose any of the four designs.</p>
         <div className="grid grid-cols-2 gap-2" aria-label="Suggested artwork">
           {artworks.map((art, i) => <button type="button" key={art} aria-pressed={passArtwork === i}
-            className="flex min-h-12 items-center justify-center gap-2 rounded-2xl border border-slate-300 px-2 text-sm font-medium aria-pressed:border-blue-600 aria-pressed:bg-blue-50 aria-pressed:text-blue-800 dark:aria-pressed:bg-blue-950 dark:aria-pressed:text-blue-100"
+            className="te-art flex min-h-12 items-center justify-center gap-2 rounded-2xl border border-slate-300 px-2 text-sm font-medium aria-pressed:border-blue-600 aria-pressed:bg-blue-50 aria-pressed:text-blue-800 dark:aria-pressed:bg-blue-950 dark:aria-pressed:text-blue-100"
             onClick={() => { setArtwork(i); showPreview(true); }}>{art}</button>)}
         </div>
         <button className="inline-flex min-h-11 items-center text-sm font-semibold text-blue-700 dark:text-blue-300" type="button"

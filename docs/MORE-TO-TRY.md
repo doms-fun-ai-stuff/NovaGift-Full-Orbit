@@ -75,7 +75,7 @@ See [settings and steps](RUNNING.md#other-assets).
 
 [The first walk of the README](../README.md#what-to-try-first), an event paid from USDC, is none of the three. For that walk, follow [Checks in the README](../README.md#checks) on Linux or WSL2 with tmux and a [disposable, nonzero offset](RUNNING.md#record-the-usdc-journey). The test wipes the simulation at that offset before and after it runs.
 
-These pictures come from the simulation and were saved on 24 December 2026. Some screens have changed since.
+These pictures come from the simulation. **Create** was pictured with this version, the other three on 24 December 2026. Some screens have changed since.
 
 | Two verified deposits | Ticket receipt | Create | Before collection |
 | --- | --- | --- | --- |

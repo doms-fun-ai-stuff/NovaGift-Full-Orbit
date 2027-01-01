@@ -383,7 +383,7 @@ export default function ProjectsIndex() {
         <section className="st-panel st-list" aria-label="Project list">
           <div className="st-between st-tools">
             <h2>
-              All projects <span>{rows.length}</span>
+              All <em>projects</em> <span>{rows.length}</span>
             </h2>
             <div className="st-row st-filter">
               <label className="st-search">

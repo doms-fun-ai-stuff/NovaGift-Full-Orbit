@@ -9,22 +9,22 @@
 .nh-controls,
 .nh-menu {
   --paper: #fff;
-  --ink: #14151a;
+  --ink: #0b1733;
   --sub: #585d69;
   --muted: #626978;
-  --line: #e6e7ec;
-  --wash: #f2f4f8;
+  --line: var(--nv-line);
+  --wash: #e9eef9;
   --blue: #244ff4;
-  --pale: #ebf1ff;
+  --pale: #e0e9ff;
   --badge: #fff;
 }
 .dark :is(.nh-controls, .nh-menu) {
-  --paper: #18191e;
+  --paper: var(--nv-panel);
   --ink: #f8f9fe;
   --sub: #c2c5d0;
   --muted: #a0a6b5;
-  --line: #30323b;
-  --wash: #272931;
+  --line: var(--nv-line);
+  --wash: #242d43;
   --blue: #91acff;
   --pale: #253563;
   --badge: #0b1020;

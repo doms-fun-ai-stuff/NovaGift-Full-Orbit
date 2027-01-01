@@ -1,0 +1,56 @@
+/* The form for a new ticket event, and the guest pass preview inside it. The fields, the notices and the buttons are
+   ticketUi.tsx's, which the other ticket pages share: every rule here is held to .te-create, the form itself. A field's
+   red edge, its message and a button's disabled look stay ticketUi's own. */
+.te-create #te-create-title,
+.te-create legend.te-title {
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: -0.045em;
+  color: var(--nv-text);
+}
+.te-create #te-create-title {
+  font-size: clamp(30px, 5vw, 40px);
+  line-height: 1.12;
+}
+.te-create legend.te-title {
+  font-size: 24px;
+  line-height: 1.25;
+}
+
+/* ---------- the fields ---------- */
+/* The edge takes the muted ink: the lines' own colour gave under 3 to 1 against the page. A field in error keeps its red one. */
+.te-create :is(input:not([type='checkbox']), select):not(:focus, [aria-invalid='true']) {
+  --tw-ring-color: var(--nv-muted);
+}
+
+/* ---------- the pass ---------- */
+.te-create .te-art {
+  border-color: color-mix(in srgb, var(--nv-line) 80%, var(--nv-muted));
+}
+.te-create .te-art[aria-pressed='true'] {
+  color: var(--nv-ink);
+  background: var(--nv-tint);
+  border-color: var(--nv-ink);
+}
+/* The pass is drawn on its own dark ground in both themes; around it a frame in the banner's tint. */
+.te-create .te-preview {
+  padding-bottom: 18px;
+  border: 1px solid color-mix(in srgb, var(--banner-tint) 34%, #131314);
+  box-shadow: 0 0 0 6px color-mix(in srgb, var(--banner-tint) 14%, var(--nv-panel));
+}
+.te-create .te-preview-name {
+  font: 400 19px/1.25 var(--font-display);
+  letter-spacing: -0.03em;
+}
+.te-create .te-preview-name > button {
+  font: 500 14px/1.4 'Inter Variable', sans-serif;
+  letter-spacing: 0;
+}
+
+/* Forced colours take the fill away: the chosen artwork keeps a mark. */
+@media (forced-colors: active) {
+  .te-create .te-art[aria-pressed='true'] {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+  }
+}

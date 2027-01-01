@@ -964,14 +964,14 @@ export function NewProjectModal({ isOpen, onClose, preset, resume, suggested }: 
                 className="w-full px-3 py-2 border border-slate-300 dark:border-slate-600 rounded-lg bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-purple-500"
               />
               <p id="wizard-code-count-hint" className="text-xs text-slate-500 mt-1">
-                Recommended: {qrEventData.poolSize} (matches pool size). You can generate more
-                later.
+                Recommended: {qrEventData.poolSize} (matches pool size). You can add more on the event&apos;s page until it
+                ends. Guests can claim gifts or hold them by saving a spot, first come, first served. Holds can expire or be released.
               </p>
               {(codeCount < 1 || codeCount > qrEventData.poolSize) && (
                 <p role="alert" data-testid="wizard-code-count-problem" className="mt-1 text-sm text-red-700 dark:text-red-300">
                   {codeCount < 1
                     ? 'Enter at least 1.'
-                    : `Enter ${qrEventData.poolSize} or fewer: this event has ${qrEventData.poolSize} ${qrEventData.poolSize === 1 ? 'gift' : 'gifts'}.`}
+                    : `Enter ${qrEventData.poolSize} or fewer: this event has ${qrEventData.poolSize} ${qrEventData.poolSize === 1 ? 'gift' : 'gifts'}. To invite more people, create the event first, then add codes on its page.`}
                 </p>
               )}
             </div>

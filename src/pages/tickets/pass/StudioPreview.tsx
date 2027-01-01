@@ -39,7 +39,7 @@ export default function StudioPreview({
     [name, venue, start, timeZone, accessLabel, passArtwork]
   );
   return (
-    <div className="rounded-3xl bg-[#131314] px-3 pb-3 text-center text-sm text-white">
+    <div className="te-preview rounded-3xl bg-[#131314] px-3 pb-3 text-center text-sm text-white">
       <div className="mx-auto max-w-sm">
         <PassStage
           faces={faces}
@@ -52,7 +52,7 @@ export default function StudioPreview({
           onOpen={() => setOpen(!open)}
         />
       </div>
-      <div className="flex flex-wrap items-center justify-center gap-4">
+      <div className="te-preview-name flex flex-wrap items-center justify-center gap-4">
         {artworks[passArtwork]}
         {!reduced && (
           <button
