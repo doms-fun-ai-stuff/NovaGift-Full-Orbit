@@ -380,7 +380,14 @@ Exit 0 allows warnings. Exit 1 means a failure. Exit 3 means the account kept mo
 
 #### Last full run
 
-30 December 2026, Linux, Node 20.20 and Chromium, on one computer with WSL2. Browser journeys ran on the simulation.
+In the night of 31 December 2026 to 1 January 2027, on the application of commit `7493070e`, the second of this repository:
+
+- **On GitHub** both workflows passed on that commit: [Studio](../.github/workflows/studio.yml) (run 53085196840) and [Browsers](../.github/workflows/browsers.yml) (run 53085196994).
+- **Browser journeys on the simulation**, on our computer, with a copy that has the same files except documents and pictures: 427 in four parts. `npm run test:usdc`, in two parts: 98 of 98 and 14 of 14. `npm run rehearsal:all`: 277 of 277, of which 4 are known defects that the tests themselves declare; 35 cases were skipped in one group and ran in another. Its group `tickets`, with another copy's number in the test files: 37 of 38.
+- **The one that failed** is a search in the host's guest list. It failed once in its group and passed alone on a fresh copy. The test searches for "ad", and the random address that it gives a guest contains these two letters about once in ten plays. That is arithmetic from the form of these addresses, not a count of plays. With such an address it fails again, without one it passes. The address of the failed play was not recorded.
+- **In a fresh clone of that commit:** `npm test` 5,776 passed, `npm run test:server` 3,579 passed and 386 skipped, `npm run test:studio:db` 340 passed and 1 skipped. None failed.
+
+The rest of this section is an older run: 30 December 2026, Linux, Node 20.20 and Chromium, on one computer with WSL2. Browser journeys ran on the simulation.
 
 | Command | Passed | Failed | Skipped | Revision |
 | --- | ---: | ---: | --- | --- |
@@ -396,7 +403,7 @@ Exit 0 allows warnings. Exit 1 means a failure. Exit 3 means the account kept mo
 | The three journeys of `npm run demo:verify` | 3 journeys | 0 | None | `831c98c4` |
 | The [first walk of the README](../README.md#what-to-try-first) | 1 | 0 | None | `3ab0da5e` |
 
-`831c98c4` is a revision of our working repository, `3ab0da5e` one of the public copy. Between the two only documents and two files of browser tests changed: the app, the server, the rig and the packages are the same. After them the app changed, also in how it checks a payment whose answer was lost, so this table does not show this version.
+`831c98c4` is a revision of our private working repository, `3ab0da5e` one of an earlier copy for publishing. Neither is in the history of this repository. Between the two only documents and two files of browser tests changed: the app, the server, the rig and the packages are the same. After them the app changed, also in how it checks a payment whose answer was lost, so this table does not show this version.
 
 One of the 276 cases failed at first, a gift to a username. The page had not reached the server, said that it had not checked the name, and kept **Send** closed. We then ran its whole file again, alone on a fresh copy, and all 16 cases passed. These 16 are a repeat and are not added to the 276.
 
@@ -541,7 +548,7 @@ This optional path is for a human using a disposable **Testnet** account in a wa
 
 ### Stop and reset
 
-- Ctrl-C stops the foreground demo. `npm run rig:down` stops recorded rig processes on this offset across modes. Use `npm run rig:down -- --mode sim` for just the simulation. PostgreSQL remains up unless you add `--db`. Stop only a container you started. `rig:down` stops only what it can prove to be this copy's own. It names anything else with the reason, leaves it running and ends with exit code 1. If that is your demo, stop it with Ctrl-C in its own terminal and run the command again. See [the limits of stopping and resetting](known-limits.md#stopping-resetting-and-starting-a-copy).
+- Ctrl-C stops the foreground demo. `npm run rig:down` stops recorded rig processes on this offset across modes. Use `npm run rig:down -- --mode sim` for just the simulation. PostgreSQL remains up unless you add `--db`. Stop only a container you started. The stopped container and its volume with the simulation's database stay, and no command of ours removes them. When you no longer need this copy's simulation, run `npm run rig:down -- --db`, then `docker rm novagift-orbit-db-3000` and `docker volume rm novagift-orbit-pgdata-3000`, with your own `RIG_PORT_OFFSET` in place of 3000. Without an offset the names end at `db` and `pgdata`: an older copy on the same machine may be using those. The simulation and Testnet mode of a copy share this container and volume, so removing them also deletes the copy's Testnet database, with its record of any deposit that was not taken back. `rig:down` stops only what it can prove to be this copy's own. It names anything else with the reason, leaves it running and ends with exit code 1. If that is your demo, stop it with Ctrl-C in its own terminal and run the command again. See [the limits of stopping and resetting](known-limits.md#stopping-resetting-and-starting-a-copy).
 - `npm run rig:clock -- show` prints business time. Changes such as `npm run rig:clock -- +2h` accumulate. `npm run rig:clock -- reset` clears the offset. This clock is for simulation only.
 - **Destructive** — `npm run rig:reset -- --yes` wipes the stopped simulation's database, captured mail, clock offset and paired ledger. It keeps the settings. Use it only for a disposable copy, for instance if the doctor reports missing ledger data. A local reset cannot undo a Testnet transaction. The reset looks first and refuses, with nothing wiped, while the demo runs, while Docker gives no answer, and when the database or a file is not provably this copy's own (another checkout's, from an older version, or behind a link). Then it drops the database and removes the files. If a file cannot be removed, it names that file and ends with an error: the rest is wiped already. Move that file elsewhere before the next start.
 

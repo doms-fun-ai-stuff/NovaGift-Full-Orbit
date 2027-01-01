@@ -1,6 +1,6 @@
 # Commits since 14 December 2026
 
-This public repository has two commits. The list below belongs to the first one. The second was made in a separate copy, so its steps are not listed: a new look of the host's pages and of the introduction, clearer words in the event wizard, and documents and pictures to match. Below are the subjects of the commits in our private working repository since 14 December 2026, 00:00 in Toronto, the day submissions opened. The newest is last. A script wrote the list from the history of the first commit.
+This public repository has three commits. The list below belongs to the first one. The second was made in a separate copy, so its steps are not listed: a new look of the host's pages and of the introduction, clearer words in the event wizard, and documents and pictures to match. The third changes only documents. Below are the subjects of the commits in our private working repository since 14 December 2026, 00:00 in Toronto, the day submissions opened. The newest is last. A script wrote the list from the history of the first commit.
 
 - **1959 commits since then, all listed below:** 156 merges and 1803 others.
 - **125 commits from before, not listed:** 16 merges and 109 others.
