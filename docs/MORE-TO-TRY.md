@@ -53,7 +53,7 @@ After confirmation, a personal gift or event ticket allows one private reply. Em
 
 ## Finding your way around
 
-On the optional introduction at `/landing`, **Enter NovaGift** opens Welcome at `/`. On Welcome, choose **Explore NovaGift** for **Home** (`/home`). Under **Who’s it for?** choose **Create a gift** or **Open a gift**. When signed in you can also choose from up to three of your own contacts. Check the address on the form. **All contacts** opens your address book.
+On the optional introduction at `/landing`, **Enter NovaGift** opens Welcome at `/`. On Welcome, choose **Explore NovaGift** for **Home** (`/home`) or **View Testnet records** (`/verify`) for our own earlier runs on Stellar Testnet. Under **Who’s it for?** choose **Create a gift** or **Open a gift**. When signed in you can also choose from up to three of your own contacts. Check the address on the form. **All contacts** opens your address book.
 
 The tabs in the header lead to **Home**, **Gift Studio**, **Contacts**, **Activity** and **Studio**. With ticket events on, **Clover Passes** appears after **Contacts**. Home and the menu lead to the same page under the same name. Clover Passes opens as a guest page, without the header and the menu. The arrow and the NovaGift signature at the top lead back to Home. **Studio** takes you to **Projects**.
 

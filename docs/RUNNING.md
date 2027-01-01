@@ -28,10 +28,11 @@ The launcher prints the addresses of **Welcome** and **Studio**. **Studio** goes
 
 | Address at offset zero | What to try |
 | --- | --- |
-| `http://127.0.0.1:25173/welcome` | **Welcome** says “Open a little joy.” Choose **Explore NovaGift** for Home, **Create a gift** for Create or **Open a gift** to use a link or code. |
+| `http://127.0.0.1:25173/welcome` | **Welcome** says “Open a little joy.” Choose **Explore NovaGift** for Home, **Create a gift** for Create, **Open a gift** to use a link or code or **View Testnet records** for the list below. |
 | `http://127.0.0.1:25173/` | The same Welcome page, on a first visit and on return. |
 | `http://127.0.0.1:25173/landing` | The optional introduction. **Enter NovaGift** leads to Welcome at `/`. |
 | `http://127.0.0.1:25173/home` | **Home** asks **Who’s it for?** Choose **Create a gift**, **Open a gift** or, when signed in, a contact. |
+| `http://127.0.0.1:25173/verify` | **Testnet records**: a fixed list of our own earlier runs on Stellar Testnet. Nothing you do in your copy appears there. The links open Stellar Expert, a public website, and stop working after a Testnet reset. |
 | `http://127.0.0.1:25173/create` | Go straight to **Create** and make one gift with a disposable browser wallet. |
 | `http://127.0.0.1:25173/open` | Paste a gift link or enter a ticket code and press **Open Now**. |
 | `http://127.0.0.1:25173/overview` | Open **Overview** to browse designs and see **Your projects**. |

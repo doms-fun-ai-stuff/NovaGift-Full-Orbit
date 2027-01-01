@@ -4,7 +4,7 @@ These are the calls behind [the demo](../README.md#quick-start). Paths are relat
 
 Amounts ending in `Atomic` are integer strings in ten-millionths of the named asset. Form amounts and budgets are decimal XLM. A successful claim reserves a payout. Look for `confirmed` and its transaction hash before counting it as paid. Keep sessions, signed transactions, links, ticket codes, reply credentials and private records out of logs.
 
-The optional introduction at `/landing` links to Welcome at `/`. Welcome (`/welcome`) reads the network name from `GET /api/qr/settings`. Its links open Home (`/home`), Create (`/create`) and Open (`/open`). **My profile** stores the display name and photo per wallet in the browser. Neither field goes to the API. **My wallet** uses the balance and price reads below.
+The optional introduction at `/landing` links to Welcome at `/`. Welcome (`/welcome`) reads the network name from `GET /api/qr/settings`. Its links open Home (`/home`), Create (`/create`), Open (`/open`) and Testnet records (`/verify`), a fixed list that reads only the same network name. **My profile** stores the display name and photo per wallet in the browser. Neither field goes to the API. **My wallet** uses the balance and price reads below.
 
 ## Sign-in and public requests
 
