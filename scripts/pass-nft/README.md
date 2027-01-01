@@ -318,7 +318,7 @@ page then hears of the admission by itself. No real phone camera and no second p
 "Declined first, back later" has two checks, so a full run has 19. In both, the guest keeps the ordinary stub first and saves
 later. The app has no view called Past Events: in both checks she comes back to her pass list at `/passes`, where her stamped
 pass is. In check 05 she leaves by the address of her ticket page, typed into the same tab, because the wallet page offers no
-link away once a keepsake exists, and comes back by that page's link "Open pass wallet". In check 08 her window is closed. Her invitation link works once, so in a
+link away once a keepsake exists, and comes back by that page's link "Open Clover Passes". In check 08 her window is closed. Her invitation link works once, so in a
 fresh window the page refuses it. She asks for a new link with her email address, and the proof reads that link from the
 mail the rig caught.
 

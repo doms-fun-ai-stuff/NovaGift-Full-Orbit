@@ -54,7 +54,7 @@ export const NAV: NavItem[] = [
     weights: { sender: 30, recipient: 5 } 
   },
   ...(import.meta.env.VITE_TICKET_EVENTS === 'true'
-    ? [{ id: 'passes', label: 'Pass Wallet', path: '/passes',
+    ? [{ id: 'passes', label: 'Clover Passes', path: '/passes',
         icon: React.createElement(Tickets, { className: 'w-5 h-5' }),
         weights: { sender: 35, recipient: 10 } }]
     : []),

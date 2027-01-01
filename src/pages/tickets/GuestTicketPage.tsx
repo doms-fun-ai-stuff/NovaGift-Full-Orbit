@@ -375,7 +375,7 @@ function TicketView({ data, now, onChange, onReply }: {
   if (going && (usable || guest.checkedInAt) && event.passArtwork != null && !classic) {
     return <Navigate replace to="/passes" />;
   }
-  const walletLink = <Link to="/passes" className="flex min-h-12 items-center justify-center rounded-full bg-[#2722ed] font-semibold text-white print:hidden">Open pass wallet</Link>;
+  const walletLink = <Link to="/passes" className="flex min-h-12 items-center justify-center rounded-full bg-[#2722ed] font-semibold text-white print:hidden">Open Clover Passes</Link>;
 
   const actions = (
     <PassActions

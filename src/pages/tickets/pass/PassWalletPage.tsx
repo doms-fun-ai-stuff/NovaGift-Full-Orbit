@@ -390,7 +390,7 @@ export default function PassWalletPage() {
   const { inShell, ink } = usePreviewFrame(root);
   const dark = inShell ? ink : theme === 'dark';
   useEffect(() => {
-    document.title = 'Pass wallet · NovaGift';
+    document.title = 'Clover Passes · NovaGift';
   }, []);
   return (
     <div ref={root} className="pass-wallet ng-clover" data-ink={dark} data-embedded={inShell}>
@@ -412,7 +412,7 @@ export default function PassWalletPage() {
                     <ArrowLeft />
                     <img src="/NovaGift-Signature.svg" width="100" height="55" alt="" />
                   </Link>
-                  <span>Pass wallet</span>
+                  <span>Clover Passes</span>
                 </>
               )}
             </div>

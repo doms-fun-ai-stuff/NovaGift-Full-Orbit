@@ -254,7 +254,7 @@ async function ticketAndCheckIn(page) {
   await shown(arrival, 'her check-in');
   await shown(page.getByTestId('guest-arrival-stamp'), 'the seal of her check-in');
   const onTheTicketPage = (await arrival.getByText(/^Admitted at /).innerText()).trim();
-  await page.getByRole('link', { name: 'Open pass wallet', exact: true }).click();
+  await page.getByRole('link', { name: 'Open Clover Passes', exact: true }).click();
   await shown(page.getByText(/^Admitted /), 'her pass again');
   return { onThePass, onTheTicketPage };
 }

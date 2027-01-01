@@ -736,7 +736,7 @@ async function saveAfterAll(page, guest, name) {
  * The app has no view called Past Events: her passes, attended or not, are the pass list at /passes. And once a keepsake
  * exists, the wallet page offers her no link away: its "Print ticket or manage RSVP" is hidden then (PassDialog.tsx 150).
  * So she leaves by the address of her ticket page, /ticket?classic=1, typed into the same tab, and comes back by that
- * page's own link "Open pass wallet". The tab still holds her session; the page starts anew.
+ * page's own link "Open Clover Passes". The tab still holds her session; the page starts anew.
  */
 async function backInTheSameTab(browser) {
   const guest = await maya();
@@ -746,9 +746,9 @@ async function backInTheSameTab(browser) {
       const page = await context.newPage();
       await keepTheStub(page, guest, 'check 05');
       await page.goto('/ticket?classic=1');
-      await page.getByRole('link', { name: 'Open pass wallet', exact: true }).click();
+      await page.getByRole('link', { name: 'Open Clover Passes', exact: true }).click();
       Object.assign(facts, await saveAfterAll(page, guest, 'back-later'), {
-        cameBackBy: 'her ticket page, opened by its address in the same tab, and that page\'s link "Open pass wallet"',
+        cameBackBy: 'her ticket page, opened by its address in the same tab, and that page\'s link "Open Clover Passes"',
       });
       noScriptErrors(seen, facts);
     });

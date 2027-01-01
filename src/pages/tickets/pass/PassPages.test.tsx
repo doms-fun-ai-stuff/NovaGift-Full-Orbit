@@ -469,7 +469,7 @@ it('opens only the authorized keepsake from classic without putting credentials 
     </MemoryRouter>
   );
   await tick();
-  expect(screen.getByRole('link', { name: 'Open pass wallet' })).toHaveAttribute('href', '/passes');
+  expect(screen.getByRole('link', { name: 'Open Clover Passes' })).toHaveAttribute('href', '/passes');
   press('pass-keepsake');
   await tick();
   expect(screen.getByTestId('address')).toHaveTextContent(/^\/passes$/);
@@ -594,7 +594,7 @@ it('leads back to Home from the top of the page, within the app', async () => {
     </MemoryRouter>
   );
   await tick();
-  expect(screen.getByText('Pass wallet')).toBeInTheDocument();
+  expect(screen.getByText('Clover Passes')).toBeInTheDocument();
   const back = screen.getByRole('link', { name: 'Back to NovaGift' });
   expect(back).toHaveAttribute('href', '/home');
   fireEvent.click(back);

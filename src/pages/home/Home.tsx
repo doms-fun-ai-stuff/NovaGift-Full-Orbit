@@ -216,7 +216,7 @@ export default function Home() {
         </Link>
         {ticketEventsEnabled() && (
           <Link to="/passes">
-            <Ticket aria-hidden="true" /> Pass Wallet
+            <Ticket aria-hidden="true" /> Clover Passes
           </Link>
         )}
         <Link to="/skins">
