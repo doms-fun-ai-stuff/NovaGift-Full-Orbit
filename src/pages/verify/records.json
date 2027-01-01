@@ -1,0 +1,701 @@
+{
+  "written": "1 January 2027",
+  "full": [
+    {
+      "id": "2027-01-01",
+      "date": "1 January 2027",
+      "title": "The run of 1 January 2027",
+      "text": "Events and gifts from deposit to payout, one gift delivered as USDC, one refund, and a walk from Welcome to a collected gift.",
+      "version": "commit 62b8cdb6, whose application is that of 02a58ae0. After it, labels changed in four application files, and this page and its link on Welcome were added",
+      "played": "Played by automated browsers with throwaway wallets.",
+      "document": "docs/evidence/TESTNET-RUNS-2027-01-01.md",
+      "transactions": [
+        {
+          "what": "Volunteer Night: the host pays a part of the deposit",
+          "amount": "2.0000000 XLM",
+          "ledger": 6557012,
+          "time": "2027-01-01T13:05:23Z",
+          "hash": "dd6e75fb783a5c26a31978ba35101ea23b946eab08237d55771a81ad7a0fe4fa"
+        },
+        {
+          "what": "The host pays for a second event. This payment was also offered to Volunteer Night, which refused it",
+          "amount": "4.0000000 XLM",
+          "ledger": 6557013,
+          "time": "2027-01-01T13:05:28Z",
+          "hash": "58eb0315f2ba3dd17e14db96b8f5d5415c01e31a7c3edbb4f8a78be80ac93fd7"
+        },
+        {
+          "what": "Volunteer Night: the host pays the rest",
+          "amount": "4.0000000 XLM",
+          "ledger": 6557014,
+          "time": "2027-01-01T13:05:33Z",
+          "hash": "178dd9af2588b06ab0be8d4184ec8eb9814c6854b9d503323213258658e26d8c"
+        },
+        {
+          "what": "Volunteer Night: guest A's gift",
+          "amount": "3.0000000 XLM",
+          "ledger": 6557016,
+          "time": "2027-01-01T13:05:43Z",
+          "hash": "9eb9c08b7817a264804c9ffa0e224dab1ddac06d92486b530c6a9d5b5240d3b2"
+        },
+        {
+          "what": "The USDC guest's wallet begins to hold USDC",
+          "amount": "None, line for USDC",
+          "ledger": 6557021,
+          "time": "2027-01-01T13:06:08Z",
+          "hash": "86bbb519c80a6fefc6ea1f1abe1659688eb1c49c8dd25749c2688fdadfdc16b6"
+        },
+        {
+          "what": "The second event: the USDC guest's gift, delivered as USDC",
+          "amount": "3.0000000 XLM, arrived as 3.8249561 USDC, signed minimum 3.7867126",
+          "ledger": 6557023,
+          "time": "2027-01-01T13:06:18Z",
+          "hash": "e9839cd47472e9577a1cdc0c32defcdfbb49867538fba564e4623b9912b407ed"
+        },
+        {
+          "what": "Volunteer Night: guest B's gift; the payment opens that guest's account",
+          "amount": "3.0000000 XLM",
+          "ledger": 6557096,
+          "time": "2027-01-01T13:12:23Z",
+          "hash": "c3263e53a685b265061683097ad461dc81e84158722ebc547af6be8a30bc1d20"
+        },
+        {
+          "what": "Standard gifts: the host pays for three gifts",
+          "amount": "9.0000000 XLM",
+          "ledger": 6557099,
+          "time": "2027-01-01T13:12:38Z",
+          "hash": "675947629fd53108b57a36a38940f80d9b1a86b50e6fdeb14bdc88e44b313253"
+        },
+        {
+          "what": "Standard gifts: the first gift, to the wallet of guest A",
+          "amount": "3.0000000 XLM",
+          "ledger": 6557100,
+          "time": "2027-01-01T13:12:43Z",
+          "hash": "159d36dfb197bbfe2776e55eb68446875216f2e6e046f48f39464eaf65831931"
+        },
+        {
+          "what": "Standard gifts: the second gift; the payment opens the recipient's account",
+          "amount": "3.0000000 XLM",
+          "ledger": 6557101,
+          "time": "2027-01-01T13:12:48Z",
+          "hash": "f52661362e1ec14bec6618028f484f96b8460a7c74ff95509b5a514d101e3680"
+        },
+        {
+          "what": "Standard gifts: the third gift expired, and its money goes back to the host",
+          "amount": "3.0000000 XLM",
+          "ledger": 6557160,
+          "time": "2027-01-01T13:17:43Z",
+          "hash": "51a551d3aec326f166dd417289a0c0eacceddec76e92d4d34e6800ff283fc047"
+        },
+        {
+          "what": "From Welcome to Create: the first gift, paid once after a double click",
+          "amount": "5.0000000 XLM",
+          "ledger": 6557166,
+          "time": "2027-01-01T13:18:13Z",
+          "hash": "097ef529b53fa697fc0982e86dd4113449df291d3773c3c2385618ad0f358620"
+        },
+        {
+          "what": "The first gift from Create is collected; the payment opens the recipient's account",
+          "amount": "5.0000000 XLM",
+          "ledger": 6557167,
+          "time": "2027-01-01T13:18:18Z",
+          "hash": "52bfb9d7b22f619b825133fbbf0bb54a5996fdf848024973b7d79a927100d263"
+        },
+        {
+          "what": "From Create: the second gift, paid once although the page was reloaded",
+          "amount": "3.0000000 XLM",
+          "ledger": 6557170,
+          "time": "2027-01-01T13:18:33Z",
+          "hash": "d241e70d0fa8317e01fd5692953eb2d509c5d04c91ba5e132f0c192039ea6755"
+        },
+        {
+          "what": "The added walk: the sender pays for a gift by email",
+          "amount": "3.0000000 XLM",
+          "ledger": 6557181,
+          "time": "2027-01-01T13:19:28Z",
+          "hash": "329556d5ec9d5e80a68cf21ca7dab970d5c25842cd653d60412c9cfc119b0a23"
+        },
+        {
+          "what": "The added walk: the gift is collected; the payment opens the recipient's account",
+          "amount": "3.0000000 XLM",
+          "ledger": 6557184,
+          "time": "2027-01-01T13:19:43Z",
+          "hash": "042c2e467c6c38a8525552ce0606b3056aee50a5a89f52c3f1fa4996783f3864"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-31-evening",
+      "date": "31 December 2026",
+      "title": "The evening run",
+      "text": "Two events paid six gifts, one of them in USDC and one to a guest who had saved a spot, and 3 XLM went back to a host.",
+      "version": "the application of commit 7493070e",
+      "played": "Played by automated browsers with throwaway wallets.",
+      "document": "docs/evidence/TESTNET-RUNS-2026-12-31.md",
+      "transactions": [
+        {
+          "what": "The first host pays the deposit for four gifts",
+          "amount": "12.0000000 XLM",
+          "ledger": 6549793,
+          "time": "2027-01-01T03:03:48Z",
+          "hash": "1edf4f6d36cd3237671c04ee2b55404382ada33ffd332587b293bee42fdfad33"
+        },
+        {
+          "what": "A guest's gift",
+          "amount": "3.0000000 XLM",
+          "ledger": 6549853,
+          "time": "2027-01-01T03:08:48Z",
+          "hash": "93bd77b4d9df59efc343ec0b76e8cb264aa7aad1cd8e4f7b385eb5ce781a8a25"
+        },
+        {
+          "what": "The second guest's wallet begins to hold USDC",
+          "amount": "None, line for USDC",
+          "ledger": 6549871,
+          "time": "2027-01-01T03:10:18Z",
+          "hash": "90d951919a7901105bc7e5a9b6ab26d75306ba48bd4602ae1b8758446c7cb05c"
+        },
+        {
+          "what": "The second guest's gift, delivered as USDC",
+          "amount": "3.0000000 XLM, arrived as 6.0327086 USDC, signed minimum 5.9723815",
+          "ledger": 6549875,
+          "time": "2027-01-01T03:10:38Z",
+          "hash": "4cb213f306036a9245a95a50845f8dfe90d637c0a197bd04f12d7675e4854e92"
+        },
+        {
+          "what": "The second host pays the deposit for two gifts",
+          "amount": "6.0000000 XLM",
+          "ledger": 6549906,
+          "time": "2027-01-01T03:13:13Z",
+          "hash": "0c327a6044cc8740998277c00ccb0b70f2c057673a43ceb2100245f276b8aa75"
+        },
+        {
+          "what": "A gift of the second event",
+          "amount": "3.0000000 XLM",
+          "ledger": 6549932,
+          "time": "2027-01-01T03:15:23Z",
+          "hash": "b46daf74d109d308f7579522598ce615ae3f1c78b950e5ee6964c84e0b28ac43"
+        },
+        {
+          "what": "The other gift of the second event",
+          "amount": "3.0000000 XLM",
+          "ledger": 6549942,
+          "time": "2027-01-01T03:16:13Z",
+          "hash": "518de9c965efccb7ab39470aa75d2b597e7796b180d9fb40e1dc4c6fdf38419b"
+        },
+        {
+          "what": "Back to the first host, for the gift nobody had claimed",
+          "amount": "3.0000000 XLM",
+          "ledger": 6549983,
+          "time": "2027-01-01T03:19:38Z",
+          "hash": "309cfa3c715f32ee5117c71bb5c9e582a949928dcf278887516ae83265fb572d"
+        },
+        {
+          "what": "The gift of the guest who had saved a spot; the payment opens that guest's account",
+          "amount": "3.0000000 XLM",
+          "ledger": 6549999,
+          "time": "2027-01-01T03:20:58Z",
+          "hash": "d73d5141aa20c93eb6e2e849ef1254b79a39907fb8fc9f3183728cd0e26399b6"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-31-repeat",
+      "date": "31 December 2026",
+      "title": "The repeat",
+      "text": "The plan of the stopped run, played again from the start and whole.",
+      "version": "the application of commit 6abf84e2",
+      "played": "Not played by a person, and with throwaway wallets.",
+      "document": "docs/evidence/TESTNET-RUNS-2026-12-31.md",
+      "transactions": [
+        {
+          "what": "The first host pays the deposit for four gifts",
+          "amount": "12.0000000 XLM",
+          "ledger": 6546782,
+          "time": "2026-12-31T22:52:52Z",
+          "hash": "6c46f5adfa1df9a29888e529e9f09d6cf0fea43a5f7696bd7adcf40e2e3a1671"
+        },
+        {
+          "what": "A guest's gift",
+          "amount": "3.0000000 XLM",
+          "ledger": 6546808,
+          "time": "2026-12-31T22:55:02Z",
+          "hash": "48315e03a79ece850add42fefdf202466c5ebb42482ce1e2b4968e72715f8231"
+        },
+        {
+          "what": "The second guest's wallet begins to hold USDC",
+          "amount": "None, line for USDC",
+          "ledger": 6546827,
+          "time": "2026-12-31T22:56:37Z",
+          "hash": "e8015ce87c3bf6923fe324ed9c3def8c4e64d5e4539209da6ebcc11cdd67a868"
+        },
+        {
+          "what": "The second guest's gift, delivered as USDC",
+          "amount": "3.0000000 XLM, arrived as 3.8832126 USDC, signed minimum 3.8443804",
+          "ledger": 6546832,
+          "time": "2026-12-31T22:57:02Z",
+          "hash": "5b3ae15c1127124583d4898ab636ae92a89557a9410c8cdd5b25c7c2d91d0a31"
+        },
+        {
+          "what": "The second host pays the deposit for two gifts",
+          "amount": "6.0000000 XLM",
+          "ledger": 6546866,
+          "time": "2026-12-31T22:59:52Z",
+          "hash": "4ef9d704ea32108fd4efe54a2c9b02655c06fa1f3f3b9f45d19afe97454fb23c"
+        },
+        {
+          "what": "A gift of the second event",
+          "amount": "3.0000000 XLM",
+          "ledger": 6546892,
+          "time": "2026-12-31T23:02:02Z",
+          "hash": "b5271887dd1900184049ba5e51d1254dccd9bf3e4989c292d0adffa72abe7b33"
+        },
+        {
+          "what": "The other gift of the second event",
+          "amount": "3.0000000 XLM",
+          "ledger": 6546905,
+          "time": "2026-12-31T23:03:07Z",
+          "hash": "596926cfd75f0c4ff03dd85395e01fcf32b10ac33cc867fb4525421508111137"
+        },
+        {
+          "what": "Back to the first host, for the gift nobody had claimed",
+          "amount": "3.0000000 XLM",
+          "ledger": 6547686,
+          "time": "2027-01-01T00:08:12Z",
+          "hash": "d3a2675e2108b0556dfabe77ebe61ca202adeadf4a27f4a4d0e3ab5905d687b8"
+        },
+        {
+          "what": "The gift of the guest who had saved a spot; the payment opens that guest's account",
+          "amount": "3.0000000 XLM",
+          "ledger": 6547702,
+          "time": "2027-01-01T00:09:32Z",
+          "hash": "abc61b8d8503b89184041159a2337a180d6927cff500f7920310899d70c40165"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-31-stopped",
+      "date": "31 December 2026",
+      "title": "The stopped run",
+      "text": "Our own payment guard stopped this run after six transactions, because of a fault in our test program. It is not counted as passed.",
+      "version": "the application of commit 6abf84e2",
+      "played": "Played by automated browsers with throwaway wallets.",
+      "document": "docs/evidence/TESTNET-RUNS-2026-12-31.md",
+      "transactions": [
+        {
+          "what": "The first host pays the deposit for four gifts",
+          "amount": "12.0000000 XLM",
+          "ledger": 6544088,
+          "time": "2026-12-31T19:08:22Z",
+          "hash": "ab5534e6d12c26ae50e39b91d22950f2a5edc2544dc15f644ea856fa75c62c29"
+        },
+        {
+          "what": "A guest's gift",
+          "amount": "3.0000000 XLM",
+          "ledger": 6544114,
+          "time": "2026-12-31T19:10:32Z",
+          "hash": "001b0574d6ba38d051ad5c14b11d9d3eafa4fc341294ef6c881805c29a145709"
+        },
+        {
+          "what": "The second guest's wallet begins to hold USDC",
+          "amount": "None, line for USDC",
+          "ledger": 6544131,
+          "time": "2026-12-31T19:11:57Z",
+          "hash": "82af2ab72ee148f1484c68b48943c364228e2f56645a1c73a76c9ebc87f817b1"
+        },
+        {
+          "what": "The second guest's gift, delivered as USDC",
+          "amount": "3.0000000 XLM, arrived as 3.9948330 USDC, signed minimum 3.9548844",
+          "ledger": 6544136,
+          "time": "2026-12-31T19:12:22Z",
+          "hash": "d2d45694e932f68ba3cad8352a6e6265abacbfaac6af023d4be46c6a1037cf76"
+        },
+        {
+          "what": "The second host pays the deposit for two gifts",
+          "amount": "6.0000000 XLM",
+          "ledger": 6544173,
+          "time": "2026-12-31T19:15:27Z",
+          "hash": "90be3ab30579f4d32238e4c8835f81944eae1df3ea437a0a2d4ffaea29162024"
+        },
+        {
+          "what": "A gift of the second event",
+          "amount": "3.0000000 XLM",
+          "ledger": 6544198,
+          "time": "2026-12-31T19:17:32Z",
+          "hash": "b0e95bbc8f9d22e5560a1b1925fa6d775baa8a7ae221f580d8b85550e0b66d6c"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-31-morning",
+      "date": "31 December 2026",
+      "title": "The morning run",
+      "text": "Four guests were each paid once, although the payout program was killed four times.",
+      "version": "the application of commit 6abf84e2",
+      "played": "Played by an automated browser with throwaway wallets.",
+      "document": "docs/evidence/TESTNET-RUNS-2026-12-31.md",
+      "transactions": [
+        {
+          "what": "A test wallet of ours opens the payout account",
+          "amount": "1.1000000 XLM",
+          "ledger": 6540315,
+          "time": "2026-12-31T13:53:57Z",
+          "hash": "869b1ac6b0dc8d9a26832570689905b6df821948ede0d8851783ef9882a36b92"
+        },
+        {
+          "what": "The host pays the deposit for five gifts",
+          "amount": "15.0000000 XLM",
+          "ledger": 6540328,
+          "time": "2026-12-31T13:55:02Z",
+          "hash": "9a63d70995fb5e704e9cda403c442455026f8ff5aa0beab0ae24286db1f3a2c4"
+        },
+        {
+          "what": "A test wallet of ours opens the accounts of guests 2, 3 and 4",
+          "amount": "1.0000000 + 1.6000000 + 1.6000000 XLM",
+          "ledger": 6540330,
+          "time": "2026-12-31T13:55:12Z",
+          "hash": "39a032bfdedf4fc65075e4791cf73b4ef5bba6b4966d144827832c78b07d606e"
+        },
+        {
+          "what": "The gift of guest 1; the payment opens that guest's account",
+          "amount": "3.0000000 XLM",
+          "ledger": 6540344,
+          "time": "2026-12-31T13:56:22Z",
+          "hash": "71df2e3d07a400de8ccf3f7d2b1e0cd185da7026683b710adecb7bc379162a06"
+        },
+        {
+          "what": "The gift of guest 2",
+          "amount": "3.0000000 XLM",
+          "ledger": 6540349,
+          "time": "2026-12-31T13:56:47Z",
+          "hash": "20822cdc348cad0a364a4e4bb356ff1127b685727030d954c618012f19889461"
+        },
+        {
+          "what": "Guest 3's wallet begins to hold USDC",
+          "amount": "None, line for USDC",
+          "ledger": 6540365,
+          "time": "2026-12-31T13:58:07Z",
+          "hash": "3ecdad1aeb1850fc2b0e270552104391d9814d24373f42213878ac05166da053"
+        },
+        {
+          "what": "The gift of guest 3, delivered as USDC",
+          "amount": "3.0000000 XLM, arrived as 3.9594800 USDC, signed minimum 3.9198852",
+          "ledger": 6540367,
+          "time": "2026-12-31T13:58:17Z",
+          "hash": "4bb0782d041b142c0e8d4e5ae7cfd48f8ad2089e549fbe5296a6a3b237c53a83"
+        },
+        {
+          "what": "Guest 4's wallet begins to hold USDC",
+          "amount": "None, line for USDC",
+          "ledger": 6540385,
+          "time": "2026-12-31T13:59:47Z",
+          "hash": "403864f321f5833d435ec9543cfa18d85b8442f1180dd5e4bc21012cafd483fa"
+        },
+        {
+          "what": "Guest 4's wallet stops holding USDC",
+          "amount": "None, line for USDC removed",
+          "ledger": 6540387,
+          "time": "2026-12-31T13:59:57Z",
+          "hash": "d22fd5b13f4e57bc59503a338852fe650898315999ea4a6d9487ee2e5b9603b7"
+        },
+        {
+          "what": "The gift of guest 4",
+          "amount": "3.0000000 XLM",
+          "ledger": 6540388,
+          "time": "2026-12-31T14:00:02Z",
+          "hash": "98b0cd6ac7e38a3867306dc04a5862d3e7b123adcc039517aeb98e0aaad59439"
+        },
+        {
+          "what": "Back to the host, for the fifth gift",
+          "amount": "3.0000000 XLM",
+          "ledger": 6540391,
+          "time": "2026-12-31T14:00:17Z",
+          "hash": "324033457a08c7d400ee00cfd4bbbe1f1df8c6304d0f62b49eadda579f952cfd"
+        }
+      ]
+    }
+  ],
+  "earlier": [
+    {
+      "id": "run-20",
+      "title": "Run 20",
+      "date": "30 December 2026",
+      "text": "Four guests were each paid once, although the payout program was killed four times.",
+      "version": "our version of midday on 30 December",
+      "played": "Played by an automated browser with throwaway wallets.",
+      "count": 13,
+      "document": "docs/evidence/TESTNET-RUNS-2026-12-30.md",
+      "archive": "docs/evidence/archive/2026-12-30",
+      "lastHash": "9652e5b5f4ee29e71b1662fe06f98f763be030a8d81998beb32980125d94344c"
+    },
+    {
+      "id": "run-19",
+      "title": "Run 19",
+      "date": "30 December 2026",
+      "text": "Swaps in both directions, an event paid from USDC, a guest paid in USDC and 3 XLM back to the host.",
+      "version": "our version of midday on 30 December",
+      "played": "Played by an automated browser with throwaway wallets.",
+      "count": 12,
+      "document": "docs/evidence/TESTNET-RUNS-2026-12-30.md",
+      "archive": "docs/evidence/archive/2026-12-30",
+      "lastHash": "b9b0ea3e5239c023559fea4bb8faabcc5fa668fc5af9dd7a91836b2b01c4de4b"
+    },
+    {
+      "id": "run-18",
+      "title": "Run 18",
+      "date": "30 December 2026",
+      "text": "Two events and a gift list at the same time, then ten guests who pressed at the same moment.",
+      "version": "our version of midday on 30 December",
+      "played": "Played by an automated browser with throwaway wallets.",
+      "count": 26,
+      "document": "docs/evidence/TESTNET-RUNS-2026-12-30.md",
+      "archive": "docs/evidence/archive/2026-12-30",
+      "lastHash": "920fbd3164082303f8931f6e5cb922fc3c05699482fede5e9255ba2150ca184e"
+    },
+    {
+      "id": "run-17",
+      "title": "Run 17",
+      "date": "30 December 2026",
+      "text": "A keepsake collection, and one keepsake saved by a guest who had been checked in.",
+      "version": "our version of midday on 30 December",
+      "played": "Played by an automated browser with throwaway wallets.",
+      "count": 5,
+      "document": "docs/evidence/TESTNET-RUNS-2026-12-30.md",
+      "archive": "docs/evidence/archive/2026-12-30",
+      "lastHash": "9480960df823c7a1e7a32ceed106c98066f8e5f8c53c2e207d02881780f03950"
+    },
+    {
+      "id": "run-16",
+      "title": "Run 16",
+      "date": "30 December 2026",
+      "text": "Nine deposits, nine gifts paid, one of them in USDC, and one refund.",
+      "version": "our version of midday on 30 December",
+      "played": "Played by an automated browser with throwaway wallets.",
+      "count": 27,
+      "document": "docs/evidence/TESTNET-RUNS-2026-12-30.md",
+      "archive": "docs/evidence/archive/2026-12-30",
+      "lastHash": "d143d23c2b2f5ab3517af2ee988ee404de3e628d40a4651eb7f83ac653044892"
+    },
+    {
+      "id": "run-14",
+      "title": "Run 14",
+      "date": "30 December 2026",
+      "text": "Three events, gifts between two guests, and two gifts by email, one of which ran out.",
+      "version": "our version of the morning of 30 December",
+      "played": "Played by an automated browser with throwaway wallets.",
+      "count": 19,
+      "document": "docs/evidence/TESTNET-RUNS-2026-12-30.md",
+      "archive": "docs/evidence/archive/2026-12-30",
+      "lastHash": "3c442da2289570e6f0a4f5130f996167e2d9f82ff53deea081fecc79e5d93d16"
+    },
+    {
+      "id": "run-13",
+      "title": "Run 13",
+      "date": "30 December 2026",
+      "text": "Ten guests one after the other, seven paid in XLM and three in USDC, and 3 XLM back to the host.",
+      "version": "our version of the morning of 30 December",
+      "count": 19,
+      "document": "docs/evidence/TESTNET-RUNS-2026-12-30.md",
+      "archive": "docs/evidence/archive/2026-12-30",
+      "lastHash": "ae545b98e3ccd10e85905d3e1348be157dacb380ce49ed01d4063d2e38f37685"
+    },
+    {
+      "id": "run-12",
+      "title": "Run 12",
+      "date": "30 December 2026",
+      "text": "Swaps in both directions, an event paid from USDC, a guest paid in USDC and 3 XLM back to the host.",
+      "version": "our version of the morning of 30 December",
+      "played": "Played by an automated browser with throwaway wallets.",
+      "count": 12,
+      "document": "docs/evidence/TESTNET-RUNS-2026-12-30.md",
+      "archive": "docs/evidence/archive/2026-12-30",
+      "lastHash": "858848bc4e7722a7cbaa68c802aae97642043da516ba7328289c33f78290f859"
+    },
+    {
+      "id": "run-15",
+      "title": "Run 15",
+      "date": "30 December 2026",
+      "text": "A keepsake collection, and one keepsake saved by a guest who had been checked in.",
+      "version": "our version of the morning of 30 December",
+      "played": "Played by an automated browser with throwaway wallets.",
+      "count": 5,
+      "document": "docs/evidence/TESTNET-RUNS-2026-12-30.md",
+      "archive": "docs/evidence/archive/2026-12-30",
+      "lastHash": "9c25e994be8c835051a1562e223204b4c771164fd3ed2cc39e4dc6f00802b360"
+    },
+    {
+      "id": "run-11",
+      "title": "Run 11",
+      "date": "30 December 2026",
+      "text": "The journey of run 10 with the version of the next morning.",
+      "version": "our version of the morning of 30 December",
+      "played": "Played by an automated browser with throwaway wallets.",
+      "count": 14,
+      "document": "docs/evidence/TESTNET-RUNS-2026-12-30.md",
+      "archive": "docs/evidence/archive/2026-12-30",
+      "lastHash": "58283b192c0a32f4703e470a2a527efbf7e3652599832eb1620a2f954dfe60d3"
+    },
+    {
+      "id": "run-10",
+      "title": "Run 10",
+      "date": "29 December 2026",
+      "text": "A gift of 5 XLM, then an event paid from USDC, a guest paid in USDC and 3 XLM back to the host.",
+      "version": "our version of the evening of 29 December",
+      "played": "Played by an automated browser with throwaway wallets.",
+      "count": 14,
+      "document": "docs/evidence/TESTNET-RUNS-2026-12-30.md",
+      "archive": "docs/evidence/archive/2026-12-30",
+      "lastHash": "41fab0aab72a6ad6cf2565e217dc29cd26391b7c2e0d3fef14fa0bcde068b151"
+    },
+    {
+      "id": "run-9",
+      "title": "Run 9",
+      "date": "29 December 2026",
+      "text": "A host took unused money back, and a guest who had saved a spot was still paid afterwards.",
+      "version": "our version of the evening of 29 December",
+      "played": "Played by an automated browser with throwaway wallets.",
+      "count": 10,
+      "document": "docs/evidence/TESTNET-RUNS-2026-12-30.md",
+      "archive": "docs/evidence/archive/2026-12-30",
+      "lastHash": "9e57523de3a6bdd3c24f82c7a0370d0aadf5362b47ff4994ea04e3c14f19bc2a"
+    },
+    {
+      "id": "run-8",
+      "title": "Run 8",
+      "date": "29 December 2026",
+      "text": "A keepsake collection, and one keepsake saved by a guest who had been checked in.",
+      "version": "our version of the afternoon of 29 December",
+      "played": "Played by an automated browser with throwaway wallets.",
+      "count": 5,
+      "document": "docs/evidence/TESTNET-RUNS-2026-12-29.md",
+      "archive": "docs/evidence/archive/2026-12-29",
+      "lastHash": "c9eaf284d0f85e433a6b6af3d6e609a9e6aeedccc3effb1c4d1f1522c9e3dcda"
+    },
+    {
+      "id": "run-7",
+      "title": "Run 7",
+      "date": "29 December 2026",
+      "text": "A gift of 5 XLM, then an event paid from USDC, a guest paid in USDC and 3 XLM back to the host.",
+      "version": "our version of the afternoon of 29 December",
+      "played": "Played by an automated browser with throwaway wallets.",
+      "count": 14,
+      "document": "docs/evidence/TESTNET-RUNS-2026-12-29.md",
+      "archive": "docs/evidence/archive/2026-12-29",
+      "lastHash": "1d6440059da86f959e2c75e1ff4a36ab3b72c727be4222bd18061f8aef4665e7"
+    },
+    {
+      "id": "run-6",
+      "title": "Run 6",
+      "date": "29 December 2026",
+      "text": "The USDC journey of run 3 again, with new accounts.",
+      "version": "a later version of the app than in run 3",
+      "played": "Where it went through the app’s pages, an automated browser clicked, with throwaway wallets.",
+      "count": 12,
+      "document": "docs/evidence/TESTNET-RUNS-2026-12.md",
+      "archive": "docs/evidence/archive/2026-12-28",
+      "lastHash": "dcae7cb4c4ee841e43225f7ffb85f3722aa38bcdc708adf2cbd330bf7fc94438"
+    },
+    {
+      "id": "run-5",
+      "title": "Run 5",
+      "date": "28 December 2026",
+      "text": "A new keepsake collection was set up and one keepsake was minted through the app.",
+      "played": "Where it went through the app’s pages, an automated browser clicked, with throwaway wallets.",
+      "count": 5,
+      "document": "docs/evidence/TESTNET-RUNS-2026-12.md",
+      "archive": "docs/evidence/archive/2026-12-28",
+      "lastHash": "bd048bd658340ed2ca444125df8b164cc2f84fa84a3b746f1772b9d815668f29"
+    },
+    {
+      "id": "run-4",
+      "title": "Run 4",
+      "date": "28 December 2026",
+      "text": "One ordinary gift of 5 XLM, paid in and paid out.",
+      "played": "Where it went through the app’s pages, an automated browser clicked, with throwaway wallets.",
+      "count": 5,
+      "document": "docs/evidence/TESTNET-RUNS-2026-12.md",
+      "archive": "docs/evidence/archive/2026-12-28",
+      "lastHash": "806420b243acea89173e553855524747f925912ce56109e9d74b5560cbd55ef3"
+    },
+    {
+      "id": "run-3",
+      "title": "Run 3",
+      "date": "28 December 2026",
+      "text": "An event was paid from USDC, one guest was paid in USDC, and XLM went back to the organizer.",
+      "played": "Where it went through the app’s pages, an automated browser clicked, with throwaway wallets.",
+      "count": 12,
+      "document": "docs/evidence/TESTNET-RUNS-2026-12.md",
+      "archive": "docs/evidence/archive/2026-12-28",
+      "lastHash": "2f4ac6d91752c0e6d5f106023dd1f7c636b7b9af77504f8eea885e894b5a01cc"
+    },
+    {
+      "id": "run-2",
+      "title": "Run 2",
+      "date": "28 December 2026",
+      "text": "The run stopped itself before the journey began: two accounts were opened, and no gift was sent.",
+      "count": 2,
+      "document": "docs/evidence/TESTNET-RUNS-2026-12.md",
+      "archive": "docs/evidence/archive/2026-12-28",
+      "lastHash": "9bd76b0c44df8f2c9f7035408205fc794fb5c67e98581b3ff6b7485ab7edd7a6"
+    },
+    {
+      "id": "run-1",
+      "title": "Run 1",
+      "date": "28 December 2026",
+      "text": "A keepsake collection was set up and two keepsakes were minted through the app.",
+      "played": "Where it went through the app’s pages, an automated browser clicked, with throwaway wallets.",
+      "count": 5,
+      "document": "docs/evidence/TESTNET-RUNS-2026-12.md",
+      "archive": "docs/evidence/archive/2026-12-28",
+      "lastHash": "4d6017c7f76ae30e1c92985aa275693ce5317ad4d9b32af731f24eb204e15f25"
+    },
+    {
+      "id": "2026-12-24-session",
+      "date": "24 December 2026",
+      "text": "Three live runs: Volunteer Night, standard gifts, gifts from Create, emailed gifts, a gift to a wallet and a gift delivered as USDC.",
+      "version": "the build of that evening",
+      "count": 36,
+      "document": "docs/evidence/archive/2026-12-24/INDEX.md",
+      "archive": "docs/evidence/archive/2026-12-24",
+      "lastHash": "e177f39d8dfe0524efa4a0c4d578d08f58e4dbddbd2eda9984ebd336b3e2ce72"
+    },
+    {
+      "id": "2026-12-21-183-xlm",
+      "date": "21 December 2026",
+      "text": "One deposit of 183 XLM paid 61 gifts of 3 XLM to 61 new wallets.",
+      "version": "commit 8e725d87 of our private development history",
+      "count": 65,
+      "document": "docs/evidence/archive/2026-12-21-c2-183xlm-at-8e725d8/audit/independent-finance.md",
+      "archive": "docs/evidence/archive/2026-12-21-c2-183xlm-at-8e725d8",
+      "lastHash": "b14140a5448f11702b4ae685fbdb248cb0a010c70ba98f50eaabab236f9a8e74"
+    },
+    {
+      "id": "2026-12-21-session",
+      "date": "20 December 2026",
+      "text": "A live session of several journeys, run after the last review corrections of that time.",
+      "count": 30,
+      "document": "docs/evidence/archive/2026-12-21/INDEX.md",
+      "archive": "docs/evidence/archive/2026-12-21",
+      "lastHash": "a6dc638a9b3b27f479f15c76ef651a988061fc8ccb504760f6104862e72bc11d"
+    },
+    {
+      "id": "2026-12-20-session",
+      "date": "20 December 2026",
+      "text": "A live session of several journeys, one of them with a genuine wallet extension.",
+      "version": "an earlier build",
+      "count": 33,
+      "document": "docs/evidence/archive/2026-12-20/INDEX.md",
+      "archive": "docs/evidence/archive/2026-12-20",
+      "lastHash": "02f1558bc4c3cb0ca4a5f097fc8662a6ee227eefc579ca1bbdb56c8330f3fd4b"
+    },
+    {
+      "id": "2026-12-19-session",
+      "date": "19 December 2026",
+      "text": "The final runs of that day, on earlier builds: deposits, gifts, refunds and gifts delivered as USDC.",
+      "version": "earlier builds",
+      "count": 45,
+      "document": "docs/evidence/archive/2026-12-19/INDEX.md",
+      "archive": "docs/evidence/archive/2026-12-19",
+      "lastHash": "24f1e3a1347fff46bfd86cc007364cffd34af5c5314c14a112880faae9efb990"
+    }
+  ]
+}

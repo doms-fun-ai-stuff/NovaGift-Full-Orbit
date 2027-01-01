@@ -6,6 +6,7 @@ const TITLES: Array<[address: RegExp, title: string]> = [
   [/^\/create$/, 'Create a gift'],
   [/^\/(welcome)?$/, 'Welcome'], [/^\/home$/, 'Home'],
   [/^\/overview$/, 'Overview'],
+  [/^\/verify$/, 'Testnet records'],
   [/^\/open$/, 'Open a gift'],
   [/^\/contacts$/, 'Contacts'],
   [/^\/activity$/, 'Activity'],

@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Pause, Play } from 'lucide-react';
+import { ArrowRight, Pause, Play, ShieldCheck } from 'lucide-react';
 import { useMotionPreference } from '@/components/gift/useMotionPreference';
 import { useNetworkName } from '@/hooks/useNetworkName';
 import { usePageTitle } from '@/hooks/usePageTitle';
@@ -52,6 +52,9 @@ export default function Welcome() {
               Create a gift <ArrowRight size={18} aria-hidden="true" />
             </Link>
           </div>
+          <Link className="records" to="/verify">
+            <ShieldCheck size={17} aria-hidden="true" /> View Testnet records
+          </Link>
         </section>
         <div className="panorama">
           <img

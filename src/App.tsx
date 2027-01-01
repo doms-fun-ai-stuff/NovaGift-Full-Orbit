@@ -42,6 +42,7 @@ const LiveEventPage = TICKET_EVENTS ? React.lazy(() => import('@/pages/tickets/L
 const DoorPage = TICKET_EVENTS ? React.lazy(() => import('@/pages/tickets/DoorPage')) : null;
 const Welcome = React.lazy(() => import('@/pages/welcome/Welcome'));
 const Home = React.lazy(() => import('@/pages/home/Home'));
+const Verify = React.lazy(() => import('@/pages/verify/Verify'));
 const ticketFallback = (
   <p role="status" className="p-6 text-slate-500">
     Loading…
@@ -115,6 +116,7 @@ function App() {
                       {/* The gift builder runs the sign-in step itself (Create.tsx). */}
                       <Route path="create" element={<Create />} />
                       <Route path="home" element={<Suspense fallback={ticketFallback}><Home /></Suspense>} />
+                      <Route path="verify" element={<Suspense fallback={ticketFallback}><Verify /></Suspense>} />
                       <Route path="overview" element={<Overview />} />
                       <Route path="open" element={<Open />} />
                       <Route path="activity" element={<Activity />} />

@@ -10,7 +10,8 @@ afterEach(() => vi.unstubAllGlobals());
 it('leads only to pages of the application', () => {
   answer('simulated');
   render(<Welcome />);
-  expect(screen.getAllByRole('link').map((link) => link.getAttribute('href'))).toEqual(['/home', '/open', '/home', '/create']);
+  expect(screen.getAllByRole('link').map((link) => link.getAttribute('href'))).toEqual(['/home', '/open', '/home', '/create', '/verify']);
+  expect(screen.getByRole('link', { name: 'View Testnet records' })).toHaveAttribute('href', '/verify');
   expect(document.title).toBe('Welcome · NovaGift');
 });
 

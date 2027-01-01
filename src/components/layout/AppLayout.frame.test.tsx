@@ -11,6 +11,7 @@ const PAGES = {
   '/create': 'Create a gift · NovaGift',
   '/open': 'Open a gift · NovaGift',
   '/overview': 'Overview · NovaGift',
+  '/verify': 'Testnet records · NovaGift',
   '/contacts': 'Contacts · NovaGift',
   '/activity': 'Activity · NovaGift',
   '/studio/projects': 'Projects · NovaGift',
