@@ -1,5 +1,9 @@
 # Opening an event and saving a spot, before 14 December 2026 and now
 
+“Now” here means the server's rules. On 1 January 2027 we added Welcome, a personal Home page and a header with tabs and a menu, and changed the look of Create, Gift Studio, Studio projects, the host's event pages, Contacts, Activity and the guest's ticket and Pass Wallet. The server's rules below did not change with it.
+
+The Testnet example below is from the version of the evening of 29 December in Toronto. The last Testnet run was the [evening run of 31 December](evidence/TESTNET-RUNS-2026-12-31.md) with the application of `7493070e`. The version with the new look has been tested only in the local simulation. Compared with `7493070e`, git shows no change in this version under `server/`, `prisma/`, `contracts/` and `docker/`, in `package.json` and `package-lock.json`, or in the three claim pages themselves (`BoundGiftPage.tsx`, `ClaimPassPage.tsx` and `QrClaimPage.tsx` in `src/pages/`), but the link **Create a gift of your own** under their receipts now leads to `/create`.
+
 Guests can collect only after an event has been activated. These are the lines of the server that decide it, copied word for word from `server/src/routes/qr.ts`, only moved to the left edge.
 
 **Before**, on 24 February 2026, the last commit before the hackathon (`41a2a5a9`). The route had asked three things: is there such a project, is it yours (or are you an administrator), is it a QR event. Then:

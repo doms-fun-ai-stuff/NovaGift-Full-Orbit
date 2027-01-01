@@ -2,9 +2,11 @@
 
 Two automatic rehearsals play an event from the first form to the last payment and compare the money with the ledger. Both use throwaway wallets and keep every email on this computer. Neither needs a real mailbox or an AI key.
 
+The [Testnet runs](evidence/README.md) were all played with earlier versions, the last of them on the evening of 31 December with the application of `7493070e`. The version with the new look has been tested only in the local simulation. Compared with `7493070e`, git shows no change in this version under `server/`, `prisma/`, `contracts/` and `docker/`, in `package.json` and `package-lock.json`, or in the three claim pages themselves (`BoundGiftPage.tsx`, `ClaimPassPage.tsx` and `QrClaimPage.tsx` in `src/pages/`), but the link **Create a gift of your own** under their receipts now leads to `/create`.
+
 | Command | What it checks | Time |
 | --- | --- | --- |
-| `npm run demo:verify` | **The full local rig: three complete gift journeys in Chromium.** Every real program runs (web app, API, payout worker, reminder scheduler, mail inbox and Postgres) beside a simulated Stellar network. The browser plays three journeys: an event with tickets, gifts to a list, and one gift from the front page. Then the money is added up. | About 3 minutes |
+| `npm run demo:verify` | **The local rig in Chromium.** Every real program runs (web app, API, payout worker, reminder scheduler, mail inbox and Postgres) beside a simulated Stellar network. The browser plays three journeys: an event with tickets, gifts to a list, and one gift from Create. Then the money is added up. | About 3 minutes |
 | `npm run demo:verify:testnet` | The same journeys with real transactions on Stellar Testnet, waiting in real time until the event ends. | 10 to 15 minutes |
 | `npm run qa:studio` | **The router-level rehearsal: the server's rules without a browser.** It calls the server's routes directly, with a temporary database and a simulated ledger. It also tries two claims at the same moment, a payment whose answer is lost and a database that refuses a write. See [each step](#what-the-run-proves). | Our [workflow](../.github/workflows/studio.yml) allows it 20 minutes |
 | `npm run qa:studio:testnet` | The same routes on Testnet. | Longer, because it waits for the real network |
@@ -37,10 +39,10 @@ npm run demo:verify                 # starts the simulated rig, plays the journe
 
 **Gifts to a list** (`tests/rig/standard-gifts.spec.ts`). Three recipients, two from a pasted CSV and one typed in. The host pays, and the emailed links expire soon. Two gifts are claimed, one into a new account. The third expires, and the host takes back the unspent 3 XLM once.
 
-**One gift from the front page** (`tests/rig/front-door-gift.spec.ts`).
+**One gift from Create** (`tests/rig/front-door-gift.spec.ts`).
 
-- A 5 XLM gift is sent from `/` with a note, the sender's name and another free design. A double click on Send makes one project and one payment. The email's subject names the sender. The recipient is a browser window of a phone's size: it shows the design and the note and claims exactly 5 XLM into a new account, once. The sender's project shows the gift paid, with its transaction.
-- A second gift of 3 XLM is reloaded while its payment is on Stellar but not yet recorded. It still makes one project and one payment, then expires and is taken back once. Expiry and taking back run only in simulation, where a test clock can pass the expiry, because the front page's shortest expiry is one hour. On Testnet the list journey proves both.
+- The sender opens Welcome at `/` and chooses **Create a gift**. A 5 XLM gift is sent from `/create` with a note, the sender's name and another free design. A double click on **Send gift** makes one project and one payment. The email's subject names the sender. The recipient is a browser window of a phone's size: it shows the design and the note and claims exactly 5 XLM into a new account, once. The sender's project shows the gift paid, with its transaction.
+- A second gift of 3 XLM is reloaded while its payment is on Stellar but not yet recorded. It still makes one project and one payment, then expires and is taken back once. Expiry and taking back run only in simulation, where a test clock can pass the expiry, because the shortest expiry on Create is one hour. On Testnet the list journey covers both.
 - A locked design is refused by the page and by the server (`403 skin_locked`).
 
 A journey passes only if its test ran and passed on the first try. A skipped test, a retry or an empty report fails the run (`journeyProblem` in `scripts/rig/lib/journeys.mjs`). The API restarts before each journey after the first, and `npm run ledger:check` checks the money at the end. `npm run docker:verify` runs the same journeys and the money check inside the api container.
@@ -68,7 +70,7 @@ Reports: `test-results/doctor.json` (`npm run doctor -- --json`), one Playwright
 
 After the preparation above, run `npm run qa:studio:unit`, then `npm run qa:studio`, and `npm run qa:studio:testnet` once the local run has passed. Use a fresh terminal without production settings. Two shorter runs look at one subject each:
 
-- `npm run qa:studio -- --only usdc`: a guest with a USDC trustline receives a gift as USDC through a path payment, the cases that fall back to XLM, and the event that still pays the gift's XLM. `npm run qa:studio:testnet -- --only usdc` does it on Testnet with Circle's USDC. On 2026-12-19 the simulated scenarios passed and the Testnet run delivered 6.6496296 USDC for exactly 3 XLM; the hashes are in [docs/RUNNING.md](RUNNING.md#other-assets) and [docs/evidence/studio-testnet-usdc.json](evidence/studio-testnet-usdc.json).
+- `npm run qa:studio -- --only usdc`: a guest with a USDC trustline receives a gift as USDC through a path payment, the cases that fall back to XLM, and the event that still pays the gift's XLM. `npm run qa:studio:testnet -- --only usdc` does it on Testnet with Circle's USDC. On 2026-12-19 the simulated scenarios passed and the Testnet run delivered 6.6496296 USDC for exactly 3 XLM; the hashes are in [docs/evidence/studio-testnet-usdc.json](evidence/studio-testnet-usdc.json).
 - `npm run qa:studio -- --only reservation`: the deposit reservation against the ledger's clock. It covers a payment made outside the app, the 15-second pace of looks, Check again, a payment that was prepared and never signed, one that a lagging Horizon does not show, and one that a second browser finds at its first press. It exists in simulation only, where the runner closes the ledgers and moves the network's clock itself.
 
 Each run starts a temporary PostgreSQL 16 on a random loopback port and builds a random schema from the committed migrations (`prisma migrate deploy`), because only they hold the deposit reservation's one-at-a-time indexes and the trigger that settles it with its deposit. When it ends normally it removes the container, or on your own database the schema. No deployment or user accounts are needed. A run stopped by force can leave its database behind. The schema's name starts with `ngqa_`; make sure it is yours before you delete it.
@@ -104,7 +106,7 @@ The sanitized reports are written to `test-results/studio-simulation.json` and `
 
 ## Short demo
 
-Show the local result, then the Testnet report. Open the transaction links from the README's Testnet evidence and [docs/evidence](evidence/README.md). Point out the operator float, the event deposit, the existing-wallet payment and the new-account payout. Show the duplicate-scan assertion, the reserved slot and the final 6 XLM total. Finish with the five captured email types and the checks still open.
+Show the local result, then identify the earlier version used for each Testnet report. Open the transaction links from the README's Testnet evidence and [docs/evidence](evidence/README.md). Point out the operator float, the event deposit, the existing-wallet payment and the new-account payout. Show the duplicate-scan assertion, the reserved slot and the final 6 XLM total. Finish with the five captured email types and the checks still open.
 
 ## References
 

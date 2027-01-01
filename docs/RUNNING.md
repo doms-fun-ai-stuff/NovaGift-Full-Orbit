@@ -2,6 +2,8 @@
 
 Start with [how to run](../README.md#quick-start) and [what to try first](../README.md#what-to-try-first). This guide covers events, optional features, checks and recovery. [AGENTS.md](../AGENTS.md) has the short checklist for the repository.
 
+The [Testnet runs](evidence/README.md) were all played with earlier versions, the last of them on the evening of 31 December with the application of `7493070e`. The version with the new look has been tested only in the local simulation. Compared with `7493070e`, git shows no change in this version under `server/`, `prisma/`, `contracts/` and `docker/`, in `package.json` and `package-lock.json`, or in the three claim pages themselves (`BoundGiftPage.tsx`, `ClaimPassPage.tsx` and `QrClaimPage.tsx` in `src/pages/`), but the link **Create a gift of your own** under their receipts now leads to `/create`.
+
 ## How to run
 
 ### Prerequisites
@@ -22,12 +24,16 @@ For a second copy, use `export RIG_PORT_OFFSET=1000` in every terminal for it. A
 
 ### What you will see
 
-The launcher prints **Studio** for **Projects**. Use the same origin throughout so the wallet and its saved work stay together. The entrance, Create, Overview and Guide use that same web port.
+The launcher prints the addresses of **Welcome** and **Studio**. **Studio** goes straight to **Projects**. Start there for [the first walk](../README.md#what-to-try-first). Use the same origin throughout so the wallet and its saved work stay together.
 
 | Address at offset zero | What to try |
 | --- | --- |
-| `http://127.0.0.1:25173/landing` | Start at the entrance. **Enter NovaGift** leads to **Create**. |
-| `http://127.0.0.1:25173/` | Go straight to **Create** and make one gift with a disposable browser wallet. |
+| `http://127.0.0.1:25173/welcome` | **Welcome** says “Open a little joy.” Choose **Explore NovaGift** for Home, **Create a gift** for Create or **Open a gift** to use a link or code. |
+| `http://127.0.0.1:25173/` | The same Welcome page, on a first visit and on return. |
+| `http://127.0.0.1:25173/landing` | The optional introduction. **Enter NovaGift** leads to Welcome at `/`. |
+| `http://127.0.0.1:25173/home` | **Home** asks **Who’s it for?** Choose **Create a gift**, **Open a gift** or, when signed in, a contact. |
+| `http://127.0.0.1:25173/create` | Go straight to **Create** and make one gift with a disposable browser wallet. |
+| `http://127.0.0.1:25173/open` | Paste a gift link or enter a ticket code and press **Open Now**. |
 | `http://127.0.0.1:25173/overview` | Open **Overview** to browse designs and see **Your projects**. |
 | `http://127.0.0.1:25173/studio/projects` | Use **Projects** to manage deposits, tickets and payouts. |
 | `http://127.0.0.1:25173/guide` | Search the **Guide** or open a topic. |
@@ -37,21 +43,29 @@ The launcher prints **Studio** for **Projects**. Use the same origin throughout 
 
 Use a separate browser profile per person. The sender's project can include the full recipient email address. Use test addresses even on screen recordings.
 
-**Navigation.** Enable JavaScript. **Enter NovaGift** opens **Create** at `/`. A visit to `/` skips the entrance. Use **Collapse sidebar** for icons and **Expand sidebar** for labels. **Studio** folds or opens **Projects** and **Gift Studio** together. On a phone use **Open navigation** and choose a link or **Close navigation**. **Skip to content** goes to the current page. Guest links open without this menu.
+**Welcome.** Enable JavaScript. Wait for **Local simulation** in the demo. Welcome itself neither creates a wallet nor signs you in. Use **Pause motion** or **Play motion** for the lights over the skyline. This choice lasts for this visit. In a fresh browser profile the demo connects a throwaway wallet when you go on to Home.
 
-**My wallet.** Use **Connect wallet** if disconnected. The plug button becomes **Disconnect wallet** and disconnects in one press. **Balance** (a wallet icon on small screens) opens **My wallet** for balances and reference prices. Use **Copy wallet address**, **Recent activity** or **Disconnect** there. A connection and a signed-in session are separate. The browser retries an unanswered sign-in request once before asking for a signature. Sign in again when prompted.
+**Home.** If you are signed out, choose **someone you know** to open **Contacts**. When signed in, you see up to three of your own contacts with an email address or, with wallet gifts on, a wallet address. **All contacts** opens your address book. Home checks a contact again when you choose a name. If the details still match, Create fills in the recipient. A gift you already started sending comes first. Check the address before sending. Under **Featured designs**, choose a picture to see the design in Gift Studio.
+
+**Navigation.** Every page with the app's header has tabs for **Home**, **Gift Studio**, **Contacts**, **Clover Passes** (only with ticket events on), **Activity** and **Studio**. On a narrow screen slide the row sideways if necessary. The **Studio** tab opens **Projects**. The logo takes you to Home.
+
+**Menu.** On a computer or a phone, press the three-line button named **Open navigation**. The menu has **Search projects**, **Overview**, **Open**, **Contacts**, **Activity**, **Guide**, **Settings** and **Create**. In the Testnet demo it also has **Swap**. The **Studio** group starts open, with **Projects** and **Gift Studio**. With ticket events on, **Events** appears between them, and **Pass Wallet** in the menu and on Home and **Clover Passes** in the header all lead to `/passes`. The Pass Wallet opens as a guest page, without the header and the menu. The arrow and the NovaGift signature at the top lead back to Home. A link closes the menu. To leave it without changing pages, use **Close navigation**. **Skip to content** takes you past the header.
+
+Welcome and guest links open without this menu. On a guest's receipt, **Go to NovaGift** opens Welcome. Once payment is confirmed and the receipt has its transaction hash, **Create a gift of your own** opens Create instead.
+
+**My wallet.** If disconnected, use the button at the end of the header. The button is named **Connect wallet** and shows the word **Connect** and an arrow. Once connected, the button becomes **Disconnect wallet** and disconnects in one press. **Balance** (a wallet icon when the header is short of room) opens **My wallet** for balances and reference prices. Use **Copy wallet address**, **Recent activity** or **Disconnect** there. A connection and a signed-in session are separate. The browser retries an unanswered sign-in request once before asking for a signature. Sign in again when prompted.
 
 **My profile.** Once the wallet confirms its address, choose **My profile**. On a phone, choose **Open navigation** → **My profile**. Enter a **Display name** or choose **Add a photo**. Changes apply immediately, only for this wallet in this browser. Neither goes to the server or sets your signature or username. Theme and motion are shared with **Settings**.
 
-**We respect your privacy** leaves the form usable. **Necessary Only** keeps sign-in and work in progress. **Keep my choices too** also saves the profile, default expiry and folded navigation when storage is available. Without it these choices last until reload or close. In **Settings**, turning off **Keep my default expiry in this browser** also removes stored profiles. Theme and motion persist either way.
+**We respect your privacy** leaves the form usable. **Necessary Only** keeps sign-in and work in progress. **Keep my choices too** also saves the profile and default expiry when storage is available. Without it these choices last until reload or close. Under **Settings** in the menu, turning off **Keep my default expiry in this browser** also removes stored profiles. Theme and motion persist either way.
 
-**Overview** shows project totals, the time they were read and up to three recent projects. Choose **Go to Projects** to sign in or see the full list. Select a design and **View in Gift Studio** to inspect it.
+**Open navigation** → **Overview** shows project totals, the time they were read and up to three recent projects. Choose **Go to Projects** to sign in or see the full list. Select a design and **View in Gift Studio** to inspect it.
 
-**Search projects** expands folded navigation and matches part of a project name. Use the arrow keys and Enter to open the selected result, or Escape to clear the search. Overview, navigation, Activity and Projects share the signed-in list. It includes drafts and can expose email addresses in names. In **Projects**, use **Filter by name** or **Filter projects by status** to narrow the table. Where **Delete draft** appears, press once to review and again to confirm.
+**Search projects** in the menu matches part of a project name. Use the arrow keys and Enter to open the selected result. With results open, Escape clears the search and a second Escape closes the menu. Overview, the menu, Activity and Projects share the signed-in list. It includes drafts and can expose email addresses in names. In **Projects**, use **Filter by name** or **Filter projects by status** to narrow the table. Where **Delete draft** appears, press once to review and again to confirm.
 
 **Activity** (`/activity`) shows **Sent** and **Received** together under **All**. A sent group or event has one row. Event counts stop at the gift pool even with extra tickets. The amount covers confirmed and pending gifts, including saved spots, and drops unused places after claims close. **Open** shows the project and its payouts. A deposit alone leaves a draft out of Activity. **View** on a received gift shows what arrived, the sender name or title when available, confirmation time and hash. See [which records appear](api.md#activity-and-the-bell).
 
-**Starting a project.** Choose **Create your first project** on an empty list or **+ New Project** otherwise. The wizard keeps its controls visible as you scroll. Use **Next** to advance, **Back** to review and **Cancel** to leave. A new project starts from this browser's unlocked [Gift Studio default](#design-a-gift-and-run-a-project-again) when available. A project made with **Run it again** starts with the earlier suggestion instead. Check the design before finishing.
+**Starting a project.** Open the **Studio** tab. If you see **No projects yet** under the picture of a gift, choose **Create your first project**. With projects in the list, choose **+ New Project**. The wizard keeps its controls visible as you scroll. Use **Next** to advance, **Back** to review and **Cancel** to leave. A new project starts from this browser's unlocked [Gift Studio default](#design-a-gift-and-run-a-project-again) when available. A project made with **Run it again** starts with the earlier suggestion instead. Check the design before finishing.
 
 To run in tmux instead, stop the foreground demo, run `npm run rig:up -- --tmux` and attach with `tmux attach -t ng-orbit-sim` at offset zero. Add `--no-reload` to the launch command to disable automatic reloads on source edits.
 
@@ -59,7 +73,7 @@ To run in tmux instead, stop the foreground demo, run `npm run rig:up -- --tmux`
 
 The clock commands in steps 6 and 7 work only in simulation. On Testnet, skip both. With reminders enabled, wait for the reminder in the local inbox after the scheduled end and grace period.
 
-1. Open **Projects** and choose **Start the Volunteer Night demo**. This shortcut goes straight to review with two 3 XLM gifts and a five-minute event. Check **Ticket design** and press **Create Event**. For more time, use the regular wizard described below instead.
+1. Open the **Studio** address the launcher prints and choose **Start the Volunteer Night demo**. This shortcut goes straight to review with two 3 XLM gifts and a five-minute event. Check **Ticket design** and press **Create Event**. For more time, use the regular wizard described below instead.
 2. Review the 6 XLM due. Choose **Fund with wallet**. Check **Funded**, then choose **Activate event**. Funding and activation are separate.
 3. Choose an unused **Ticket**, enter a **Guest email** and press **Send invite**. Repeat with another ticket and test address. Emailing a ticket reserves no gift. Choose **View your ticket** in each invitation in a different guest profile.
 4. Have one guest choose **Use my connected wallet** and **Claim 3 XLM**. **Gift on its way** means payment is pending. Look for **Payment confirmed**, the destination and the hash. On the receipt, try **Send a thank-you** or **Skip**. A direct claim gets no emailed receipt.
@@ -73,7 +87,7 @@ The clock commands in steps 6 and 7 work only in simulation. On Testnet, skip bo
 
 **Handing out files.** **PNG**, **Download all PNGs** and **Export CSV** request a handout. Each ticket picture has the QR, event name and code in letters and digits. The server marks exported tickets and excludes emailed, held or used ones. To email an exported ticket, first confirm nobody has it. Studio cannot track photographs or copies made outside its export controls. The poster has no personal ticket.
 
-**Opening a ticket.** Scan it or go to **Open** (`/open`), type the code in either case and press **Open Now**. **Try again** lets you correct an unknown code. An early or late guest can see the event name and its start or end time. If every gift is collected or held, **No gift is free right now** appears before you enter an address. Choose **Look again** in case a hold has been released. Only a successful claim or hold secures a gift.
+**Opening a ticket.** Scan the QR code. To type the code instead, choose **Open navigation** → **Open** (`/open`), enter it in upper or lower case and press **Open Now**. **Try again** lets you correct an unknown code. An early or late guest can see the event name and its start or end time. If every gift is collected or held, **No gift is free right now** appears before you enter an address. Choose **Look again** in case a hold has been released. Only a successful claim or hold secures a gift.
 
 **When the clock runs out.** After the scheduled end no more tickets can be made or invitations requested, even during grace. **Save My Spot** also closes. Guests can claim with existing tickets through grace unless the host ends the event. After grace the page stops offering funding and activation. With **After the event only**, saved spots open just after grace, or just after the scheduled end with zero grace. A project can read **Closed** in the list while its money waits for **End event**. Use that action to settle the event.
 
@@ -81,7 +95,7 @@ The clock commands in steps 6 and 7 work only in simulation. On Testnet, skip bo
 
 ### Send a Standard Gift
 
-1. Start a **Standard Gift** in **Projects**. Enter a project name and **Total Budget (XLM)**. Choose **Next**, **Add Now**, then **Gift design** and **Create Project**. With **Add Later**, use **Add recipients** on the project.
+1. On the **Studio** tab, choose **Create your first project** or **+ New Project**, then **Standard Gift**. Enter a project name and **Total Budget (XLM)**. Choose **Next**, **Add Now**, then **Gift design** and **Create Project**. With **Add Later**, use **Add recipients** on the project.
 2. Use **CSV** with [the sample list](../samples/standard-3.csv), **By hand** or **From contacts**. For the sample choose a budget of 9 XLM. **XLM for each person** applies to each selected email contact. Check the sum against the remaining budget before adding them. Ordinary email recipients can have different amounts and share one design, message and signature.
 3. Check the list and **Gift total**. Read the sender name shown under **Signed (optional)**. Without a signature an email gift normally uses the project name, unless that would reveal an address. A wallet gift without a signature says the sender gave no name.
 4. Choose **Prepare funding** and **Fund with wallet**. The payment covers the recipients' total. One project sends up to 500 gifts, and a longer list is refused here, before you pay. If the total changes, use **Prepare funding again**. After an edit, wait for the updated list to load before sending.
@@ -120,7 +134,7 @@ For a separately configured API, `BOUND_GIFTS`, `VERIFIED_NAMES`, `USDC_PAYOUTS`
 
 Use disposable wallets with one signer. With usernames on, sign-in checks whether the wallet’s own key alone can approve a payment. A checked account that fails is refused, including for collection of wallet gifts and refunds. A wallet whose own key can pay despite other signers can sign in, collect, cancel and take money back. It cannot reserve, look up or send to a username. With usernames off there is no signer check. See [unchecked sessions and cached checks](known-limits.md#usernames-and-contacts) before funding.
 
-1. With both features enabled, sign in as the recipient in a second profile. Open **Settings** (`/settings`) → **Your username**. Reservation needs an active account with its own key as the only signer, able to meet every threshold. If the account was unchecked, choose **Check wallet again**.
+1. With both features enabled, sign in as the recipient in a second profile. Choose **Open navigation** → **Settings** (`/settings`) → **Your username**. Reservation needs an active account with its own key as the only signer, able to meet every threshold. If the account was unchecked, choose **Check wallet again**.
 2. Use 2–24 ASCII letters, digits or underscores. There is one name per wallet per network. Availability ignores case, treats 0 as o and treats 1 and i as l. Some names are reserved. Check the acknowledgement and choose **Reserve name**. You cannot rename, release, transfer or recover the name in this build.
 3. The switch reads **Full name lookup off**. Turn it on to let eligible signed-in users look up the exact name without regard to case. They see the name, wallet and network. Similar-looking characters must match for lookup.
 4. In the sender's profile, open **Contacts** (`/contacts`). Add a name and an email or wallet. Choose **Add by name** for a visible username. In a CSV import, separate several tags with a vertical bar or a semicolon. A search with no matches says so. The total and the VIP and Team counts stay those of the whole book. A typed name is your label. A **verified** contact needs a visible name pointing at the same wallet and a recent check that met the signer rules for names. Check the full address even when a name is verified.
@@ -140,11 +154,11 @@ The scheduler looks every five seconds, independently of expiry and reminders, o
 
 ### Design a gift and run a project again
 
-Open **Gift Studio** at `/skins`. Choose **Blue Seal**, **Heirloom**, **Present**, **Postcard / Card** or **Original designs**. The originals appear under their own names. Use the deck or grid and the **All**, **Unlocked**, **Locked** and **Favourites** filters. Preview even a locked design. To save an unlocked one use **Customize** → **Set as default**. **Use for this gift** takes it to Create. Each sent gift keeps its own presentation.
+Open the **Gift Studio** tab (`/skins`). The banner counts the unlocked designs in the family you are looking at or in **Original designs**. Choose **Blue Seal**, **Heirloom**, **Present**, **Postcard / Card** or **Original designs**. The originals appear under their own names. Use the deck or grid and the **All**, **Unlocked**, **Locked** and **Favourites** filters. Preview even a locked design. To save an unlocked one use **Customize** → **Set as default**. **Use for this gift** takes it to Create. Each sent gift keeps its own presentation.
 
 **Opening the gift.** The browser remembers up to 50 openings using a short hash of each link. Without local storage the animation can play again on reload. Slow connections and devices without 3D support can show a still picture. **Replay animation**, when available, has no effect on collection.
 
-On wider screens the clover shows Aura Points. Each confirmed ticket, saved spot or gift payout to a different wallet earns the project owner 10 points. Amounts do not change the reward. The server counts confirmed jobs and can cache the count for 15 seconds. It checks again before refusing a locked design. The bell adds a missing alert once per wallet and unlocked finish, dated to the payment that earned it. Open the alert for Gift Studio. See the [thresholds](../server/src/config/skins.ts) and [current design names](../src/components/gift/editions.ts).
+Once you sign in, press the clover in the header to see your Aura Points. The number and the word **Rewards** stand beside it only when the header has room. Each confirmed ticket, saved spot or gift payout to a different wallet earns the project owner 10 points. Amounts do not change the reward. The server counts confirmed jobs and can cache the count for 15 seconds. It checks again before refusing a locked design. The bell adds a missing alert once per wallet and unlocked finish, dated to the payment that earned it. Open the alert for Gift Studio. See the [thresholds](../server/src/config/skins.ts) and [current design names](../src/components/gift/editions.ts).
 
 An owner can choose **Run it again** after setting up a QR event or preparing Standard funding. Name the new **unpaid draft** and choose **Create draft**. Review these fields before funding.
 
@@ -155,13 +169,13 @@ An owner can choose **Run it again** after setting up a QR event or preparing St
 
 ### Ticket events and the keepsake
 
-`npm run demo -- --events` adds two things to the simulation for that start: ticket events, which carry no money (**Studio** → **Event Mode**, and **Pass Wallet** for guests), and the keepsake, **Save as NFT**. In an event's guest list a host can offer the keepsake to one guest at a time. After check-in that guest finds it under **View keepsake**, with the Midnight Vinyl design. The keepsake's ledger is a simulated stand-in: one more process on this computer, `nft-sim`, on port 24090 at offset zero. Nothing of it is on a blockchain, neither on Stellar Testnet nor anywhere else. The keepsake needs its picture, `public/pass-nft/after-hours-midnight-vinyl.png`, in the checkout. Without the picture the launcher says so in one line, does not offer the keepsake (neither the host's guest list nor a guest's ticket shows it) and starts the rest as usual. The option does not work together with `RIG_PUBLIC_ORIGIN`: the launcher then stops before it starts anything. With `npm run demo:testnet` it uses another ledger, see [The keepsake on Stellar Testnet](#the-keepsake-on-stellar-testnet). In a start with the option the pages do not reload by themselves when a source file changes.
+`npm run demo -- --events` adds two things to the simulation for that start: ticket events, which carry no money (**Studio** → **Event Mode** for the host, **Clover Passes** or the menu's **Pass Wallet** for guests), and the keepsake, **Save as NFT**. In an event's guest list a host can offer the keepsake to one guest at a time. After check-in that guest finds it under **View keepsake**, with the Midnight Vinyl design. The keepsake's ledger is a simulated stand-in: one more process on this computer, `nft-sim`, on port 24090 at offset zero. Nothing of it is on a blockchain, neither on Stellar Testnet nor anywhere else. The keepsake needs its picture, `public/pass-nft/after-hours-midnight-vinyl.png`, in the checkout. Without the picture the launcher says so in one line, does not offer the keepsake (neither the host's guest list nor a guest's ticket shows it) and starts the rest as usual. The option does not work together with `RIG_PUBLIC_ORIGIN`: the launcher then stops before it starts anything. With `npm run demo:testnet` it uses another ledger, see [The keepsake on Stellar Testnet](#the-keepsake-on-stellar-testnet). In a start with the option the pages do not reload by themselves when a source file changes.
 
 The option lasts for one start. The next start without it writes the copy's settings without both things and does not start `nft-sim`, unless its shell asks for them: `TICKET_EVENTS=1` in the shell of `npm run demo` or `npm run rig:up` switches ticket events on, and `PASS_NFT=1` switches on the keepsake's settings and `nft-sim`. Each does so without the option and without the other. A host can offer the keepsake only with both. For a plain demo unset both. In Testnet mode these two in the shell switch nothing on: there only `--events` does. `npm run doctor` and `npm run rig:down` go by the settings that the last start wrote and not by the shell: after a start with the keepsake they also look at the port of `nft-sim` (on Stellar Testnet `nft-relay` has that port), until a start without it. Ticket events already made and the stand-in ledger's saved state stay until `npm run rig:reset -- --yes` wipes them.
 
 The path by clicks (`node --import tsx scripts/pass-nft/demo-clicks.mjs` walks it against a running `npm run demo -- --events`, finding the guest by name instead of scanning, and keeps a picture of each step, a video of each of the two people and a record of what it found in a new folder under `test-results/pass-nft/demo-clicks/`; the script itself runs on Linux with bubblewrap only, because it puts its browser into a network of its own, and a person's own clicks need neither). It needs two browser windows that share nothing, for example an ordinary one for the host and a private one for the guest:
 
-1. **Host.** Open Studio at the address the launcher prints. On the Projects page press the **Event Mode** card (the sidebar calls the same page **Events**), then **New event**. Fill in the name and the venue and set **Starts** to now or a few minutes ago: the form proposes a time about a day ahead, and the door opens only for an event that has begun. Leave the design **Midnight Vinyl** and press **Create event**.
+1. **Host.** Open Studio at the address the launcher prints. On the Projects page press the **Event Mode** card (also under **Events** in the menu's **Studio** group), then **New event**. Fill in the name and the venue and set **Starts** to now or a few minutes ago: the form proposes a time about a day ahead, and the door opens only for an event that has begun. Leave the design **Midnight Vinyl** and press **Create event**.
 2. **Host.** Under **Add guests** fill in a name and an email address and press **Send invitation**. No email leaves this computer.
 3. **Guest.** Open the mail inbox at the address the launcher prints as `Mail inbox`, open the invitation and press **Open your invitation**, then **Open my invitation** and **Accept invitation**. Keep this tab open. **Show ticket** brings up the code in the wallet or focuses the printable ticket on the classic page. **More details** has directions and the ID reminder when the host requires ID.
 4. **Host.** Within about ten seconds the list shows the guest as **Confirmed**, or press **Refresh**. Press **Offer Save as NFT** in the guest's row.
@@ -380,6 +394,10 @@ Exit 0 allows warnings. Exit 1 means a failure. Exit 3 means the account kept mo
 
 #### Last full run
 
+The version with the new look is commit `02a58ae0`. We checked it on the local simulation in Chromium on 1 January 2027. This page gives no figures for that version.
+
+The figures below are for earlier versions, before the new look.
+
 In the night of 31 December 2026 to 1 January 2027, on the application of commit `7493070e`, the second of this repository:
 
 - **On GitHub** both workflows passed on that commit: [Studio](../.github/workflows/studio.yml) (run 53085196840) and [Browsers](../.github/workflows/browsers.yml) (run 53085196994).
@@ -484,6 +502,8 @@ RIG_JUDGE_TESTNET=1 RIG_CAPTURE_DIR=/path/to/a/new/folder npm run test:usdc:judg
 
 The first command only reads. It asks Horizon, the Soroban RPC and your copy whether the journey can succeed now, sends and signs nothing, and ends with `STEP 0: GO` or `STEP 0: STOP` and the reasons. A GO counts for five minutes, and the second command takes its numbers from it. All looks at one copy with one set of wallets make at most 20 requests to Testnet, counted in its `.rig` folder: a whole look makes 11, or 12 when Horizon does not list the direct route from USDC to XLM. After a STOP that took 11 you can look once more with 9; if that one would need a tenth it stops. After 12 the command refuses. `RIG_JUDGE_MOST_DISTRIBUTION_XLM` is the most XLM that the copy's payout account may hold, and the command wants it, because nothing else bounds what the copy's own worker could pay. 10000 is what the public faucet gives, so for an account made that way it limits almost nothing. For a real bound, give the payout account a few XLM and name that number.
 
+In the automated journey the host chooses **Open navigation** → **Swap** and buys test USDC. For the return swap the host presses **Switch tokens**, enters `5` and chooses **Swap USDC for XLM**. Then **Open navigation** → **Studio Projects** leads back to the list to create the event.
+
 One command does all of it, the copy included: `npm run test:usdc:judge:testnet:whole`, with `RIG_JUDGE_TESTNET=1`, `RIG_JUDGE_MOST_DISTRIBUTION_XLM` and `RIG_CAPTURE_DIR` as above and with no copy running. It sets `RIG_JUDGE_TESTNET_STEP0` itself. It starts the copy, looks (once more after a STOP, a minute and a half later, when the 20 requests allow it), plays, checks every event's money against the ledger and stops the copy, whatever happened before. If the copy cannot be stopped it says so, names the command that stops it, and ends with 1. It plays once in a folder. Exit 0 means that all of it succeeded; 3 that it ended before the journey and the copy's database holds no payment job, so nothing was signed or sent; 2 that it started nothing; 1 anything else, and then something may have been sent. After a 0 the last line counts the money check's WARN lines, which are no failure and want a look, or says that it could not read their report. Before you make any wallet, `RIG_JUDGE_TESTNET_STEP0=1 node tests/rig/judge-testnet/step0.mjs --market` asks with three or four requests whether the public markets would give the journey what it needs. That is an estimate and no permission to start: exit 0 means enough, 1 that a price came and does not do or that nobody sells directly, 4 that at least one answer did not come or could not be read, 2 that nothing was asked. It refuses in a folder from which a look was made already. Those requests belong to the 20 of the journey that follows, so name their number, for example with `RIG_JUDGE_READS_BEFORE=4`.
 
 - **Needs** both settings and a GO. Without `RIG_JUDGE_TESTNET=1`, without a new folder outside the repository or without a fresh GO it refuses before a browser opens. It also refuses a copy that is not on Testnet, that others can reach, that forwards mail or that does not offer USDC. It also refuses a copy whose payout account has changed since the look, whose database still holds unpaid payments, or that was stopped before.
@@ -506,7 +526,7 @@ The third pays for the first campaign from USDC. Add `--browser` for the browser
 
 Choose one. The first uses API requests. The second uses six browser profiles. To isolate a stage, add `--only 1`, `--only 3` or `--only 4`. Without `--no-wait`, the full rehearsal requires a separate observer. It waits up to 30 minutes per stage for `observer/<stage>.ok` in the run directory. A refusal ends the run.
 
-Read `.rig/six-people/<run>/stages.json` for expected and observed actions, the ledger check per stage, uncredited payments, ledger requests and waits. **Read each money result even if the script finishes.** It records the check's outcome. The observer gives the independent verdict. Keep the entire directory private, including profiles and failure pictures.
+Read `.rig/six-people/<run>/stages.json` for expected and observed actions, the ledger check per stage, uncredited payments, ledger requests and waits. **Read each money result even if the script finishes.** It records the check's outcome. The separate observer gives the verdict on the stage. Keep the entire directory private, including profiles and failure pictures.
 
 On normal completion the script stops the rig and removes the profiles. An interrupted or failed stage can leave the rig running for inspection. Use `RIG_PORT_OFFSET=4000 npm run rig:down` then. The script tries to restore the clock on exit. If it reports a clock problem, use `RIG_PORT_OFFSET=4000 npm run rig:clock -- reset`.
 
@@ -522,9 +542,9 @@ npm run doctor -- --mode testnet --online
 npm run demo:testnet
 ```
 
-The wallet file supplies the distribution and web-auth keys. Friendbot funds the host, distribution account and guest A. Leave guest B unfunded. When you click through yourself the host is the browser's disposable wallet. The automated journey uses the host from the file. Both modes capture mail locally. Real time applies to Testnet.
+The wallet file supplies the distribution and web-auth keys. Friendbot funds the host, distribution account and guest A. Leave guest B unfunded. When you click through yourself the host is the browser's disposable wallet. The journeys of `npm run demo:verify:testnet` use the host from the file. The [USDC journey](#record-the-usdc-journey) starts with a fresh browser wallet. Both modes capture mail locally. Real time applies to Testnet.
 
-**Pay an event from USDC.** `npm run demo:testnet` offers it to the throwaway wallet in this computer's own browser. Open [Swap](#swap) first and buy test USDC with test XLM, then follow [Fund an event from USDC](#fund-an-event-from-usdc). It stays off with `--real-wallet` or `RIG_PUBLIC_ORIGIN`. The journeys of `npm run demo:verify:testnet` pay in XLM. `RIG_STUDIO_USDC_FUNDING=1 npm run demo:verify:testnet` runs them on a copy that offers both. A journey that pays from USDC on Testnet is a [command of its own](#record-the-usdc-journey).
+**Pay an event from USDC.** `npm run demo:testnet` offers it to the throwaway wallet in this computer's own browser. Open the **Studio** address the launcher prints. After sign-in, choose **Open navigation** → [**Swap**](#swap) and buy test USDC with test XLM, then follow [Fund an event from USDC](#fund-an-event-from-usdc). It stays off with `--real-wallet` or `RIG_PUBLIC_ORIGIN`. The journeys of `npm run demo:verify:testnet` pay in XLM. `RIG_STUDIO_USDC_FUNDING=1 npm run demo:verify:testnet` runs them on a copy that offers both. A journey that pays from USDC on Testnet is a [command of its own](#record-the-usdc-journey).
 
 Stop the interactive run with Ctrl-C. Run `npm run demo:verify:testnet`. The online checks must pass and guest B must have no account. The reminder and Standard expiry take real time. Only the simulator waits out the expiry of the gift from Create using its clock. For a repeat after guest B has been paid, run `npm run wallets -- rotate-guest-b` and repeat the online doctor. If `testnet-reset` fails, stop using that disposable set and follow the doctor's recreation instructions.
 
@@ -565,7 +585,7 @@ npm run docker:ledger
 npm run docker:down
 ```
 
-Wait for `NovaGift is up in Docker`. Open `http://localhost:5182/studio/projects` and `http://localhost:5183/` for mail. Use `localhost` for this stack. For Testnet use `npm run docker:up` without `--sim` and `npm run doctor -- --docker --online`. Only a simulated stack uses the test clock.
+Wait for `NovaGift is up in Docker`. The printed addresses include **Welcome** (`http://localhost:5182/welcome`), **Studio** (`http://localhost:5182/studio/projects`) and **Mail inbox** (`http://localhost:5183/`) at the default ports. Use `localhost` for this stack. For Testnet use `npm run docker:up` without `--sim` and `npm run doctor -- --docker --online`. Only a simulated stack uses the test clock.
 
 | Setting | Default | With `--test` |
 | --- | --- | --- |
@@ -640,7 +660,7 @@ Where a guest meets the button:
 
 **The receipt** says **3 XLM delivered as … USDC**, the least that was promised, where it was sent and the transaction hash. On Testnet it also says that this is test money. When the gift went to the connected wallet it adds what that wallet holds now, followed by **(simulated)** or **on Stellar Testnet**. **View on Stellar Expert** appears on Testnet only.
 
-The [earlier USDC run](evidence/studio-testnet-usdc.json) records Testnet payouts. This simulated ticket receipt shows the default conversion.
+The [earlier USDC run](evidence/studio-testnet-usdc.json) records Testnet payouts. The picture shows the default conversion on an earlier version in the local simulation. Today the receipt says **Paid: 0.75 USDC** and the button is **Create a gift of your own**.
 
 <img src="screenshots/guest-receipt-usdc-phone.png" width="200" alt="Phone receipt for a 3 XLM ticket delivered as 0.75 simulated USDC">
 
@@ -649,7 +669,7 @@ The [earlier USDC run](evidence/studio-testnet-usdc.json) records Testnet payout
 **On in `npm run demo` and `npm run demo:testnet`.** The owner of a QR event with money still due can pay it from USDC. Create and Standard Gift still take XLM. Where the USDC comes from:
 
 - **Simulation.** Every new throwaway wallet in a browser on this computer starts with 250 simulated USDC. An account that already exists is not topped up. 1 XLM costs 0.25 USDC.
-- **Stellar Testnet.** Open **Swap** and buy test USDC with test XLM. The price is what the public test market asks at that moment. Without an offer there is no quote. Only the throwaway wallet in this computer's own browser can pay this way, so it stays off with `--real-wallet` or `RIG_PUBLIC_ORIGIN`.
+- **Stellar Testnet.** Choose **Open navigation** → **Swap** and buy test USDC with test XLM. The price is what the public test market asks at that moment. Without an offer there is no quote. Only the throwaway wallet in this computer's own browser can pay this way, so it stays off with `--real-wallet` or `RIG_PUBLIC_ORIGIN`.
 
 **Two prices on Testnet.** **Swap** takes its price from Soroswap's pools. Paying an event from USDC and [receiving a gift as USDC](#receive-as-usdc) take theirs from the ledger's own market, which is its order book and its liquidity pools. These are separate markets, so the same coin can have two very different prices, and the quote on the funding card says so. The USDC that **Swap** gives for 6 XLM may not be enough to pay for a 6 XLM event.
 
@@ -680,17 +700,17 @@ RIG_PORT_OFFSET=3000 npm run rig:down -- --mode sim
 
 ### Swap
 
-The Testnet rig and Docker Testnet stack set `VITE_SOROSWAP_SWAP=true`. Open **Swap** (`/swap`) for XLM, Circle Testnet USDC and XTAR through Soroswap. The connected wallet signs. The page needs a Soroban RPC. With the flag off, as in simulation, the route is absent.
+The Testnet rig and Docker Testnet stack set `VITE_SOROSWAP_SWAP=true`. Choose **Open navigation** → **Swap** (`/swap`) for XLM, Circle Testnet USDC and XTAR through Soroswap. The connected wallet signs. The page needs a Soroban RPC. With the flag off, as in simulation, the route is absent.
 
 1. A wallet that has never held the token it buys needs a line for it first. Choose **Add USDC to my wallet**. This is a transaction of its own, and Stellar keeps 0.5 XLM of the balance in reserve.
 2. Enter an amount. The page shows what you receive, about, and the **Guaranteed minimum**, with 1% slippage allowed. Your wallet also pays a network fee in XLM, at most 0.5 XLM. Press **Swap XLM for USDC**. Before your wallet is asked, the page compares the finished transaction with what it shows: one call of the configured Soroswap router with this amount, minimum, route, receiver and time limit, and permission for one transfer of exactly this amount. If anything differs, or the fee is higher, your wallet is not asked. From then until the outcome is known the page keeps the amount and the guaranteed minimum of that swap, whatever the price does meanwhile. Once your wallet has signed, a reload of the same tab keeps them too, if the browser could store them. Beside the receipt or a failure, **Quote for a new swap** marks the newest quote.
-3. The receipt names what was swapped, the transaction and a link to Stellar Expert. After buying USDC, **Back to Projects** leads to the event.
+3. The receipt names what was swapped, the transaction and a link to Stellar Expert. After buying USDC, choose **Back to Projects**, then the event's row if you have already made it.
 
 **When the outcome is not known.** If Stellar's answer is lost, the page says **It is not known yet whether this transaction went through.** It shows the transaction with its link and sends nothing again. It looks for the answer every 10 seconds while it is open, and **Check again** looks at once. Until Stellar has answered or the transaction's time limit of three minutes has passed, nothing more can be swapped or added there. Then it shows the receipt, or that the transaction was refused, or that it can no longer go through. See [the limits of the Swap page](known-limits.md#the-swap-page).
 
 ## The private thank-you and the notifications bell
 
-A personal gift means one Standard project with exactly one recipient, including a gift created at `/`. After the recipient collects and the full payment is confirmed, they can send one private thank-you. A guest at an event can send one too, to the host, for each paid ticket, whether they scanned it or came from a saved spot. A Standard project with several recipients has no reply.
+A personal gift means one Standard project with exactly one recipient, including a gift from **Create** (`/create`). After the recipient collects and the full payment is confirmed, they can send one private thank-you. A guest at an event can send one too, to the host, for each paid ticket, whether they scanned it or came from a saved spot. A Standard project with several recipients has no reply.
 
 **As the recipient**, press **Send a thank-you**. Pick a prepared note or write up to 240 characters. The first saved note stands. A retry cannot replace it or create another reply.
 

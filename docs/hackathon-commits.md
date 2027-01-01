@@ -1969,3 +1969,12 @@ Each line has the day in Toronto, the short hash in the private repository and t
 2026-12-31 4b8f9f42 docs: how it uses Stellar, the five-minute demo button, the keepsake's limits and further known limits
 2026-12-31 7d9c7ca9 docs: this version ran on Testnet once, on 31 December
 ```
+
+## After this list: 1 January 2027
+
+The opening paragraph describes this repository before 1 January 2027. The list and its counts end on 31 December 2026.
+
+- `02a58ae0` is the new look. It added Welcome, Home and the preview-only Blend Collection, put tabs and a menu in place of the sidebar, moved Create to `/create`, and changed the look of Create, Gift Studio, Studio projects, the host's event pages, Contacts, Activity and the guest's ticket and Pass Wallet.
+- The commit after it describes the new look in the documents.
+
+The evening run of 31 December on Stellar Testnet used the application of `7493070e`. The version with the new look has been tested only in the local simulation. Compared with `7493070e`, git shows no change in this version under `server/`, `prisma/`, `contracts/` and `docker/`, in `package.json` and `package-lock.json`, or in the three claim pages themselves (`BoundGiftPage.tsx`, `ClaimPassPage.tsx` and `QrClaimPage.tsx` in `src/pages/`), but the link **Create a gift of your own** under their receipts now leads to `/create`.

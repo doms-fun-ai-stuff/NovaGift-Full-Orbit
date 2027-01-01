@@ -4,7 +4,7 @@ These are the calls behind [the demo](../README.md#quick-start). Paths are relat
 
 Amounts ending in `Atomic` are integer strings in ten-millionths of the named asset. Form amounts and budgets are decimal XLM. A successful claim reserves a payout. Look for `confirmed` and its transaction hash before counting it as paid. Keep sessions, signed transactions, links, ticket codes, reply credentials and private records out of logs.
 
-The entrance at `/landing` links to **Create** at `/`. **My profile** stores the display name and photo per wallet in the browser. Neither field goes to the API. **My wallet** uses the balance and price reads below.
+The optional introduction at `/landing` links to Welcome at `/`. Welcome (`/welcome`) reads the network name from `GET /api/qr/settings`. Its links open Home (`/home`), Create (`/create`) and Open (`/open`). **My profile** stores the display name and photo per wallet in the browser. Neither field goes to the API. **My wallet** uses the balance and price reads below.
 
 ## Sign-in and public requests
 
@@ -50,6 +50,7 @@ Each Standard row uses the prepared budget, including expired gifts. For events,
 ## Contacts and usernames
 
 - `GET /api/contacts` takes `q`, `tag`, `page` and `pageSize`. The result has `items`, filtered `total`, `page`, `pageSize` and `book`. The counts `book.total`, `book.vip` and `book.team` cover the whole visible book. A checked contact can have `nameMoved: true` if the saved username now resolves to another wallet. The new address is withheld.
+  - Home reads no contacts until sign-in. It reads the first page of the wallet's address book, most recently changed first, and reads it again when you choose a contact. The ID, display name, email and wallet address must still match. The contact goes to Create in the router's state, outside the URL. An administrator's book can also include older contacts without an owner.
 - `POST /api/contacts` adds a contact, `PUT /api/contacts/:id` edits it and `DELETE /api/contacts?id=…` accepts comma-separated IDs. `POST /api/contacts/import` takes `csv` and reports row results. Separate tags with a vertical bar or semicolon. `POST /api/contacts/:id/check` refreshes a contact check.
 - With usernames enabled, `GET /api/names/me` reads the reservation, `POST /api/names/me` reserves `name`, `PUT /api/names/visibility` sets `discoverable` and `POST /api/names/lookup` looks up an exact visible `name` on this network. A holder can hide an existing name even when the session cannot publish it. A lookup can still show a wallet whose signers have changed.
 - A gift by username needs both wallet and network. Adding a named recipient checks the destination’s signers (`409 username_not_verified` for incompatible signers). Sending checks that the name is still visible and matches the stored address and network (`409 username_changed`). Proceeding without that name requires explicit review of the same wallet.
