@@ -3,6 +3,7 @@ import { useLocation } from 'react-router-dom';
 import { act, render, screen, waitFor, within } from '@/test-utils';
 import userEvent from '@testing-library/user-event';
 import { GUEST_A, HOST, SETTINGS_KEY, TEST_SETTINGS, mockApi, requestsOf } from '@/test/apiMocks';
+import { NETWORK_ERROR_MESSAGE } from '@/api/errorMessages';
 import ContactsPage from './ContactsPage';
 
 const auth = vi.hoisted(() => ({ hasSession: true }));
@@ -81,7 +82,7 @@ describe('ContactsPage', () => {
       // Noah has a wallet address only: where a gift cannot go to one, the row says what is missing.
       await waitFor(() => expect(screen.queryAllByText('To send a gift, add an email address.')).toHaveLength(boundGifts ? 0 : 1));
       await userEvent.setup().click(await screen.findByRole('button', { name: 'Send a gift to ' + contact.name }));
-      await waitFor(() => expect(arrived(), String(index)).toEqual(['/', { contact }])); // the contact is read again first
+      await waitFor(() => expect(arrived(), String(index)).toEqual(['/create', { contact }])); // the contact is read again first
       view.unmount();
     }
     expect(requestsOf(api).every((r) => r.key.startsWith('GET'))).toBe(true);
@@ -125,6 +126,42 @@ describe('ContactsPage', () => {
     await user.click(screen.getByRole('button', { name: 'Show all contacts' }));
     expect(await screen.findByText('Erin')).toBeVisible();
     expect(screen.getByLabelText('Search contacts')).toHaveValue('');
+  });
+
+  it.each([
+    ['answers 500', async () => new Response('{"error":"internal_server_error"}', { status: 500 }), 'Something went wrong. Please try again.'],
+    ['answers with a cut body', async () => new Response('{"items":[{"displayName":"Er', { status: 200 }), NETWORK_ERROR_MESSAGE],
+    ['cannot be reached', async () => Promise.reject(new TypeError('Failed to fetch')), NETWORK_ERROR_MESSAGE],
+  ])('gives no figures of a book it could not read: the server %s', async (_, reply, sentence) => {
+    const api = mockApi({});
+    vi.stubGlobal('fetch', (input: RequestInfo | URL, init?: RequestInit) => (String(input).includes('/api/contacts') ? reply() : api(input, init)));
+    render(<ContactsPage />);
+    expect((await screen.findByTestId('contacts-error')).textContent).toBe(sentence);
+    for (const name of ['Total Contacts', 'VIP Contacts', 'Team Members'])
+      expect(screen.getByText(name).parentElement!.textContent).toBe(`${name}–not available`);
+    expect(screen.getByText('Selected').parentElement).toHaveTextContent('Selected0');
+    expect(screen.queryByText('No contacts yet')).toBeNull();
+  });
+
+  it('does not call an empty list all selected, and keeps the contact that was chosen before the search', async () => {
+    const erin = { id: 'c1', displayName: 'Erin', email: 'erin@example.test' };
+    const answer = (...items: unknown[]) => ({ body: { items, total: items.length, page: 1, pageSize: 20, book: { total: 1, vip: 0, team: 0 } } });
+    mockApi({ 'GET /api/contacts': [answer(erin), answer(), answer(erin)] });
+    render(<ContactsPage />);
+    const user = userEvent.setup();
+    const all = () => screen.getByLabelText('Select all shown');
+    await user.click(await screen.findByLabelText('Select Erin'));
+    expect(all()).toBeChecked();
+    await user.click(screen.getByLabelText('Search contacts'));
+    await user.paste('zzz');
+    expect(await screen.findByText('No match for “zzz”')).toBeVisible();
+    expect(all()).not.toBeChecked();
+    expect(all()).toBeDisabled();
+    expect(screen.getByTestId('contacts-delete')).toHaveTextContent('Delete (1)');
+    await user.click(screen.getByRole('button', { name: 'Show all contacts' }));
+    expect(await screen.findByLabelText('Select Erin')).toBeChecked();
+    expect(all()).toBeEnabled();
+    expect(all()).toBeChecked();
   });
 
   it('says that no contact has a tag, and says "No contacts yet" only of an empty book (2.10)', async () => {

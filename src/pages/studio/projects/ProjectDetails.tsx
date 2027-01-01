@@ -49,6 +49,7 @@ import { RunAgainNotice } from '@/components/studio/RunAgainNotice';
 import { useCarried, wizardSuggestion } from '@/lib/runAgain';
 import '@/components/untitled-ui/fields.css';
 import '@/components/studio/dashboard.css';
+import './astra-projects.css';
 
 /** The current time, ticking every `everyMs` (or frozen when null), so a page notices an end time passing. */
 function useNow(everyMs: number | null): number {
@@ -315,7 +316,7 @@ function ProjectPage({ id }: { id: string }) {
   if (draft) {
     return (
       <>
-        <div className="st-dashboard nv-project">
+        <div className="st-dashboard nv-project" data-kind={p.kind}>
           <PageHeader
             title={p.name}
             description={`${p.kind === 'QR_EVENT' ? 'New draft' : 'Unfinished draft'} • ${p.assetCode} • budget ${draft.budget} ${p.assetCode}`}
@@ -366,7 +367,7 @@ function ProjectPage({ id }: { id: string }) {
     const held = (p.claimPassStats?.issued ?? 0) > 0;
 
     return (
-      <div className="st-dashboard nv-project">
+      <div className="st-dashboard nv-project" data-kind={p.kind}>
         <PageHeader
           title={p.name}
           description={`QR Event Project • ${p.assetCode} • ${headerState}`}

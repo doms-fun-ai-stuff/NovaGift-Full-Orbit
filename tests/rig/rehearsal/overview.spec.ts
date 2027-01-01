@@ -3,7 +3,7 @@
 // RIG_PORT_OFFSET=<offset> npm run rehearsal:all -- --only overview (it wipes that copy of the rig)
 import { Keypair } from '@stellar/stellar-sdk';
 import { expect, test, type Page } from '@playwright/test';
-import { appStarted, guestBrowser, hostBrowser } from '../support/browser';
+import { appStarted, guestBrowser, hostBrowser, openMenu } from '../support/browser';
 import { loadRig } from '../support/rig';
 import { createStandardInWizard } from '../support/wizard';
 import { fillGift, inbox, newSender, openFrontDoor, SENT_TIMEOUT } from './thanks-kit';
@@ -52,16 +52,34 @@ test('Create and Open lead there, by keyboard too', async ({ browser }) => {
 test('a gift just sent is there: the list the rail had before is not shown as today', async ({ browser }) => {
   const { context, page } = await newSender(browser, rig);
   await openFrontDoor(page);
+  await openMenu(page);
   await page.getByRole('link', { name: 'Overview', exact: true }).click();
   await expect(projects(page)).toContainText('No projects yet.');
+  await openMenu(page);
   await page.getByRole('link', { name: 'Create', exact: true }).last().click();
   await fillGift(page, { amount: '3', email: inbox('friend'), senderName: 'Jules' });
   const reads = countReads(page);
   await pressToCreate(page, () => page.getByTestId('gift-send').click());
   await expect(page.getByTestId('gift-sent')).toBeVisible({ timeout: SENT_TIMEOUT });
-  await expect.poll(() => reads.length, 'the rail read it once for the whole send').toBe(1);
-  // Before any other page is opened: the rail itself knows the gift.
-  await expect(page.getByRole('link', { name: 'Projects', exact: true })).toHaveAccessibleDescription('1 project');
+  // Before any other page is opened: the menu itself knows the gift. Its reading is held here, so that what it shows
+  // first can be looked at: no figure, and not the 0 of the list it had before.
+  let release = () => {};
+  const held = new Promise<void>((done) => (release = done));
+  const list = (url: URL) => /^\/api\/qr\/projects\/?$/.test(url.pathname);
+  await page.route(list, async (route) => {
+    await held;
+    await route.continue();
+  });
+  const menu = await openMenu(page);
+  const link = menu.getByRole('link', { name: 'Projects', exact: true });
+  expect(await link.innerText(), 'the first thing it shows').toBe('Projects');
+  await expect.poll(() => reads.length, 'the menu asks for the list').toBe(1);
+  await expect(link).toHaveAccessibleDescription('');
+  await expect(menu).not.toContainText(/\d/);
+  release();
+  await expect(link).toHaveAccessibleDescription('1 project');
+  await page.unroute(list);
+  expect(reads, 'it read the list once for the whole send').toHaveLength(1);
   await page.getByRole('link', { name: 'Overview', exact: true }).click();
   await expect(projects(page)).toContainText('Projects1Active1Gifts opened0Pending1');
   await expect(projects(page)).toContainText(/These figures are from \d/);
@@ -82,8 +100,15 @@ test('a signed-in host sees the figures of the Projects page and links to the pr
   await expect(projects(page)).toContainText('Projects2Active0Gifts opened0Pending0');
   await expect(projects(page).getByRole('list', { name: 'Latest projects' }).getByRole('listitem')).toHaveText([/^Team lunch/, /^Spring thank-you gifts/]);
   await page.waitForTimeout(12_000);
-  // The page and the search beside it share it.
   expect(reads).toHaveLength(1);
+  // The page and the search in the menu share it: the menu opens within the half minute in which a reading is kept.
+  const menu = await openMenu(page);
+  await expect(menu.getByRole('link', { name: 'Projects', exact: true })).toHaveAccessibleDescription('2 projects');
+  await menu.getByRole('combobox', { name: 'Search projects' }).fill('team');
+  await expect(menu.getByRole('option')).toHaveText(['Team lunch']);
+  await page.waitForTimeout(1_000);
+  expect(reads, 'and the open menu asks for nothing more').toHaveLength(1);
+  await menu.getByRole('button', { name: 'Close navigation' }).click();
   if (process.env.OVERVIEW_PICTURES)
     for (const [name, width, height, dark] of [['w1440', 1440, 900, false], ['w1440d', 1440, 900, true], ['w1024', 1024, 768, false], ['w768', 768, 1024, true], ['w390', 390, 844, false], ['w320', 320, 640, true]] as const) {
       await page.evaluate((theme) => localStorage.setItem('novagift_theme', theme), dark ? 'dark' : 'light');

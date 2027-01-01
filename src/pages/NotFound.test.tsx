@@ -20,7 +20,7 @@ describe('unknown and retired addresses (bug bash M2)', () => {
     mockApi({});
     visit('/no-such-page');
     expect(await screen.findByTestId('not-found')).toHaveTextContent('Page not found');
-    expect(screen.getByRole('link', { name: 'Create a gift' })).toHaveAttribute('href', '/');
+    expect(screen.getByRole('link', { name: 'Create a gift' })).toHaveAttribute('href', '/create');
     expect(screen.getByRole('link', { name: 'Studio projects' })).toHaveAttribute('href', '/studio/projects');
     expect(screen.getByRole('img', { name: /NovaGift/i })).toBeInTheDocument(); // the layout is still there
   });

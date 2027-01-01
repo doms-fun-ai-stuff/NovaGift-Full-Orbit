@@ -182,16 +182,16 @@ test('the header pill keeps prices, AP, balance, alerts and the green Connect co
   }
 });
 
-test('Create keeps the original home logo and a rotatable red seal with reduced motion', async ({
+test('Create shows the small mark of the header and a rotatable red seal with reduced motion', async ({
   page,
   isMobile,
 }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   if (isMobile) await page.setViewportSize({ width: 320, height: 740 });
-  await page.goto('/');
+  await page.goto('/create');
   const home = page.getByRole('link', { name: 'NovaGift home' });
   const logo = home.locator('img');
-  await expect(logo).toHaveAttribute('src', '/nova-gift-logo.png');
+  await expect(logo).toHaveAttribute('src', '/novagift-compact.svg');
   await logo.evaluate((img: HTMLImageElement) => img.decode());
   await expect(logo).toBeInViewport({ ratio: 1 });
   await expect(button(page, 'Connect wallet')).toBeInViewport({ ratio: 1 });
@@ -224,7 +224,7 @@ test('compact preview keeps the entire creation draft through Studio and the rec
   isMobile,
 }) => {
   page.setDefaultTimeout(6000);
-  await page.goto('/');
+  await page.goto('/create');
   await renderMode(page);
   await expect(page.locator('.nv-thumb')).toHaveCount(0);
   const draft = page.locator('.nv-draft');
@@ -382,7 +382,7 @@ test('saved appearance survives changes of default, reload during opening and re
   await page.locator('.nv-customize summary').click();
   await button(page, 'Silver Ribbon').click();
   await button(page, 'Set as default').click();
-  await page.goto('/');
+  await page.goto('/create');
   await expect(stage(page)).toHaveAttribute('data-skin', 'silver');
   await page.goto('/open/' + sample.id + '?t=fixture');
   await renderMode(page);
@@ -537,7 +537,7 @@ test('the static designer keeps the imprint and rehearses the saved wax envelope
   await page.addInitScript(() =>
     Object.defineProperty(window, 'WebGL2RenderingContext', { value: undefined })
   );
-  await page.goto('/');
+  await page.goto('/create');
   await renderMode(page, 'static');
   const poster = stage(page).locator('.nv-poster img');
   await expect(poster).toHaveAttribute('src', '/gifts/editions/wax-signature.webp');
@@ -568,7 +568,7 @@ test('original editions retain both the design imprint and historical recipient 
       })
     );
   });
-  await page.goto('/');
+  await page.goto('/create');
   const poster = stage(page).locator('.nv-poster img');
   await expect(poster).toHaveAttribute('src', artwork('vaporwave', 'previewSealed', 'wax'));
   expect(decodeURIComponent((await poster.getAttribute('src'))!)).toContain('NOVA·GIFT');
@@ -589,7 +589,7 @@ test('a stalled renderer gives way to the poster with no blocked action', async 
   await renderMode(page, 'static');
 });
 
-for (const path of ['/', '/skins']) {
+for (const path of ['/create', '/skins']) {
   test(`desktop drag or mobile swipe rotates, vertical scrolling still works on ${path}`, async ({
     page,
     isMobile,
@@ -921,7 +921,7 @@ test('favourites, lock rules and wrapping preferences survive reload without cha
   await button(page, 'Favourites').click();
   await expect(page.locator('.nv-thumb')).toHaveCount(1);
   await expect(page.locator('.nv-thumb small')).toHaveText('Equipped');
-  await page.goto('/');
+  await page.goto('/create');
   await expect(button(page, 'Red Seal')).toHaveAttribute('aria-pressed', 'true');
   await expect(button(page, 'Confetti')).toHaveAttribute('aria-pressed', 'true');
   await button(page, 'Motion on').click();
@@ -1145,7 +1145,7 @@ test('Heirloom carries through Studio, Create and the saved invitation independe
   await invitation(page, {
     presentation: { ...sample.presentation, skin: 'heirloom', inside: 'iceglass' },
   });
-  await page.goto('/');
+  await page.goto('/create');
   await renderMode(page);
   await expect(stage(page)).toHaveAttribute('data-skin', 'signature');
   await page.getByLabel('Amount (XLM)').fill('17');
@@ -1247,7 +1247,7 @@ test('four curated families switch all twenty skins on one stage', async ({ page
 test('card turns, replays and survives handoff, missing artwork and a later default', async ({
   page,
 }) => {
-  await page.goto('/');
+  await page.goto('/create');
   await page.getByPlaceholder('Write a personal note…').fill('A personal wish');
   await button(page, 'Browse Gift Studio').click();
   await button(page, 'Postcard / Card').click();

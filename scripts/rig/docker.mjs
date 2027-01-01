@@ -103,6 +103,7 @@ function up(id, sim, { noReload = false, test = false } = {}) {
   const flag = test ? ' -- --test' : '';
   console.log(`
 NovaGift is up in Docker (project ${id.project}, ${sim ? 'simulated ledger' : 'Stellar Testnet'})
+  Welcome      ${urls.web}/welcome
   Studio       ${urls.web}/studio/projects
   Mail inbox   ${urls.mail}/
   API          ${urls.api}/api/health${sim ? `

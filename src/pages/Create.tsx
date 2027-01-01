@@ -45,6 +45,7 @@ import { formatXlm, xlmToStroops } from '@/lib/stellarAmount';
 import { formatExpiry } from '@/lib/formatTime';
 import { NETWORK_PASSPHRASE } from '@/config/stellar';
 import './create.css';
+import './create-personal.css';
 
 const EXPIRY_CHOICES = [
   [60, '1 hour'],
@@ -298,7 +299,7 @@ export function Create() {
   const retryMatches = retryAdd && !reviewingAddress && !retryByAddress && !!username && username === draft.username && address === draft.wallet && picker.match?.network === draft.network;
 
   return (
-    <div className="nv-create">
+    <div className="nv-create ng-personal-create">
       <header className={draft ? 'nv-title' : 'nv-create-banner'}>
         <h1>{draft ? 'Your gift' : <>Create <span>a gift</span></>}</h1>
       </header>

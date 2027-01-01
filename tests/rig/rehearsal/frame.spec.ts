@@ -51,7 +51,7 @@ test('the privacy box covers neither the claim nor Send, and one press answers i
     expect(await reachable(page.getByTestId('claim-confirm')), `the claim ${at}`).toBe(true);
     expect(await tooWide(page), `the gift page ${at}`).toBe(0);
 
-    await page.goto('/');
+    await page.goto('/create');
     await appStarted(page);
     const send = page.getByTestId('gift-send').or(page.getByTestId('gift-connect'));
     await expect(send).toBeVisible();
@@ -75,11 +75,11 @@ test('every page has the mark of the network, the way past the navigation first,
   const { context, page } = await firstVisit(browser, { width: 1440, height: 800 }, 'light', Keypair.random());
   const mark = page.locator('.nova-network');
   // Answered first: pressing it scrolls to the end of the page, where it stands.
-  await page.goto('/');
+  await page.goto('/create');
   await pressNecessaryOnly(page);
   for (const width of [1440, 990, 390, 320]) {
     await page.setViewportSize({ width, height: 800 });
-    for (const [address, title] of [['/', 'Create a gift'], ['/overview', 'Overview'], ['/contacts', 'Contacts'], ['/studio/projects', 'Projects'], ['/guide', 'Guide']]) {
+    for (const [address, title] of [['/create', 'Create a gift'], ['/overview', 'Overview'], ['/contacts', 'Contacts'], ['/studio/projects', 'Projects'], ['/guide', 'Guide']]) {
       await page.goto(address!);
       await expect(page).toHaveTitle(`${title} · NovaGift`);
       await expect(mark).toHaveText('Local simulation');
@@ -118,7 +118,7 @@ test('"Send a gift" on a contact fills the form in, and nothing of the contact s
   await page.getByRole('button', { name: 'Send a gift to Erin (test persona)' }).press('Enter');
   const email = page.getByTestId('gift-email');
   await expect(email).toHaveValue('erin@inbox.test');
-  expect(new URL(page.url()).href).toBe(new URL('/', rig.web).href);
+  expect(new URL(page.url()).href).toBe(new URL('/create', rig.web).href);
   expect(await page.evaluate(() => JSON.stringify(history.state))).not.toMatch(/erin/i);
   await page.reload();
   await expect(email).toHaveValue('');

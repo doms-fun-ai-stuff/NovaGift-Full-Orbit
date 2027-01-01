@@ -1,5 +1,6 @@
 // What is chosen in one tab is stored without touching what another tab stored meanwhile.
 import userEvent from '@testing-library/user-event';
+import { Toast } from '@/components/ui/Toast';
 import { cleanup, render, screen } from '@/test-utils';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { CONSENT_STORAGE_KEY, CONSENT_VERSION } from './ConsentContext.helpers';
@@ -54,4 +55,13 @@ it('a choice that could not be stored is stored with the next one that can', asy
   refused.mockRestore();
   await press('Fold');
   expect(readPreferences()).toEqual({ ...defaults, expiryMinutes: 60, narrowRail: true });
+});
+
+it('a choice that could not be stored says that it lasts for this visit, and does not speak of the expiry', async () => {
+  render(<><Choices /><Toast /></>);
+  vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
+    throw new Error('Storage unavailable');
+  });
+  await press('Fold');
+  expect(await screen.findByText('This choice will last for this visit only.')).toBeVisible();
 });

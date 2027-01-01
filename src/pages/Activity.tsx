@@ -1,6 +1,7 @@
 import { ActivityView } from '@/components/activity/ActivityView';
 import { ThankYouList } from '@/components/thanks/ThankYouList';
 import './activity.css';
+import './activity-astra.css';
 
 export const Activity = () => {
   return (

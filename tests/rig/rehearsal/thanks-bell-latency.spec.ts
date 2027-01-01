@@ -58,7 +58,7 @@ test('Bell latency: from "thank-you saved" to "the online sender\'s bell shows i
   const desk = { ...sender, page: await sender.context.newPage() };
   await answerPrivacyNotice(desk.page);
   const page = sender.page;
-  await page.goto('/');
+  await page.goto('/create');
   await expect(page.getByTestId('gift-send')).toBeVisible();
   await expect.poll(() => bellUnread(page), { timeout: 15_000 }).toBe(0);
   await page.bringToFront();

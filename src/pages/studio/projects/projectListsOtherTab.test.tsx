@@ -8,7 +8,7 @@
  * prototype's own repair (useProjectListsFollowAccount) was carried over. Only the wallet kit and fetch are stand-ins.
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { act, cleanup, render, screen, waitFor } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { QueryClient } from '@tanstack/react-query';
 
 vi.mock('@creit.tech/stellar-wallets-kit', () => ({
@@ -38,6 +38,15 @@ import { fakeSessionToken } from '@/test/auraFixture';
 
 const OWNER = HOST;
 const NAME = 'Volunteer Night';
+/** Opens the menu and looks for the event in its search; gives the menu. */
+function searchInMenu() {
+  fireEvent.click(screen.getByRole('button', { name: 'Open navigation' }));
+  const menu = screen.getByRole('dialog', { name: 'Navigation' });
+  const field = within(menu).getByRole('combobox', { name: 'Search projects' });
+  fireEvent.focus(field);
+  fireEvent.change(field, { target: { value: 'volunteer' } });
+  return menu;
+}
 const listed = () =>
   new Response(JSON.stringify({ projects: [{ id: 'proj_1', name: NAME, kind: 'QR_EVENT', assetCode: 'XLM', budget: '6', status: 'DRAFT', createdAt: '2026-12-20T00:00:00Z', _count: { recipients: 0 }, qrEvent: { _count: { codes: 2 } } }] }), {
     status: 200,
@@ -72,7 +81,7 @@ describe('a sign-out in another tab while this tab reads the list of projects', 
     window.history.pushState({}, '', '/');
   });
 
-  it("the list goes at once, and an answer that arrives afterwards is neither shown nor kept, on the page or in the sidebar", async () => {
+  it("the list goes at once, and an answer that arrives afterwards is neither shown nor kept, on the page or in the menu, open or opened again", async () => {
     // The first readings are answered; the ones after them are held until the test lets them go.
     let hold = false;
     const late: Array<() => void> = [];
@@ -92,8 +101,11 @@ describe('a sign-out in another tab while this tab reads the list of projects', 
     expect(client, "the app's own request cache").toBeInstanceOf(QueryClient);
     const kept = () => client.getQueryCache().getAll().filter((query) => JSON.stringify(query.state.data ?? null).includes(NAME)).length;
     expect(kept()).toBeGreaterThan(0);
+    const menu = searchInMenu();
+    expect(within(menu).getByRole('option', { name: NAME })).toBeInTheDocument();
+    expect(within(menu).getByRole('link', { name: 'Projects' })).toHaveAccessibleDescription('1 project');
 
-    // The page and the sidebar read the list again, and the answers are slow.
+    // The page and the open menu read the list again, and the answers are slow.
     hold = true;
     void client.refetchQueries({ queryKey: ['studio', 'projects'] });
     await waitFor(() => expect(late.length).toBeGreaterThan(0));
@@ -106,6 +118,13 @@ describe('a sign-out in another tab while this tab reads the list of projects', 
     expect(useWalletStore.getState().connected, 'this tab followed').toBe(false);
     await waitFor(() => expect(screen.queryAllByText(NAME)).toHaveLength(0));
     expect(kept(), "nothing of the previous account's list is kept").toBe(0);
+    const reopened = searchInMenu();
+    const nothing = () => {
+      expect(within(reopened).queryByRole('option')).toBeNull();
+      expect(within(reopened).getByRole('link', { name: 'Projects' })).toHaveTextContent(/^Projects$/);
+      expect(within(reopened).getByText('Connect your wallet to search your projects.')).toBeInTheDocument();
+    };
+    nothing();
 
     // The answers for the previous account arrive now.
     await act(async () => {
@@ -114,5 +133,6 @@ describe('a sign-out in another tab while this tab reads the list of projects', 
     });
     expect(screen.queryAllByText(NAME), 'the late answer brings nothing back on screen').toHaveLength(0);
     expect(kept(), 'or into the cache').toBe(0);
+    nothing();
   });
 });

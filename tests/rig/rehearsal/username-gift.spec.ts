@@ -202,7 +202,7 @@ test.describe('with usernames and gifts to a wallet switched on', () => {
       await page.goForward();
       await expect(page.getByTestId('gift-last')).toBeVisible({ timeout: 60_000 });
       const second = await tab(jules.context);
-      await second.goto('/');
+      await second.goto('/create');
       await expect(second.getByTestId('gift-last')).toBeVisible({ timeout: 60_000 });
       await expect(second.getByTestId('gift-progress')).toHaveCount(0);
       await second.close();
@@ -399,7 +399,7 @@ test.describe('with usernames and gifts to a wallet switched on', () => {
       await page.goto('/contacts');
       await page.goBack();
       await expect(page.getByTestId('gift-review-address')).toBeVisible({ timeout: 60_000 });
-      await second.goto('/');
+      await second.goto('/create');
       await expect(second.getByTestId('gift-review-address')).toBeVisible({ timeout: 60_000 });
     });
 
@@ -604,7 +604,7 @@ test.describe('with usernames and gifts to a wallet switched on', () => {
       const { page } = jules;
       const api = await StudioApi.signIn(rig, jules.keys);
       const email = `noor.left.${RUN.toLowerCase()}@guest.test`;
-      await page.goto('/');
+      await page.goto('/create');
       await expect(page.getByTestId('gift-send')).toBeVisible({ timeout: 60_000 });
       await page.getByTestId('gift-amount').fill('3');
       await page.getByTestId('gift-email').fill(email);
@@ -747,7 +747,7 @@ test.describe('with usernames and gifts to a wallet switched on', () => {
 
     await test.step('signed in anew, it sends by address alone, cancels, and takes the 3 XLM back', async () => {
       await page.evaluate(() => localStorage.removeItem('auth_token')); // as after 15 minutes
-      await page.goto('/');
+      await page.goto('/create');
       await expectSignedIn(page, several, 'unsupported signers');
       await page.getByTestId('gift-delivery').selectOption('wallet');
       await page.getByTestId('gift-use-username').click();
@@ -967,7 +967,7 @@ test.describe('with usernames and gifts to a wallet switched on', () => {
 
     await test.step('back to Jules: the same gift goes on, and is paid once, by Jules', async () => {
       await switchWallet(page, jules.keys);
-      await page.goto('/');
+      await page.goto('/create');
       await expect(page.getByTestId('gift-confirmed-username')).toContainText(`${MAYA.username} · ${MAYA.keys.publicKey()}`, { timeout: 60_000 });
       await page.getByTestId('gift-continue').dblclick();
       await invitationLink(page);
@@ -1118,7 +1118,7 @@ test.describe('with usernames and gifts to a wallet switched on', () => {
       const note = words('By email, both,');
       const { page } = jules;
       const before = (await api.projects()).map((p) => p.id);
-      await page.goto('/');
+      await page.goto('/create');
       await expect(page.getByTestId('gift-send')).toBeVisible({ timeout: 60_000 });
       await page.getByTestId('gift-amount').fill('3');
       await page.getByTestId('gift-email').fill(inbox('maya'));
@@ -1210,7 +1210,7 @@ test.describe('with usernames switched off and gifts to a wallet on', () => {
     const maya = await open(browser, MAYA_NAME, MAYA.keys);
     const jules = await open(browser, SENDER_NAME);
     const { page } = jules;
-    await page.goto('/');
+    await page.goto('/create');
     await expectSignedIn(page, jules.keys, '');
     const api = await StudioApi.signIn(rig, jules.keys);
     const note = words('To an address, as before,');

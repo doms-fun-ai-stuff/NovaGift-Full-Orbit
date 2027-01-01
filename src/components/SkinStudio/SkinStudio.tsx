@@ -12,6 +12,7 @@ import { Preview } from '../gift/GiftExperience';
 import { SkinCatalog } from './SkinCatalog';
 import { SkinPreviewPane } from './SkinPreviewPane';
 import { UnlockCelebration } from './UnlockCelebration';
+import './astra-skins.css';
 
 type Props = { initial?: Presentation; onReturn?: (choice?: Presentation) => void };
 export default function SkinStudio({ initial, onReturn }: Props) {
@@ -31,14 +32,14 @@ export default function SkinStudio({ initial, onReturn }: Props) {
       />
     );
   return (
-    <div className="nv-studio">
+    <div className="nv-studio ng-skins">
       {onReturn && (
         <button type="button" className="nv-link nv-back" onClick={() => onReturn()}>
           <ArrowLeft size={16} /> Back to gift
         </button>
       )}
       <header className="nv-skin-banner">
-        <h1>Gift Studio</h1>
+        <h1>Gift <em>Studio</em></h1>
         <details className="nv-progress">
           <summary>
             <Layers3 size={16} />
@@ -49,6 +50,11 @@ export default function SkinStudio({ initial, onReturn }: Props) {
           <AuraPanel editor={editor} />
         </details>
       </header>
+      {!onReturn && (
+        <Link to="/blends" className="mb-4 inline-flex min-h-11 items-center gap-2 rounded-full border border-[var(--nv-line)] px-4 text-sm font-semibold hover:underline">
+          Blend Collection <span className="text-xs font-medium">· Preview only</span>
+        </Link>
+      )}
       <UnlockCelebration aura={editor.aura.aura} />
       <div className="nv-showcase nv-shop">
         <SkinCatalog editor={editor} />

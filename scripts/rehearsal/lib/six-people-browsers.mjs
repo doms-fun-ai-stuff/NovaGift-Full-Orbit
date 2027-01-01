@@ -166,7 +166,7 @@ export function browserHands(world, helper) {
   const doorHands = {
     async sign_in(step, note) {
       const { person } = step;
-      await go(person, '/');
+      await go(person, '/create');
       const connect = await see(on(person, 'gift-connect'), 'the button to connect a wallet');
       const status = await pace.accountLook(async () => {
         await decide(note, person, connect);
@@ -179,7 +179,7 @@ export function browserHands(world, helper) {
     },
     async two_at_the_door(step, note) {
       const two = step.people;
-      for (const person of two) await go(person, '/');
+      for (const person of two) await go(person, '/create');
       const held = await Promise.all(two.map(holdSignIn));
       for (const person of two) await decide(note, person, await see(on(person, 'gift-connect'), 'the button to connect a wallet'));
       await Promise.all(held.map(({ arrived }) => arrived));
@@ -204,7 +204,7 @@ export function browserHands(world, helper) {
       });
       expect(status, 'what the server knows of the wallet after the second sign-in').toBe('active');
       await expect(why, 'the sentence to go away').toHaveCount(0, { timeout: SEEN_MS });
-      await go(again, '/');
+      await go(again, '/create');
       note.observed = 'signed in once more, and the wallet was checked';
     },
     async verify_name(step, note) {
@@ -220,7 +220,7 @@ export function browserHands(world, helper) {
       });
       await press(person, on(person, 'name-lookup-switch'));
       note.said = await textOf(await see(page(person).getByText('Full name lookup on'), 'the username to be findable'));
-      await go(person, '/');
+      await go(person, '/create');
       note.observed = 'the username is theirs and can be found';
     },
   };
@@ -270,13 +270,13 @@ export function browserHands(world, helper) {
   }
 
   const giftHands = {
-    /** The front page: one press makes the gift, asks the wallet, pays and sends. */
+    /** Create: one press makes the gift, asks the wallet, pays and sends. */
     async send_gift(step, note) {
       const { gift, person } = step;
       const p = page(person);
       const since = new Date();
       const text = words(person);
-      await goOnce(person, '/');
+      await goOnce(person, '/create');
       const another = p.getByRole('button', { name: 'Send another gift' });
       await see(on(person, 'gift-send').or(another), 'the form to send a gift');
       if (await another.isVisible()) await press(person, another);
@@ -360,7 +360,7 @@ export function browserHands(world, helper) {
         giftOf(step).since = new Date();
         await decide(note, person, on(person, 'standard-send'));
         note.said = await textOf(await see(page(person).getByText(new RegExp('^Sent ' + gift.to.length + ' gifts')), 'the page to say that the gifts were sent'));
-        await go(person, '/');
+        await go(person, '/create');
         note.observed = 'the page says that ' + gift.to.length + ' gifts were sent';
         return;
       }
@@ -369,7 +369,7 @@ export function browserHands(world, helper) {
       await decide(note, person, on(person, 'bound-confirm-send'));
       note.said = await textOf(await see(page(person).getByText(/^Invitation created for 1 wallet/), 'the invitation to be created'));
       giftOf(step).path = new URL(await textOf(await see(on(person, 'bound-share-link'), 'the link to share'))).pathname;
-      await go(person, '/');
+      await go(person, '/create');
       note.observed = 'sent once; the sender has a link to share';
     },
 
@@ -384,8 +384,8 @@ export function browserHands(world, helper) {
       note.observed = "the gift, the sender's words and Collect are there, and nothing was collected by looking";
     },
     async leave(step, note) {
-      await go(step.person, '/');
-      note.observed = 'on the front page again; nothing was collected';
+      await go(step.person, '/create');
+      note.observed = 'on Create again; nothing was collected';
     },
     open_again: (step, note) => giftHands.open(step, note),
     async collect(step, note) {
@@ -428,7 +428,7 @@ export function browserHands(world, helper) {
     },
     async refund(step, note) {
       await takeBack(step.person, giftOf(step).id, note);
-      await go(step.person, '/');
+      await go(step.person, '/create');
     },
     async cancelled_seen(step, note) {
       const { person } = step;
@@ -491,7 +491,7 @@ export function browserHands(world, helper) {
   const auraHands = {
     async aura_locked(step, note) {
       const { person } = step;
-      await goOnce(person, '/');
+      await goOnce(person, '/create');
       await openAura(person);
       await expect(on(person, 'aura-points'), 'no points yet').toHaveText('0');
       await expect(holoBlue(person), 'Holo Blue to be locked').toHaveAttribute('data-unlocked', 'false');
@@ -520,7 +520,7 @@ export function browserHands(world, helper) {
   const studioHands = {
     async all_thanks(step, note) {
       const { person } = step;
-      await goOnce(person, '/');
+      await goOnce(person, '/create');
       const panel = page(person).locator('div', { has: page(person).getByRole('heading', { name: 'Notifications' }) }).last();
       await press(person, page(person).locator('button[aria-label^="Notifications, "]'));
       const shown = await see(panel, 'the bell to open').then(() => on(person, 'bell-item').count());
@@ -593,7 +593,7 @@ export function browserHands(world, helper) {
       const shown = await rows.allInnerTexts();
       for (const { name, email, amount } of draft.saved) expect(shown.some((text) => [name, email, amount + ' XLM', 'Not sent yet'].every((part) => text.includes(part))), 'each recipient is there as saved, not sent yet').toBe(true);
       await expect(on(person, 'funding-status'), 'nothing is asked for or paid').toHaveCount(0);
-      if (person !== 'Maya') await go(person, '/');
+      if (person !== 'Maya') await go(person, '/create');
       note.observed = draft.saved.length + ' recipients as they were saved, nothing sent or paid';
     },
   };
@@ -662,7 +662,7 @@ export function browserHands(world, helper) {
       const badge = on(person, 'event-window-badge');
       await expect(badge, 'the event to be open').toHaveText('Open', { timeout: SEEN_MS });
       note.said = await textOf(on(person, 'event-window-message'));
-      await go(person, '/');
+      await go(person, '/create');
       note.observed = 'the page says that it is open';
     },
     async event_claim(step, note) {
@@ -696,7 +696,7 @@ export function browserHands(world, helper) {
     },
     async event_refund(step, note) {
       await takeBack(step.person, events.get(step.event).id, note);
-      if (step.keys[0].endsWith(':2')) await go(step.person, '/');
+      if (step.keys[0].endsWith(':2')) await go(step.person, '/create');
     },
     async event_over(step, note) {
       await world.moveClock(events.get(step.event).endAt.getTime() + MINUTE);

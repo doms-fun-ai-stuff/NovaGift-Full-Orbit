@@ -113,7 +113,7 @@ export const Settings = () => {
             }}
           />
           <p className="ns-also">
-            It also keeps your profile&apos;s photo and name, and whether the navigation is folded; switched off, that photo and name are removed.
+            It also keeps your profile&apos;s photo and name; switched off, they are removed.
           </p>
           <button type="button" className="ns-row" aria-haspopup="dialog" onClick={() => setClearing(true)}>
             <Database size={18} aria-hidden="true" />

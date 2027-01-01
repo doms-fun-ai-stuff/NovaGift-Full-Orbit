@@ -248,7 +248,7 @@ describe('the gift builder', () => {
 
   it('will not send a locked design, and says why in Aura Points', async () => {
     signIn();
-    render(<Create />, { routerProps: { initialEntries: [{ pathname: '/', state: { presentation: { ...starter, skin: 'obsidian' } } }] } });
+    render(<Create />, { routerProps: { initialEntries: [{ pathname: '/create', state: { presentation: { ...starter, skin: 'obsidian' } } }] } });
     await waitFor(() => expect(screen.getByTestId('gift-lock-reason')).toHaveTextContent('Unlocks at 1000 AP: 1000 to go'));
     expect(screen.getByTestId('gift-lock-reason')).toHaveTextContent('Choose an unlocked finish to send this gift.');
     // Said in the design's panel and above the button, and seen in both places.

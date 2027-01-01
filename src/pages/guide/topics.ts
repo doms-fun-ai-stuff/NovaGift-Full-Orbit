@@ -44,7 +44,7 @@ export function guideTopics({ boundGifts, verifiedNames, studioUsdcFunding, minG
     title: 'Your wallet and the network',
     steps: [
       ['Get a wallet', 'A wallet is an app that holds your money and pays only when you agree. NovaGift works with Stellar wallets, such as Varial (formerly Freighter) and xBull.'],
-      ['Connect it', 'Press “Connect wallet” at the top right (on a phone, the round green button), or “Connect your wallet to send” on the gift form.'],
+      ['Connect it', 'Press “Connect” in the header, or “Connect your wallet to send” on the gift form.'],
       ['Approve the sign-in', 'Your wallet asks you to approve a message. This shows that the wallet is yours. It is not a payment.'],
     ],
     questions: [
@@ -64,7 +64,7 @@ export function guideTopics({ boundGifts, verifiedNames, studioUsdcFunding, minG
       ['Do I need a wallet to receive a gift?', 'You need a wallet address, because the money goes there. For a gift sent by email you do not have to sign in.'],
     ],
     action: 'Create a gift',
-    destination: '/',
+    destination: '/create',
     tip: 'NovaGift never asks for the secret phrase of your wallet. Do not type it into any page.',
   };
 
@@ -95,7 +95,7 @@ export function guideTopics({ boundGifts, verifiedNames, studioUsdcFunding, minG
       ['Where is the gift I sent?', 'In Projects. Each gift has its own page there, with the payment and what became of the gift.'],
     ],
     action: 'Send a gift',
-    destination: '/',
+    destination: '/create',
     tip: 'Choose “Preview recipient experience” to see how your gift opens. Nothing is sent.',
   };
 
@@ -121,7 +121,7 @@ export function guideTopics({ boundGifts, verifiedNames, studioUsdcFunding, minG
       ),
     ],
     action: 'Open the gift form',
-    destination: '/',
+    destination: '/create',
     tip: 'Ask your recipient to copy the address in their wallet and send it to you. Do not type it by hand.',
   };
 

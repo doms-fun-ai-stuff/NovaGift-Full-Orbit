@@ -1,0 +1,338 @@
+/* The real sender, including confirmation, recovery and the original viewer. */
+.ng-personal-create {
+  --font-display: 'Inter Variable', sans-serif;
+  --paper-edge: color-mix(in srgb, var(--nv-line) 75%, var(--nv-ink));
+  --paper-focus: color-mix(in srgb, var(--nv-action) 16%, transparent);
+  color: var(--nv-text);
+}
+
+.ng-personal-create .nv-create-banner {
+  min-height: clamp(114px, 15cqi, 176px);
+  margin-bottom: clamp(14px, 1.8cqi, 22px);
+  padding: 0;
+  background: none;
+  box-shadow: none;
+}
+
+.ng-personal-create .nv-create-banner::before {
+  inset: 0 4% 0 auto;
+  width: 39%;
+  background: url('/gifts/atelier-seal.webp') center / contain no-repeat;
+  filter: drop-shadow(0 6px 6px #08193724);
+  mask-image: none;
+}
+
+.ng-personal-create .nv-create-banner h1,
+.ng-personal-create .nv-title h1 {
+  font: 510 clamp(36px, 5.5cqi, 68px)/1.09 var(--font-display);
+  letter-spacing: -.064em;
+  color: var(--nv-text);
+}
+
+.ng-personal-create .nv-create-banner h1 span {
+  color: var(--nv-ink);
+  font-weight: 480;
+}
+
+.ng-personal-create .nv-sender.nv-compose {
+  grid-template-columns: minmax(0, 1.22fr) minmax(356px, 1fr);
+  gap: clamp(18px, 3.5cqi, 50px);
+  align-items: start;
+}
+
+.ng-personal-create .nv-sender form.nv-form {
+  position: static;
+  background: none;
+  border: 0;
+  padding: 0;
+  box-shadow: none;
+}
+
+.ng-personal-create form.nv-form > fieldset {
+  gap: clamp(17px, 2.1cqi, 24px);
+}
+
+.ng-personal-create form.nv-form .nv-pair {
+  gap: 14px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.ng-personal-create form.nv-form label,
+.ng-personal-create .nv-draft-options label {
+  font-weight: 570;
+}
+
+.ng-personal-create form.nv-form :is(input:not([type='checkbox'], [type='radio']), textarea, select),
+.ng-personal-create .nv-draft-options label select {
+  min-height: 46px;
+  border-radius: 24px;
+  padding-inline: 16px;
+  box-shadow: 0 2px 4px #0c244506;
+}
+
+.ng-personal-create form.nv-form textarea {
+  border-radius: 18px;
+  min-height: 105px;
+}
+
+.ng-personal-create form.nv-form :is(input, textarea)[aria-invalid='true'] {
+  border-color: var(--color-error);
+}
+
+.ng-personal-create .nv-sender :is(button, a, summary, input, select, textarea):focus-visible {
+  outline: 2px solid var(--nv-ink);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 5px var(--paper-focus);
+}
+
+@media (forced-colors: none) {
+  .ng-personal-create form.nv-form :is(label, .nv-pair label) select,
+  .ng-personal-create .nv-draft-options label select {
+    appearance: none;
+    padding-inline-end: 34px;
+    background-image:
+      linear-gradient(45deg, transparent 46%, currentColor 46% 61%, transparent 62%),
+      linear-gradient(-45deg, transparent 46%, currentColor 46% 61%, transparent 62%);
+    background-position: right 20px center, right 15px center;
+    background-size: 5px 6px;
+    background-repeat: no-repeat;
+    cursor: pointer;
+  }
+}
+
+.ng-personal-create .nv-draft {
+  min-width: 0;
+  background: var(--nv-panel);
+  border-radius: 26px;
+  padding: clamp(15px, 1.8cqi, 24px);
+  gap: 14px;
+  box-shadow: 0 8px 26px -16px #122a5930;
+}
+
+.ng-personal-create .nv-draft .nv-finish {
+  flex-wrap: wrap;
+  gap: 4px 10px;
+}
+
+.ng-personal-create .nv-draft .nv-finish h2 {
+  font: 560 20px/1.25 var(--font-display);
+  letter-spacing: -.045em;
+}
+
+.ng-personal-create .nv-draft .nv-inline .nv-stage {
+  background: radial-gradient(ellipse at 63% 30%, var(--nv-panel), color-mix(in srgb, var(--nv-tint) 45%, var(--nv-fill)) 92%);
+  height: clamp(266px, 27cqi, 320px);
+  border-radius: 19px;
+}
+
+.ng-personal-create .nv-inline .nv-poster {
+  width: 68%;
+  max-height: min(58%, calc(100% - 116px));
+}
+
+.ng-personal-create .nv-inline .nv-controls > span {
+  padding: 6px 10px;
+  border-radius: 24px;
+  background: color-mix(in srgb, var(--nv-panel) 94%, transparent);
+  color: var(--nv-muted);
+}
+
+.ng-personal-create .nv-draft .nv-wrap {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 0;
+  gap: 3px;
+  padding: 4px;
+  background: var(--nv-fill);
+  border-radius: 25px;
+}
+
+.ng-personal-create .nv-draft .nv-wrap button {
+  min-width: 0;
+  min-height: 40px;
+  padding: 6px 3px;
+  border: 0;
+  background: none;
+  font-size: 13px;
+  font-weight: 530;
+  color: var(--nv-muted);
+}
+
+.ng-personal-create .nv-draft .nv-wrap button[aria-pressed='true'] {
+  color: var(--nv-ink);
+  background: var(--nv-panel);
+  box-shadow: 0 2px 6px #172b541f;
+}
+
+.ng-personal-create .nv-draft-summary {
+  border-block-start: 1px solid var(--nv-line);
+  padding-top: 14px;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 3px 12px;
+}
+
+.ng-personal-create .nv-draft-summary strong {
+  font-size: 19px;
+  letter-spacing: -.03em;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.ng-personal-create .nv-draft-summary span {
+  flex: 1 1 9rem;
+}
+
+.ng-personal-create .nv-draft-options {
+  gap: 14px;
+}
+
+.ng-personal-create .nv-draft-options label select {
+  min-height: 42px;
+  padding-inline-start: 12px;
+}
+
+.ng-personal-create form.nv-form .nv-actions .nv-button,
+.ng-personal-create .nv-draft-options > .nv-button {
+  width: 100%;
+  min-height: 46px;
+  white-space: normal;
+  text-align: center;
+  justify-content: center;
+}
+
+@media (hover: hover) {
+  .ng-personal-create .nv-sender :is(select, input, textarea):enabled:hover:not([aria-invalid='true']) {
+    border-color: var(--paper-edge);
+  }
+  .ng-personal-create .nv-draft .nv-wrap button:hover {
+    color: var(--nv-ink);
+  }
+}
+
+@container create-gift (max-width: 780px) {
+  .ng-personal-create .nv-sender.nv-compose {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+  .ng-personal-create .nv-draft {
+    position: static;
+  }
+  .ng-personal-create .nv-create-banner::before {
+    right: 0;
+    width: 45%;
+  }
+}
+
+@container create-gift (min-width: 501px) and (max-width: 780px) {
+  .ng-personal-create .nv-draft .nv-inline .nv-stage {
+    height: clamp(320px, 50cqi, 368px);
+  }
+}
+
+@container create-gift (max-width: 500px) {
+  .ng-personal-create .nv-create-banner {
+    min-height: clamp(94px, 28cqi, 122px);
+  }
+  .ng-personal-create .nv-create-banner h1 {
+    font-size: clamp(32px, 10.6cqi, 43px);
+  }
+  .ng-personal-create .nv-create-banner::before {
+    width: 52%;
+  }
+  .ng-personal-create .nv-draft {
+    padding: 12px;
+    gap: 12px;
+    border-radius: 20px;
+  }
+  .ng-personal-create .nv-draft .nv-inline .nv-stage {
+    height: clamp(248px, 74cqi, 276px);
+  }
+  .ng-personal-create form.nv-form .nv-pair {
+    gap: 10px;
+  }
+  .ng-personal-create .nv-draft-options label select {
+    min-width: 0;
+    max-width: 100%;
+  }
+}
+
+@container create-gift (max-width: 365px) {
+  .ng-personal-create .nv-draft .nv-wrap {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    border-radius: 20px;
+  }
+  .ng-personal-create .nv-draft-options {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ng-personal-create .nv-draft-options label {
+    display: block;
+  }
+  .ng-personal-create .nv-draft-options label select {
+    display: block;
+    width: 100%;
+  }
+}
+
+@container create-gift (max-width: 336px) {
+  .ng-personal-create form.nv-form .nv-pair {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 17px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ng-personal-create .nv-sender :is(a, button, select, input, textarea) {
+    transition: none;
+  }
+}
+
+@container create-gift (max-width: 500px) {
+  .ng-personal-create .nv-draft .nv-wrap button,
+  .ng-personal-create .nv-draft-options label select {
+    min-height: 44px;
+  }
+  .ng-personal-create .nv-draft .nv-inline .nv-stage {
+    height: clamp(300px, 88cqi, 352px);
+  }
+  .ng-personal-create .nv-draft .nv-inline .nv-interact {
+    inset: 55px 0 60px;
+    grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  }
+  .ng-personal-create .nv-draft .nv-inline .nv-canvas {
+    inset: -30px 0;
+  }
+  .ng-personal-create .nv-draft .nv-inline .nv-poster {
+    height: 96%;
+    max-height: 96%;
+  }
+}
+
+@container create-gift (max-width: 336px) {
+  .ng-personal-create form.nv-form label:has(> [data-testid="gift-recipient-name"]) > span {
+    display: block;
+    margin: 2px 0 0;
+  }
+}
+@container create-gift (min-width: 761px) {
+  .ng-personal-create form.nv-form .nn-picker:has([data-testid="gift-wallet"]) + [role="alert"] {
+    margin-top: -13px;
+  }
+}
+
+/* Display headings in the application's serif. */
+/* Resolve the application family just outside the composer's local Inter token. */
+:where(:has(> .ng-personal-create)) { --create-title-family: var(--font-display); }
+.ng-personal-create .nv-create-banner h1,
+.ng-personal-create .nv-title h1,
+.ng-personal-create .nv-draft .nv-finish h2 {
+  font-family: var(--create-title-family, var(--font-display));
+  font-weight: 400;
+  letter-spacing: -.05em;
+  text-wrap: balance;
+}
+.ng-personal-create .nv-create-banner h1 { max-inline-size: 48%; }
+.ng-personal-create .nv-create-banner h1 span {
+  font-weight: inherit;
+  font-style: italic;
+}

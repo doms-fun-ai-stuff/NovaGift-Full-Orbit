@@ -29,7 +29,7 @@ export default function NotFound() {
         {reason ?? 'There is nothing at this address. The link may be wrong or out of date.'}
       </p>
       <div className="flex flex-wrap justify-center gap-3 pt-2">
-        <Link to="/" className="st-btn st-primary">
+        <Link to="/create" className="st-btn st-primary">
           Create a gift
         </Link>
         <Link to="/studio/projects" className="st-btn">

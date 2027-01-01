@@ -513,7 +513,7 @@ export function StandardProject(props: StandardProjectProps) {
   const boundStatus = Object.fromEntries((boundRecord.data ?? []).flatMap((gift) => (gift.recipientId ? [[gift.recipientId, boundGiftStatus(gift)]] : [])));
 
   return (
-    <div className="st-dashboard nv-project">
+    <div className="st-dashboard nv-project" data-kind={project.kind}>
       {header}
       {again.carried && <RunAgainNotice onEditing={editor.setEditingNotice} carried={again.carried} kind={project.kind} assetCode={project.assetCode} onDiscard={again.forget} onSaveWords={again.saveWords} />}
 

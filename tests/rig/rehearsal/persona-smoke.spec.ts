@@ -58,7 +58,7 @@ test('Persona smoke: Jules sends Maya 3 XLM with a design and a note; she finds 
   let designName = '';
 
   try {
-    await test.step('1. Jules connects his simulated wallet on / (disconnects once, then reconnects on purpose)', async () => {
+    await test.step('1. Jules connects his simulated wallet on /create (disconnects once, then reconnects on purpose)', async () => {
       note('1 sender: connecting', await connectSender(jules));
     });
 

@@ -23,7 +23,7 @@ function Page({ name }: { name: string }) {
       <Link to="/guide">a link to the Guide</Link>
       <Link to="/project#funding">a link to its funding</Link>
       <button onClick={() => navigate(-1)}>Back</button>
-      <button onClick={() => navigate('/', { state: { presentation: {} } })}>Use for this gift</button>
+      <button onClick={() => navigate('/create', { state: { presentation: {} } })}>Use for this gift</button>
       <button onClick={() => setParams({ kind: 'sent' })}>a filter</button>
       <button onClick={() => setParams({}, { replace: true })}>tidy the address</button>
     </>
@@ -41,7 +41,7 @@ const app = (wallet: string) => (
         <Route key={path} path={path} element={<Page name={path} />} />
       ))}
       <Route path="preview" element={<Preview />} />
-      <Route index element={<Page name="Create" />} />
+      <Route path="create" element={<Page name="Create" />} />
     </Route>
   </Routes>
 );

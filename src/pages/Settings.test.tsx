@@ -121,7 +121,7 @@ describe('Settings: what is left works and lasts', () => {
     await user.selectOptions(expiry(), '1 day');
     expect(chosen(keep())).toBe('On');
     expect(keep()).toHaveAccessibleDescription('Your default expiry is still here after you close NovaGift.');
-    expect(screen.getByText("It also keeps your profile's photo and name, and whether the navigation is folded; switched off, that photo and name are removed.")).toBeVisible();
+    expect(screen.getByText("It also keeps your profile's photo and name; switched off, they are removed.")).toBeVisible();
     reload();
     expect(expiry()).toHaveValue('1440');
   });

@@ -21,21 +21,36 @@ import {
 import { isValidStellarAddress } from '@/lib/stellarAddress';
 import { isEmail } from '@/lib/email';
 import { errorText } from '@/api/http';
+import { NETWORK_ERROR_MESSAGE } from '@/api/errorMessages';
 import { ApiError } from '@/lib/api/errors';
 import { useStudioAuthBootstrap } from '@/hooks/useStudioAuthBootstrap';
 import { ConnectWalletPanel } from '@/components/studio/ConnectWalletPanel';
 import { useSingleFlight } from '@/hooks/useSingleFlight';
 import { Modal } from '@/components/ui/Modal';
-import { UserRound } from 'lucide-react';
+import {
+  BriefcaseBusiness, ChevronDown, CircleCheck, FileUp, Gift, Heart, LockKeyhole,
+  Search, Star, UserRound, UserRoundPlus, UsersRound,
+} from 'lucide-react';
 import '@/components/studio/dashboard.css';
 import './contacts-page.css';
+import './astra-contacts.css';
 
 const tagClass = (tag: string) =>
   'nc-tag' + (tag === 'VIP' ? ' is-vip' : tag === 'Team' ? ' is-team' : tag === 'Friends' ? ' is-friends' : '');
 
+function ContactInitials({ name }: { name: string }) {
+  const words = name.trim().split(/\s+/);
+  const ends = words.length > 1 ? [words[0], words[words.length - 1]] : words;
+  const initials = ends.map(word => Array.from(word)[0]).join('').toUpperCase();
+  const tone = ((initials.codePointAt(0) ?? 0) + name.length) % 5;
+  return <span className="nc-initials" data-tone={tone} data-initials={initials} aria-hidden="true" />;
+}
+
 const isAuthRequired = (error: unknown) => (error as { code?: string } | null)?.code === 'AUTH_REQUIRED';
 
 function contactError(error: unknown): string {
+  // An answer that was cut short or is no JSON: what the parser says about it is nothing for a reader.
+  if (error instanceof SyntaxError) return NETWORK_ERROR_MESSAGE;
   if (!(error instanceof ApiError) || error.code !== 'contact_check_limit') return errorText(error);
   const seconds = error.retryAt === undefined ? 3600 : Math.max(1, Math.ceil((error.retryAt - Date.now()) / 1000));
   const count = seconds < 60 ? seconds : Math.ceil(seconds / 60);
@@ -47,6 +62,10 @@ function contactError(error: unknown): string {
 /** Why the list is empty although the book is not. */
 const noMatch = ({ q, tag }: { q: string; tag?: string }) =>
   q ? `No match for “${q}”${tag ? ` with the tag “${tag}”` : ''}` : tag ? `No contact has the tag “${tag}”` : 'No contacts to show';
+
+/** A figure of the book; a dash until the book has been read, because 0 would be a statement about it. */
+const Figure = ({ of }: { of?: number }) =>
+  of === undefined ? <><span aria-hidden="true">–</span><span className="sr-only">not available</span></> : <>{of}</>;
 
 function applyCheck(row: Contact, result?: Contact): Contact {
   if (!result || result.id !== row.id || result.wallet !== row.wallet) return row;
@@ -79,7 +98,8 @@ function ContactsView({ auth, generation, recheck }: {
   if (!hasSession || bootstrapping || sessionLost || wrongNetwork || sessionWithheld()) {
     const refusal = signInRefusal(authError);
     return (
-      <div className="st-signin">
+      <div className="st-signin astra-contacts">
+        <LockKeyhole aria-hidden="true" />
         <h1>Connect your wallet to see your contacts</h1>
         {wrongNetwork && <p role="alert" className="nn-problem">The network changed. Sign in again on Testnet.</p>}
         {refusal && <p role="alert" className="nn-problem">{refusal}</p>}
@@ -184,7 +204,7 @@ function ContactBook({ generation, recheck, onExpired, offerNames = false }: Boo
   }, [q, tag, page]); // eslint-disable-line react-hooks/exhaustive-deps -- other inputs are fixed for this keyed book
 
   const allSelected = useMemo(
-    () => sel.size > 0 && items.every((i) => sel.has(i.id)),
+    () => items.length > 0 && items.every((i) => sel.has(i.id)),
     [sel, items]
   );
   const toggleRow = (id: string) => {
@@ -302,7 +322,7 @@ function ContactBook({ generation, recheck, onExpired, offerNames = false }: Boo
         if (isAuthRequired(err)) {
           onExpired();
         } else {
-          setFormError(contactSaveError(err, errorText(err)));
+          setFormError(contactSaveError(err, contactError(err)));
         }
         return;
       } finally {
@@ -336,7 +356,7 @@ function ContactBook({ generation, recheck, onExpired, offerNames = false }: Boo
     }));
 
   return (
-    <div className="nv-contacts">
+    <div className="nv-contacts astra-contacts">
      {/* The frame measures itself (container queries); the dialogs, which cover the window, stay outside it. */}
      <div className="st-dashboard nv-directory">
       {/* Header */}
@@ -366,9 +386,10 @@ function ContactBook({ generation, recheck, onExpired, offerNames = false }: Boo
             <div className="nc-emoji">
               <span>👥</span>
             </div>
+            <UsersRound aria-hidden="true" />
             <div>
               <p className="nc-metric-name">Total Contacts</p>
-              <p className="st-value">{answer?.total ?? 0}</p>
+              <p className="st-value"><Figure of={answer?.total} /></p>
             </div>
           </div>
         </div>
@@ -377,9 +398,10 @@ function ContactBook({ generation, recheck, onExpired, offerNames = false }: Boo
             <div className="nc-emoji">
               <span>⭐</span>
             </div>
+            <Star aria-hidden="true" />
             <div>
               <p className="nc-metric-name">VIP Contacts</p>
-              <p className="st-value">{answer?.vip ?? 0}</p>
+              <p className="st-value"><Figure of={answer?.vip} /></p>
             </div>
           </div>
         </div>
@@ -388,9 +410,10 @@ function ContactBook({ generation, recheck, onExpired, offerNames = false }: Boo
             <div className="nc-emoji">
               <span>💼</span>
             </div>
+            <BriefcaseBusiness aria-hidden="true" />
             <div>
               <p className="nc-metric-name">Team Members</p>
-              <p className="st-value">{answer?.team ?? 0}</p>
+              <p className="st-value"><Figure of={answer?.team} /></p>
             </div>
           </div>
         </div>
@@ -399,6 +422,7 @@ function ContactBook({ generation, recheck, onExpired, offerNames = false }: Boo
             <div className="nc-emoji">
               <span>🎯</span>
             </div>
+            <CircleCheck aria-hidden="true" />
             <div>
               <p className="nc-metric-name">Selected</p>
               <p className="st-value">{sel.size}</p>
@@ -412,6 +436,7 @@ function ContactBook({ generation, recheck, onExpired, offerNames = false }: Boo
         <div className="nc-bar">
           <div className="nc-filters">
             <div className="st-search">
+            <Search aria-hidden="true" />
             <input
               aria-label="Search contacts"
               value={q}
@@ -430,6 +455,7 @@ function ContactBook({ generation, recheck, onExpired, offerNames = false }: Boo
                   onClick={() => setTag(tag === t ? undefined : t)}
                   className={tag === t ? 'st-btn st-primary' : 'st-btn'}
                 >
+                  {t === 'VIP' ? <Star aria-hidden="true" /> : t === 'Team' ? <BriefcaseBusiness aria-hidden="true" /> : <Heart aria-hidden="true" />}
                   {t}
                 </button>
               ))}
@@ -453,6 +479,7 @@ function ContactBook({ generation, recheck, onExpired, offerNames = false }: Boo
               className="st-btn st-primary"
             >
               <span className="nc-emoji">✨</span>
+              <UserRoundPlus aria-hidden="true" />
               Add Contact
             </button>
             <button
@@ -505,6 +532,7 @@ function ContactBook({ generation, recheck, onExpired, offerNames = false }: Boo
                   type="checkbox"
                   aria-label="Select all shown"
                   checked={allSelected}
+                  disabled={items.length === 0}
                   onChange={toggleAll}
                 />
               </th>
@@ -527,12 +555,15 @@ function ContactBook({ generation, recheck, onExpired, offerNames = false }: Boo
                   />
                 </td>
                 <td>
-                  <div>
-                    <div className="nc-name">{c.displayName}</div>
-                    {showLabels && c.label && (
-                      <ContactLabel contact={c} busy={writing} onCheck={() => checkAgain(c)} onExpire={() => expireReading(c)} />
-                    )}
-                    {c.email && <div className="nc-email">{c.email}</div>}
+                  <div className="nc-person">
+                    <ContactInitials name={c.displayName} />
+                    <div>
+                      <div className="nc-name">{c.displayName}</div>
+                      {showLabels && c.label && (
+                        <ContactLabel contact={c} busy={writing} onCheck={() => checkAgain(c)} onExpire={() => expireReading(c)} />
+                      )}
+                      {c.email && <div className="nc-email">{c.email}</div>}
+                    </div>
                   </div>
                 </td>
                 <td>
@@ -557,7 +588,10 @@ function ContactBook({ generation, recheck, onExpired, offerNames = false }: Boo
                 </td>
                 <td>
                   <div className="nc-actions">
-                    <SendToContact contact={c} disabled={writing} readAgain={readAgain(c)} />
+                    <div className="nc-send">
+                      <Gift aria-hidden="true" />
+                      <SendToContact contact={c} disabled={writing} readAgain={readAgain(c)} />
+                    </div>
                     <button
                       onClick={() => openForm(c)}
                       className="nn-link"
@@ -617,7 +651,9 @@ function ContactBook({ generation, recheck, onExpired, offerNames = false }: Boo
       <div className="st-panel nc-csv">
         <details open={!!draft?.csvText}>
           <summary>
+            <FileUp aria-hidden="true" />
             <span className="nc-emoji">📥</span> Import Contacts from CSV
+            <ChevronDown aria-hidden="true" />
           </summary>
           <div className="nc-csv-body">
             <div className="nc-format">

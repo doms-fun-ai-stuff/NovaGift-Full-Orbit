@@ -40,6 +40,8 @@ const PassWalletPage = TICKET_EVENTS ? React.lazy(() => import('@/pages/tickets/
 const GuestTicketPage = TICKET_EVENTS ? React.lazy(() => import('@/pages/tickets/GuestTicketPage')) : null;
 const LiveEventPage = TICKET_EVENTS ? React.lazy(() => import('@/pages/tickets/LiveEventPage')) : null;
 const DoorPage = TICKET_EVENTS ? React.lazy(() => import('@/pages/tickets/DoorPage')) : null;
+const Welcome = React.lazy(() => import('@/pages/welcome/Welcome'));
+const Home = React.lazy(() => import('@/pages/home/Home'));
 const ticketFallback = (
   <p role="status" className="p-6 text-slate-500">
     Loading…
@@ -49,6 +51,8 @@ const ticketFallback = (
 // Soroswap swaps on Testnet: the page and its route exist only with VITE_SOROSWAP_SWAP=true.
 const SwapPage =
   import.meta.env.VITE_SOROSWAP_SWAP === 'true' ? React.lazy(() => import('@/pages/Swap')) : null;
+
+const BlendCollection = React.lazy(() => import('@/pages/blends/BlendCollection'));
 
 // Create a React Query client
 const queryClient = new QueryClient({ defaultOptions: { queries: QUERY_DEFAULTS } });
@@ -77,6 +81,8 @@ function App() {
                   <Routes>
                     {/* Public claim routes (no layout); not remounted on a wallet change */}
                     {import.meta.env.DEV && devFixtureRoutes()}
+                    <Route path="/" element={<Suspense fallback={ticketFallback}><Welcome /></Suspense>} />
+                    <Route path="/welcome" element={<Suspense fallback={ticketFallback}><Welcome /></Suspense>} />
                     <Route path="/qr-claim" element={<QrClaimPage />} />
                     <Route path="/claim-pass/:token" element={<ClaimPassPage />} />
                     {/* A gift to a wallet. Unlike the two above it shows what a wallet session read, so it keys itself
@@ -107,7 +113,8 @@ function App() {
 
                     <Route path="/" element={<AppLayout key={walletScope} />}>
                       {/* The gift builder runs the sign-in step itself (Create.tsx). */}
-                      <Route index element={<Create />} />
+                      <Route path="create" element={<Create />} />
+                      <Route path="home" element={<Suspense fallback={ticketFallback}><Home /></Suspense>} />
                       <Route path="overview" element={<Overview />} />
                       <Route path="open" element={<Open />} />
                       <Route path="activity" element={<Activity />} />
@@ -166,6 +173,11 @@ function App() {
                         }
                       />
 
+                      <Route path="blends" element={
+                        <Suspense fallback={<p role="status">Loading Blend Collection…</p>}>
+                          <BlendCollection />
+                        </Suspense>
+                      } />
                       <Route path="settings" element={<Settings />} />
                       <Route path="guide" element={<Guide />} />
 

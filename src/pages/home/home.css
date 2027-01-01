@@ -1,0 +1,355 @@
+/* Every rule is under .pf-home, so this page's styles reach no other page. */
+/* The true italic of the Inter that the application ships, under a name of its own: the application itself loads the upright
+   only and slants it, and nothing of that changes. */
+@font-face {
+  font-family: 'Inter Variable Italic';
+  font-style: italic;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('@fontsource-variable/inter/files/inter-latin-wght-italic.woff2') format('woff2-variations');
+}
+.pf-home {
+  max-width: 1260px;
+  margin: auto;
+  line-height: 1.45;
+}
+.pf-home a {
+  text-decoration: none;
+}
+.pf-home .pf-invite {
+  text-align: center;
+  padding: clamp(32px, 5.6vh, 78px) 0 clamp(34px, 5.5vh, 74px);
+}
+.pf-home .pf-label {
+  font-weight: 650;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  font-size: 11px;
+  color: var(--nv-action);
+  overflow-wrap: anywhere;
+}
+.pf-home h1,
+.pf-home h2 {
+  font-family: 'Inter Variable', sans-serif;
+  font-weight: 500;
+  color: var(--nv-text);
+  line-height: 1.08;
+  letter-spacing: -0.055em;
+  margin: 10px 0;
+  text-wrap: balance;
+}
+.pf-home em {
+  font-family: 'Inter Variable Italic', 'Inter Variable', sans-serif;
+  font-style: italic;
+}
+.pf-home .pf-picks a:focus-visible > div {
+  box-shadow: 0 0 0 3px var(--nv-action);
+}
+.pf-home h1 {
+  font-size: clamp(52px, 5.5vw, 82px);
+}
+.pf-home h2 {
+  font-size: clamp(31px, 3.3vw, 46px);
+}
+.pf-home .pf-invite p {
+  margin: 16px auto;
+  color: var(--nv-muted);
+  font-size: 16px;
+  letter-spacing: -0.017em;
+  line-height: 1.6;
+}
+.pf-home .pf-invite p a {
+  color: var(--nv-text);
+  text-decoration: underline;
+  text-decoration-color: var(--nv-faint);
+  text-underline-offset: 4px;
+}
+.pf-home .pf-again {
+  min-height: 44px;
+  padding: 0 8px;
+  color: var(--nv-text);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.pf-home .pf-actions,
+.pf-home .pf-people {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  margin-top: 27px;
+  flex-wrap: wrap;
+}
+.pf-home .pf-people {
+  align-items: flex-start;
+}
+.pf-home .pf-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 52px;
+  color: var(--nv-text);
+  padding: 0 23px;
+  border: 1px solid var(--nv-line);
+  border-radius: 44px;
+  font-size: 15px;
+  letter-spacing: -0.02em;
+  font-weight: 580;
+  background: var(--nv-panel);
+  transition: transform 0.19s, box-shadow 0.19s;
+}
+.pf-home .pf-btn.solid {
+  background: var(--nv-text);
+  border-color: var(--nv-text);
+  color: var(--nv-panel);
+  box-shadow: 0 5px 14px #0b195a10;
+}
+.pf-home .pf-people > * {
+  width: 92px;
+  display: grid;
+  align-content: start;
+  gap: 8px;
+  color: var(--nv-text);
+  justify-items: center;
+  text-align: center;
+  font-weight: 510;
+}
+.pf-home .pf-people span {
+  border-radius: 100%;
+  background: #d7f3ee;
+  color: #146558;
+  width: 61px;
+  height: 61px;
+  display: grid;
+  place-items: center;
+  transition: transform 0.2s;
+  font-size: 20px;
+  letter-spacing: -0.04em;
+}
+.pf-home .pf-people > *:nth-child(2) span {
+  background: #f7d6ee;
+  color: #8e2765;
+}
+.pf-home .pf-people > *:nth-child(3) span {
+  background: #ebe0ff;
+  color: #5e4795;
+}
+.pf-home .pf-people a span {
+  background: var(--nv-fill);
+  color: var(--nv-text);
+}
+.pf-home .pf-people small {
+  display: block;
+  font-size: 13px;
+  line-height: 1.25;
+  /* The whole name, over as many lines as it needs: two people can share a first name and both initials. */
+  overflow-wrap: anywhere;
+  max-width: 100%;
+}
+.pf-home .pf-line,
+.pf-home .pf-picks strong {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+}
+.pf-home .pf-line {
+  border-top: 1px solid var(--nv-line);
+  padding: 24px 0 13px;
+}
+.pf-home .pf-line a,
+.pf-home .pf-more a {
+  color: var(--nv-action);
+  font-weight: 540;
+  font-size: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 44px;
+  white-space: nowrap;
+}
+.pf-home .pf-picks {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(12px, 1.45vw, 26px);
+}
+.pf-home .pf-picks a {
+  color: var(--nv-text);
+}
+.pf-home .pf-picks strong {
+  font-size: clamp(19px, 1.9vw, 26px);
+  letter-spacing: -0.045em;
+  font-weight: 500;
+  padding: 13px 3px;
+}
+.pf-home .pf-picks strong b {
+  font-weight: inherit;
+}
+.pf-home .pf-picks strong svg {
+  color: var(--nv-muted);
+}
+.pf-home .pf-picks a > div {
+  aspect-ratio: 1.16;
+  display: grid;
+  place-items: center;
+  border-radius: 21px;
+  overflow: hidden;
+  isolation: isolate;
+  position: relative;
+  background-image: radial-gradient(ellipse 73% 72% at 53% 37%, #ffffff8f, #fff0);
+}
+.pf-home .pf-picks img {
+  position: absolute;
+  width: 96%;
+  height: 96%;
+  object-fit: contain;
+  transition: transform 0.5s cubic-bezier(0.18, 0.7, 0.28, 1);
+  filter: drop-shadow(2px 12px 6px #3914131f);
+}
+.pf-home .pf-picks span {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  border-radius: 34px;
+  padding: 6px 11px;
+  background: #ffffffe8;
+  color: #352532;
+  font-size: 11px;
+  box-shadow: 0 1px 5px #0001;
+  font-weight: 590;
+}
+.pf-home .pf-more {
+  display: flex;
+  gap: 12px 32px;
+  align-items: center;
+  flex-wrap: wrap;
+  border-top: 1px solid var(--nv-line);
+  margin-top: 32px;
+  padding: 24px 0;
+}
+.pf-home .pf-more a {
+  color: var(--nv-muted);
+}
+.pf-home .pf-more a:hover {
+  color: var(--nv-action);
+}
+.pf-home .pf-more svg {
+  width: 17px;
+}
+@media (hover: hover) {
+  .pf-home .pf-btn:hover,
+  .pf-home .pf-people > *:hover span {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 22px #07184118;
+  }
+  .pf-home .pf-picks a:hover img {
+    transform: scale(1.055);
+  }
+}
+.pf-home .pf-btn:active,
+.pf-home .pf-picks a:active img {
+  transform: scale(0.97);
+}
+@media (max-width: 990px) {
+  .pf-home .pf-picks {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 760px) {
+  .pf-home .pf-invite p {
+    font-size: 15px;
+    max-width: 310px;
+  }
+  .pf-home h1 {
+    font-size: clamp(44px, 11vw, 64px);
+  }
+  .pf-home .pf-people {
+    gap: 3px;
+  }
+  .pf-home .pf-people > * {
+    max-width: 23%;
+  }
+  .pf-home .pf-people span {
+    width: 53px;
+    height: 53px;
+  }
+  .pf-home .pf-people small {
+    font-size: 12px;
+  }
+  .pf-home .pf-line {
+    padding: 14px 0 9px;
+  }
+  .pf-home .pf-line a {
+    font-size: 13px;
+    gap: 4px;
+  }
+  .pf-home h2 {
+    font-size: clamp(25px, 6.8vw, 37px);
+  }
+  .pf-home .pf-actions {
+    gap: 8px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .pf-home .pf-btn {
+    font-size: clamp(12px, 3.55vw, 15px);
+    gap: 6px;
+    padding: 0 7px;
+    min-height: 49px;
+  }
+  .pf-home .pf-picks strong {
+    font-size: clamp(15px, 4.6vw, 20px);
+  }
+  .pf-home .pf-picks a > div {
+    aspect-ratio: 0.93;
+    border-radius: 16px;
+  }
+  .pf-home .pf-picks span {
+    top: 7px;
+    right: 7px;
+    font-size: 10px;
+    padding: 4px 8px;
+  }
+  .pf-home .pf-more {
+    gap: 2px 20px;
+    margin-top: 16px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pf-home .pf-btn,
+  .pf-home .pf-people span,
+  .pf-home .pf-picks img {
+    transition: none !important;
+    transform: none !important;
+  }
+}
+@media (max-width: 560px) {
+  .pf-home .pf-people a small {
+    font-size:11px;
+  }
+}
+
+/* Display headings in the application's serif. */
+.pf-home h1,
+.pf-home h2,
+.pf-home .pf-picks strong {
+  font-family: var(--font-display);
+  font-weight: 400;
+  min-inline-size: 0;
+  text-wrap: balance;
+}
+.pf-home :is(h1, h2, .pf-picks strong) em {
+  font-family: inherit;
+  font-style: italic;
+  font-weight: inherit;
+}
+.pf-home .pf-picks strong b {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+.pf-home .pf-picks strong svg { flex: none; }
+
+@media (max-width: 350px) {
+  .pf-home h2 { font-size: min(25px, 7.1vw); }
+}

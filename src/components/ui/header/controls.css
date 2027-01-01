@@ -167,15 +167,9 @@
   box-shadow: 0 0 0 2px var(--nv-panel);
 }
 
-/* One thin rule sets the wallet control apart, and its tip is a small card. The control itself is wallet.css's. */
+/* The wallet control's tip is a small card. The control itself is wallet.css's. */
 .nh-controls .nova-wallet > .nova-wallet-switch {
-  margin-left: 13px;
-}
-.nh-controls .nova-wallet > .nova-wallet-switch::before {
-  content: '';
-  left: -7px;
-  height: 24px;
-  background: var(--line);
+  margin-left: 8px;
 }
 .nh-controls .nova-wallet-tip {
   color: var(--ink);

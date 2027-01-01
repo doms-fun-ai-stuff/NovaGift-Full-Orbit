@@ -867,7 +867,7 @@ describe('going from one gift link to another in the same tab', () => {
               <Link to={`/claim-pass/${TOKEN}`}>the first email</Link>
               <Routes>
                 <Route path="/claim-pass/:token" element={<ClaimPassPage />} />
-                <Route path="/" element={<h1>Create a gift</h1>} />
+                <Route path="/create" element={<h1>Create a gift</h1>} />
               </Routes>
             </MemoryRouter>
           </ToastProvider>
@@ -876,7 +876,7 @@ describe('going from one gift link to another in the same tab', () => {
     );
   };
 
-  it('the button on a confirmed receipt opens the gift builder at /', async () => {
+  it('the button on a confirmed receipt opens the gift builder at /create', async () => {
     mockApi({ [PASS_URL]: { body: redeemed(paid()) } });
     renderBoth();
     await userEvent.click(await screen.findByRole('button', { name: 'Create a gift of your own' }));

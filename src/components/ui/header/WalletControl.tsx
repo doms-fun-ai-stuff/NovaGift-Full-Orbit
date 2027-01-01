@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { LoaderCircle, Plug, Unplug } from 'lucide-react';
+import { ArrowRight, LoaderCircle, Unplug } from 'lucide-react';
 import { useToast } from '@/hooks/useToast.helpers';
 import { shortAddress } from '@/lib/stellarAddress';
 import { formatAddress } from '@/lib/utils/address';
@@ -32,7 +32,7 @@ export function WalletControl({ wallet, connecting = false, onPress, onCopy }: W
     setReason(newest.message);
   }, [newest]);
 
-  const Icon = wallet ? Unplug : connecting ? LoaderCircle : Plug;
+  const Icon = wallet ? Unplug : connecting ? LoaderCircle : ArrowRight;
   return (
     <div className="nova-wallet-switch">
       {wallet && (
@@ -53,9 +53,9 @@ export function WalletControl({ wallet, connecting = false, onPress, onCopy }: W
         }}
       >
         <span className="nova-power" data-connected={!!wallet} aria-hidden="true">
-          <Icon size={wallet ? 18 : 15} />
+          <Icon size={wallet ? 18 : 16} />
         </span>
-        {!wallet && <span className="nh-words">{connecting ? 'Connecting…' : 'Connect wallet'}</span>}
+        {!wallet && <span className="nh-words">{connecting ? 'Connecting…' : <>Connect<span className="nh-rest"> wallet</span></>}</span>}
       </button>
       {/* At the end of the page, not in here: an open dialog hides the page around a live region piece by piece, down
           to the region, and would take the header's buttons apart instead of hiding the header whole. */}

@@ -152,7 +152,7 @@ describe('a started gift with such a design, when the sign-in has ended', () => 
 
 // The same for a gift that is not started yet: the form with Holo Blue in it, left open longer than a sign-in lasts.
 describe('the form with such a design', () => {
-  const chosen = { routerProps: { initialEntries: [{ pathname: '/', state: { presentation: holoBlue } }] } };
+  const chosen = { routerProps: { initialEntries: [{ pathname: '/create', state: { presentation: holoBlue } }] } };
   const fill = async (user: ReturnType<typeof userEvent.setup>) => {
     await user.type(screen.getByTestId('gift-email'), 'bob@example.test');
     await user.type(screen.getByTestId('gift-sender-name'), 'Jules');

@@ -4,6 +4,7 @@ import { ArrowUpRight, BookOpen, Bug, ChevronDown, Layers, LayoutGrid, Plus } fr
 import { useMotionPreference } from '@/components/gift/useMotionPreference';
 import { detectPersona, orderedNav, type NavItem } from '@/config/nav';
 import { useProjectList } from '@/hooks/useProjectList';
+import { useListOutdated } from './useListOutdated';
 import { Brand } from './Brand';
 import { ProjectSearch } from './ProjectSearch';
 import './rail.css';
@@ -29,6 +30,8 @@ export const Sidebar = ({ onNavigate, compact = false, hidden = false, onExpand,
   // The Projects page's own list: one read for that page, this rail and the search in it.
   // Folded or hidden it shows neither the count nor the search, and reads nothing.
   const list = useProjectList({ needed: !compact && !hidden });
+  // A gift was sent or a project made or deleted since the list was read: no figure of before, unless its reason stands here.
+  const outdated = useListOutdated(!compact && !hidden && list.signedIn);
   const studio = navigation.find((item) => item.id === 'studio')?.children ?? [];
   const settings = navigation.find((item) => item.id === 'settings');
   const links = navigation.filter((item) => !['studio', 'settings', 'create'].includes(item.id));
@@ -39,7 +42,7 @@ export const Sidebar = ({ onNavigate, compact = false, hidden = false, onExpand,
   }, [inStudio, pathname]);
 
   const row = ({ id: item, path, label, icon }: Pick<NavItem, 'id' | 'path' | 'label' | 'icon'>) => {
-    const count = item === 'projects' && !compact ? list.lastRead?.length : undefined;
+    const count = item === 'projects' && !compact && (!outdated || list.problem) ? list.lastRead?.length : undefined;
     return (
       <NavLink
         key={item}
@@ -67,9 +70,9 @@ export const Sidebar = ({ onNavigate, compact = false, hidden = false, onExpand,
     <aside className="ng-menu" data-compact={compact} data-motion={motion}>
       <div className="ng-mast">
         <div onClick={onNavigate}>
-          <Brand />
+          <Brand compact to="/home" />
         </div>
-        <ProjectSearch list={list} compact={compact} onExpand={onExpand} onNavigate={onNavigate} />
+        <ProjectSearch list={list} outdated={outdated} compact={compact} onExpand={onExpand} onNavigate={onNavigate} />
       </div>
       <Link className="ng-cover" to="/studio/projects" onClick={onNavigate} inert={compact} aria-hidden={compact}>
         <span>
@@ -118,7 +121,7 @@ export const Sidebar = ({ onNavigate, compact = false, hidden = false, onExpand,
           {row({ id: 'guide', path: '/guide', label: 'Guide', icon: <BookOpen /> })}
           {settings && row(settings)}
         </div>
-        <NavLink className="ng-create" to="/" end onClick={onNavigate} title={compact ? 'Create' : undefined}>
+        <NavLink className="ng-create" to="/create" end onClick={onNavigate} title={compact ? 'Create' : undefined}>
           <Plus size={20} aria-hidden="true" />
           <span className="ng-label">Create</span>
         </NavLink>

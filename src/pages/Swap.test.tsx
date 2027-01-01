@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { cleanup, render, screen } from '@/test-utils';
+import { cleanup, fireEvent, render, screen } from '@/test-utils';
 import SwapPage from './Swap';
 
 afterEach(() => {
@@ -43,9 +43,10 @@ describe('the VITE_SOROSWAP_SWAP switch', () => {
     await new Promise((resolve) => setTimeout(resolve, 50));
     expect(screen.queryByTestId('swap-page')).toBeNull();
     first.unmount();
-    window.history.pushState({}, '', '/');
+    window.history.pushState({}, '', '/create');
     const home = render(<Off />, { withRouter: false });
     expect(screen.getAllByText(/Create/).length).toBeGreaterThan(0);
+    fireEvent.click(screen.getByRole('button', { name: 'Open navigation' }));
     expect(screen.queryByRole('link', { name: /Swap/ })).toBeNull();
     home.unmount();
     window.history.pushState({}, '', '/swap');
@@ -55,6 +56,7 @@ describe('the VITE_SOROSWAP_SWAP switch', () => {
     const On = (await import('@/App')).default;
     render(<On />, { withRouter: false });
     expect(await screen.findByTestId('swap-page')).toBeVisible();
+    fireEvent.click(screen.getByRole('button', { name: 'Open navigation' }));
     expect(screen.getAllByRole('link', { name: /Swap/ })).not.toHaveLength(0);
     window.history.pushState({}, '', '/');
   });

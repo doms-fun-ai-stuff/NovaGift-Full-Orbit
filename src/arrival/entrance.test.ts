@@ -82,7 +82,7 @@ afterEach(() => {
 });
 
 describe('the page before any script', () => {
-  it('has one way in, a plain link to Create named by the words on it', () => {
+  it('has one way in, a plain link to the start of the application (the welcome page: App.test.tsx), named by the words on it', () => {
     document.documentElement.innerHTML = HTML;
     const links = document.querySelectorAll('a');
     expect(links).toHaveLength(1);

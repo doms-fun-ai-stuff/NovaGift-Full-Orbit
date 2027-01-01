@@ -99,7 +99,7 @@ export function SkinPreviewPane({
           disabled={!!locked}
           title={reason || undefined}
           aria-describedby={locked ? LOCK_REASON_ID : undefined}
-          onClick={() => (onUse ? onUse(design) : navigate('/', { state: { presentation: design } }))}
+          onClick={() => (onUse ? onUse(design) : navigate('/create', { state: { presentation: design } }))}
         >
           {locked && <LockKeyhole size={16} />}
           Use for this gift <ArrowRight size={17} />

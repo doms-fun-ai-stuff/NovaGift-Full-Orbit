@@ -18,7 +18,7 @@ vi.mock('@/api/gift.api', () => ({ createGiftProject: vi.fn() }));
 
 const Place = () => <output data-testid="place">{JSON.stringify(useLocation())}</output>;
 const open = (contact: GiftContact) =>
-  render(<><Create /><Place /></>, { routerProps: { initialEntries: [{ pathname: '/', state: { contact } }] } });
+  render(<><Create /><Place /></>, { routerProps: { initialEntries: [{ pathname: '/create', state: { contact } }] } });
 /** What the browser keeps for this step of its history, and so what a reload would find. */
 const kept = () => screen.getByTestId('place').textContent!;
 
@@ -40,7 +40,7 @@ it('fills in the email of the contact, and keeps none of it in the page address 
   open({ name: 'Erin', email: 'erin@example.test' });
   expect(await screen.findByTestId('gift-email')).toHaveValue('erin@example.test');
   expect(await screen.findByTestId('gift-delivery')).toHaveValue('email');
-  expect(kept()).toContain('"pathname":"/","search":"","hash":""');
+  expect(kept()).toContain('"pathname":"/create","search":"","hash":""');
   expect(kept()).not.toMatch(/Erin|erin@/);
 });
 

@@ -1,0 +1,184 @@
+/* This layout is screen-only. Preserve the original print rules and QR quiet zone. */
+@media screen {
+  .ng-guest {
+    --guest-base: #fff;
+    --guest-text: #0d1c3b;
+    --guest-sub: #506280;
+    --guest-line: #d9e3f6;
+    --guest-link: #2344d6;
+    --guest-pane: #fff;
+    --guest-cloud: #eef4ff;
+    --guest-primary: #0e1d3c;
+    --guest-on: white;
+    color: var(--guest-text);
+    background: var(--guest-base);
+  }
+  .dark .ng-guest {
+    --guest-base: #080f20;
+    --guest-text: #f4f7ff;
+    --guest-sub: #bbc9e4;
+    --guest-line: #30415e;
+    --guest-link: #a8bcff;
+    --guest-pane: #101d36;
+    --guest-cloud: #182949;
+    --guest-primary: #ecf1ff;
+    --guest-on: #0c1a36;
+  }
+  .ng-guest > main {
+    max-width: 580px;
+    padding-top: max(16px, env(safe-area-inset-top));
+  }
+  .ng-guest > main > div:first-child {
+    margin-bottom: 20px;
+    color: var(--guest-sub);
+  }
+  .ng-guest main > div > header {
+    min-height: 0;
+    border: 1px solid var(--guest-line);
+    border-radius: 22px;
+    box-shadow: none;
+    background: var(--guest-cloud);
+  }
+  .ng-guest main > div > header > img {
+    opacity: 0.4;
+    filter: hue-rotate(-32deg);
+  }
+  .ng-guest main > div > header > div[aria-hidden] {
+    background: linear-gradient(100deg, var(--guest-cloud) 10%, color-mix(in srgb, var(--guest-cloud) 85%, transparent) 56%, transparent);
+  }
+  .ng-guest main > div > header > div:last-child {
+    padding: clamp(22px, 3.4vw, 38px);
+  }
+  .ng-guest main > div > header p {
+    color: var(--guest-link);
+    font-size: 11px;
+    letter-spacing: .14em;
+  }
+  .ng-guest main > div > header h1,
+  .ng-guest main > div > section h2,
+  .ng-guest #ticket-guest-name {
+    font-family: 'Inter Variable', sans-serif;
+    font-weight: 520;
+    line-height: 1.08;
+    letter-spacing: -.045em;
+    text-wrap: balance;
+  }
+  .ng-guest main > div > header h1 {
+    color: var(--guest-text);
+    font-size: clamp(34px, 6.3vw, 52px);
+  }
+  .ng-guest main > div > header h1 + div {
+    color: var(--guest-text);
+    font-size: 15px;
+  }
+  .ng-guest main > div > section {
+    border: 1px solid var(--guest-line);
+    border-radius: 22px;
+    background: var(--guest-pane);
+    box-shadow: 0 7px 22px #10224409;
+  }
+  .ng-guest main > div > section h2 {
+    font-size: clamp(24px, 5vw, 30px);
+    color: var(--guest-text);
+  }
+  .ng-guest #guest-ticket-card {
+    border-radius: 22px;
+    border: 1px solid var(--guest-line);
+    box-shadow: 0 14px 40px -16px #1d407440;
+  }
+  .ng-guest #guest-ticket-card > div:last-child > span {
+    background: var(--guest-base);
+  }
+  .ng-guest .pass-actions > .pw-actions {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .ng-guest .pass-actions > .pw-actions > .pw-primary:first-child:nth-last-child(odd) {
+    grid-column: 1 / -1;
+  }
+  .ng-guest .pass-actions .pw-btn,
+  .ng-guest [data-testid='guest-print'] {
+    color: var(--guest-text);
+    font-size: 14px;
+    border: 1px solid var(--guest-line);
+    background: var(--guest-pane);
+    box-shadow: none;
+  }
+  .ng-guest .pass-actions .pw-btn.pw-primary,
+  .ng-guest [data-testid='guest-open-invite'],
+  .ng-guest [data-testid='guest-accept'],
+  .ng-guest [data-testid='guest-recover-submit'] {
+    color: var(--guest-on);
+    border-color: transparent;
+    background: var(--guest-primary);
+    box-shadow: 0 4px 14px #14295112;
+  }
+  .ng-guest main a[href='/passes'] {
+    background: var(--guest-cloud);
+    color: var(--guest-link);
+    border-radius: 99px;
+    padding: 12px;
+    font-size: 15px;
+  }
+  .ng-guest :is(button, a, input, select, #guest-ticket-card):focus-visible {
+    outline: 3px solid var(--guest-link);
+    outline-offset: 3px;
+  }
+  .ng-guest :is(a,button):hover:not(:disabled) {
+    box-shadow: 0 0 0 2px var(--guest-line);
+  }
+}
+@media screen and (min-width: 920px) {
+  /* A live code gets its own column. Without an article the single-column invitation stays centred. */
+  .ng-guest main:has(#guest-ticket-card) {
+    max-width: 1080px;
+  }
+  .ng-guest main > div:has(> #guest-ticket-card) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, .9fr);
+    align-content: start;
+    align-items: start;
+    gap: 16px clamp(24px, 4vw, 52px);
+  }
+  .ng-guest main > div:has(> #guest-ticket-card) > :where(:not(dialog, #guest-ticket-card)) {
+    margin-block: 0;
+    min-width: 0;
+    grid-column: 1;
+  }
+  .ng-guest main > div > #guest-ticket-card {
+    margin-block: 0;
+    min-width: 0;
+    grid-area: 1 / 2 / span 12 / 3;
+  }
+  .ng-guest main > div:has(> #guest-ticket-card) > div[role='status']:empty,
+  .ng-guest main > div:has(> #guest-ticket-card) > div[aria-live]:empty {
+    margin-bottom: -16px;
+  }
+}
+@media screen and (max-width: 360px) {
+  .ng-guest .pass-actions > .pw-actions {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ng-guest :is(button, a, input, select) { transition: none; }
+}
+@media print {
+  body:has(.ng-guest #guest-ticket-card) { background: #fff; }
+}
+@media screen {
+  .ng-guest .pass-actions > .pw-actions > [data-testid="pass-details"]:only-child { grid-column: 1 / -1; }
+  .ng-guest main > div > header h1 + div { text-wrap: balance; }
+}
+
+/* Display headings in the application's serif. */
+@media screen {
+  .ng-guest main > div > header h1,
+  .ng-guest #recover-heading,
+  .ng-guest #rsvp-heading,
+  .ng-guest #declined-heading {
+    font-family: var(--font-display);
+    font-weight: 400;
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+  }
+}

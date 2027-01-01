@@ -359,7 +359,7 @@ test.describe('Thank-you: the recipient screen, used like a person', () => {
     });
 
     await test.step('the sender reads the same characters, code point for code point', async () => {
-      await sender.page.goto('/');
+      await sender.page.goto('/create');
       await openBell(sender.page);
       await thankYouRow(sender.page).click();
       await expect(sender.page.getByTestId('thank-you-text')).toHaveText(mixed);

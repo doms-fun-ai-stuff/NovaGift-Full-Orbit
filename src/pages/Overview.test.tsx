@@ -73,7 +73,7 @@ it('leads to making a gift, opening one, and the pages of the host', () => {
   mockApi({});
   open();
   expect(screen.getByRole('heading', { level: 1, name: 'Overview' })).toBeInTheDocument();
-  expect(screen.getByRole('link', { name: 'Create' })).toHaveAttribute('href', '/');
+  expect(screen.getByRole('link', { name: 'Create' })).toHaveAttribute('href', '/create');
   expect(screen.getByRole('link', { name: 'Open a gift' })).toHaveAttribute('href', '/open');
   const places = within(screen.getByRole('region', { name: 'Studio' })).getAllByRole('link');
   expect(places.map((link) => link.getAttribute('href'))).toEqual(['/studio/projects', '/contacts', '/activity']);

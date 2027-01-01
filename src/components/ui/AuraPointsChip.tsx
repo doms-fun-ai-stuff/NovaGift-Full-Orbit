@@ -24,6 +24,7 @@ export default function AuraPointsChip({ onConnect, open = false, onToggle }: { 
         <span aria-hidden="true">AP</span>
         <span className="sr-only">Aura Points</span>
       </span>
+      <span className="nh-rewards-word">Rewards</span>
     </>
   );
 
@@ -45,18 +46,18 @@ export default function AuraPointsChip({ onConnect, open = false, onToggle }: { 
         className="nova-aura"
         data-testid="aura-connect"
         disabled={signingIn}
-        aria-label={aura.wallet ? 'Sign in to see your Aura Points' : 'Connect a wallet to see your Aura Points'}
+        aria-label={aura.wallet ? 'Rewards. Sign in to see your Aura Points' : 'Rewards. Connect a wallet to see your Aura Points'}
         onClick={aura.wallet ? signIn : onConnect}
       >
         {signal}
-        <span>{signingIn ? 'Signing in…' : aura.wallet ? 'Sign in' : 'Connect'}</span>
+        <span data-step={signingIn || aura.wallet ? 'sign-in' : 'connect'}>{signingIn ? 'Signing in…' : aura.wallet ? 'Sign in' : 'Connect'}</span>
       </button>
     );
   }
 
   const data = aura.aura;
   return (
-    <button type="button" className="nova-aura" title="Aura Points from gifts delivered on Stellar" aria-busy={aura.status === 'loading'} aria-expanded={open} onClick={onToggle}>
+    <button type="button" className="nova-aura" title="Aura Points from gifts delivered on Stellar" aria-busy={aura.status === 'loading'} data-long={!!data && (data.auraPoints > 99 || data.giftsDelivered > 99)} aria-expanded={open} onClick={onToggle}>
       {signal}
       {data ? (
         <>

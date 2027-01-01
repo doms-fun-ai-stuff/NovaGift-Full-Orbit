@@ -199,7 +199,7 @@ export function ActivityView() {
               <div className="st-panel st-empty">
                 <p className="font-semibold text-[var(--nv-text)]">No activity found</p>
                 <p className="text-sm mt-2">{filter.empty}</p>
-                <Link to="/" className="st-btn st-primary mt-4">
+                <Link to="/create" className="st-btn st-primary mt-4">
                   Create a gift
                 </Link>
               </div>

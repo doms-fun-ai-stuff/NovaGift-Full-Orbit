@@ -368,7 +368,7 @@ test.describe('with gifts to a wallet switched on', () => {
 
     const other = await tab(context);
     await test.step('B-6: she signs out (in another tab), signs in again, and is back at the same gift', async () => {
-      await other.goto('/');
+      await other.goto('/create');
       const power = other.locator('.nova-connect');
       await expect(power).toHaveAttribute('aria-label', 'Disconnect wallet', { timeout: 60_000 });
       await power.click();
@@ -562,7 +562,7 @@ test.describe('with gifts to a wallet switched on', () => {
     await page.goto(switchGift.link);
     await expectPrivateGift(page, switchGift, maya.keys);
     const other = await tab(context);
-    await other.goto('/');
+    await other.goto('/create');
     const power = other.locator('.nova-connect');
     await expect(power).toHaveAttribute('aria-label', 'Disconnect wallet', { timeout: 60_000 });
 
@@ -949,7 +949,7 @@ test.describe('with gifts to a wallet switched off', () => {
     test.setTimeout(4 * 60_000);
     const { page } = jules;
     await test.step('the front page form is the emailed-gift form', async () => {
-      await page.goto('/');
+      await page.goto('/create');
       await expect(page.getByTestId('gift-send')).toBeVisible({ timeout: 60_000 });
       // The settings have been read once the form names the network.
       await expect(page.getByTestId('gift-network')).toContainText('Local simulation');

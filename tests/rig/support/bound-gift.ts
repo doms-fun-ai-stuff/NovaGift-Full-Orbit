@@ -111,7 +111,7 @@ const amountOf = (gift: Pick<SentGift, 'amount'>) => gift.amount ?? '3';
 
 /** What Jules types for a gift to a wallet, up to (not including) Send gift. */
 export async function writeWalletGift(page: Page, gift: { wallet: string; recipientName: string; note: string; amount?: string }): Promise<void> {
-  await page.goto('/');
+  await page.goto('/create');
   await expect(page.getByTestId('gift-send'), 'Jules is connected').toBeVisible({ timeout: 60_000 });
   await expect(page.getByTestId('gift-delivery'), 'the form offers a gift to a wallet').toBeVisible();
   await page.getByTestId('gift-delivery').selectOption('wallet');

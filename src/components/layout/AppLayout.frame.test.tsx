@@ -8,7 +8,7 @@ import { mockApi } from '@/test/apiMocks';
 import { AppLayout } from './AppLayout';
 
 const PAGES = {
-  '/': 'Create a gift · NovaGift',
+  '/create': 'Create a gift · NovaGift',
   '/open': 'Open a gift · NovaGift',
   '/overview': 'Overview · NovaGift',
   '/contacts': 'Contacts · NovaGift',
@@ -59,7 +59,7 @@ it('names each page in the tab, and none on a page outside the frame (4.1)', asy
 it('names the ticket events in the tab where they are switched on, and only there', async () => {
   await go('/studio/events');
   expect(document.title).toBe('Page not found · NovaGift');
-  await go('/');
+  await go('/create');
   vi.stubEnv('VITE_TICKET_EVENTS', 'true');
   await go('/studio/events');
   expect(document.title).toBe('Ticket events · NovaGift');

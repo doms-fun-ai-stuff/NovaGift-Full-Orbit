@@ -1,0 +1,200 @@
+/* Both /skins and the in-place chooser. Selection and motion stay with the app. */
+.nv-studio.ng-skins {
+  --nv-panel: #101c33;
+  --nv-text: #f5f7ff;
+  --nv-muted: #bbc8e0;
+  --nv-line: #30425e;
+  --nv-fill: #192946;
+  --nv-action: #b0c2ff;
+  --nv-on: #0b1932;
+  --nv-ink: #afc5ff;
+  --nv-tint: #233659;
+  --skin-cover: linear-gradient(118deg, #111e38, #1e3354);
+  --skin-lift: 0 5px 18px #03091b29;
+  color: var(--nv-text);
+}
+.light .nv-studio.ng-skins {
+  --nv-panel: #fff;
+  --nv-text: #0e1c3a;
+  --nv-muted: #4c6081;
+  --nv-line: #d9e3f5;
+  --nv-fill: #f2f5fb;
+  --nv-action: #2342d7;
+  --nv-on: white;
+  --nv-ink: #2140c9;
+  --nv-tint: #eaf0ff;
+  --skin-cover: linear-gradient(114deg, #f9fbff, #e8effc);
+  --skin-lift: 0 4px 15px #1837750a;
+}
+.ng-skins .nv-skin-banner {
+  border-radius: 21px;
+  box-shadow: inset 0 0 0 1px var(--nv-line);
+  background: var(--skin-cover);
+  color: var(--nv-text);
+  padding: clamp(16px, 2.5cqi, 36px) 4.25cqi;
+  gap: 1.25cqi;
+  min-height: 150px;
+}
+/* Reuse only the artwork. The source image also contains a sample count. */
+.ng-skins .nv-skin-banner::before {
+  inset: 50% 1% auto auto;
+  width: min(73%, 930px);
+  aspect-ratio: 3;
+  height: auto;
+  transform: translateY(-46%);
+  background: url('/gifts/skin-studio-banner.webp') center / 100% 100% no-repeat;
+  --illustration: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 2172 724'%3E%3Cpath d='M806 354L904 282C856 276 824 240 841 211L883 147C930 79 1032 155 1060 217L1074 208C1059 153 1113 98 1181 108C1238 109 1278 123 1295 141Q1322 177 1273 200L1343 191L1364 299L1387 321L1374 325L1394 407L1251 531L864 556Z M1446 184L1715 109Q1744 104 1787 108L1836 284L2000 252L1974 473L1591 538L1620 370L1502 395Z'/%3E%3C/svg%3E");
+  mask: var(--illustration) center / 100% 100% no-repeat;
+}
+.ng-skins .nv-skin-banner h1 {
+  color: inherit;
+  font: 510 clamp(40px, 5.45cqi, 72px)/1.05 'Inter Variable', sans-serif;
+  letter-spacing: -.056em;
+  text-shadow: none;
+}
+.ng-skins .nv-skin-banner h1 em { font-style: italic; letter-spacing: -.062em; }
+.ng-skins .nv-skin-banner .nv-progress summary,
+.ng-skins > a[href='/blends'] {
+  color: var(--nv-text);
+  background: var(--nv-panel);
+  border: 1px solid var(--nv-line);
+  box-shadow: var(--skin-lift);
+  min-height: 42px;
+  font-size: 14px;
+  font-weight: 550;
+  gap: 8px;
+}
+.ng-skins .nv-skin-banner .nv-progress summary:hover,
+.ng-skins > a[href='/blends']:hover { background: var(--nv-fill); }
+.ng-skins .nv-skin-banner .nv-progress[open] summary svg:last-child { transform: rotate(180deg); }
+.ng-skins .nv-skin-banner .nv-panel {
+  padding: 18px;
+  border-radius: 16px;
+  box-shadow: 0 14px 40px #08163224;
+}
+.ng-skins > a[href='/blends'] { color: var(--nv-ink); margin-bottom: 18px; }
+.ng-skins > a[href='/blends'] span { color: var(--nv-muted); }
+.ng-skins .nv-shop .nv-config,
+.ng-skins .nv-families {
+  border: 1px solid var(--nv-line);
+  border-radius: 20px;
+  box-shadow: var(--skin-lift);
+}
+.ng-skins .nv-families { gap: 4px; }
+.ng-skins .nv-families button {
+  color: var(--nv-muted);
+  font-weight: 540;
+  line-height: 1.25;
+}
+.ng-skins .nv-families button[aria-pressed='true'],
+.ng-skins .nv-originals[aria-pressed='true'] {
+  background: var(--nv-tint);
+  border-color: var(--nv-ink);
+  color: var(--nv-ink);
+  box-shadow: inset 0 0 0 .5px var(--nv-ink);
+}
+.ng-skins .nv-originals { border-radius: 99px; color: var(--nv-muted); font-weight: 530; }
+.ng-skins .nv-collection-header h2,
+.ng-skins .nv-config .nv-finish h2 {
+  color: var(--nv-text);
+  font-weight: 530;
+  font-size: clamp(22px, 2.5cqi, 30px);
+  line-height: 1.1;
+  letter-spacing: -.042em;
+  text-wrap: balance;
+}
+.ng-skins .nv-shop .nv-filter {
+  border: 0;
+  border-radius: 99px;
+  padding: 4px;
+  background: var(--nv-fill);
+  gap: 0;
+}
+.ng-skins .nv-filter button[aria-pressed='true'] {
+  background: var(--nv-text);
+  color: var(--nv-panel);
+  box-shadow: var(--skin-lift);
+}
+.ng-skins .nv-config .nv-finish { gap: 9px; }
+.ng-skins .nv-config .nv-state {
+  font-size: 12px;
+  font-weight: 550;
+  border-radius: 99px;
+  flex-shrink: 0;
+}
+.ng-skins .nv-config .nv-eyebrow {
+  font-size: 11px;
+  letter-spacing: .14em;
+  margin-bottom: 6px;
+}
+.ng-skins .nv-config :is(.nv-heart, .nova-icon),
+.ng-skins .nv-collection-header .nova-icon {
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.ng-skins .nv-config .nv-actions { gap: 10px; }
+.ng-skins .nv-config .nv-button {
+  min-height: 46px;
+  border-radius: 99px;
+  font-weight: 570;
+  line-height: 1.3;
+}
+.ng-skins .nv-config .nv-actions .nv-button:not(.secondary):enabled {
+  color: var(--nv-panel);
+  background: var(--nv-text);
+  box-shadow: var(--skin-lift);
+}
+.ng-skins .nv-config .nv-actions .nv-button:not(.secondary):enabled:hover {
+  background: var(--nv-action);
+  color: var(--nv-on);
+}
+.ng-skins .nv-customize summary { color: var(--nv-text); font-weight: 570; }
+.ng-skins .nv-lock { border-radius: 15px; }
+.ng-skins :is(button, a, select, summary, [tabindex]):focus-visible {
+  outline: 3px solid var(--nv-ink);
+  outline-offset: 3px;
+}
+@container skin-studio (max-width: 830px) {
+  .ng-skins .nv-shop { grid-template-columns: minmax(0, 1fr); }
+  .ng-skins .nv-shop .nv-config { position: static; }
+  .ng-skins .nv-skin-banner { gap: 12px; }
+}
+@container skin-studio (max-width: 600px) {
+  .ng-skins .nv-skin-banner { min-height: 126px; border-radius: 18px; }
+  .ng-skins .nv-skin-banner::before { width: 70%; top: 29%; right: 0; }
+  .ng-skins .nv-skin-banner h1 { font-size: clamp(26px, 8cqi, 39px); }
+  .ng-skins .nv-skin-banner .nv-progress summary {
+    font-size: 12px;
+    min-height: 38px;
+    padding-inline: 12px;
+    gap: 5px;
+  }
+  .ng-skins > a[href='/blends'] { min-height: 40px; font-size: 13px; }
+  .ng-skins .nv-families { gap: 2px; padding: 4px; }
+  .ng-skins .nv-families button { padding-inline: 0; }
+}
+@container skins (max-width: 390px) {
+  .ng-skins .nv-shop .nv-filter { padding: 3px; }
+  .ng-skins .nv-shop .nv-filter button { padding-inline: 6px; }
+}
+@container skin-studio (max-width: 390px) {
+  .ng-skins .nv-config .nv-finish { flex-wrap: wrap; }
+  .ng-skins .nv-config .nv-finish > div { flex: 1 0 100%; }
+  .ng-skins .nv-config .nv-heart { margin-left: auto; }
+  .ng-skins .nv-config .nv-button { padding-inline: 10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ng-skins :is(.nv-families, .nv-progress, .nv-filter, .nv-config) :is(button, summary) { transition: none; }
+}
+
+/* Display headings in the application's serif. */
+.ng-skins .nv-skin-banner h1,
+.ng-skins .nv-collection-header h2,
+.ng-skins .nv-config .nv-finish h2 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  min-inline-size: 0;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.ng-skins .nv-skin-banner h1 em { font-weight: inherit; font-style: italic; }

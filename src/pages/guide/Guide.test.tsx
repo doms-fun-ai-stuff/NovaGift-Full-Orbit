@@ -124,13 +124,13 @@ describe('Guide: true to the application', () => {
   });
 
   it('ends "Start here" with the gift itself (3.22), and says how a contact gets one (3.14)', () => {
-    expect(topic(ALL, 'start')).toMatchObject({ action: 'Create a gift', destination: '/' });
+    expect(topic(ALL, 'start')).toMatchObject({ action: 'Create a gift', destination: '/create' });
     expect(answer({ ...ALL, boundGifts: false }, 'contacts', 'Can I send a gift to a contact?')).toBe('Yes. Choose “Send a gift” beside a person with an email. The gift form opens with the email filled in.');
     expect(answer(ALL, 'contacts', 'Can I send a gift to a contact?')).toBe('Yes. Choose “Send a gift” beside the person. The gift form opens with the email or the wallet address filled in. Check it before you send.');
   });
 
   it('says how to connect as the header shows it: by its words, and by its look where the words do not fit', () => {
-    expect(steps(NOTHING, 'start')).toContain('Press “Connect wallet” at the top right (on a phone, the round green button), or “Connect your wallet to send” on the gift form.');
+    expect(steps(NOTHING, 'start')).toContain('Press “Connect” in the header, or “Connect your wallet to send” on the gift form.');
   });
 
   it('uses the Projects link and names the button for both an empty and a populated list', () => {
@@ -234,7 +234,7 @@ describe('Guide: true to the application', () => {
 
 describe('Guide: every link lands on a real page', () => {
   const PAGES: Record<string, RegExp> = {
-    '/': /personal gift|create|send/i,
+    '/create': /personal gift|create|send/i,
     '/open': /open a gift/i,
     '/activity': /activity/i,
     '/studio/projects': /projects/i,

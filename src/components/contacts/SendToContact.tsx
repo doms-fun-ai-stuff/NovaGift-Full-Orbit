@@ -20,7 +20,7 @@ export function SendToContact({ contact, disabled, readAgain }: {
     return loaded ? <span className="nn-text">To send a gift, add an email address.</span> : null;
   const open = ({ displayName: name, email, wallet, nameMoved }: BookContact) => {
     const filled: GiftContact = { name, email, ...(boundGifts && (nameMoved ? { nameMoved } : { wallet })) };
-    navigate('/', { state: { contact: filled } });
+    navigate('/create', { state: { contact: filled } });
   };
   return (
     <button

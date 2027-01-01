@@ -142,7 +142,7 @@ export async function setFound(person: Person, on: boolean): Promise<void> {
 /** What a sender types for a gift to a username on the front page, up to (not including) the lookup. */
 export async function writeUsernameGift(sender: Person, gift: { typed: string; recipientName: string; note: string; amount?: string }): Promise<void> {
   const { page } = sender;
-  await page.goto('/');
+  await page.goto('/create');
   await expect(page.getByTestId('gift-send'), 'the sender is connected and has no gift under way').toBeVisible({ timeout: 60_000 });
   await expectSignedIn(page, sender.keys);
   await page.getByTestId('gift-delivery').selectOption('wallet');

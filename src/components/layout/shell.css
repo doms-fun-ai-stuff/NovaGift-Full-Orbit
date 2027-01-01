@@ -1,0 +1,216 @@
+/* The header of every page inside the application's layout: the menu, the mark, the network and the controls in one row,
+   the tabs under them (Header.tsx, PeopleNav.tsx). Which control a narrow header gives up is still decided where it was:
+   showroom.css, wallet.css, aura.css and profile.css. */
+.nova-shell .nova-content .nova-header {
+  --tab: var(--nv-action);
+  display: grid;
+  grid-template: 68px auto / auto 1fr auto;
+  align-items: center;
+  gap: 0 10px;
+  height: auto;
+  padding-top: env(safe-area-inset-top);
+}
+.light .nova-shell .nova-content .nova-header {
+  --tab: #1d41ed;
+}
+.nova-shell .nova-content {
+  overflow-anchor: none;
+}
+.nova-header .nova-mobile {
+  display: flex;
+  gap: 10px;
+  margin-left: -11px; /* the three lines of the menu begin where the page does */
+}
+.nova-header .nova-mobile .nova-brand {
+  height: 56px;
+}
+.nova-header .nova-mobile .nova-brand img {
+  width: 94px;
+}
+/* The mark keeps its size, and words give way instead. Signed in, a narrow header leaves out "Rewards" beside the clover;
+   with long figures (data-long: AuraPointsChip, UnifiedHeaderPill) a wider one does too, and "Balance" becomes its icon.
+   The buttons keep their names. */
+@media (width > 990px) {
+  .nova-header .nova-mobile .nova-brand,
+  .nova-header .nova-mobile .nova-brand img {
+    flex: none;
+    max-width: none;
+  }
+}
+@container nova-header (max-width: 980px) {
+  .nova-header:has([data-connected='true']) .nh-controls .nova-wallet button.nova-aura > .nh-rewards-word {
+    display: none;
+  }
+}
+@container nova-header (max-width: 1160px) {
+  .nova-header:has([data-connected='true']) .nh-controls .nova-wallet:has([data-long='true']) :is(.nova-aura > .nh-rewards-word, .nova-balance > .nova-signal) {
+    display: none;
+  }
+}
+.nova-header .nova-network {
+  justify-self: center;
+  white-space: nowrap;
+}
+.nova-header .nova-header-actions {
+  justify-self: end;
+}
+
+/* The tabs */
+.pf-nav {
+  grid-area: 2 / 1 / 3 / -1;
+  display: flex;
+  justify-content: safe center;
+  gap: clamp(22px, 4vw, 50px);
+  min-width: 0;
+  padding-bottom: 9px;
+  font:
+    500 14px/1.4 'Inter Variable',
+    sans-serif;
+  letter-spacing: -0.02em;
+}
+.pf-nav a {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  color: var(--nv-text);
+  white-space: nowrap;
+  text-decoration: none;
+}
+.pf-nav a:is(:hover, [aria-current]) {
+  color: var(--tab);
+}
+.pf-nav a[aria-current]::after {
+  content: '';
+  position: absolute;
+  bottom: -9px;
+  left: calc(50% - min(18px, 43%));
+  width: min(36px, 86%);
+  height: 3px;
+  border-radius: 4px;
+  background: currentColor;
+}
+.nova-shell .pf-nav a:focus-visible {
+  outline: 2px solid var(--tab);
+  outline-offset: -3px;
+  border-radius: 10px;
+}
+
+/* The clover says what it is for. Not in its panel, where the same button is the panel's one action. */
+.nh-rewards-word {
+  display: none;
+}
+.nova-header .nh-controls .nova-wallet button.nova-aura > .nh-rewards-word {
+  display: inline;
+  color: var(--ink);
+  font:
+    530 14px/1.4 'Inter Variable',
+    sans-serif;
+  letter-spacing: -0.025em;
+}
+/* "Connect" stands right beside it. The button's own name says what this one does. */
+.nova-header .nova-aura:has(> [data-step='connect']) > :is(.nova-signal, [data-step='connect']) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.nova-header .nh-controls .nova-wallet .nova-balance .nova-signal {
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 530;
+  letter-spacing: -0.025em;
+}
+/* The wallet before its word, which is enough: the three dots stood for a figure. */
+@container nova-header (width > 800px) {
+  .nova-header .nh-controls .nova-wallet .nova-balance svg {
+    display: block;
+    order: -1;
+  }
+  .nova-header .nh-controls .nova-wallet .nova-balance > [aria-hidden]:not(svg) {
+    display: none;
+  }
+}
+/* The words "Connect wallet" in the room the design gives them. */
+.nh-controls .nova-wallet .nova-wallet-switch .nova-connect .nh-rest {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+@media (max-width: 990px) {
+  .nova-shell .nova-content .nova-header {
+    grid-template: 60px auto auto / minmax(0, 1fr) auto;
+  }
+  .nova-header .nova-mobile {
+    gap: 4px;
+    margin-left: 0;
+  }
+  .nova-header .nova-mobile .nova-brand img {
+    width: 80px;
+  }
+  .nova-header .nova-network {
+    grid-area: 2 / 1 / 3 / -1;
+    padding-bottom: 0;
+  }
+  .pf-nav {
+    grid-area: 3 / 1 / 4 / -1;
+  }
+}
+/* A phone: all the tabs at once where they fit, and the row can be moved where they do not. */
+@media (max-width: 680px) {
+  .pf-nav {
+    justify-content: space-between;
+    gap: 6px;
+    padding-inline: 5px 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+    font-size: clamp(11px, 3.05vw, 13px);
+    letter-spacing: -0.035em;
+  }
+}
+/* A phone: the menu, the mark and the network first, then the controls, which so have room for the word Connect,
+   then the tabs. */
+@media (max-width: 480px) {
+  .nova-shell .nova-content .nova-header {
+    grid-template: 48px 48px auto / auto minmax(0, 1fr);
+    gap: 0;
+    padding-inline: 8px;
+
+    & .nova-mobile .nova-brand {
+      height: 44px;
+    }
+    & .nova-mobile .nova-brand img {
+      width: 68px;
+    }
+    & .nova-network {
+      grid-area: 1 / 2;
+      justify-self: end;
+      padding: 0 8px;
+    }
+    & .nh-controls {
+      grid-area: 2 / 1 / 3 / -1;
+      justify-self: center;
+    }
+    & .nh-controls,
+    & .nh-controls .nova-wallet {
+      gap: clamp(0px, 9vw - 31px, 6px);
+    }
+    & .nova-icon,
+    & .nh-controls .nova-wallet :is(.nova-price, .nova-balance, .nova-alerts, .nova-aura, .nova-connect) {
+      min-width: 44px;
+      min-height: 44px;
+      padding-inline: 0;
+    }
+  }
+}
+@media (forced-colors: active) {
+  .pf-nav a[aria-current]::after {
+    background: Highlight;
+  }
+}

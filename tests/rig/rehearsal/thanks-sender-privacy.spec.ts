@@ -1,5 +1,6 @@
 import { devices, expect, test, type Page } from '@playwright/test';
 import { Keypair } from '@stellar/stellar-sdk';
+import { openMenu } from '../support/browser';
 import { friendbot } from '../support/ledger';
 import { loadRig } from '../support/rig';
 import {
@@ -71,7 +72,7 @@ test.describe('Thank-you: the sender\'s side on a shared screen', () => {
 
   test('the keyboard alone: the dialog traps focus, Escape closes it, and nothing is left behind', async () => {
     const page = a.page;
-    await page.goto('/');
+    await page.goto('/create');
     await expect.poll(() => bellUnread(page)).toBe(3);
     await openNewest(page);
     const dialog = page.getByTestId('thank-you-detail');
@@ -89,7 +90,7 @@ test.describe('Thank-you: the sender\'s side on a shared screen', () => {
   test('the keyboard alone: a thank-you in the bell can be reached and opened without a mouse', async () => {
     // Was defect 3: bell items were click-only divs. They are buttons now.
     const page = a.page;
-    await page.goto('/');
+    await page.goto('/create');
     await bell(page).focus();
     await page.keyboard.press('Enter');
     await expect(bellPanel(page)).toBeVisible();
@@ -127,9 +128,9 @@ test.describe('Thank-you: the sender\'s side on a shared screen', () => {
   test('a late answer: the sender signs out in another tab while the note is on its way; it is never painted, and this tab says why', async () => {
     const rig = loadRig();
     const page = a.page;
-    await page.goto('/');
+    await page.goto('/create');
     const second = await a.context.newPage();
-    await second.goto('/');
+    await second.goto('/create');
     await expect(walletButton(second, true)).toBeVisible();
     await expect.poll(() => bellUnread(page)).toBeGreaterThan(0);
 
@@ -221,7 +222,7 @@ test.describe('Thank-you: the sender\'s side on a shared screen', () => {
     await expect(walletButton(page, true)).toBeVisible();
     await expect.poll(async () => (await bodyText(page)).includes(gifts[1].email), { timeout: 20_000, message: 'the sender sees their own gift in Studio first' }).toBe(true);
     const second = await a.context.newPage();
-    await second.goto('/');
+    await second.goto('/create');
     await walletButton(second, true).click();
     await expect(walletButton(second, false)).toBeVisible();
     await second.close();
@@ -230,6 +231,7 @@ test.describe('Thank-you: the sender\'s side on a shared screen', () => {
     const atOnce = await bodyText(page);
     expect(gifts.some((g) => atOnce.includes(g.email)), 'a recipient address is listed in a tab of a signed-out sender').toBe(false);
     await expect(page.getByTestId('thank-you-closed'), 'no thank-you was open, so no notice about one').toHaveCount(0);
+    await openMenu(page);
     await page.getByRole('link', { name: 'Projects', exact: true }).click(); // in-app navigation, no reload
     await expect(page).toHaveURL(/\/studio\/projects$/);
     await page.waitForTimeout(2500);
@@ -240,7 +242,7 @@ test.describe('Thank-you: the sender\'s side on a shared screen', () => {
 
   test('signed out in this tab: the note, the label, the amount and the gift are gone at once; a stale bell item opens nothing', async () => {
     const page = a.page;
-    await page.goto('/');
+    await page.goto('/create');
     // The other tab's sign-out signed this tab out too, and a reload does not undo that: the person connects again.
     await expect(walletButton(page, false)).toBeVisible();
     await walletButton(page, false).click();
@@ -281,7 +283,7 @@ test.describe('Thank-you: the sender\'s side on a shared screen', () => {
   test('signed out: the bell is empty straight away, says "signed out" (never "No notifications yet"), and signs in from there', async () => {
     // Was defect 5: the bell kept the last wallet's count and generic items until its next 30 s poll.
     const page = a.page;
-    await page.goto('/');
+    await page.goto('/create');
     // Sign in again in this tab, load the bell, then sign out and look at once.
     await walletButton(page, false).click();
     await expect(walletButton(page, true)).toBeVisible();
@@ -322,7 +324,7 @@ test.describe('Thank-you: the sender\'s side on a shared screen', () => {
 
   test('another wallet signs in at the same browser: it sees nothing of the first sender\'s thank-you, gift or last-gift line', async () => {
     const page = a.page;
-    await page.goto('/');
+    await page.goto('/create');
     if (await walletButton(page, false).isVisible()) await walletButton(page, false).click();
     await expect(walletButton(page, true)).toBeVisible();
     await page.reload();
@@ -357,7 +359,7 @@ test.describe('Thank-you: the sender\'s side on a shared screen', () => {
     const project = await bodyText(page);
     for (const secret of [gifts[1].email, NOTE_A]) expect(project.includes(secret), 'the first sender\'s gift page shows nothing to the second wallet').toBe(false);
     // After a reload the bell is the second wallet's own: empty.
-    await page.goto('/');
+    await page.goto('/create');
     await expect.poll(() => bellUnread(page), { timeout: 20_000 }).toBe(0);
     // Nothing of the first sender's notes was ever marked or changed by the second wallet.
     await expectBell(a.api, { paidGifts: 2, thanks: ['read', 'unread'] });
@@ -373,7 +375,7 @@ test.describe('Thank-you: the sender\'s side on a shared screen', () => {
     const page = await context.newPage();
     await answerPrivacyNotice(page);
     await page.clock.install(); // time runs normally until it is moved
-    await page.goto('/');
+    await page.goto('/create');
     const connect = page.getByTestId('gift-connect');
     await expect(connect.or(page.getByTestId('gift-send'))).toBeVisible();
     if (await connect.isVisible()) await connect.click();
@@ -439,7 +441,7 @@ test.describe('Thank-you: the sender\'s side on a shared screen', () => {
     await context.addInitScript((secret) => localStorage.setItem('novagift_dev_wallet_secret', secret), a.key.secret());
     const page = await context.newPage();
     await answerPrivacyNotice(page);
-    await page.goto('/');
+    await page.goto('/create');
     const connect = page.getByTestId('gift-connect');
     if (await connect.isVisible().catch(() => false)) await connect.click();
     await expect(bell(page)).toBeVisible();

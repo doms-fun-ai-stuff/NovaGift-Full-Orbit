@@ -1,0 +1,258 @@
+/* Keep the existing deck, QR geometry, dialogs and embedded sizing. */
+.pass-wallet.ng-clover {
+  --paper: #fff;
+  --surf: #fff;
+  --fg: #0d1c3b;
+  --sub: #506280;
+  --hair: #dbe4f6;
+  --btn: #0e1d3c;
+  --on: white;
+  --tone: #2344d6;
+  --wash: #eef3fc;
+  --stage: radial-gradient(ellipse at 63% 40%, #fff 3%, #f4f8ff 38%, transparent 73%),
+    linear-gradient(135deg, #d7e3f8, #eef4ff 59%, #c0d1ee);
+  --lift: 0 4px 14px #14295112;
+  --inset: clamp(16px, 4.75vw, 72px);
+  font-family: 'Inter Variable', PassInter, sans-serif;
+  letter-spacing: -0.012em;
+}
+.pass-wallet.ng-clover[data-ink='true'] {
+  --paper: #080f20;
+  --surf: #101c34;
+  --fg: #f3f7ff;
+  --sub: #bbc9e4;
+  --btn: #ecf1ff;
+  --on: #0c1a36;
+  --hair: #30415e;
+  --tone: #a8bcff;
+  --wash: #172641;
+  --stage: radial-gradient(ellipse at 60% 40%, #344b72, transparent 76%),
+    linear-gradient(140deg, #182a4a, #101a31);
+  --lift: 0 5px 18px #03091b40;
+}
+.ng-clover .pw-header {
+  background: var(--paper);
+  border-color: transparent;
+}
+.ng-clover .pw-header > div,
+.ng-clover .pw-footer {
+  width: min(100%, calc(1140px + 2 * var(--inset)));
+  padding-inline: var(--inset);
+}
+.ng-clover .pw-brand {
+  color: var(--fg);
+  font-size: 14px;
+}
+.ng-clover .pw-header img {
+  width: clamp(74px, 8vw, 94px);
+}
+.ng-clover .pw-main {
+  width: min(100%, calc(1140px + 2 * var(--inset)));
+  padding: 20px var(--inset) 28px;
+  gap: clamp(24px, 3.8vw, 48px);
+  grid-template-columns: minmax(0, 1.48fr) minmax(325px, 1fr);
+}
+.ng-clover .pw-visual {
+  border-radius: 24px;
+  background: var(--stage);
+  padding: 10px 0 14px;
+  min-width: 0;
+}
+.ng-clover .pw-visual::before {
+  inset: 0;
+  border-radius: inherit;
+  background: none;
+  box-shadow: inset 0 0 0 1px #809ad01a;
+}
+.ng-clover .pw-info {
+  max-width: none;
+}
+.ng-clover .pw-info h1,
+.ng-clover .pw-empty h1 {
+  font-weight: 510;
+  font-size: clamp(38px, 4.6vw, 60px);
+  line-height: 1.07;
+  letter-spacing: -0.054em;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+  margin: 0.22em 0 0.38em;
+}
+.ng-clover .pw-label {
+  color: var(--sub);
+  font-size: 11px;
+  font-weight: 640;
+}
+.ng-clover .pw-label svg {
+  width: 16px;
+  height: 16px;
+}
+.ng-clover .pw-meta p {
+  color: var(--sub);
+  font-size: 15px;
+  gap: 10px;
+}
+.ng-clover .pw-meta svg {
+  width: 17px;
+  height: 17px;
+}
+.ng-clover .pw-actions {
+  margin-top: 24px;
+}
+.ng-clover .pw-info .pass-actions > .pw-actions {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.ng-clover .pw-info .pass-actions > .pw-actions > .pw-primary:first-child:nth-last-child(odd) {
+  grid-column: 1 / -1;
+}
+.ng-clover .pw-info .pw-btn,
+.ng-clover .pw-visual .pw-icon,
+.ng-clover .pw-visual .pw-back,
+.ng-clover .pw-empty .pw-btn,
+.ng-clover .pw-select select {
+  background: var(--surf);
+  border: 1px solid var(--hair);
+  color: var(--fg);
+  font-size: 14px;
+}
+.ng-clover .pw-info .pw-btn {
+  min-height: 48px;
+}
+.ng-clover .pw-info .pw-btn.pw-primary,
+.ng-clover .pw-empty .pw-btn.pw-primary {
+  background: var(--btn);
+  color: var(--on);
+  border-color: transparent;
+  box-shadow: var(--lift);
+}
+.ng-clover .pw-visual .pw-icon,
+.ng-clover .pw-visual .pw-back {
+  background: color-mix(in srgb, var(--surf) 90%, transparent);
+  box-shadow: var(--lift);
+}
+.ng-clover .pw-visual .pw-back {
+  border-radius: 99px;
+  padding: 0 15px;
+  font-size: 13px;
+}
+.ng-clover .pw-paging i {
+  background: var(--sub);
+  opacity: 0.64;
+}
+.ng-clover .pw-paging [aria-pressed='true'] i {
+  background: var(--fg);
+  opacity: 1;
+}
+.ng-clover .pw-custom {
+  gap: 14px;
+  padding-top: 18px;
+  margin-top: 24px;
+}
+.ng-clover .pw-custom .pw-row {
+  flex-wrap: wrap;
+}
+.ng-clover .pw-custom .pw-row strong {
+  color: var(--fg);
+  font-size: 15px;
+}
+.ng-clover .pw-imprints {
+  background: var(--wash);
+  border-color: transparent;
+}
+.ng-clover .pw-imprints button[aria-pressed='true'] {
+  background: var(--surf);
+  color: var(--fg);
+  box-shadow: 0 2px 7px #0d1c3b1f;
+}
+.ng-clover .pw-select select {
+  border-radius: 22px !important;
+}
+.ng-clover .pw-empty {
+  width: min(calc(100% - 32px), 680px);
+  padding: clamp(36px, 6vw, 74px) clamp(16px, 4vw, 54px);
+  background: var(--stage);
+  border-radius: 24px;
+  align-content: center;
+}
+.ng-clover .pw-empty h1 {
+  font-size: clamp(32px, 4vw, 52px);
+  margin-bottom: 0;
+}
+.ng-clover .pw-empty > p {
+  max-width: 39ch;
+  line-height: 1.55;
+  color: var(--sub);
+}
+.ng-clover .pw-empty > svg {
+  height: 50px;
+  width: 50px;
+  padding: 12px;
+  background: var(--surf);
+  border-radius: 50%;
+  box-shadow: var(--lift);
+}
+.ng-clover .pw-empty .pw-btn.pw-primary {
+  padding-inline: 24px;
+  min-height: 48px;
+}
+.ng-clover .pw-visual canvas:focus-visible {
+  outline: 3px solid var(--tone);
+}
+@media (max-width: 840px) {
+  .ng-clover .pw-main {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    width: min(100%, 550px);
+    gap: 22px;
+    padding: 12px var(--inset) 22px;
+  }
+  .ng-clover .pw-visual {
+    border-radius: 20px;
+    padding-block: 4px 10px;
+  }
+  .ng-clover .pw-info {
+    padding: 0;
+  }
+  .ng-clover .pw-info h1 {
+    font-size: clamp(35px, 10.5vw, 46px);
+  }
+  .ng-clover .pw-actions {
+    margin-top: 18px;
+  }
+  .ng-clover .pw-custom {
+    margin-top: 20px;
+    padding-top: 14px;
+    gap: 9px;
+  }
+  .ng-clover .pw-info .pass-actions .pw-btn {
+    font-size: 14px;
+    padding-inline: 8px;
+  }
+}
+@media (max-width: 360px) {
+  .ng-clover .pw-info .pass-actions > .pw-actions {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ng-clover .pw-footer {
+    font-size: 12px;
+  }
+}
+@media (max-width: 380px) {
+  .ng-clover .pw-alert:has(> button[aria-label="Dismiss"]) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 44px;
+    gap: 6px;
+    align-items: center;
+  }
+  .ng-clover .pw-alert > button[aria-label="Dismiss"] { min-height: 44px; }
+}
+.ng-clover .pw-empty > p, .ng-clover .pw-hint { text-wrap: balance; }
+
+/* Display headings in the application's serif. */
+.ng-clover .pw-info h1,
+.ng-clover .pw-empty h1 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}

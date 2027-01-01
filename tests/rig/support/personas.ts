@@ -73,14 +73,14 @@ export interface ConnectReport {
 }
 
 /**
- * Jules opens / and ends up connected, having disconnected once and reconnected on purpose.
+ * Jules opens /create and ends up connected, having disconnected once and reconnected on purpose.
  * The dev wallet (src/lib/wallet/devWallet.ts) never asks anything: connecting and signing
  * resolve at once, so there is no request to decline. What a person can do is disconnect in
  * the header and connect again with the form's own button, and that is what this does.
  */
 export async function connectSender(sender: SenderPersona): Promise<ConnectReport> {
   const { page } = sender;
-  await page.goto('/');
+  await page.goto('/create');
   const connect = page.getByTestId('gift-connect');
   const send = page.getByTestId('gift-send');
   await expect(connect.or(send)).toBeVisible();

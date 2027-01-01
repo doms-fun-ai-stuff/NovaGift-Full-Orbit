@@ -57,7 +57,7 @@ test.describe('Thank-you: the list of every thank-you', () => {
     });
 
     await test.step('from the bell (five items) "All thank-yous" lands on the list with its heading focused', async () => {
-      await page.goto('/');
+      await page.goto('/create');
       await expect.poll(() => bellUnread(page), { timeout: 10_000 }).toBe(TOTAL + UNLOCKS);
       await openBell(page);
       expect(await bellRows(page), 'the newest five: the tenth gift unlocked Aurora before it was answered').toEqual(['Thank-you, unread', 'Thank-you, unread', 'Thank-you, unread', 'Aurora unlocked, unread', 'Thank-you, unread']);

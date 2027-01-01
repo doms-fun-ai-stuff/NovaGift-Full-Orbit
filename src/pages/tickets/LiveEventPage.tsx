@@ -28,6 +28,7 @@ import { Attendance } from './LiveEventAttendance';
 import { LiveEntries } from './LiveEntries';
 import { LiveCloseEvent, LivePlaybook } from './LiveCloseout';
 import { POLL_MS, freshnessOf, tabStore, useNow, useOnline, type Freshness } from './liveStatus';
+import './astra-host.css';
 
 const HOST_OPERATOR = 'Organizer';
 const HOST_GATE_KEY = 'ng.live.gate';
@@ -349,7 +350,7 @@ export default function LiveEventPage() {
   }, []);
 
   return (
-    <div className="min-h-dvh bg-[#f5f2fb] text-slate-950 [overflow-wrap:anywhere] dark:bg-[#0b1020] dark:text-white" data-testid="live-event-page">
+    <div className="astra-live min-h-dvh bg-[#f5f2fb] text-slate-950 [overflow-wrap:anywhere] dark:bg-[#0b1020] dark:text-white" data-testid="live-event-page">
       <header className="mx-auto flex w-full max-w-xl items-center justify-between gap-3 px-4 pb-2 pt-[max(0.875rem,env(safe-area-inset-top))]">
         <Wordmark />
         <Link

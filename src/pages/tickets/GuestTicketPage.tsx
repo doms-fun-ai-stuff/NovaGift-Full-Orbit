@@ -29,6 +29,7 @@ import {
 import { errorText } from '@/api/http';
 import { ApiError } from '@/lib/api/errors';
 import { Field, LoadingBlock, Notice, Spinner, TButton, TicketDialog, TicketHero, inputClass } from './ticketUi';
+import './clover-ticket.css';
 
 type Phase =
   | { kind: 'invite' }
@@ -326,7 +327,7 @@ function TicketView({ data, now, onChange, onReply }: {
         kind: 'success',
         text: accept
           ? next.guest.status === 'CONFIRMED'
-            ? 'You’re going. Your ticket is below.'
+            ? 'You’re going. Your ticket is on this page.'
             : 'Your reply was saved.'
           : 'You declined. Your reply is saved.',
       });
@@ -802,7 +803,7 @@ function PrivateTicket() {
   }
 
   return (
-    <div className="min-h-screen bg-[#f5f2fb] text-slate-950 [overflow-wrap:anywhere] print:min-h-0 print:bg-white! dark:bg-[#0b1020] dark:text-white" data-testid="guest-ticket-page">
+    <div className="ng-guest min-h-screen bg-[#f5f2fb] text-slate-950 [overflow-wrap:anywhere] print:min-h-0 print:bg-white! dark:bg-[#0b1020] dark:text-white" data-testid="guest-ticket-page">
       <main className="mx-auto w-full max-w-lg px-4 pb-[max(3rem,env(safe-area-inset-bottom))] pt-[max(1.25rem,env(safe-area-inset-top))] sm:px-6 sm:pt-10 print:max-w-[600px]! print:p-0!">
         <div className="mb-3 flex items-center justify-between px-1 print:hidden">
           <img src="/NovaGift-Signature.svg" width="80" height="44" alt="NovaGift" />

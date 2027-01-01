@@ -2,7 +2,7 @@ import { join } from 'node:path';
 import { expect, test, type Browser, type BrowserContext, type Locator, type Page } from '@playwright/test';
 import { DUE, GIFT, SWAP_BACK_USDC, SWAP_XLM, judgePlan, untilStopped, type JudgePlan } from '../../../scripts/rehearsal/lib/judge-plan.mjs';
 import { conversionReceipt, deliveredRow, depositReceipt, quoteTerms, refundLine, usdcRecord } from '../usdc/support/screens.mjs';
-import { appStarted, confirmedOnPage, expectCounters, guestBrowser, hostBrowser } from './browser';
+import { appStarted, confirmedOnPage, expectCounters, guestBrowser, hostBrowser, openMenu } from './browser';
 import { capture, describeCapture, finishCapture } from './capture';
 import { OUTCOME, type FoundByJourney } from './capture-folder.mjs';
 import { gotoClaim, reloadClaim, withClaimLinksRedacted } from './claim-links';
@@ -652,6 +652,7 @@ async function play(browser: Browser, journey: Journey, usdcPerXlm: number | nul
  */
 async function swapBothWays(page: Page, journey: Journey, look: FromTheLook): Promise<{ there: OnLedger; back: OnLedger }> {
   const { step: wait } = journey.variant.waits;
+  await openMenu(page);
   await page.getByRole('link', { name: 'Swap', exact: true }).first().click();
   await expect(page.getByTestId('swap-testnet-note')).toBeVisible();
   await journey.pay(page.getByTestId('swap-add-trustline'), 'Add USDC to my wallet', { timeout: wait });
@@ -670,6 +671,7 @@ async function swapBothWays(page: Page, journey: Journey, look: FromTheLook): Pr
   await expect(page.getByTestId('swap-result-hash'), 'the first receipt is put away').toHaveCount(0);
   const back = await swapOnce(page, journey, { gives: SWAP_BACK_USDC, from: 'USDC', to: 'XLM', least: look.leastXlmBack, pictures: () => journey.shot(page, '05-swap-back-quote', 'The other way: 5 test USDC back into XLM, the quote') });
   await journey.shot(page, '06-swapped-back', 'That swap is done as well');
+  await openMenu(page);
   await page.getByRole('link', { name: /Studio Projects/ }).first().click();
   return { there, back };
 }

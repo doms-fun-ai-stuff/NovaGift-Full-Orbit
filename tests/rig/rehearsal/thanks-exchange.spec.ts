@@ -285,11 +285,11 @@ test.describe('Thank-you: the real exchange in two browsers', () => {
     const page = sender.page;
     // A second tab opened before anything is read.
     const second = await sender.context.newPage();
-    await second.goto('/');
+    await second.goto('/create');
     await expect(bell(second)).toBeVisible();
 
     await test.step('the bell agrees with the API: 4 unread, four identical generic items, nothing private', async () => {
-      await page.goto('/');
+      await page.goto('/create');
       await expectBell(sender.api, { paidGifts: 4, thanks: ['unread', 'unread', 'unread', 'unread'] });
       await expect.poll(() => bellUnread(page)).toBe(6);
       await expect.poll(() => bellUnread(second)).toBe(6);
@@ -339,7 +339,7 @@ test.describe('Thank-you: the real exchange in two browsers', () => {
 
     await test.step('browser Back, then the read item opens again; Back to Activity goes to /activity, which lists every thank-you', async () => {
       await page.goBack();
-      await expect(page).toHaveURL(/\/$/);
+      await expect(page).toHaveURL(/\/create$/);
       await expect(page.getByTestId('thank-you-detail')).toHaveCount(0);
       await openBell(page);
       await bellPanel(page).getByTestId('bell-item').first().click();
@@ -362,7 +362,7 @@ test.describe('Thank-you: the real exchange in two browsers', () => {
       await page.getByRole('button', { name: 'Close' }).click();
       await expect(rows.filter({ hasText: 'Opened' })).toHaveCount(2);
       // From the bell, "All thank-yous" lands on the same list.
-      await page.goto('/');
+      await page.goto('/create');
       await openBell(page);
       await bellPanel(page).getByRole('link', { name: 'All thank-yous' }).click();
       await expect(page).toHaveURL(/\/activity#thank-yous$/);

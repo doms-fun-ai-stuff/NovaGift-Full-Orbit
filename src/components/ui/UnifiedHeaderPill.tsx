@@ -31,8 +31,10 @@ interface UnifiedHeaderPillProps {
   connecting?: boolean;
   onConnect: () => void;
   onDisconnect: () => void;
-  /** A dialog of the header lies over the page: no panel stays open above it. */
+  /** The menu or a dialog of the header lies over the page: no panel stays open above it. */
   covered?: boolean;
+  /** The address that is open. A panel belongs to the page it was opened on and closes when another one comes. */
+  page?: string;
 }
 
 /** How many notifications the bell's panel lists. */
@@ -44,6 +46,7 @@ export const UnifiedHeaderPill = ({
   onConnect,
   onDisconnect,
   covered = false,
+  page,
 }: UnifiedHeaderPillProps) => {
   const [isExpanded, setIsExpanded] = useState(false);
   const [activeSection, setActiveSection] = useState<'prices' | 'balance' | 'notifications' | 'aura' | null>(
@@ -158,10 +161,9 @@ export const UnifiedHeaderPill = ({
   }, []);
 
   useEffect(() => {
-    if (!covered) return;
     setIsExpanded(false);
     setActiveSection(null);
-  }, [covered]);
+  }, [covered, page]);
 
   // Update pill position when expanding
   const updatePillPosition = () => {
@@ -291,6 +293,7 @@ export const UnifiedHeaderPill = ({
         <button
           type="button"
           className="nova-price"
+          data-long={priceText.length > 7}
           aria-expanded={activeSection === 'prices'}
           aria-label={`XLM price, ${priceText}${isMarket ? ', market price, for information' : ` ${sourceLabel}`}`}
           title={isMarket ? 'Market price, for information' : undefined}

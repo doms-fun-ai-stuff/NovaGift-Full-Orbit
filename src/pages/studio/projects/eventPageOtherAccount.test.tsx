@@ -5,7 +5,7 @@
  * wallet scope; only the wallet kit and the server are stand-ins, and the server answers by the session it is sent.
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { act, cleanup, render, screen, waitFor } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { QueryClient } from '@tanstack/react-query';
 
 vi.mock('@creit.tech/stellar-wallets-kit', () => ({
@@ -35,7 +35,7 @@ import { fakeSessionToken } from '@/test/auraFixture';
 import { fundingWithConversion, makeAttempt, SETTINGS_USDC_ON } from '@/test/conversionMocks';
 
 const TX = 'd'.repeat(64);
-/** Another project of the organizer's: only their list names it, which the sidebar's search reads. */
+/** Another project of the organizer's: only their list names it, which the search in the menu reads. */
 const LISTED = 'Garden Party';
 /** What only this organizer may read here: the event's name, the conversion under way, their list, and where to pay with which memo. */
 const PRIVATE = ['Volunteer Night', TX, 'NG-ABCDEFGHIJ', DISTRIBUTION, LISTED];
@@ -44,6 +44,20 @@ const ON_SCREEN = PRIVATE.slice(0, 2);
 const answer = (body: unknown, status = 200) => new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json' } });
 const page = () => document.body.innerHTML;
 const shown = () => PRIVATE.filter((text) => page().includes(text));
+
+/** Opens the menu and looks for the organizer's other project in its search: what it lists, what it says, and the count. */
+function searchInMenu() {
+  fireEvent.click(screen.getByRole('button', { name: 'Open navigation' }));
+  const menu = within(screen.getByRole('dialog', { name: 'Navigation' }));
+  const field = menu.getByRole('combobox', { name: 'Search projects' });
+  fireEvent.focus(field);
+  fireEvent.change(field, { target: { value: 'garden' } });
+  return {
+    found: () => menu.queryAllByRole('option').map((one) => one.textContent),
+    said: () => menu.getAllByRole('status').map((one) => one.textContent).join(' '),
+    count: () => menu.getByRole('link', { name: 'Projects' }).textContent,
+  };
+}
 
 function fromAnotherTab(key: string, newValue: string | null) {
   if (newValue === null) localStorage.removeItem(key);
@@ -106,6 +120,9 @@ describe('the event page when the tab is no longer its organizer\'s', () => {
     render(<App />);
     mount.mockRestore();
     await waitFor(() => expect(shown()).toEqual(ON_SCREEN), { timeout: 10_000 });
+    // The menu reads the list of projects when it is opened; it stays open.
+    const menu = searchInMenu();
+    await waitFor(() => expect([menu.found(), menu.count()]).toEqual([[LISTED], 'Projects1 project']));
     const [client] = [...clients];
     const kept = () => PRIVATE.filter((text) => JSON.stringify(client.getQueryCache().getAll().map((query) => query.state.data ?? null)).includes(text));
     await waitFor(() => expect(kept()).toEqual(PRIVATE));
@@ -124,32 +141,39 @@ describe('the event page when the tab is no longer its organizer\'s', () => {
     };
   }
 
-  it.each<[string, () => void]>([
+  /** What the menu says to whoever is there afterwards: to the other account its own empty list, to nobody that a wallet is missing. */
+  const EMPTY = ['No project has that name.', 'Projects0 projects'];
+  const NOBODY = ['Connect your wallet to search your projects.', 'Projects'];
+  it.each<[string, () => void, string[]]>([
     ['the wallet in this tab moves to another account, which signs in', () => {
       useWalletStore.setState({ publicKey: OTHER });
       setSessionToken(fakeSessionToken(OTHER));
-    }],
-    ['the organizer disconnects in this tab', () => useWalletStore.setState({ connected: false, publicKey: '', walletType: undefined })],
+    }, EMPTY],
+    ['the organizer disconnects in this tab', () => useWalletStore.setState({ connected: false, publicKey: '', walletType: undefined }), NOBODY],
     ['the organizer signs out in another tab', () => {
       fromAnotherTab('auth_token', null);
       announced('');
-    }],
+    }, NOBODY],
     ['another account signs in from another tab', () => {
       announced(OTHER);
       fromAnotherTab('auth_token', fakeSessionToken(OTHER));
-    }],
-  ])('%s: the event and the list of projects go at once, from the page and from what it keeps, and no late answer brings them back', async (_what, change) => {
+    }, NOBODY], // this tab then has no wallet (lib/walletScope.ts, follow)
+  ])('%s: the event and the list of projects go at once, from the page and from what it keeps, and no late answer brings them back', async (_what, change, menuSays) => {
     const { asked, kept, answersArrive } = await openedByItsOrganizer();
     act(change);
     await waitFor(() => expect(shown()).toEqual([]));
     expect(kept(), 'nothing of it is kept').toEqual([]);
+    const menu = searchInMenu(); // the pages were mounted afresh, and the menu with them
+    expect(menu.found()).toEqual([]);
     await answersArrive();
+    await waitFor(() => expect([menu.said(), menu.count()], 'the menu of whoever is there now').toEqual(menuSays));
+    expect(menu.found()).toEqual([]);
     expect([shown(), kept()], 'nor after the late answers').toEqual([[], []]);
     expect(asked.filter((who) => who === OWNER), 'the organizer\'s session is not used again').toEqual([]);
   }, 20_000);
 
   it('to another account the event does not exist and the list is empty, also after a reload; back on the organizer\'s, the page is there again', async () => {
-    const { answersArrive } = await openedByItsOrganizer();
+    const { asked, answersArrive } = await openedByItsOrganizer();
     act(() => {
       useWalletStore.setState({ publicKey: OTHER });
       setSessionToken(fakeSessionToken(OTHER));
@@ -159,8 +183,13 @@ describe('the event page when the tab is no longer its organizer\'s', () => {
     expect(shown()).toEqual([]);
     cleanup(); // the page is loaded again
     localStorage.setItem('wallet_address', OTHER);
+    asked.length = 0;
     render(<App />);
     expect(await screen.findByTestId('project-forbidden', undefined, { timeout: 5_000 })).toBeInTheDocument();
+    const menu = searchInMenu();
+    await waitFor(() => expect([menu.said(), menu.count()]).toEqual(EMPTY));
+    expect(menu.found()).toEqual([]);
+    expect([...new Set(asked)], 'all of it was asked with the other account\'s session').toEqual([OTHER]);
     expect(shown()).toEqual([]);
     act(() => {
       useWalletStore.setState({ publicKey: OWNER });

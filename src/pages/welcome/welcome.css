@@ -1,0 +1,351 @@
+/* Every rule is under .welcome-city, so this page's styles reach no other page. */
+/* The true italic of the Inter that the application ships, under a name of its own: the application itself loads the upright
+   only and slants it, and nothing of that changes. */
+@font-face {
+  font-family: 'Inter Variable Italic';
+  font-style: italic;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('@fontsource-variable/inter/files/inter-latin-wght-italic.woff2') format('woff2-variations');
+}
+.welcome-city {
+  font:
+    500 16px 'Inter Variable',
+    Arial,
+    sans-serif;
+  background:
+    radial-gradient(ellipse 58% 43% at 50% 79%, #336bff85, transparent),
+    linear-gradient(165deg, #081476, #071795 54%, #0a239d);
+  color: #fff;
+  overflow: hidden;
+}
+.welcome-city * {
+  box-sizing: border-box;
+}
+.welcome-city main {
+  position: relative;
+  isolation: auto;
+  min-height: 100svh;
+  height: auto;
+  display: flex;
+  flex-direction: column;
+  overflow: visible;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: clamp(16px, 3svh, 38px);
+}
+.welcome-city header,
+.welcome-city a,
+.welcome-city button,
+.welcome-city .actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+.welcome-city header {
+  width: 100%;
+  justify-content: space-between;
+  max-width: 1720px;
+  padding: calc(18px + env(safe-area-inset-top)) clamp(20px, 5.5vw, 98px) 0;
+}
+.welcome-city a,
+.welcome-city button {
+  position: static;
+  text-decoration: none;
+  color: inherit;
+  font:
+    550 14px 'Inter Variable',
+    Arial,
+    sans-serif;
+  letter-spacing: -0.025em;
+  cursor: pointer;
+  border: 0;
+  min-height: 46px;
+  background: none;
+  border-radius: 100px;
+  transition:
+    background 0.2s,
+    transform 0.2s;
+}
+.welcome-city a:focus-visible,
+.welcome-city button:focus-visible {
+  outline: 3px solid #adceff;
+  outline-offset: 5px;
+}
+.welcome-city a:active,
+.welcome-city button:active {
+  transform: scale(0.97);
+}
+.welcome-city .signature img {
+  display: block;
+  width: clamp(94px, 9vw, 136px);
+  height: auto;
+  filter: drop-shadow(0 4px 12px #1025ff84);
+}
+.welcome-city .open,
+.welcome-city .explore {
+  padding: 0 21px;
+  border: 1px solid #c5d8ff7d;
+  background: #ffffff0d;
+}
+.welcome-city section {
+  text-align: center;
+  margin: auto 0 0;
+  padding: 0 20px;
+  z-index: 1;
+}
+.welcome-city h1 {
+  margin: 0;
+  position: relative;
+  overflow: visible;
+  clip-path: none;
+  width: auto;
+  height: auto;
+  font:
+    500 clamp(56px, 7vw, 116px)/1.04 'Inter Variable',
+    sans-serif;
+  letter-spacing: -0.06em;
+}
+.welcome-city h1 em {
+  font-family: 'Inter Variable Italic', 'Inter Variable', sans-serif;
+  font-style: italic;
+  color: #cfdefe;
+  letter-spacing: -0.055em;
+}
+.welcome-city p {
+  margin: 20px auto 28px;
+  max-width: 720px;
+  color: #e1e9ff;
+  font-size: clamp(16px, 1.34vw, 22px);
+  line-height: 1.52;
+  letter-spacing: -0.025em;
+  font-weight: 400;
+}
+.welcome-city .phone {
+  display: none;
+}
+.welcome-city .actions a {
+  font-size: 16px;
+  min-height: 55px;
+  padding: 0 27px;
+}
+.welcome-city .primary {
+  background: white;
+  color: #091750;
+  box-shadow: 0 7px 20px #00062f24;
+}
+.welcome-city .panorama {
+  position: relative;
+  pointer-events: none;
+  margin: -2.2vh 0 0;
+  width: min(92%, 119svh, 1560px);
+  mix-blend-mode: screen;
+  mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+}
+.welcome-city .panorama img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3;
+}
+.welcome-city .panorama svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+}
+.welcome-city .panorama .traveller {
+  stroke: white;
+  stroke-width: 2;
+  stroke-dasharray: 6 100;
+  stroke-linecap: round;
+  fill: none;
+  filter: drop-shadow(0 0 4px #bfeaff);
+  animation: welcome-travel 6.3s ease-in-out infinite;
+}
+.welcome-city .panorama .flare {
+  animation: welcome-flare 5s ease-in-out infinite;
+  filter: drop-shadow(0 0 4px #d7f4ff);
+}
+.welcome-city[data-moving='false'] .panorama * {
+  animation-play-state: paused;
+}
+@keyframes welcome-travel {
+  0%,
+  80%,
+  100% {
+    opacity: 0;
+  }
+  10%,
+  58% {
+    opacity: 0.93;
+  }
+  0% {
+    stroke-dashoffset: 6;
+  }
+  80%,
+  100% {
+    stroke-dashoffset: -98;
+  }
+}
+@keyframes welcome-flare {
+  0%,
+  43%,
+  100% {
+    opacity: 0.18;
+    transform: scale(0.28);
+  }
+  20% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+.welcome-city footer {
+  padding: 0 15px calc(22px + env(safe-area-inset-bottom));
+  font-size: 12px;
+  font-weight: 450;
+  color: #c2d1fc;
+  letter-spacing: 0.015em;
+  text-align: center;
+}
+@media (hover: hover) {
+  .welcome-city a:hover,
+  .welcome-city button:hover {
+    transform: translateY(-2px);
+  }
+  .welcome-city :is(.motion, .open, .explore):hover {
+    background: #ffffff1c;
+  }
+}
+@media (max-width: 680px) {
+  .welcome-city header {
+    padding-inline: 17px;
+  }
+  .welcome-city .open {
+    font-size: 13px;
+    padding: 0 14px;
+    min-height: 43px;
+  }
+  .welcome-city h1 {
+    font-size: clamp(40px, 11.8vw, 69px);
+  }
+  .welcome-city .actions {
+    flex-direction: column;
+    width: min(100%, 340px);
+    margin: auto;
+  }
+  .welcome-city .actions a {
+    width: 100%;
+    min-height: 52px;
+  }
+  .welcome-city p {
+    font-size: clamp(14px, 3.8vw, 18px);
+    margin: 16px auto 26px;
+  }
+  .welcome-city .phone {
+    display: block;
+  }
+  .welcome-city .panorama {
+    width: 116%;
+    margin: auto 0 1vh;
+  }
+  .welcome-city footer {
+    font-size: 11px;
+  }
+}
+@media (max-height: 580px) and (orientation: landscape) {
+  .welcome-city h1 {
+    font-size: 48px;
+  }
+  .welcome-city .actions {
+    flex-direction: row;
+    width: auto;
+  }
+  .welcome-city .actions a {
+    width: auto;
+    font-size: 14px;
+    min-height: 44px;
+  }
+  .welcome-city header {
+    padding-top: 6px;
+  }
+  .welcome-city section p {
+    margin: 8px auto 12px;
+  }
+  .welcome-city .panorama {
+    margin-top: -42px;
+  }
+  .welcome-city main {
+    gap: 6px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .welcome-city section {
+    animation: welcome-invite 0.46s ease-out both;
+  }
+  @keyframes welcome-invite {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+  }
+}
+/* The foot: the network, what the money is worth, and the one control of the moving lights. */
+.welcome-city footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  width: 100%;
+  padding-bottom: max(14px, env(safe-area-inset-bottom));
+  color: #e4ecff;
+}
+.welcome-city footer .motion {
+  gap: 7px;
+  min-height: 44px;
+  padding: 0 14px;
+  font: inherit;
+  letter-spacing: 0;
+  background: #ffffff0f;
+}
+@media (max-width: 550px) {
+  .welcome-city footer {
+    gap: 2px 12px;
+  }
+  .welcome-city main {
+    gap: 10px;
+  }
+}
+.welcome-city[data-moving='false'] .traveller {
+  opacity: 0;
+}
+.welcome-city .open {
+  font-weight: 550;
+  background: #ffffff12;
+}
+@media (max-width: 550px) {
+  .welcome-city .signature img {
+    width: 87px;
+  }
+  .welcome-city header {
+    padding-top: max(14px, env(safe-area-inset-top));
+  }
+}
+
+/* Display headings in the application's serif. */
+.welcome-city h1 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  text-wrap: balance;
+}
+.welcome-city h1 em {
+  font-family: inherit;
+  font-weight: inherit;
+  font-style: italic;
+}
+
+@media (max-width: 340px) {
+  .welcome-city h1 { font-size: min(40px, 11.8vw); }
+}

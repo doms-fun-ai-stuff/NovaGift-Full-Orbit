@@ -89,7 +89,7 @@ function looksPutOff(page: Page): string[] {
 const LOOKING_ONCE_MORE = 'NovaGift looked for payments for this project a moment ago and is looking once more. This takes about N seconds, and your wallet is not asked meanwhile.';
 
 async function fillGift(page: Page, inbox: string) {
-  await page.goto('/');
+  await page.goto('/create');
   await expect(page.getByTestId('gift-send')).toBeVisible();
   await page.getByTestId('gift-amount').fill('3');
   await page.getByTestId('gift-email').fill(inbox);
@@ -428,7 +428,7 @@ test('3a. The sender\'s tab closes right after approval: another browser finds t
   const since = new Date();
   const s = await hostBrowser(browser, rig, gift.sender);
   const prompts = countWalletPayments(s.page);
-  await s.page.goto('/');
+  await s.page.goto('/create');
   await expect(s.page.getByTestId('gift-send').or(s.page.getByTestId('gift-continue'))).toBeVisible();
   await s.page.waitForTimeout(3000);
   const frontDoor = squash(await s.page.locator('main').first().innerText());
@@ -581,7 +581,7 @@ test('3a. D1 neighbour: two tabs of the same browser share the payment\'s record
   expect([await prompts.released(), prompts.submitted()]).toEqual([0, 0]);
   // The front door in that browser knows the gift too, and sends it without another payment.
   const since = new Date();
-  await tab.goto('/');
+  await tab.goto('/create');
   await tab.getByTestId('gift-continue').click();
   await expect(tab.getByTestId('gift-sent')).toBeVisible({ timeout: SENT_TIMEOUT });
   await waitForOneMail(rig, { to: gift.inbox, since });
@@ -839,7 +839,7 @@ test('3a. D1, front door: Continue sending in a browser that lost the payment\'s
   const tab = await gift.context.newPage();
   const prompts = countWalletPayments(tab);
   const calls = apiCalls(tab);
-  await tab.goto('/');
+  await tab.goto('/create');
   await expect(tab.getByTestId('gift-continue')).toBeVisible();
   const said = await recordSaid(tab);
   await tab.getByTestId('gift-continue').click();

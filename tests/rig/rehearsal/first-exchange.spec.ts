@@ -124,7 +124,7 @@ async function sendGift(rig: Rig, from: Sender, name: string): Promise<Gift> {
   const since = new Date();
   const [askedBefore, sentBefore] = [from.wallet.payments, from.wallet.submissions];
   const { page } = from;
-  await page.goto('/');
+  await page.goto('/create');
   // The same tab may still show the last gift.
   const another = page.getByRole('button', { name: 'Send another gift' });
   await expect(page.getByTestId('gift-send').or(another).first()).toBeVisible();
@@ -814,7 +814,7 @@ test('A. The complete exchange: gift, claim, thank-you, read, and both people co
     const studio = await page.locator('main').innerText();
     expect(studio, 'the gift page says that it came, not what it says').not.toContain(PRESET);
     await page.goBack();
-    await expect(page).toHaveURL(/\/$/);
+    await expect(page).toHaveURL(/\/create$/);
     await expectBellNumber(page, 1, 5_000);
     await opensBell(page);
     expect(await opensNote(page), 'a read note can be opened again').toEqual(readBy(gift, PRESET));
@@ -1177,7 +1177,7 @@ test.describe('B. Variants, one gift and one sender each', () => {
     const text = 'Only for Jules: see you at noon.';
     await replies(maya, { own: text });
     timing(gift, { savedToOpenBellMs: await julesReads(gift, jules, text) });
-    await noteOf(jules).getByRole('link', { name: 'Back to Activity' }).click(); // the switch on "/" itself is E8
+    await noteOf(jules).getByRole('link', { name: 'Back to Activity' }).click(); // the switch on "/create" itself is E8
     await expect(jules).toHaveURL(/\/activity$/);
     // From here on, everything the page ever shows is kept (in the test, never in a record).
     const shown: Array<{ at: string; words: string }> = [];
@@ -1201,7 +1201,7 @@ test.describe('B. Variants, one gift and one sender each', () => {
     await opensBell(jules);
     expect(await itemsOf(jules).count(), 'no item of the first wallet is left').toBe(0);
     await gift.from.context.addInitScript({ content: watch });
-    for (const path of ['/', '/activity', '/studio/projects', `/studio/projects/${gift.projectId}`]) {
+    for (const path of ['/create', '/activity', '/studio/projects', `/studio/projects/${gift.projectId}`]) {
       await jules.goto(path);
       await expect(jules.locator('main')).toBeVisible();
       await jules.waitForTimeout(2_500); // every change meanwhile is kept
@@ -1500,7 +1500,7 @@ test.describe('E. Screen defects confirmed once: E9, E13 and E14 still fail, at 
     await expect(rowsOf(page).last()).toContainText('Opened');
     await expectBellNumber(page, 9, 10_000);
     // The other way in: the Activity page itself, without the bell.
-    await page.goto('/');
+    await page.goto('/create');
     await page.getByRole('link', { name: 'Activity', exact: true }).first().click();
     await expect(rowsOf(page)).toHaveCount(6);
   });
@@ -1537,7 +1537,7 @@ test.describe('E. Screen defects confirmed once: E9, E13 and E14 still fail, at 
   test('E10. once she is signed in, the header no longer asks her to sign in', async ({ browser }) => {
     const jules = await newSender(browser, loadRig());
     const { page } = jules;
-    await page.goto('/');
+    await page.goto('/create');
     await appStarted(page);
     await expect.poll(() => sessionOwner(page), { message: 'the page signs her in by itself' }).toBe(jules.keys.publicKey());
     await expectBellNumber(page, 0, 5_000); // the bell knows it
@@ -1739,13 +1739,13 @@ test.describe('P. Paying from two tabs of one browser', () => {
     const { page } = jules;
     const first = asksIn(page);
     const wallet = await walletStaysOpen(page);
-    await page.goto('/');
+    await page.goto('/create');
     await composeOn(page, inbox);
     await pressToCreate(page, () => page.getByTestId('gift-send').click());
     await expect.poll(() => wallet.isOpen(), { timeout: 30_000, message: 'her wallet request is open in the first tab' }).toBe(true);
     const tab = await jules.context.newPage();
     const second = asksIn(tab);
-    await tab.goto('/');
+    await tab.goto('/create');
     await tab.getByTestId('gift-start-over').click();
     await expect(tab.getByTestId('gift-error')).toContainText('so it cannot be started over. Answer the wallet first.');
     await tab.getByTestId('gift-continue').click();
@@ -1788,10 +1788,10 @@ test.describe('P. Paying from two tabs of one browser', () => {
     const since = await latestLedger(rig);
     const [one, two] = [jules.page, await jules.context.newPage()];
     const inboxes = [newInbox('gift-one'), newInbox('gift-two')];
-    await one.goto('/');
+    await one.goto('/create');
     await appStarted(one);
     await expect.poll(() => sessionOwner(one), { message: 'signed in' }).toBe(jules.keys.publicKey());
-    await two.goto('/');
+    await two.goto('/create');
     await composeOn(one, inboxes[0]);
     await composeOn(two, inboxes[1]);
     const asked = [asksIn(one), asksIn(two)];

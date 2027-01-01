@@ -1,0 +1,520 @@
+/* Ticket hosts only. Keep ticketUi shared with guests and the print layout
+   independent of the screen treatments below. */
+@media screen {
+  :is(.astra-events, .astra-event, .astra-live) {
+    --font-display: 'Inter Variable', sans-serif;
+    --host-ink: #101b37;
+    --host-paper: white;
+    --host-action: #1a3ce0;
+    --host-shadow: 0 5px 18px -8px #11235418;
+    --host-pad: clamp(16px, 2.6vw, 32px);
+    color: var(--host-ink);
+    font-family: var(--font-display);
+    letter-spacing: -.012em;
+    overflow-wrap: anywhere;
+  }
+
+  .dark :is(.astra-events, .astra-event, .astra-live) {
+    --host-ink: #f3f6ff;
+    --host-paper: #101b37;
+    --host-action: #aabaff;
+    --host-shadow: none;
+    color-scheme: dark;
+  }
+
+  :is(.astra-events, .astra-event) {
+    width: 100%;
+    max-width: 1060px;
+    padding: 0 0 32px;
+    margin-inline: auto;
+  }
+
+  /* The embedded host frame lacks the app layout's own insets. */
+  :is(.astra-events, .astra-event):not(.nova-shell *) { padding: 18px var(--host-pad) 32px; }
+  .astra-events { container: astra-events / inline-size; }
+  :is(.astra-events, .astra-event) nav[aria-label='Breadcrumb'] { margin-bottom: 15px; }
+  :is(.astra-events, .astra-event) nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 34px;
+    color: var(--host-action);
+    font-weight: 520;
+  }
+
+  :is(.astra-events, .astra-event) nav [aria-current] { color: var(--nv-muted); }
+  :is(.astra-events, .astra-event, .astra-live) :is(section, details[data-testid='live-playbook']) {
+    min-width: 0;
+    border: 1px solid var(--nv-line);
+    border-radius: 24px;
+    padding: var(--host-pad);
+    background: var(--nv-panel);
+    box-shadow: var(--host-shadow);
+  }
+
+  .astra-live details[data-testid='live-playbook'] { padding: 0; }
+  :is(.astra-events, .astra-event, .astra-live) [role='dialog'] { background: var(--nv-panel); }
+  :is(.astra-events, .astra-event, .astra-live) :is(h1, h2, h3) {
+    font-family: var(--font-display);
+    color: var(--host-ink);
+    font-weight: 510;
+    letter-spacing: -.04em;
+    line-height: 1.16;
+  }
+
+  :is(.astra-events, .astra-event, .astra-live) h2 {
+    font-size: clamp(24px, 2.55vw, 32px);
+    text-wrap: balance;
+  }
+
+  :is(.astra-events, .astra-event, .astra-live) h2 :is(span, time) { letter-spacing: -.01em; }
+  :is(.astra-events, .astra-event, .astra-live) :is(.text-slate-500, .text-slate-600) { color: var(--nv-muted); }
+  :is(.astra-events, .astra-event, .astra-live) :is(button, a).rounded-full {
+    max-width: 100%;
+    font-weight: 560;
+    letter-spacing: -.015em;
+    line-height: 1.35;
+  }
+
+  :is(.astra-events, .astra-event, .astra-live) :is(button, a).rounded-full > svg { flex-shrink: 0; }
+  :is(.astra-events, .astra-event, .astra-live) [data-testid='ticket-auth-required'] {
+    width: min(100%, 540px);
+    margin-inline: auto;
+    text-align: center;
+    text-wrap: pretty;
+  }
+
+  :is(.astra-events, .astra-event, .astra-live) .btn-granite-primary,
+  .astra-events :is([data-testid='ticket-event-new'], [data-testid='ticket-events-empty-new'], [data-testid='ticket-event-create-submit']),
+  .astra-event :is([data-testid='invite-one-submit'], [data-testid='invite-csv-check'], [data-testid='invite-contacts-check']) {
+    min-height: 48px;
+    padding: 10px 22px;
+    border: 0;
+    border-radius: 999px;
+    color: var(--host-paper);
+    background: var(--host-ink);
+    box-shadow: 0 5px 14px #0b195a16;
+    font: 570 15px/1.4 var(--font-display);
+    letter-spacing: -.02em;
+  }
+
+  /* The orbit is light artwork in both themes. Keep its buttons and type in dark ink. */
+  :is(.astra-events, .astra-event, .astra-live main) header {
+    min-height: 0;
+    border-radius: 25px;
+    background: #f0efff;
+    box-shadow: inset 0 0 0 1px #18245b0d;
+    color: #101b37;
+  }
+
+  :is(.astra-events, .astra-event, .astra-live main) header > img {
+    object-position: right center;
+  }
+
+  :is(.astra-events, .astra-event, .astra-live main) header > div[aria-hidden] {
+    background: linear-gradient(100deg, #f0f4ff 9%, #f0f4ffb3 50%, transparent 80%);
+  }
+
+  :is(.astra-events, .astra-event, .astra-live main) header > div:last-child {
+    padding: clamp(22px, 3.1vw, 40px) clamp(18px, 3.5vw, 44px);
+    gap: 11px;
+  }
+
+  :is(.astra-events, .astra-event) header > div:last-child > p {
+    width: min(70%, 62ch);
+    font-size: 12px;
+    font-weight: 610;
+    color: #203bbf;
+    letter-spacing: .115em;
+  }
+
+  :is(.astra-events, .astra-event, .astra-live main) header h1 {
+    max-width: 72%;
+    color: #101b37;
+    letter-spacing: -.045em;
+    font-size: clamp(34px, 4.9vw, 62px);
+    line-height: 1.08;
+    text-wrap: balance;
+  }
+
+  .astra-events header h1 + div { max-width: 40ch; color: #3c4a68; }
+  .astra-events header [data-testid='ticket-event-new'] { background: #101b37; color: white; }
+  .astra-event header [data-testid='ticket-event-live'] { background: #1a3ce0; color: white; }
+  .astra-event [data-testid='event-when'] { color: #27385b; }
+  :is(.astra-events, .astra-event) header > div > div:last-child { gap: 9px; }
+
+  /* Organizer list. Event Mode remains a separate target from the linked row. */
+  .astra-events section[aria-labelledby='ticket-events-heading'] {
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .astra-events [aria-labelledby='ticket-events-heading'] > div:first-child {
+    padding: 0;
+    gap: 10px;
+  }
+
+  .astra-events [data-testid='ticket-events-list'] {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    padding: 0;
+    gap: 14px;
+    margin-top: 16px;
+  }
+
+  .astra-events [data-testid='ticket-events-list'] > li {
+    min-width: 0;
+    padding: 0 var(--host-pad);
+    border: 1px solid var(--nv-line);
+    border-radius: 21px;
+    background: var(--nv-panel);
+    box-shadow: var(--host-shadow);
+  }
+
+  .astra-events [data-testid='ticket-event-row'] { padding-inline: 0; gap: 10px; }
+  .astra-events [data-testid='ticket-event-row'] h3 {
+    font-size: clamp(20px, 2.05vw, 25px);
+    font-weight: 530;
+    letter-spacing: -.03em;
+  }
+
+  .astra-events [data-testid='ticket-event-row'] .truncate {
+    overflow: visible;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .astra-events [data-testid='ticket-event-row'] > div > div:last-child {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 12px;
+  }
+
+  .astra-events [data-testid='ticket-event-row'] > div > div:last-child > div {
+    flex: 1 1 84px;
+    max-width: 220px;
+  }
+
+  .astra-events [data-testid='ticket-event-row'] + div { padding-inline: 0; }
+  .astra-events [data-testid='ticket-event-row-live'] { min-height: 44px; }
+
+  /* The verified event planner and invitation forms retain their own error states. */
+  :is(.astra-events, .astra-event, .astra-live) :is(
+    input:not([type='radio'], [type='checkbox'], [type='file']), select, textarea
+  ) {
+    min-width: 0;
+    max-width: 100%;
+    color: var(--nv-text);
+    font-weight: 440;
+    border-radius: 24px;
+    background-color: var(--nv-panel);
+  }
+
+  :is(.astra-events, .astra-event, .astra-live) textarea { border-radius: 16px; }
+  :is(.astra-events, .astra-event, .astra-live) :is(input, textarea)::placeholder { color: var(--nv-muted); }
+  :is(.astra-events, .astra-event, .astra-live) :is(
+    input:not([type='radio'], [type='checkbox'], [type='file']), select, textarea
+  ):not(:focus, [aria-invalid='true']) {
+    box-shadow: inset 0 0 0 1px var(--nv-muted);
+  }
+
+  :is(.astra-events, .astra-event, .astra-live) :is(input, select, textarea)[aria-invalid='true'] {
+    box-shadow: inset 0 0 0 2px #dc4057;
+  }
+
+  :is(.astra-events, .astra-event, .astra-live) :is(input, select, textarea):focus {
+    outline: 2px solid var(--host-action);
+    outline-offset: 2px;
+  }
+
+  :is(.astra-events, .astra-event, .astra-live) input[role='switch']:focus-visible + span {
+    outline: 2px solid var(--host-action);
+    outline-offset: 3px;
+  }
+
+  :is(.astra-events, .astra-event, .astra-live) :is(button, summary, a, [tabindex='-1']):focus-visible {
+    outline: 3px solid var(--host-action);
+    outline-offset: 3px;
+  }
+
+  :is(.astra-events, .astra-event, .astra-live main) header :is(button, a):focus-visible {
+    outline-color: #1a3ce0;
+  }
+
+  .astra-events .te-create { min-width: 0; }
+  .astra-events .te-create :is(fieldset, fieldset > div) { min-width: 0; }
+  .astra-events .te-create #te-create-title,
+  .astra-events .te-create legend.te-title {
+    font-weight: 510;
+    letter-spacing: -.045em;
+  }
+
+  .astra-events .te-create #te-create-title { font-size: clamp(30px, 3.2vw, 40px); }
+  .astra-events .te-create #te-capacity { max-width: min(100%, 12rem); }
+  .astra-events .te-create :is(label, legend:not(.te-title)) { font-weight: 560; }
+  .astra-events .te-create .te-art {
+    font-weight: 520;
+    border-radius: 24px;
+    min-width: 0;
+    line-height: 1.3;
+  }
+
+  .astra-events .te-create .te-art[aria-pressed='true'] {
+    background: var(--nv-tint);
+    color: var(--host-action);
+    border-color: currentColor;
+    box-shadow: inset 0 0 0 1px;
+  }
+
+  .astra-events .te-create .te-preview { border-radius: 23px; }
+  .astra-events .te-create .te-preview-name { font-weight: 510; letter-spacing: -.03em; }
+  .astra-events .te-create .te-preview-name button { font-size: 14px; }
+
+  /* Desktop planner. Keep the tab sequence of the existing form from top left
+     through venue, schedule and capacity, then the guest pass on the right. */
+  @container astra-events (min-width: 900px) {
+    .astra-events .te-create {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      grid-template-rows: auto auto auto 1fr;
+      align-items: start;
+      gap: 24px clamp(36px, 5cqi, 60px);
+    }
+
+    .astra-events .te-create > * { min-width: 0; margin-block: 0; grid-column: 1 / -1; }
+    .astra-events .te-create > div.space-y-5 { grid-column: 1; }
+    .astra-events .te-create > fieldset { grid-area: 2 / 2 / 5; }
+    .astra-events .te-create > fieldset > div.grid.gap-4 { grid-template-columns: minmax(0, 1fr); }
+    .astra-events .te-create > div:last-child { border-top: 1px solid var(--nv-line); padding-top: 22px; }
+  }
+
+  @container astra-events (min-width: 600px) {
+    .astra-events [data-testid='ticket-events-list'] > li {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .astra-events [data-testid='ticket-event-row'] { min-width: 0; flex: 1; }
+    .astra-events [data-testid='ticket-event-row'] + div { margin-top: 0; padding-block: 0; }
+  }
+
+  /* Counts, invitations, guest search and the live roster. */
+  .astra-event section[aria-label='Event at a glance'] dl { padding-inline: 0; gap: 0; }
+  .astra-event section[aria-label='Event at a glance'] dl:first-child > div {
+    min-width: 0;
+    padding-inline: clamp(9px, 1.45vw, 20px);
+    border-color: var(--nv-line);
+  }
+
+  .astra-event section[aria-label='Event at a glance'] dl:first-child > div:first-child { padding-left: 0; }
+  .astra-event section[aria-label='Event at a glance'] dl:first-child > div:last-child { padding-right: 0; }
+  .astra-event section[aria-label='Event at a glance'] dl:last-child {
+    border-color: var(--nv-line);
+    gap: 12px 20px;
+  }
+
+  .astra-event section[aria-label='Event at a glance'] dt {
+    font-weight: 510;
+    font-size: 13px;
+    line-height: 1.35;
+    color: var(--nv-muted);
+  }
+
+  .astra-event section[aria-label='Event at a glance'] dl:first-child dd {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-top: 7px;
+  }
+
+  .astra-event section[aria-label='Event at a glance'] dl:first-child dd > span:first-child {
+    font: 520 clamp(28px, 3.2vw, 40px)/1.1 var(--font-display);
+    letter-spacing: -.045em;
+    font-variant-numeric: tabular-nums;
+    color: var(--host-ink);
+  }
+
+  .astra-event #guests { scroll-margin-top: 100px; }
+  .astra-event #guests > div:first-child { flex-wrap: wrap; gap: 4px 14px; }
+  .astra-event #guests-heading time { font-size: 13px; }
+  .astra-event #add-guests-heading + p { max-width: 74ch; line-height: 1.55; }
+  .astra-event [role='tablist'] { max-width: 460px; background: var(--nv-fill); }
+  .astra-event [role='tab'] { font-weight: 540; color: var(--nv-muted); padding-inline: 5px; }
+  .astra-event [role='tab'][aria-selected='true'] {
+    color: var(--host-ink);
+    background: var(--nv-panel);
+    box-shadow: 0 2px 7px #10225419;
+  }
+
+  .astra-event [data-testid='invite-contacts'] [role='search'] > div { min-width: 0; }
+  .astra-event [data-testid='invite-review'] th { letter-spacing: .05em; }
+  .astra-event [data-testid='invite-review'] td { overflow-wrap: anywhere; }
+  .astra-event [data-testid='guest-roster'] [aria-label='Show guests'] {
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 2px 0;
+    margin-inline: 0;
+    overflow: visible;
+  }
+
+  .astra-event [aria-label='Show guests'] [aria-pressed='true'],
+  .astra-live [data-testid='live-entries-holds'][aria-pressed='true'] {
+    color: var(--host-paper);
+    background: var(--host-ink);
+  }
+
+  .astra-event [aria-label='Show guests'] [aria-pressed='false'] {
+    color: var(--nv-muted);
+    background: var(--nv-fill);
+  }
+
+  .astra-event [data-testid='guest-row'] { border-color: var(--nv-line); }
+  .astra-event [data-testid='guest-row'] p.truncate {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    overflow: visible;
+  }
+
+  .astra-event [data-testid='guest-name'] {
+    font-size: 17px;
+    line-height: 1.4;
+    font-weight: 570;
+    letter-spacing: -.025em;
+    color: var(--host-ink);
+  }
+
+  /* Event Mode is outside the shell. Keep the fixed bar and the QR's white quiet zone. */
+  .astra-live { background: var(--nv-page); }
+  .astra-live > :is(header, main),
+  .astra-live [data-testid='live-actions'] > div { max-width: 780px; }
+  .astra-live > header { flex-wrap: wrap; gap: 4px; padding-bottom: 12px; }
+  .astra-live > header a { flex: none; }
+  .astra-live main header h1 { font-size: clamp(28px, 5vw, 44px); }
+  .astra-live main header > div:last-child { padding: clamp(18px, 3vw, 28px); }
+  .astra-live main header p { max-width: 78%; color: #293858; }
+  .astra-live [data-testid='live-status'] { font-weight: 630; }
+  .astra-live [data-testid='live-as-of'] { color: #354461; }
+  .astra-live [data-testid='live-attendance'] h2 {
+    color: var(--nv-muted);
+    font-size: 13px;
+    letter-spacing: .09em;
+    font-weight: 620;
+  }
+
+  .astra-live [data-testid='live-attendance'] > p:first-of-type { flex-wrap: wrap; }
+  .astra-live [data-testid='live-attendance'] .font-antonio {
+    font-family: var(--font-display);
+    font-weight: 520;
+    letter-spacing: -.045em;
+    line-height: 1.08;
+  }
+
+  .astra-live [data-testid='live-checked-in'] { font-size: clamp(50px, 12vw, 70px); }
+  .astra-live [data-testid='live-capacity'] { font-size: clamp(22px, 6vw, 30px); color: var(--nv-muted); }
+  .astra-live [data-testid='live-attendance'] [role='group'] { min-width: 0; background: var(--nv-fill); }
+  .astra-live [data-testid='live-attendance'] [role='group'] dd { font-size: clamp(23px, 4.8vw, 29px); }
+  .astra-live [data-testid='live-attendance'] [role='group'] dt { color: var(--nv-muted); font-weight: 460; }
+  .astra-live [data-testid='live-entries'] > div:first-child { flex-wrap: wrap; }
+  .astra-live [data-testid='live-actions'] {
+    background: color-mix(in srgb, var(--nv-panel) 94%, transparent);
+    border-color: var(--nv-line);
+    box-shadow: 0 -8px 20px #0c153908;
+  }
+
+  .astra-live [data-testid='live-actions'] :is(a, button) {
+    padding-inline: 9px;
+    border-radius: 99px;
+    font-size: clamp(14px, 3.6vw, 16px);
+    font-weight: 580;
+    letter-spacing: -.02em;
+  }
+
+  .astra-live [data-testid='live-gate'] {
+    padding-inline: 12px;
+    min-height: 40px;
+    color: var(--nv-text);
+    background-color: var(--nv-fill);
+  }
+
+  .astra-live [data-testid='live-scan']:enabled { background: #1a3ce0; }
+  .astra-live main :is(input, button, a, summary) { scroll-margin-bottom: 158px; }
+  .astra-live :is([role='dialog'], [data-testid='live-actions']) :is(input, button, a) { scroll-margin-bottom: 0; }
+}
+
+@media screen and (min-width: 680px) {
+  .astra-live [data-testid='live-attendance'] > .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+@media screen and (max-width: 639px) {
+  :is(.astra-events, .astra-event, .astra-live) :is(section, details[data-testid='live-playbook'], header) {
+    border-radius: 19px;
+  }
+
+  :is(.astra-event, .astra-events) nav[aria-label='Breadcrumb'] { margin-bottom: 8px; }
+  :is(.astra-event, .astra-events) nav ol { gap: 4px; font-size: 13px; }
+  :is(.astra-events, .astra-event, .astra-live main) header > img {
+    object-position: 76% center;
+    opacity: .74;
+  }
+
+  :is(.astra-events, .astra-event, .astra-live main) header > div[aria-hidden] {
+    background: linear-gradient(105deg, #f0f4fff7 10%, #f0f4ffa6 65%, #f0f4ff35);
+  }
+
+  :is(.astra-events, .astra-event, .astra-live main) header h1,
+  :is(.astra-events, .astra-event) header > div:last-child > p { max-width: 100%; width: auto; }
+  .astra-event header > div > div:last-child > :first-child { width: 100%; }
+  .astra-event header > div > div:last-child > button { flex: 1; font-size: 14px; padding-inline: 8px; }
+  .astra-event section[aria-label='Event at a glance'] dl:first-child > div { padding: 12px 8px; }
+  .astra-event section[aria-label='Event at a glance'] dl:first-child > div:nth-child(odd) { padding-left: 0; }
+  .astra-event section[aria-label='Event at a glance'] dl:first-child > div:nth-child(even) { padding-right: 0; }
+  .astra-event #guests-heading time { display: block; margin: 6px 0 0; }
+  .astra-event [aria-label='Show guests'] button { font-size: 13px; padding-inline: 12px; }
+  .astra-event [data-testid='guest-row'] [role='group'] { gap: 7px; }
+  .astra-live [data-testid='live-entry-row'] { flex-wrap: wrap; }
+  .astra-live [data-testid='live-entry-row'] > div:first-child { flex: 1 1 132px; }
+}
+
+@media screen and (max-width: 375px) {
+  .astra-events .te-create .te-art { font-size: 13px; padding-inline: 5px; }
+  .astra-event [role='tab'] { font-size: 13px; padding-inline: 3px; }
+  .astra-event [data-testid='invite-contacts'] [role='search'] { flex-wrap: wrap; }
+  .astra-event [data-testid='invite-contacts'] [role='search'] > div { flex: 1 1 150px; }
+  .astra-live > header > span { gap: 4px; }
+  .astra-live > header > span > span:last-child { font-size: 9px; letter-spacing: .085em; }
+  .astra-live > header a { padding-inline: 3px; }
+}
+
+@media screen and (hover: hover) {
+  .astra-events [data-testid='ticket-event-row']:hover h3 { color: var(--host-action); }
+  .astra-event [aria-label='Show guests'] button[aria-pressed='false']:hover { color: var(--host-action); }
+  .astra-event header [data-testid='ticket-event-live']:hover,
+  .astra-live [data-testid='live-scan']:enabled:hover { background: #172eb6; }
+}
+
+@media screen and (prefers-reduced-motion: reduce) {
+  :is(.astra-events, .astra-event, .astra-live) * {
+    transition: none !important;
+    animation: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Display headings in the application's serif. */
+@media screen {
+  :where(:has(> :is(.astra-events, .astra-event, .astra-live))) {
+    --event-title-family: var(--font-display);
+  }
+  :is(.astra-events, .astra-event, .astra-live main) header h1,
+  .astra-events .te-create #te-create-title,
+  .astra-events #ticket-events-heading,
+  .astra-events [data-testid='ticket-events-empty'] > h2 {
+    font-family: var(--event-title-family, var(--font-display));
+    font-weight: 400;
+    min-inline-size: 0;
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+  }
+}

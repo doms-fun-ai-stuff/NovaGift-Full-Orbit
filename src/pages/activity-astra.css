@@ -1,0 +1,256 @@
+/* Astra Activity. The existing page owns both the dashboard and the private notes. */
+.nv-activity-page {
+  --activity-paper: linear-gradient(117deg, #fafbff 4%, #f0f5ff 52%, #e6edfb);
+  --activity-line: #dce5f3;
+  --activity-ink: #0b1e3b;
+  --activity-text: #405477;
+  --activity-field: #fff;
+  --activity-label: #193659;
+  --activity-border: #c8d6e9;
+  --activity-hover: #edf3ff;
+  --activity-selected: #153662;
+  --activity-on: #fff;
+  --activity-ring: #2352be;
+  max-width: 1260px;
+  margin-inline: auto;
+  font-family: 'Inter Variable', sans-serif;
+}
+.light .nv-activity-page {
+  --nv-text: #0c1935;
+  --nv-muted: #52617a;
+  --nv-ink: #2148bf;
+  --nv-action: #1d41ed;
+}
+.dark .nv-activity-page {
+  --activity-paper: linear-gradient(117deg, #111c31 4%, #192b49 52%, #2a4265);
+  --activity-line: #344666;
+  --activity-ink: #f6f8ff;
+  --activity-text: #cddbf2;
+  --activity-field: #101b31;
+  --activity-label: #f1f5ff;
+  --activity-border: #637ba2;
+  --activity-hover: #243858;
+  --activity-selected: #e9f0ff;
+  --activity-on: #0b1e3b;
+  --activity-ring: #a9caff;
+}
+
+.nv-activity-page .nv-activity .nv-directory > .st-banner {
+  min-height: clamp(182px, 18.5cqi, 257px);
+  border-radius: 22px;
+  color: var(--activity-ink);
+  background: var(--activity-paper);
+  box-shadow: inset 0 0 0 1px var(--activity-line);
+}
+.nv-activity-page .nv-directory > .st-banner .st-banner-body {
+  width: 100%;
+}
+.nv-activity-page .nv-directory > .st-banner .st-banner-body h1 {
+  font: 510 clamp(52px, 6cqi, 78px)/1.08 'Inter Variable', sans-serif;
+  letter-spacing: -.05em;
+  color: var(--activity-ink);
+}
+.nv-activity-page .nv-directory > .st-banner .st-banner-body > p {
+  max-width: 53%;
+  color: var(--activity-text);
+  font-size: clamp(13px, 1.35cqi, 18px);
+  line-height: 1.5;
+  text-wrap: balance;
+}
+
+/* The original 2159 × 728 sheet includes lettering and imitation controls.
+   Reuse Astra's globe, two envelopes and fine arc only. The base CSS keeps
+   the picture hidden on browsers without masking. */
+@supports (mask-image: linear-gradient(black, transparent)) {
+  .nv-activity-page .nv-activity .nv-directory > .st-banner .nv-banner-art {
+    display: block;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    transform: none;
+    mask-image: none;
+    filter: drop-shadow(0 9px 8px #26366125);
+  }
+  .nv-activity-page .nv-directory > .st-banner .nv-banner-art img {
+    width: 84%;
+    height: auto;
+    min-width: 0;
+    max-width: none;
+    inset: 51% 1.5% auto auto;
+    transform: translateY(-50%);
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 2159 728'%3E%3Cellipse cx='1602' cy='360' rx='224' ry='208'/%3E%3Cpath d='M1091 430L1347 376L1395 513L1141 565Z M1877 225L2049 170L2090 266L1916 321Z'/%3E%3Cpath fill='none' stroke='black' stroke-width='3' d='M1114 495C970 442 1214 303 1390 317M1808 300Q1873 311 1907 289'/%3E%3C/svg%3E");
+    mask-size: 100% 100%;
+    mask-repeat: no-repeat;
+  }
+}
+
+.nv-activity-page .nv-directory .st-banner .st-banner-actions > .st-btn {
+  min-height: 42px;
+  border: 1px solid var(--activity-border);
+  border-radius: 999px;
+  background: var(--activity-field);
+  color: var(--activity-label);
+  box-shadow: 0 3px 10px #14396408;
+  transition: none;
+}
+.nv-activity-page .nv-directory .st-banner .st-banner-actions > .st-btn:not(.st-primary):hover {
+  border-color: var(--activity-ring);
+  background: var(--activity-hover);
+}
+.nv-activity-page .nv-directory .st-banner .st-banner-actions > .st-btn.st-primary {
+  border-color: transparent;
+  background: var(--activity-selected);
+  color: var(--activity-on);
+}
+
+/* Preserve the separate signed-out, loading, empty and error messages. */
+.nv-activity-page .nv-directory > .st-panel {
+  border-radius: 18px;
+  box-shadow: 0 4px 18px -10px #081a3726;
+}
+.nv-activity-page .nv-directory > .st-panel.st-empty {
+  padding: 32px 16px;
+}
+.nv-activity-page .nv-directory > .st-empty:has(> a.st-primary) {
+  padding-block: clamp(26px, 4cqi, 56px);
+}
+.nv-activity-page .st-empty > p {
+  max-width: 56ch;
+  margin-inline: auto;
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+}
+.nv-activity-page :is(.st-empty, .ng-thanks-list) .st-btn {
+  min-height: 44px;
+  max-width: 100%;
+  white-space: normal;
+  text-wrap: balance;
+  line-height: 1.4;
+}
+.nv-activity-page :is(.st-empty, .ng-thanks-list) .st-btn.st-primary {
+  color: var(--nv-panel);
+  background: var(--nv-text);
+  box-shadow: 0 3px 10px #061a4314;
+}
+.nv-activity-page :is(.st-empty, .ng-thanks-list) .st-btn.st-primary:not(:disabled):hover {
+  background: color-mix(in srgb, var(--nv-text) 86%, #5488d3);
+}
+
+.nv-activity-page .nv-activity-table thead th {
+  background: color-mix(in srgb, var(--nv-fill) 68%, var(--nv-panel));
+  font-weight: 600;
+}
+.nv-activity-page .nv-activity-table td:first-child .st-row > [aria-hidden] {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  color: var(--activity-ring);
+  background: color-mix(in srgb, #699ae0 16%, var(--nv-panel));
+  font-size: 16px;
+}
+.nv-activity-page .nv-activity-table td:nth-child(3) {
+  color: var(--nv-text);
+  font-weight: 550;
+}
+.nv-activity-page .nv-activity-table .st-inline-action {
+  min-height: 40px;
+  min-width: 44px;
+  color: var(--activity-ring);
+  text-underline-offset: 4px;
+  text-decoration: underline color-mix(in srgb, currentColor 40%, transparent);
+}
+.nv-activity-page .nv-activity-table .st-inline-action:is(:hover, :focus-visible) {
+  text-decoration-color: currentColor;
+}
+.nv-activity-page .ng-thanks-list .ng-thanks-list-title {
+  font-family: 'Inter Variable', sans-serif;
+  letter-spacing: -.035em;
+  scroll-margin-block-start: 9rem;
+}
+.nv-activity-page .ng-thanks-list .ng-thanks-item-meta {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.nv-activity-page .ng-thanks-list .ng-thanks-item {
+  row-gap: 8px;
+  text-align: start;
+}
+.nv-activity-page :is(a, button, .ng-thanks-list-title):focus-visible,
+.nv-activity-page .nv-directory .st-banner .st-banner-actions > .st-btn:focus-visible {
+  outline: 3px solid var(--activity-ring);
+  outline-offset: 3px;
+}
+
+@container dashboard (max-width: 785px) {
+  .nv-activity-page .nv-directory > .st-banner .st-banner-body h1 {
+    font-size: clamp(28px, 8.2cqi, 48px);
+  }
+}
+@container dashboard (max-width: 760px) {
+  .nv-activity-page .nv-activity-table tr {
+    grid-template-columns: minmax(0, 1fr) minmax(0, .9fr);
+  }
+  .nv-activity-page .nv-activity-table .st-status {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .nv-activity-page .nv-activity-table .st-status::before {
+    flex-shrink: 0;
+  }
+}
+@container dashboard (max-width: 670px) {
+  .nv-activity-page .nv-directory > .st-banner .nv-banner-art img {
+    width: min(104%, 500px);
+    top: max(30%, min(62px, 10.1cqi + 10px));
+    right: 0;
+  }
+  .nv-activity-page .nv-directory > .st-banner .st-banner-body > p {
+    max-width: 46%;
+    font-size: 12px;
+    line-height: 1.45;
+  }
+  .nv-activity-page .nv-directory .st-banner .st-banner-actions {
+    margin-top: 22px;
+    gap: 8px;
+  }
+  .nv-activity-page .nv-directory .st-banner .st-banner-actions > .st-btn {
+    min-height: 44px;
+    gap: 4px;
+    padding-inline: 11px;
+    font-size: 12px;
+  }
+}
+@container dashboard (max-width: 345px) {
+  .nv-activity-page .nv-directory > .st-banner .st-banner-body h1 {
+    font-size: clamp(25px, 9.15cqi, 30px);
+  }
+  .nv-activity-page .nv-directory .st-banner .st-banner-actions > .st-btn {
+    min-width: 44px;
+    padding-inline: 8px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nv-activity-page :is(.animate-spin, .st-btn, .ng-thanks-item) {
+    transition: none;
+    animation: none;
+  }
+}
+@media (forced-colors: active) {
+  .nv-activity-page .nv-activity .nv-directory > .st-banner .nv-banner-art {
+    display: none;
+  }
+  .nv-activity-page :is(a, button, .ng-thanks-list-title):focus-visible,
+  .nv-activity-page .nv-directory .st-banner .st-banner-actions > .st-btn:focus-visible {
+    outline-color: Highlight;
+  }
+}
+
+/* Display headings in the application's serif. */
+.nv-activity-page .nv-directory > .st-banner .st-banner-body h1,
+.nv-activity-page .ng-thanks-list .ng-thanks-list-title {
+  font-family: var(--font-display);
+  font-weight: 400;
+  text-wrap: balance;
+}

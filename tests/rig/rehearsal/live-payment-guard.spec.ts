@@ -73,7 +73,7 @@ test('Payment check: what fits is paid, one payment beyond the allowance never r
 
     await test.step('a page that asks the faucet for money gets none', async () => {
       const wallet = Keypair.random().publicKey();
-      await guest.page.goto('/');
+      await guest.page.goto('/create');
       const answer = await guest.page.evaluate((url) => fetch(url).then((res) => 'HTTP ' + res.status, () => 'no answer'), `${rig.horizon}/friendbot?addr=${wallet}`);
       expect(answer).toBe('no answer');
       expect(await balance(rig, wallet)).toBeNull();

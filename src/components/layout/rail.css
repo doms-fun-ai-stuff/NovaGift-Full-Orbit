@@ -1,41 +1,5 @@
-/* The rail beside the page and the same rail in the phone's drawer (Sidebar.tsx, AppLayout.tsx). In the dark theme it is
-   a piece of night sky, in the light theme a white card, so its colours are its own. The rail and the page move on one
-   curve. */
-.nova-shell {
-  --ng-ease: 355ms cubic-bezier(0.25, 0.86, 0.22, 1);
-}
-/* Also for what stands beside the shell and leaves the rail its width: the privacy box (ConsentBanner.tsx). */
-@media (width > 990px) {
-  .nova-shell,
-  .nova-shell ~ * {
-    --rail: clamp(281px, 21vw, 308px);
-  }
-  .nova-shell[data-rail='narrow'],
-  .nova-shell[data-rail='narrow'] ~ * {
-    --rail: 96px;
-  }
-  .nova-shell[data-moves='true'] .nova-rail {
-    transition: width var(--ng-ease);
-  }
-  .nova-shell[data-moves='true'] .nova-content,
-  .nova-shell[data-moves='true'] ~ section {
-    transition: margin-left var(--ng-ease);
-  }
-  .nova-shell .nova-rail {
-    padding: 14px 0 14px 14px;
-  }
-  .nova-shell .nova-header {
-    border-bottom: 0;
-    background: transparent;
-  }
-  .nova-shell .nova-content main {
-    padding-top: 12px;
-  }
-}
-.nova-shell .nova-content {
-  overflow-anchor: none;
-}
-
+/* The menu that the header's button opens (Sidebar.tsx, Header.tsx). In the dark theme it is a piece of night sky, in the
+   light theme a white card, so its colours are its own. */
 .ng-menu {
   --edge: #ffffff26;
   --ink: #fff;
@@ -97,7 +61,7 @@
   outline-offset: 1px;
 }
 .ng-menu[data-motion='false'] * {
-  transition: none;
+  transition: none !important; /* also the arrow of Studio, whose own rule is more exact */
 }
 .ng-label {
   white-space: nowrap;
@@ -497,87 +461,6 @@
   height: 0;
   margin: 0;
 }
-@media (width > 990px) {
-  .nova-shell[data-moves='true'] .ng-menu[data-motion='true'] .ng-cover {
-    transition:
-      max-height var(--ng-ease),
-      opacity 0.18s 0.09s,
-      margin var(--ng-ease);
-  }
-  .nova-shell[data-moves='true'] .ng-menu[data-motion='true'] .ng-label {
-    transition: opacity 0.18s 0.07s;
-  }
-}
-
-/* The handle that folds the rail: a bump in its edge, with an arrow when it is near. Drawn at its final size, two
-   pixels over the solid edge. */
-.ng-collapse {
-  position: absolute;
-  top: 50%;
-  left: calc(100% - 8px);
-  transform: translateY(-50%);
-  width: 32px;
-  height: 88px;
-  border-radius: 12px;
-  color: #fff;
-}
-.ng-tab {
-  position: absolute;
-  top: 50%;
-  left: 6px;
-  width: var(--tab-width, 9px);
-  height: var(--tab-height, 62px);
-  transform: translateY(-50%);
-  fill: #000;
-  shape-rendering: geometricPrecision;
-}
-/* On the white card the handle is white too, and its curve carries the card's edge on. The curve starts inside the edge
-   and leaves it a tenth of the way down: up to there only the edge shows, then the one line fades into the other. */
-.light .ng-collapse {
-  color: var(--nv-muted);
-}
-.light .ng-tab {
-  fill: var(--nv-panel);
-  /* The line's own colour gave 1.2 to 1 on the light page: this one gives 3.6. */
-  stroke: color-mix(in srgb, var(--nv-line) 15%, var(--nv-faint));
-  mask-image: linear-gradient(transparent 7%, black 17%, black 83%, transparent 93%);
-}
-.light .ng-tab path {
-  vector-effect: non-scaling-stroke;
-}
-.ng-collapse > svg:last-child {
-  position: absolute;
-  top: calc(50% - 8px);
-  left: 10px;
-  opacity: var(--arrow-opacity, 0);
-  transform: translateX(var(--arrow-offset, -7px));
-  stroke-width: 2.3;
-}
-.ng-menu[data-motion='true'] + .ng-collapse .ng-tab {
-  transition:
-    width var(--ng-ease),
-    height var(--ng-ease);
-}
-.ng-menu[data-motion='true'] + .ng-collapse > svg:last-child {
-  transition:
-    opacity 0.14s,
-    transform 0.22s;
-}
-.nova-rail:hover .ng-collapse,
-.ng-collapse:focus-visible {
-  --tab-width: 26px;
-  --tab-height: 88px;
-  --arrow-opacity: 1;
-  --arrow-offset: 0px;
-}
-@media (hover: none), (pointer: coarse) {
-  .ng-collapse {
-    --tab-width: 26px;
-    --tab-height: 88px;
-    --arrow-opacity: 1;
-    --arrow-offset: 0px;
-  }
-}
 
 /* A low window */
 @media (max-height: 790px) and (width > 990px) {
@@ -593,7 +476,7 @@
   }
 }
 
-/* The drawer on a phone or a tablet */
+/* In the drawer */
 .nova-drawer .ng-menu {
   --row: clamp(36px, 4.75dvh, 44px);
   --space: 9px;

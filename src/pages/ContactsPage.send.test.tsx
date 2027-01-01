@@ -39,7 +39,7 @@ afterEach(() => {
 it('takes the address along when the username still belongs to it, or there was none', async () => {
   const api = open(book(maya));
   await press();
-  await vi.waitFor(() => expect(arrived()).toEqual(['/', { contact: { name: 'Maya', wallet: GUEST_A } }]));
+  await vi.waitFor(() => expect(arrived()).toEqual(['/create', { contact: { name: 'Maya', wallet: GUEST_A } }]));
   expect(requestsOf(api).filter((r) => r.key === 'GET /api/contacts')).toHaveLength(2);
   expect(requestsOf(api).some((r) => r.key.startsWith('POST'))).toBe(false); // it uses up none of the counted checks
 });
@@ -47,7 +47,7 @@ it('takes the address along when the username still belongs to it, or there was 
 it('takes neither address along when the username now belongs to another wallet', async () => {
   open(book(maya), book({ ...maya, nameMoved: true }));
   await press();
-  await vi.waitFor(() => expect(arrived()).toEqual(['/', { contact: { name: 'Maya', nameMoved: true } }]));
+  await vi.waitFor(() => expect(arrived()).toEqual(['/create', { contact: { name: 'Maya', nameMoved: true } }]));
   expect(screen.getByTestId('arrived').textContent).not.toContain(GUEST_A);
 });
 
@@ -79,7 +79,7 @@ describe('the contact was changed after its row was drawn', () => {
     expect(screen.getByRole('row', { name: /Maya/ })).toHaveTextContent(shown);
     expect(arrived()[0]).toBe('/contacts');
     await press();
-    await vi.waitFor(() => expect(arrived()[0]).toBe('/'));
+    await vi.waitFor(() => expect(arrived()[0]).toBe('/create'));
     expect(arrived()[1].contact).toMatchObject(change);
   });
 
@@ -87,7 +87,7 @@ describe('the contact was changed after its row was drawn', () => {
     const other = book({ ...maya, id: 'c2', displayName: 'Noah' });
     const api = open(book(maya), other, book(maya));
     await press();
-    await vi.waitFor(() => expect(arrived()).toEqual(['/', { contact: { name: 'Maya', wallet: GUEST_A } }]));
+    await vi.waitFor(() => expect(arrived()).toEqual(['/create', { contact: { name: 'Maya', wallet: GUEST_A } }]));
     expect(api.mock.calls.map(([url]) => String(url)).filter((url) => url.includes('/api/contacts')).at(-1)).toContain('q=Maya&page=1');
   });
 });

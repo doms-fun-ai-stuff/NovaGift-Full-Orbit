@@ -8,6 +8,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import userEvent from '@testing-library/user-event';
 import { cleanup, render, screen, waitFor, within } from '@/test-utils';
 import { mockApi } from '@/test/apiMocks';
+import { Link } from 'react-router-dom';
 import { Header } from './Header';
 
 const panels = () => [...document.querySelectorAll('div.fixed.nh-menu')];
@@ -32,7 +33,7 @@ describe('the header control group', () => {
     const names = within(group)
       .getAllByRole('button')
       .map((button) => (button.getAttribute('aria-label') ?? button.textContent ?? '').replace(/,.*/, ''));
-    expect(names).toEqual(['Toggle theme', 'XLM price', 'Connect a wallet to see your Aura Points', 'Balance', 'Notifications', 'Connect wallet']);
+    expect(names).toEqual(['Toggle theme', 'XLM price', 'Rewards. Connect a wallet to see your Aura Points', 'Balance', 'Notifications', 'Connect wallet']);
   });
 
   it('in the drawer Escape closes the results of the search first, and the drawer with the next press', async () => {
@@ -93,6 +94,33 @@ describe('the header control group', () => {
     await user.keyboard('{Escape}');
     expect(panels()).toHaveLength(0);
     expect(screen.getByRole('button', { name: 'Balance' })).toHaveFocus();
+  });
+
+  it.each([['XLM price', /^XLM price/], ['Notifications', /^Notifications, /], ['Balance', 'Balance']])('by the keyboard alone: %s closes when the menu opens, and is not back when the menu closes', async (_what, name) => {
+    const user = userEvent.setup();
+    render(<Header />);
+    screen.getByRole('button', { name }).focus();
+    await user.keyboard('{Enter}');
+    expect(panels()).toHaveLength(1);
+    screen.getByRole('button', { name: 'Open navigation' }).focus(); // no pointer: nothing was pressed outside the panel
+    expect(panels()).toHaveLength(1);
+    await user.keyboard('{Enter}');
+    expect(screen.getByRole('dialog', { name: 'Navigation' })).toBeVisible();
+    expect(panels()).toHaveLength(0);
+    await user.keyboard('{Escape}');
+    expect(screen.queryByRole('dialog')).toBeNull();
+    expect(panels()).toHaveLength(0);
+  });
+
+  it('by the keyboard alone: an open panel closes when another page is opened', async () => {
+    const user = userEvent.setup();
+    render(<><Header /><Link to="/guide">A link of the page</Link></>);
+    screen.getByRole('button', { name: /^XLM price/ }).focus();
+    await user.keyboard('{Enter}');
+    expect(panels()).toHaveLength(1);
+    screen.getByRole('link', { name: 'A link of the page' }).focus();
+    await user.keyboard('{Enter}');
+    expect(panels()).toHaveLength(0);
   });
 
   it('has a sheet at 601 px and below, moves a panel in only when motion is on, and never covers the page', () => {

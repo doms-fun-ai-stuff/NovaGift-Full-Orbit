@@ -208,7 +208,7 @@ test.describe('Front door: what the form keeps when the wallet changes', () => {
     const started = Date.now();
     const sender = await switchableSender(browser, rig);
     const page = sender.page;
-    await page.goto('/');
+    await page.goto('/create');
     await expect(page.getByTestId('gift-send')).toBeVisible();
     await walletButton(page, true).click(); // a visitor with no wallet connected
     await expect(page.getByTestId('gift-connect')).toBeVisible();

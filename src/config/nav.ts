@@ -30,7 +30,7 @@ export const NAV: NavItem[] = [
   { 
     id: "create", 
     label: "Create", 
-    path: "/", 
+    path: "/create", 
     icon: React.createElement(Gift, { className: "w-5 h-5" }), 
     weights: { sender: 10 } 
   },

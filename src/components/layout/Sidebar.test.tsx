@@ -6,6 +6,7 @@ import { useLocation } from 'react-router-dom';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { mockApi, requestsOf } from '@/test/apiMocks';
 import { signInHost, signOutHost } from '@/test/auraFixture';
+import { giftMade, giftsChanged } from '@/lib/projectLists';
 import { Sidebar } from './Sidebar';
 
 const LIST = 'GET /api/qr/projects';
@@ -34,7 +35,7 @@ describe('the ways through', () => {
   it('has every link by its own name, once, and none to a page that does not exist', () => {
     mockApi({});
     open();
-    const places = { 'NovaGift home': '/', Overview: '/overview', Create: '/', Open: '/open', Contacts: '/contacts', Activity: '/activity', Projects: '/studio/projects', 'Gift Studio': '/skins', Guide: '/guide', Settings: '/settings' };
+    const places = { 'NovaGift home': '/home', Overview: '/overview', Create: '/create', Open: '/open', Contacts: '/contacts', Activity: '/activity', Projects: '/studio/projects', 'Gift Studio': '/skins', Guide: '/guide', Settings: '/settings' };
     for (const [name, href] of Object.entries(places)) expect(screen.getByRole('link', { name })).toHaveAttribute('href', href);
     // The card with the picture is the one other link; it leads to the list of projects.
     const others = screen.getAllByRole('link').filter((link) => !(( link.getAttribute('aria-label') ?? link.textContent!.trim()) in places));
@@ -228,6 +229,72 @@ describe('the project list', () => {
     expect(await screen.findByText(/^Too many requests came from your internet address/)).toBeVisible();
     expect(screen.getByRole('link', { name: 'Projects' })).toHaveTextContent('Projects3 projects');
     expect(screen.getByRole('option')).toBeVisible();
+  });
+
+  it('opened after something was sent: no figure until the list is read again, and the search does not deny what is new', async () => {
+    signInHost();
+    let answer = () => {};
+    const later = new Promise<void>((done) => (answer = done));
+    const queryClient = new QueryClient({ defaultOptions: { queries: { retry: false, staleTime: 10_000 } } });
+    mockApi({ [LIST]: { body: { projects: ROWS } } });
+    const before = render(<Sidebar />, { queryClient });
+    await waitFor(() => expect(screen.getByRole('link', { name: 'Projects' })).toHaveTextContent('Projects3 projects'));
+    before.unmount(); // the menu is closed
+    act(() => giftsChanged(queryClient));
+    vi.stubGlobal('fetch', async () => {
+      await later;
+      return new Response(JSON.stringify({ projects: [...ROWS, row('p4', 'Gift for Ines')] }), { headers: { 'Content-Type': 'application/json' } });
+    });
+    render(<Sidebar />, { queryClient });
+    expect(screen.getByRole('link', { name: 'Projects' })).toHaveTextContent(/^Projects$/);
+    await userEvent.setup().type(search(), 'ines');
+    expect(screen.getByText('Loading your projects…')).toBeVisible();
+    expect(screen.getByRole('link', { name: 'Projects' })).toHaveTextContent(/^Projects$/);
+    await act(async () => answer());
+    await waitFor(() => expect(screen.getByRole('link', { name: 'Projects' })).toHaveTextContent('Projects4 projects'));
+    expect(found()).toEqual(['Gift for Ines']);
+  });
+
+  it('open while a gift is made: the list is read at once, "Loading" stands there only while it is, and a failure gives its reason', async () => {
+    signInHost();
+    const queryClient = new QueryClient({ defaultOptions: { queries: { retry: false, staleTime: 10_000 } } });
+    mockApi({ [LIST]: { body: { projects: ROWS } } });
+    render(<Sidebar />, { queryClient });
+    const link = screen.getByRole('link', { name: 'Projects' });
+    await waitFor(() => expect(link).toHaveTextContent('Projects3 projects'));
+    await userEvent.setup().type(search(), 'ines');
+    expect(screen.getByText('No project has that name.')).toBeVisible();
+    const answers: Array<(response: Response) => void> = [];
+    vi.stubGlobal('fetch', () => new Promise<Response>((answer) => answers.push(answer)));
+    act(() => giftMade(queryClient)); // says that the list is old, and reads nothing
+    await waitFor(() => expect(answers).toHaveLength(1));
+    expect(queryClient.isFetching()).toBe(1);
+    expect(screen.getByText('Loading your projects…')).toBeVisible();
+    expect(link).toHaveTextContent(/^Projects$/);
+    await act(async () => answers[0](new Response('{}', { status: 404, headers: { 'Content-Type': 'application/json' } })));
+    expect(await screen.findAllByText('Projects are not available right now.')).toHaveLength(2);
+    expect(screen.queryByText('Loading your projects…')).toBeNull();
+    expect(link, 'no figure of before the gift').toHaveTextContent(/^Projects$/);
+    await act(() => new Promise((done) => setTimeout(done, 50)));
+    expect(answers, 'it does not ask again by itself').toHaveLength(1);
+  });
+
+  it('a reading by the clock, with nothing changed, takes no figure away', async () => {
+    signInHost();
+    const queryClient = new QueryClient({ defaultOptions: { queries: { retry: false, staleTime: 10_000 } } });
+    mockApi({ [LIST]: { body: { projects: ROWS } } });
+    const before = render(<Sidebar />, { queryClient });
+    await waitFor(() => expect(screen.getByRole('link', { name: 'Projects' })).toHaveTextContent('Projects3 projects'));
+    before.unmount();
+    render(<Sidebar />, { queryClient }); // opened on a list that is fresh: nothing is read for it
+    const link = screen.getByRole('link', { name: 'Projects' });
+    expect(link).toHaveTextContent('Projects3 projects');
+    vi.stubGlobal('fetch', () => new Promise(() => {}));
+    act(() => void queryClient.refetchQueries({ queryKey: ['studio', 'projects', 'list'] }));
+    await waitFor(() => expect(queryClient.isFetching()).toBe(1));
+    expect(link).toHaveTextContent('Projects3 projects');
+    await userEvent.setup().type(search(), 'zebra');
+    expect(screen.getByText('No project has that name.')).toBeVisible();
   });
 
   // The clock of the Overview reads for the rail too, and with the server down it does so every half minute.

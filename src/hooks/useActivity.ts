@@ -1,5 +1,7 @@
 import { useQuery } from '@tanstack/react-query';
 import { fetchReceivedGifts } from '@/api/activity.api';
+import { messageForError } from '@/api/errorMessages';
+import { errorFromResponse } from '@/api/http';
 import { shouldRetryProjectsQuery } from '@/lib/api/retryPolicy';
 import { isRateLimited } from '@/lib/moneyFreshness';
 import { authHeaders, getSessionToken } from '@/lib/session';
@@ -89,15 +91,13 @@ export function useActivity(filters: ActivityFilters = {}) {
       });
 
       if (!response.ok) {
-        const errorData = await response.json().catch(() => null);
-        const errorMessage = errorData?.error || `Failed to fetch activity (${response.status})`;
-        throw new Error(errorMessage);
+        throw await errorFromResponse(response); // in words: the server's `error` is a code, not a sentence
       }
 
       const result: ActivityResponse = await response.json();
 
       if (!result.ok || !result.data) {
-        throw new Error(result.error || 'Invalid activity data format');
+        throw new Error(messageForError(result.error));
       }
 
       return result.data;

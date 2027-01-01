@@ -131,7 +131,7 @@ async function maya(browser: Browser, { wallet, onLedger = false }: { wallet?: K
 /** A gift by email from the front page, with the design the form shows. Returns its project. */
 async function emailGift(from: Person, to: string, amount: string, { arrived = false, expiresIn }: { arrived?: boolean; expiresIn?: string } = {}): Promise<string> {
   const { page } = from;
-  if (!arrived) await page.goto('/');
+  if (!arrived) await page.goto('/create');
   await expect(page.getByTestId('gift-send')).toBeVisible({ timeout: 60_000 });
   await writeGift(page, { amount, email: to, senderName: from.name, note: NOTE });
   if (expiresIn) await page.getByLabel('Link expires in').selectOption({ label: expiresIn });
@@ -277,7 +277,7 @@ test('H-4, after; H-1, H-2 again. Holo Blue unlocks once, goes into the next dra
   const { page, keys } = jules;
 
   await test.step('the panel says 10 points and Holo Blue unlocked; the studio page says so once', async () => {
-    await page.goto('/');
+    await page.goto('/create');
     await expect(points(page)).toHaveText('10', { timeout: 60_000 });
     await openPanel(page);
     await expect(panel(page).getByTestId('aura-panel-gifts')).toHaveText('1 gift delivered');
@@ -416,7 +416,7 @@ test('H-6, the alert. Ari opens "Holo Blue unlocked" in the bell: Holo Blue itse
   const { page, keys } = ari;
 
   await test.step('one alert since the failed payment was paid; pressing it opens its own design, and the page does not repeat it', async () => {
-    await page.goto('/');
+    await page.goto('/create');
     await bellSays(page, 1);
     await openBell(page);
     await expect(alertFor(page, 'Holo Blue')).toHaveCount(1);
@@ -627,7 +627,7 @@ test('H-6. A gift to a wallet counts like any other, once its payment is confirm
 
 test('With gifts to a wallet off, the form offers none', async () => {
   test.skip(boundGifts, 'this rig makes gifts to a wallet: H-6 runs instead');
-  await jules.page.goto('/');
+  await jules.page.goto('/create');
   await expect(jules.page.getByTestId('gift-send')).toBeVisible({ timeout: 60_000 });
   await expect(jules.page.getByTestId('gift-delivery')).toHaveCount(0);
 });
@@ -684,13 +684,13 @@ test('The header has one control for the Aura Points, on a desktop screen and on
   const visitor = await browser.newContext({ baseURL: rig.web });
   extra.push(visitor);
   for (const page of [jules.page, await tab(phone)]) {
-    await page.goto('/');
+    await page.goto('/create');
     await expect(points(page)).toHaveText(/^\d+$/, { timeout: 60_000 });
     await expect(headerControls(page)).toHaveCount(1);
     await expect(headerControls(page).and(header(page)), 'and it is the one that shows the points').toBeVisible();
   }
   const stranger = await tab(visitor);
-  await stranger.goto('/');
+  await stranger.goto('/create');
   await expect(headerControls(stranger).first()).toBeVisible({ timeout: 60_000 });
   await expect(headerControls(stranger)).toHaveCount(1);
 });

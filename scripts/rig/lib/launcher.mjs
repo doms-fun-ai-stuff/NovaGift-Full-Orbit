@@ -285,6 +285,7 @@ export const stopLine = (session, provable = bootOf() !== null) =>
 function printWelcome(mode, ports, manager, web, logs) {
   console.log(`
 NovaGift Studio rig is up (${mode} mode)
+  Welcome       ${web}/welcome
   Studio        ${web}/studio/projects
   Mail inbox    ${loopbackUrl(ports.mail, '/')}   (every email the app sends lands here)
   API health    ${loopbackUrl(ports.api, '/api/health')}${mode === 'sim' ? `

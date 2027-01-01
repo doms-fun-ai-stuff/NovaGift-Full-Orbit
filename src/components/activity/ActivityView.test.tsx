@@ -221,7 +221,7 @@ describe('the gifts this wallet has sent and received', () => {
     render(<ActivityView />);
     const empty = (await screen.findByText('No activity found')).parentElement!;
     expect(empty).toHaveTextContent('A gift is listed here once you have sent it, or once its payment to this wallet is confirmed.');
-    expect(within(empty).getByRole('link', { name: 'Create a gift' })).toHaveAttribute('href', '/');
+    expect(within(empty).getByRole('link', { name: 'Create a gift' })).toHaveAttribute('href', '/create');
     fireEvent.click(screen.getByRole('button', { name: 'Sent' }));
     expect(empty).toHaveTextContent('This wallet has not sent a gift yet.');
     fireEvent.click(screen.getByRole('button', { name: 'Received' }));

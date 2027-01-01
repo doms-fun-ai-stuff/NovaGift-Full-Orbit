@@ -156,7 +156,7 @@ describe('whose points the panel shows', () => {
     mockApi({});
     const onConnect = vi.fn();
     render(pill(null, onConnect));
-    await userEvent.click(screen.getByRole('button', { name: 'Connect a wallet to see your Aura Points' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Rewards. Connect a wallet to see your Aura Points' }));
     expect(onConnect).toHaveBeenCalledTimes(1);
     noPanel();
   });
@@ -168,7 +168,7 @@ describe('whose points the panel shows', () => {
     act(() => clearSessionToken());
     rerender(pill(HOST));
     stop();
-    const signIn = await within(panel()).findByRole('button', { name: 'Sign in to see your Aura Points' });
+    const signIn = await within(panel()).findByRole('button', { name: 'Rewards. Sign in to see your Aura Points' });
     expect(panel()).not.toHaveTextContent(/\d+ AP|delivered/);
     expect(within(panel()).queryAllByTestId('aura-design')).toEqual([]);
     login.mockResolvedValue({ token: fakeSessionToken(), publicKey: HOST });

@@ -213,7 +213,7 @@ describe('Gift Studio', () => {
     render(
       <Routes>
         <Route path="/skins" element={<SkinStudio />} />
-        <Route path="/" element={<Create />} />
+        <Route path="/create" element={<Create />} />
       </Routes>,
       { routerProps: { initialEntries: ['/skins'] } }
     );

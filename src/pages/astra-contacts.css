@@ -1,0 +1,449 @@
+/* Contacts only. The editor is in a Radix portal outside the page. */
+.astra-contacts,
+.np-modal:has(.nc-fields) {
+  --book-ink: #f5f7ff;
+  --book-muted: #bbc9de;
+  --book-accent: #b4bdff;
+  --book-edge: #344666;
+  --book-wash: linear-gradient(117deg, #111c31 4%, #192b49 52%, #2a4265);
+}
+.light .astra-contacts,
+.light .np-modal:has(.nc-fields) {
+  --book-ink: #101b37;
+  --book-muted: #405477;
+  --book-accent: #1a3ce0;
+  --book-edge: #dce5f3;
+  --book-wash: linear-gradient(117deg, #fafbff 4%, #f0f5ff 52%, #e6edfb);
+}
+.astra-contacts .nv-directory {
+  max-width: 1260px;
+  margin-inline: auto;
+  gap: 16px;
+  font-family: 'Inter Variable', sans-serif;
+  letter-spacing: -.012em;
+  color: var(--book-ink);
+}
+.astra-contacts.st-signin {
+  max-width: 520px;
+  padding: clamp(20px, 4vw, 44px);
+  border-color: var(--book-edge);
+  background: var(--book-wash);
+}
+.astra-contacts.st-signin > svg {
+  justify-self: center;
+  color: var(--book-accent);
+}
+.astra-contacts.st-signin h1,
+.astra-contacts .nc-table .nc-empty h3,
+.np-modal:has(.nc-fields) .np-heading h2 {
+  font: 510 clamp(26px, 3vw, 36px)/1.14 'Inter Variable', sans-serif;
+  letter-spacing: -.045em;
+  color: var(--book-ink);
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.np-modal:has(.nc-fields) .np-heading h2 { font-size: 24px; }
+
+/* The supplied sheet also contains a rendered title and controls. Only
+   reveal its masked illustration. The actual heading remains selectable. */
+.astra-contacts.nv-contacts .nv-directory > .st-banner {
+  padding: 20px clamp(18px, 5cqi, 64px);
+  min-height: clamp(120px, 19cqi, 240px);
+  background: var(--book-wash);
+  color: var(--book-ink);
+  border-radius: 22px;
+  box-shadow: inset 0 0 0 1px var(--book-edge);
+}
+.astra-contacts.nv-contacts .nv-directory .st-banner h1 {
+  font: 510 clamp(38px, 5.1cqi, 68px)/1.05 'Inter Variable', sans-serif;
+  letter-spacing: -.045em;
+  color: var(--book-ink);
+}
+.astra-contacts.nv-contacts .nv-directory .st-banner .st-banner-body {
+  width: 50%;
+}
+.astra-contacts.nv-contacts .nv-directory .st-banner .st-banner-body > p {
+  margin: 9px 0 0;
+  font-size: clamp(13px, 1.42cqi, 18px);
+  line-height: 1.45;
+  color: var(--book-muted);
+}
+@supports (mask-image: linear-gradient(black, black)) {
+  .astra-contacts.nv-contacts .nv-directory .st-banner .nv-banner-art {
+    display: block;
+    inset: 0;
+    height: 100%;
+    transform: none;
+    mask: none;
+    filter: drop-shadow(0 9px 8px #26366125);
+  }
+  .astra-contacts .nv-directory .st-banner .nv-banner-art img,
+  .astra-contacts .nv-directory .st-banner .nv-banner-art::after {
+    position: absolute;
+    inset: 50% 2% auto auto;
+    width: 76%;
+    height: auto;
+    max-width: none;
+    min-width: 0;
+    aspect-ratio: 2159 / 728;
+    transform: translateY(-50%);
+  }
+  .astra-contacts .nv-directory .st-banner .nv-banner-art img {
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 2159 728'%3E%3Cpath d='M1024 364L1441 140H1685L1906 180Q1967 191 1935 221L1934 286Q1962 305 1923 327L1598 558Q1559 589 1497 571L1031 452Q1004 449 1001 410Q999 382 1024 364Z M1087 405L1129 414Q1098 429 1074 467Q1058 491 1039 503L1050 515Q1090 505 1086 528Q1115 512 1110 533Q1128 554 1095 549Q1086 573 1057 558Q1021 558 1034 532Q1011 531 1022 515L1011 510Q994 518 965 509Q916 502 884 543Q866 570 831 582Q843 565 852 531Q865 487 917 468Q957 455 1006 470L1032 466Q1076 407 1087 405Z M1752 558L1774 518L1806 498Q1804 479 1825 475L1904 408Q1913 397 1934 387L2067 290C2082 282 2106 297 2108 316Q2107 339 2078 361L2005 422L1959 450L1850 525L1834 527L1819 542Q1780 540 1752 558Z'/%3E%3C/svg%3E");
+    mask-size: 100% 100%;
+    mask-repeat: no-repeat;
+  }
+  /* The binding ends at the top of the original artwork. The small
+     continuation shares its scale and coordinates with the mask. */
+  .astra-contacts .nv-directory .st-banner .nv-banner-art::after {
+    content: '';
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 2159 728'%3E%3Cdefs%3E%3ClinearGradient id='leather'%3E%3Cstop stop-color='%230f5bad'/%3E%3Cstop offset='.15' stop-color='%2301367c'/%3E%3Cstop offset='.45' stop-color='%23051d44'/%3E%3Cstop offset='1' stop-color='%2304112c'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath fill='url(%23leather)' d='M1429 147L1484 117Q1500 108 1532 112L1708 144L1650 144L1570 142L1450 142Z'/%3E%3Cg fill='none' stroke-linecap='round'%3E%3Cpath d='M1429 147L1484 117Q1500 108 1532 112L1708 144' stroke='%236387bb' stroke-width='2'/%3E%3Cpath d='M1450 141L1489 121Q1506 113 1534 117L1683 141' stroke='%2370b2ff' stroke-width='1.6' stroke-dasharray='6 5'/%3E%3Cpath d='M1468 144L1504 126Q1519 119 1541 122L1653 142M1481 144L1508 131Q1521 124 1540 127L1621 141' stroke='%23dcb279' stroke-width='2.2'/%3E%3C/g%3E%3C/svg%3E") center / 100% 100% no-repeat;
+  }
+}
+
+/* Server totals and the actual selection. */
+.astra-contacts .nc-metrics {
+  margin: 6px 0;
+  row-gap: 14px;
+}
+.astra-contacts .nc-metric {
+  display: flex;
+  align-items: center;
+  gap: clamp(8px, 1.2cqi, 16px);
+}
+.astra-contacts .nc-metric > svg {
+  flex: none;
+  width: 21px;
+  height: 21px;
+  stroke-width: 1.65;
+  color: var(--nv-muted);
+}
+.astra-contacts .nc-metric-name { font-size: 13px; }
+.astra-contacts .nc-metrics .st-value {
+  margin: 1px 0 0;
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -.04em;
+}
+.astra-contacts .nv-directory .st-panel {
+  border-radius: 18px;
+  box-shadow: none;
+}
+.astra-contacts .nv-directory .nc-tools {
+  padding: 16px 0 0;
+  border: 0;
+  border-top: 1px solid var(--nv-line);
+  border-radius: 0;
+  background: transparent;
+}
+.astra-contacts .st-btn {
+  min-height: 40px;
+  box-shadow: none;
+  border-color: var(--nv-line);
+}
+.astra-contacts .nc-bar > .st-row {
+  justify-content: flex-end;
+  margin-inline-start: auto;
+  gap: 8px;
+}
+.astra-contacts .nc-bar > .st-row .st-primary,
+.astra-contacts .nc-empty .st-primary,
+.astra-contacts .nc-csv-go .st-primary,
+.np-modal:has(.nc-fields) .np-footer .st-primary {
+  background: var(--book-ink);
+  color: var(--nv-panel);
+}
+.astra-contacts .nc-bar > .st-row .st-primary:enabled:hover,
+.astra-contacts .nc-empty .st-primary:enabled:hover,
+.astra-contacts .nc-csv-go .st-primary:enabled:hover,
+.np-modal:has(.nc-fields) .np-footer .st-primary:enabled:hover {
+  box-shadow: 0 3px 10px #07173325;
+  background: color-mix(in srgb, var(--book-accent) 25%, var(--book-ink));
+}
+.astra-contacts .nc-delete:disabled { color: var(--nv-muted); }
+.astra-contacts .nc-bar svg {
+  flex: none;
+  width: 17px;
+  height: 17px;
+  stroke-width: 1.75;
+  color: inherit;
+}
+
+/* Keep the native search input visible and in its original tab order. */
+.astra-contacts .nc-filters {
+  flex: 1 1 580px;
+  gap: 10px;
+}
+.astra-contacts .nc-filters .st-search {
+  flex: 1 1 236px;
+  min-height: 50px;
+  padding-inline: 15px;
+  border-color: var(--nv-line);
+  box-shadow: 0 2px 5px #1221500b;
+}
+.astra-contacts .nc-filters .st-search input::placeholder {
+  color: var(--nv-muted);
+  opacity: 1;
+}
+.astra-contacts .nc-filters > .st-row {
+  flex: 1 1 auto;
+  max-width: 420px;
+  padding: 4px;
+  gap: 2px;
+  background: var(--nv-fill);
+  border: 1px solid color-mix(in srgb, var(--nv-line) 65%, transparent);
+  border-radius: 28px;
+}
+.astra-contacts .nc-filters > .st-row :is(.st-btn, .nn-link) {
+  flex: 1 1 auto;
+  gap: 6px;
+  padding: 6px clamp(8px, 1.15cqi, 16px);
+  min-height: 40px;
+  font-size: 13px;
+  font-weight: 560;
+  border-radius: 22px;
+  color: var(--nv-muted);
+  border: 1px solid transparent;
+  background: transparent;
+}
+.astra-contacts .nc-filters > .st-row .nn-link {
+  color: var(--book-accent);
+  white-space: nowrap;
+}
+.astra-contacts .nc-filters > .st-row .st-btn:enabled:hover {
+  border-color: transparent;
+  background: color-mix(in srgb, var(--nv-panel) 65%, transparent);
+  color: var(--book-accent);
+}
+.astra-contacts .nc-filters > .st-row .st-btn[aria-pressed='false']:enabled:hover {
+  background: transparent;
+  box-shadow: none;
+  color: var(--book-accent);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.astra-contacts.nv-contacts .nc-filters > .st-row .st-btn[aria-pressed='true'],
+.astra-contacts.nv-contacts .nc-filters > .st-row .st-btn[aria-pressed='true']:enabled:hover {
+  color: var(--book-accent);
+  background: var(--nv-panel);
+  border-color: transparent;
+  box-shadow: 0 2px 5px #1221501a, 0 6px 16px #12215008;
+}
+.astra-contacts .nc-filters > .st-row .st-btn svg { color: inherit; }
+.astra-contacts :is(button, summary, input[type='checkbox'], textarea):focus-visible,
+.astra-contacts .st-search:focus-within {
+  outline: 2px solid var(--book-accent);
+  outline-offset: 2px;
+}
+
+/* Rows and the existing empty and no-match states. */
+.astra-contacts .nc-table thead th { border-top: 0; }
+.astra-contacts .nc-table tbody tr:has(input:checked) {
+  background: color-mix(in srgb, var(--nv-tint) 58%, var(--nv-panel));
+}
+.astra-contacts .nc-table input { accent-color: var(--book-accent); }
+.astra-contacts .nc-person {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  overflow-wrap: anywhere;
+}
+.astra-contacts .nc-initials {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  color: #146558;
+  background: #d7f3ee;
+  font-size: 14px;
+  font-weight: 590;
+  letter-spacing: -.035em;
+  line-height: 1;
+}
+.astra-contacts .nc-initials::before { content: attr(data-initials); }
+.astra-contacts .nc-initials[data-tone='1'] { color: #8e2765; background: #f7d6ee; }
+.astra-contacts .nc-initials[data-tone='2'] { color: #5e4795; background: #ebe0ff; }
+.astra-contacts .nc-initials[data-tone='3'] { color: #265397; background: #deecff; }
+.astra-contacts .nc-initials[data-tone='4'] { color: #904622; background: #ffe4d4; }
+.astra-contacts .nc-tag { padding: 3px 10px; }
+.astra-contacts .nc-tag.is-vip { color: #7a4f08; background: #fff0cc; }
+.astra-contacts .nc-tag.is-team { color: #146558; background: #dcf5ef; }
+.astra-contacts .nc-tag.is-friends { color: #67459b; background: #ede6ff; }
+.astra-contacts .nc-actions {
+  align-items: center;
+  gap: 6px 14px;
+}
+.astra-contacts .nc-actions > .nn-link {
+  min-height: 40px;
+  text-decoration: none;
+  color: var(--nv-muted);
+}
+.astra-contacts .nc-actions > .nn-link:enabled:hover {
+  text-decoration: underline;
+  color: var(--book-accent);
+}
+/* SendToContact can also return help text, or nothing. Only the
+   actual button gets a gift icon and a tinted background. */
+.astra-contacts .nc-send {
+  position: relative;
+  min-width: 0;
+}
+.astra-contacts .nc-send:has(> svg:only-child),
+.astra-contacts .nc-send:not(:has(> button)) > svg { display: none; }
+.astra-contacts .nc-send > svg {
+  position: absolute;
+  inset: 50% auto auto 14px;
+  transform: translateY(-50%);
+  width: 16px;
+  height: 16px;
+  stroke-width: 1.75;
+  color: var(--book-accent);
+  pointer-events: none;
+}
+.astra-contacts .nc-send:has(button:disabled) > svg { opacity: .55; }
+.astra-contacts .nc-send button.nn-link {
+  display: block;
+  min-height: 40px;
+  padding: 9px 15px 9px 37px;
+  border-radius: 24px;
+  font-size: 13px;
+  font-weight: 550;
+  text-decoration: none;
+  color: var(--book-accent);
+  background: color-mix(in srgb, var(--book-accent) 6%, var(--nv-panel));
+}
+.astra-contacts .nc-send button.nn-link:enabled:hover {
+  background: color-mix(in srgb, var(--book-accent) 12%, var(--nv-panel));
+}
+
+/* Native disclosure. The editor and row results are still the CSV form. */
+.astra-contacts .nv-directory .nc-csv { padding: 0; }
+.astra-contacts .nc-csv summary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 50px;
+  padding: 12px var(--space);
+  border-radius: 17px;
+  list-style: none;
+  color: var(--book-accent);
+  font-size: 14px;
+  font-weight: 560;
+}
+.astra-contacts .nc-csv summary::-webkit-details-marker { display: none; }
+.astra-contacts .nc-csv summary:hover { background: var(--nv-fill); }
+.astra-contacts .nc-csv summary > svg {
+  flex: none;
+  width: 17px;
+  height: 17px;
+  stroke-width: 1.75;
+}
+.astra-contacts .nc-csv summary > svg:last-child {
+  margin-inline-start: auto;
+  transition: transform .18s ease;
+}
+.astra-contacts .nc-csv [open] summary > svg:last-child { transform: rotate(180deg); }
+.astra-contacts .nc-csv-body {
+  grid-template-columns: minmax(0, 1fr);
+  padding: 0 var(--space) var(--space);
+  margin-top: 6px;
+}
+.astra-contacts .nc-csv-body .nc-csv-text {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  min-height: 148px;
+  overflow-wrap: anywhere;
+}
+.astra-contacts .nc-result { border-color: var(--book-edge); }
+.astra-contacts .nc-result li { overflow-wrap: anywhere; }
+
+@container dashboard (min-width: 771px) {
+  .astra-contacts .nc-table { table-layout: fixed; }
+  .astra-contacts .nc-table th:first-child { width: 44px; }
+  .astra-contacts .nc-table th:nth-child(2) { width: 32%; }
+  .astra-contacts .nc-table th:nth-child(3) { width: 18%; }
+  .astra-contacts .nc-table th:nth-child(5) { width: 110px; }
+  .astra-contacts .nc-table th:last-child { width: 204px; }
+  .astra-contacts .nc-wallet { max-width: 100%; }
+}
+@container dashboard (min-width: 771px) and (max-width: 950px) {
+  .astra-contacts .nc-table th:nth-child(2) { width: 29%; }
+  .astra-contacts .nc-table th:nth-child(3) { width: 14%; }
+  .astra-contacts .nc-person { gap: 8px; }
+  .astra-contacts .nc-tag { padding-inline: 7px; }
+}
+@container dashboard (max-width: 850px) {
+  .astra-contacts .nc-filters { flex-basis: 100%; }
+  .astra-contacts .nc-filters .st-search { max-width: none; }
+}
+@container dashboard (max-width: 770px) {
+  .astra-contacts .nc-table tbody tr {
+    grid-template-columns: 16px minmax(0, 1fr);
+    gap: 8px 12px;
+  }
+  .astra-contacts .nc-table tbody td:first-child:not(.nc-empty) { margin-top: 12px; }
+  .astra-contacts .nc-table tbody td:nth-child(6) { grid-area: auto / 2 / auto / -1; }
+  .astra-contacts .nc-actions { gap: 6px 20px; }
+  .astra-contacts .nc-table .nc-tags {
+    justify-content: flex-end;
+    min-width: 0;
+  }
+  .astra-contacts .nc-table td.nc-empty { padding-inline: 16px; }
+}
+@container dashboard (max-width: 670px) {
+  .astra-contacts .nv-directory .st-banner .nv-banner-art img,
+  .astra-contacts .nv-directory .st-banner .nv-banner-art::after {
+    width: 77%;
+    right: 0;
+  }
+  .astra-contacts .nc-filters .st-search,
+  .astra-contacts .nc-filters > .st-row {
+    flex-basis: 100%;
+    max-width: none;
+  }
+  .astra-contacts .nc-filters .st-search { min-height: 46px; }
+  .astra-contacts .nc-filters .st-search input,
+  .astra-contacts .nc-csv-body .nc-csv-text { font-size: 16px; }
+  .astra-contacts .nc-bar .st-btn { padding-inline: 12px; }
+  .astra-contacts .nc-filters > .st-row :is(.st-btn, .nn-link) {
+    min-height: 38px;
+    padding-inline: 6px;
+  }
+}
+@container dashboard (max-width: 420px) {
+  .astra-contacts.nv-contacts .nv-directory .st-banner h1 { font-size: 10cqi; }
+  .astra-contacts .nc-metric-name { font-size: 12px; }
+  .astra-contacts .nc-metric > svg,
+  .astra-contacts .nc-filters > .st-row svg { display: none; }
+  .astra-contacts .nc-person { gap: 8px; }
+  .astra-contacts .nc-initials { width: 32px; font-size: 12px; }
+  .astra-contacts .nc-table tbody td:first-child:not(.nc-empty) { margin-top: 9px; }
+  .astra-contacts .nc-filters > .st-row :is(.st-btn, .nn-link) {
+    padding-inline: 4px;
+    font-size: 12px;
+  }
+  .astra-contacts .nc-csv summary { gap: 7px; font-size: 13px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .astra-contacts .st-btn,
+  .astra-contacts .nc-csv summary > svg:last-child,
+  .np-modal:has(.nc-fields) .st-btn { transition: none; }
+}
+@media (forced-colors: active) {
+  .astra-contacts .nc-filters > .st-row .st-btn[aria-pressed='true'] { outline: 1px solid Highlight; }
+  .astra-contacts .nc-send button.nn-link { text-decoration: underline; }
+}
+
+/* Display headings in the application's serif. */
+.astra-contacts.nv-contacts .nv-directory .st-banner h1,
+.astra-contacts.st-signin h1,
+.astra-contacts .nc-table .nc-empty h3,
+.np-modal:has(.nc-fields) .np-heading h2 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  text-wrap: balance;
+}

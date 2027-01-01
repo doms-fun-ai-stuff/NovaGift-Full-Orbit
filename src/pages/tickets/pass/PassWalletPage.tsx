@@ -32,6 +32,7 @@ import { usePassWallet } from './usePassWallet';
 import { PassDialog, type Sheet, type WalletState } from './PassDialog';
 import { canReview, fromOverview, previewUrl, usePreviewFrame } from './usePreviewFrame';
 import './wallet.css';
+import './clover-wallet.css';
 
 type View = 'wallet' | 'face' | 'qr';
 function useMotion() {
@@ -392,19 +393,27 @@ export default function PassWalletPage() {
     document.title = 'Pass wallet · NovaGift';
   }, []);
   return (
-    <div ref={root} className="pass-wallet" data-ink={dark} data-embedded={inShell}>
+    <div ref={root} className="pass-wallet ng-clover" data-ink={dark} data-embedded={inShell}>
       {!inShell && (
         <header className="pw-header">
           <div>
             <div className="pw-brand">
-              <img src="/NovaGift-Signature.svg" width="100" height="55" alt="NovaGift" />
               {canReview ? (
-                <a className="pw-link" href={previewUrl(fromOverview ? 'passes' : 'overview')}>
-                  <ArrowLeft />
-                  {fromOverview ? 'Back to NovaGift' : 'Overview'}
-                </a>
+                <>
+                  <img src="/NovaGift-Signature.svg" width="100" height="55" alt="NovaGift" />
+                  <a className="pw-link" href={previewUrl(fromOverview ? 'passes' : 'overview')}>
+                    <ArrowLeft />
+                    {fromOverview ? 'Back to NovaGift' : 'Overview'}
+                  </a>
+                </>
               ) : (
-                <span>Pass wallet</span>
+                <>
+                  <Link className="pw-link" to="/home" aria-label="Back to NovaGift">
+                    <ArrowLeft />
+                    <img src="/NovaGift-Signature.svg" width="100" height="55" alt="" />
+                  </Link>
+                  <span>Pass wallet</span>
+                </>
               )}
             </div>
             <button

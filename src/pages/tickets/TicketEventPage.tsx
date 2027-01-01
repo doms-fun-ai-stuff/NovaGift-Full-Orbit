@@ -15,6 +15,7 @@ import { HostLoadError, StudioTicketGate } from './StudioTicketGate';
 import { inShell } from './pass/usePreviewFrame';
 import { TicketBreadcrumbs } from './TicketEventsPage';
 import { EventPhasePill, Field, LoadingBlock, Notice, Surface, TButton, TicketDialog, TicketHero, inputClass } from './ticketUi';
+import './astra-host.css';
 
 /** A secondary button on the always-light hero art keeps dark type in both themes. */
 const ON_ART = 'bg-white/90! text-slate-900! ring-slate-300! hover:bg-white!';
@@ -299,7 +300,7 @@ function EventBody({ id }: { id: string }) {
 export default function TicketEventPage() {
   const { id = '' } = useParams<{ id: string }>();
   return (
-    <div className="mx-auto w-full max-w-3xl px-4 pb-16 pt-5 sm:px-6 sm:pt-8" data-testid="ticket-event-page">
+    <div className="astra-event mx-auto w-full max-w-3xl px-4 pb-16 pt-5 sm:px-6 sm:pt-8" data-testid="ticket-event-page">
       <div className="flex items-center justify-between gap-3">
         <TicketBreadcrumbs trail={[{ label: 'Studio', to: '/studio/projects' }, { label: 'Ticket events', to: '/studio/events' }, { label: 'Event' }]} />
       </div>

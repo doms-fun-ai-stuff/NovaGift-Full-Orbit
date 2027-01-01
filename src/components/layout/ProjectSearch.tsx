@@ -7,13 +7,15 @@ import { transformProjectsToSearchItems } from '@/lib/api/projects';
 interface ProjectSearchProps {
   /** The list as it is loaded. The search looks through that and asks for nothing. */
   list: ReturnType<typeof useProjectList>;
+  /** Something changed since the list was read, and it was not read again yet. */
+  outdated?: boolean;
   /** In the narrow rail: a button in place of the field, which opens the rail. */
   compact: boolean;
   onExpand?: () => void;
   onNavigate?: () => void;
 }
 
-export function ProjectSearch({ list, compact, onExpand, onNavigate }: ProjectSearchProps) {
+export function ProjectSearch({ list, outdated = false, compact, onExpand, onNavigate }: ProjectSearchProps) {
   const id = useId();
   const navigate = useNavigate();
   const input = useRef<HTMLInputElement>(null);
@@ -30,7 +32,12 @@ export function ProjectSearch({ list, compact, onExpand, onNavigate }: ProjectSe
     ? undefined
     : !list.signedIn
       ? 'Connect your wallet to search your projects.'
-      : (list.problem ?? (list.projects ? 'No project has that name.' : 'Loading your projects…'));
+      : (list.problem ??
+        (list.projects && !outdated
+          ? 'No project has that name.'
+          : list.reading
+            ? 'Loading your projects…'
+            : 'The latest list of your projects is not here yet.'));
 
   // The keyboard moves the choice through a list that is longer than its box.
   const chosen = open && found.length ? id + Math.min(at, found.length - 1) : undefined;

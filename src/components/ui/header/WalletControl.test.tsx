@@ -14,8 +14,12 @@ import { Header } from '@/components/layout/Header';
 const named = (name: string) => document.querySelectorAll(`button[aria-label="${name}"]`);
 const control = () => document.querySelector('.nova-wallet-switch') as HTMLElement;
 const live = () => document.querySelector('body > [aria-live="polite"]') as HTMLElement;
-/** The words a person sees in the button, without what is drawn or only said. */
-const words = (button: Element) => button.querySelector('.nh-words')?.textContent;
+/** The words a person sees in the button, without what is drawn or only said (.nh-rest: shell.css takes it out of sight). */
+const words = (button: Element) => {
+  const seen = button.querySelector('.nh-words')?.cloneNode(true) as Element | undefined;
+  seen?.querySelectorAll('.nh-rest').forEach((rest) => rest.remove());
+  return seen?.textContent;
+};
 const connected = { connected: true, publicKey: HOST };
 const before = useWalletStore.getState();
 
@@ -31,13 +35,14 @@ afterEach(() => {
 });
 
 describe('the wallet control in the header', () => {
-  it('says "Connect wallet" in words to somebody with no wallet connected, and connects in one press', async () => {
+  it('shows the word "Connect", is named "Connect wallet", to somebody with no wallet connected, and connects in one press', async () => {
     const connect = vi.fn(async () => ({ publicKey: '', connected: false, outcome: 'cancelled' as const }));
     useWalletStore.setState({ connect });
     render(<Header />);
     expect(named('Connect wallet')).toHaveLength(1);
     expect(named('Disconnect wallet')).toHaveLength(0);
-    expect(words(named('Connect wallet')[0])).toBe('Connect wallet');
+    expect(words(named('Connect wallet')[0])).toBe('Connect');
+    expect(screen.getByRole('button', { name: 'Connect wallet' })).toBe(named('Connect wallet')[0]);
     expect(control().querySelector('.nh-address')).toBeNull();
     await userEvent.click(named('Connect wallet')[0]);
     expect(connect).toHaveBeenCalledTimes(1);
@@ -105,9 +110,9 @@ describe('the wallet control in the header', () => {
     expect(live()).toHaveTextContent(/^Wallet selection cancelled$/);
   });
 
-  it('gives up words where the header is narrow, never a control or the hint', () => {
+  it('gives up words where the header is narrow, never the word Connect, a control or the hint', () => {
     const css = fs.readFileSync(path.resolve(__dirname, './wallet.css'), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
     const hidden = [...css.matchAll(/([^{}]+)\{[^{}]*(display: none|clip-path)[^{}]*\}/g)].map((rule) => rule[1].trim());
-    expect(hidden).toEqual(['.nova-wallet .nova-total', '.nova-wallet .nova-balance span', '.nova-connect .nh-words', '.nh-address']);
+    expect(hidden).toEqual(['.nova-wallet .nova-total', '.nova-wallet .nova-balance span', '.nh-address']);
   });
 });

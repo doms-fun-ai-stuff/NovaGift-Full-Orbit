@@ -74,6 +74,14 @@ export async function guestBrowser(browser: Browser, rig: Rig, phone = false, pe
   return { context, page: await newPage(context) };
 }
 
+/** Opens the menu with the header's button, as a person does for the pages that have no tab. It closes on the link that is followed. */
+export async function openMenu(page: Page): Promise<Locator> {
+  await page.getByRole('button', { name: 'Open navigation' }).click();
+  const menu = page.getByRole('dialog', { name: 'Navigation' });
+  await expect(menu).toBeVisible();
+  return menu;
+}
+
 /**
  * A ticket's row in the Studio tickets table, found by position: the ticket code is matched
  * inside the page and never becomes part of the locator, which Playwright prints when an

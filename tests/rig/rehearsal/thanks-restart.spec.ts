@@ -43,7 +43,7 @@ test('Thank-you: the API restarts between writing the note and sending it, and w
     await page.getByTestId('thanks-open').click();
     await page.getByRole('button', { name: 'Write my own' }).click();
     await page.getByTestId('thanks-note').fill('Written before the outage');
-    await sender.page.goto('/');
+    await sender.page.goto('/create');
     await expect.poll(() => bellUnread(sender.page), { timeout: 45_000 }).toBe(2);
     await expectBell(sender.api, { paidGifts: 2, thanks: ['unread'] });
 

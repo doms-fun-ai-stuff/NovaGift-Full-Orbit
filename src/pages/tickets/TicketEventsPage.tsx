@@ -11,6 +11,7 @@ import { fromOverview, inShell, previewUrl } from './pass/usePreviewFrame';
 import { CreateTicketEventForm } from './CreateTicketEventForm';
 import { HostLoadError, StudioTicketGate } from './StudioTicketGate';
 import { EventPhasePill, LoadingBlock, Surface, TButton, TicketHero } from './ticketUi';
+import './astra-host.css';
 
 export function TicketBreadcrumbs({ trail }: { trail: Array<{ label: string; to?: string }> }) {
   return (
@@ -147,7 +148,7 @@ export default function TicketEventsPage() {
   const closeForm = () => setParams({}, { replace: true });
 
   return (
-    <div className="mx-auto w-full max-w-3xl px-4 pb-16 pt-5 sm:px-6 sm:pt-8" data-testid="ticket-events-page">
+    <div className="astra-events mx-auto w-full max-w-3xl px-4 pb-16 pt-5 sm:px-6 sm:pt-8" data-testid="ticket-events-page">
       {fromOverview && <a href={previewUrl('studio/events')} className="mb-4 inline-flex text-sm font-medium underline"><span aria-hidden="true" className="mr-1">←</span>Back to NovaGift</a>}
       <TicketBreadcrumbs trail={[{ label: 'Studio', to: '/studio/projects' }, { label: 'Projects', to: '/studio/projects' }, { label: 'Ticket events' }]} />
       <TicketHero

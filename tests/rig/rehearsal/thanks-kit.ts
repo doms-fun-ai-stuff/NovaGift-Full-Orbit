@@ -47,7 +47,7 @@ export async function newSender(browser: Browser, rig: Rig): Promise<Sender> {
 
 /** The front door with the sender's wallet connected. */
 export async function openFrontDoor(page: Page) {
-  await page.goto('/');
+  await page.goto('/create');
   const connect = page.getByTestId('gift-connect');
   const send = page.getByTestId('gift-send');
   const another = page.getByRole('button', { name: 'Send another gift' });

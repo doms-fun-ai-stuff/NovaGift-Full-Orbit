@@ -86,45 +86,47 @@ test('opened while a panel of the header is open, it takes that panel away: noth
   await context.close();
 });
 
-test('the header has room for it at every width beside the rail, with the longest figures', async ({ browser }) => {
+// The longest figures, and the longest with which the words beside their icons stay.
+for (const [size, points, gifts, price, shown] of [['longest', 1_234_560, 123_456, '12345.68', '$12,345.68'], ['ordinary', 99, 99, '0.9999', '$0.9999']] as const) {
+test(`the header has room for it at every width, with the ${size} figures`, async ({ browser }) => {
   const { context, page } = await hostBrowser(browser, rig, Keypair.random());
   await mayKeep(context);
   await page.route('**/api/aura', async (route) => {
     const response = await route.fetch();
-    const body = JSON.stringify(await response.json().catch(() => ({})), (key, value) => (key === 'auraPoints' ? 1_234_560 : key === 'giftsDelivered' ? 123_456 : value));
+    const body = JSON.stringify(await response.json().catch(() => ({})), (key, value) => (key === 'auraPoints' ? points : key === 'giftsDelivered' ? gifts : value));
+    await route.fulfill({ response, body });
+  });
+  // The price too: the longest is longer than any there was.
+  await page.route('**/api/prices?**', async (route) => {
+    const response = await route.fetch();
+    const body = JSON.stringify(await response.json(), (key, value) => (key === 'priceUsd' ? price : value));
     await route.fulfill({ response, body });
   });
   await page.goto('/contacts');
-  await expect(page.getByTestId('aura-points')).toHaveText('1234560');
-  for (const press of [null, 'Collapse sidebar']) {
-    await page.setViewportSize({ width: 1440, height: 800 });
-    if (press) await page.getByRole('button', { name: press }).press('Enter');
-    else {
-      // Unfolded by hand, so that it stays so under 1280 px too.
-      await page.getByRole('button', { name: 'Collapse sidebar' }).press('Enter');
-      await page.getByRole('button', { name: 'Expand sidebar' }).press('Enter');
-    }
-    for (const width of [991, 1010, 1040, 1062, 1064, 1070, 1078, 1090, 1120, 1150, 1181, 1220, 1260, 1275, 1280, 1300, 1366, 1440]) {
-      await page.setViewportSize({ width, height: 800 });
-      const faults = () =>
-        page.evaluate(() => {
-          const boxes = [...document.querySelectorAll<HTMLElement>('.nova-network, .nh-theme button, .nova-wallet > button, .nova-wallet > .nova-aura, .nh-address, .nova-connect, .nh-me')]
-            .map((one) => ({ name: one.getAttribute('aria-label') ?? one.className, box: one.getBoundingClientRect() }))
-            .filter(({ box }) => box.width > 1)
-            .sort((a, b) => a.box.left - b.box.left);
-          const network = document.querySelector('.nova-network')!.getBoundingClientRect();
-          return boxes.flatMap(({ name, box }, i) => {
-            const before = boxes[i - 1];
-            const end = box.right > document.documentElement.clientWidth ? [name + ' leaves the screen'] : [];
-            return before && box.left < before.box.right - 0.5 ? [...end, name + ' lies over ' + before.name] : end;
-          }).concat(network.height > 30 ? ['the name of the network is on two lines'] : []);
-        });
-      await expect.poll(faults, { message: `${press ? 'folded' : 'wide'}, ${width}` }).toEqual([]);
-      await expect(entry(page)).toBeVisible();
-    }
+  await expect(page.getByTestId('aura-points')).toHaveText(String(points));
+  await expect(page.locator('.nova-price')).toContainText(shown);
+  for (const width of [991, 1010, 1040, 1062, 1064, 1070, 1078, 1090, 1120, 1150, 1181, 1220, 1260, 1275, 1280, 1300, 1366, 1440]) {
+    await page.setViewportSize({ width, height: 800 });
+    const faults = () =>
+      page.evaluate(() => {
+        const boxes = [...document.querySelectorAll<HTMLElement>('.nova-brand, .nova-network, .nh-theme button, .nova-wallet > button, .nova-wallet > .nova-aura, .nh-address, .nova-connect, .nh-me')]
+          .map((one) => ({ name: one.getAttribute('aria-label') ?? one.className, box: one.getBoundingClientRect() }))
+          .filter(({ box }) => box.width > 1)
+          .sort((a, b) => a.box.left - b.box.left);
+        const network = document.querySelector('.nova-network')!.getBoundingClientRect();
+        return boxes.flatMap(({ name, box }, i) => {
+          const before = boxes[i - 1];
+          const end = box.right > document.documentElement.clientWidth ? [name + ' leaves the screen'] : [];
+          return before && box.left < before.box.right - 0.5 ? [...end, name + ' lies over ' + before.name] : end;
+        }).concat(network.height > 30 ? ['the name of the network is on two lines'] : []);
+      });
+    await expect.poll(faults, { message: `${width}` }).toEqual([]);
+    await expect.poll(async () => Math.round((await page.locator('.nova-header .nova-brand img').boundingBox())!.width), `the mark at ${width}`).toBe(94);
+    await expect(entry(page)).toBeVisible();
   }
   await context.close();
 });
+}
 
 for (const [width, height, theme] of [[1440, 800, 'light'], [768, 1024, 'dark'], [390, 844, 'light'], [320, 480, 'dark']] as const) {
   test(`at ${width} by ${height} (${theme}) it opens ${width < 991 ? 'from the drawer' : 'from the header'}, fits, and is worked by keyboard`, async ({ browser }) => {

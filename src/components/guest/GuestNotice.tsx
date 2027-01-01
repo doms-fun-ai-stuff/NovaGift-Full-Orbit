@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { useNavigate } from 'react-router-dom';
 import type { Payout } from '@/api/funding.api';
 import { Brand } from '@/components/layout/Brand';
 import './guest.css';
@@ -60,6 +61,7 @@ export function HomeButton({ onClick, label = 'Go to NovaGift', secondary }: { o
 }
 
 export function ReceiptHomeButton({ payout, onClick }: { payout?: Payout | null; onClick: () => void }) {
+  const navigate = useNavigate();
   const paid = payout?.status === 'confirmed' && payout.txHash;
-  return <HomeButton onClick={onClick} label={paid ? 'Create a gift of your own' : undefined} />;
+  return paid ? <HomeButton onClick={() => navigate('/create')} label="Create a gift of your own" /> : <HomeButton onClick={onClick} />;
 }

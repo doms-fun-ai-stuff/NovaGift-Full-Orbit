@@ -582,3 +582,21 @@ it('keeps the dated attendance and real gate in details after the event has clos
   press('pass-details');
   expect(screen.getByRole('dialog')).toHaveTextContent(/Admitted at .*28 Dec 2036.*9:00 PM.*West/);
 });
+
+it('leads back to Home from the top of the page, within the app', async () => {
+  mockApi({ [wallet]: reply(wallet, ticket()) });
+  render(
+    <MemoryRouter initialEntries={['/passes']}>
+      <Routes>
+        <Route path="/passes" element={<PassWalletPage />} />
+        <Route path="/home" element={<h1>Home</h1>} />
+      </Routes>
+    </MemoryRouter>
+  );
+  await tick();
+  expect(screen.getByText('Pass wallet')).toBeInTheDocument();
+  const back = screen.getByRole('link', { name: 'Back to NovaGift' });
+  expect(back).toHaveAttribute('href', '/home');
+  fireEvent.click(back);
+  expect(screen.getByRole('heading', { name: 'Home' })).toBeInTheDocument();
+});

@@ -183,7 +183,7 @@ export default function Overview() {
             <h2 id="ov-create">Create a gift</h2>
             <p>Choose a design and add a personal note.</p>
             <div className="ov-actions">
-              <Link className="ov-cta" to="/">
+              <Link className="ov-cta" to="/create">
                 <Gift size={16} aria-hidden="true" /> Create
               </Link>
               <Link className="ov-cta ov-outline" to="/open">

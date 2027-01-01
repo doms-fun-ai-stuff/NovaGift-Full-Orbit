@@ -1,0 +1,537 @@
+/* Astra Studio. The index and project detail have dedicated roots in dashboard.css.
+   The wizard and Add recipients are Studio-only dialogs rendered through a portal. */
+.st-dashboard:is(.st-projects-page, .nv-project),
+.np-modal:is(.np-wizard, .np-recipients) {
+  --font-display: 'Inter Variable', sans-serif;
+  --studio-ink: #101b37;
+  --studio-paper: #fff;
+  --studio-action: #1a3ce0;
+  --studio-shadow: 0 5px 16px -7px #1123541a;
+  font-family: var(--font-display);
+}
+
+.dark :is(.st-dashboard.st-projects-page, .st-dashboard.nv-project, .np-modal.np-wizard, .np-modal.np-recipients) {
+  --studio-ink: #f3f6ff;
+  --studio-paper: #101b37;
+  --studio-action: #aabaff;
+  --studio-shadow: none;
+}
+
+.st-dashboard:is(.st-projects-page, .nv-project) {
+  --accent: var(--studio-action);
+  --space: clamp(15px, 1.9vw, 26px);
+  gap: clamp(16px, 1.7vw, 24px);
+  max-width: 1280px;
+  width: 100%;
+  min-width: 0;
+  margin-inline: auto;
+  color: var(--studio-ink);
+  letter-spacing: -.01em;
+}
+
+.st-dashboard:is(.st-projects-page, .nv-project) .st-panel:not(.st-caution),
+.st-dashboard.nv-project .st-funding > section {
+  border-radius: 21px;
+  box-shadow: var(--studio-shadow);
+}
+
+.st-dashboard:is(.st-projects-page, .nv-project) .st-btn:not(.st-small) {
+  max-width: 100%;
+  min-height: 44px;
+  white-space: normal;
+  text-align: center;
+  font-weight: 570;
+  letter-spacing: -.015em;
+}
+
+.st-dashboard:is(.st-projects-page, .nv-project) .st-signin,
+.st-dashboard.st-projects-page [data-testid='projects-empty'] {
+  width: min(100%, 540px);
+  padding: clamp(20px, 3.25cqi, 42px);
+  margin-inline: auto;
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+  border-radius: 24px;
+  box-shadow: var(--studio-shadow);
+}
+
+.st-dashboard:is(.st-projects-page, .nv-project) .st-signin::before,
+.st-dashboard.st-projects-page [data-testid='projects-empty']::before {
+  content: '';
+  display: block;
+  width: clamp(94px, 13cqi, 144px);
+  aspect-ratio: 1.44;
+  margin: 0 auto 8px;
+  background: url('/gifts/editions/v5-wax-signature.webp') center / contain no-repeat;
+  filter: drop-shadow(0 8px 8px #17284d26);
+}
+
+.st-dashboard:is(.st-projects-page, .nv-project) .st-signin h3,
+.st-dashboard.st-projects-page [data-testid='projects-empty'] > p:first-child {
+  font-size: clamp(23px, 2.5cqi, 30px);
+  font-weight: 510;
+  letter-spacing: -.04em;
+  line-height: 1.18;
+  text-wrap: balance;
+}
+
+.st-dashboard:is(.st-projects-page, .nv-project) .st-signin .btn-granite-primary,
+.st-dashboard.st-projects-page .st-banner .st-banner-actions > .st-btn.st-primary,
+.st-dashboard.st-projects-page [data-testid='projects-empty'] .st-btn.st-primary {
+  min-height: 50px;
+  padding: 11px 22px;
+  color: var(--studio-paper);
+  background: var(--studio-ink);
+  box-shadow: 0 5px 14px #0b195a14;
+  font: 580 15px/1.4 'Inter Variable', sans-serif;
+  letter-spacing: -.02em;
+}
+
+/* The centered Studio introduction and the existing invitation management link. */
+.st-dashboard.st-projects-page .st-banner {
+  padding: clamp(14px, 2cqi, 30px) 0 clamp(22px, 2.8cqi, 40px);
+}
+
+.st-dashboard.st-projects-page .st-banner h1 {
+  font: 510 clamp(44px, 6cqi, 76px)/1.06 var(--font-display);
+  color: var(--studio-ink);
+  letter-spacing: -.045em;
+}
+
+.st-dashboard.st-projects-page .st-banner .st-banner-body > p {
+  letter-spacing: -.017em;
+  margin-top: 12px;
+}
+
+.st-dashboard.st-projects-page .st-banner .st-banner-actions { margin-top: 20px; }
+
+.st-projects-page .astra-event-link {
+  gap: clamp(10px, 1.5cqi, 20px);
+  border: 1px solid var(--nv-line);
+  margin: 0;
+  padding: 12px clamp(13px, 2cqi, 25px);
+  border-radius: 20px;
+  background: linear-gradient(112deg, var(--nv-fill), var(--nv-panel) 72%);
+}
+
+.st-projects-page .astra-event-link > span:first-child { flex: 1; }
+.st-projects-page .astra-event-link > span:first-child > span:first-child {
+  color: var(--studio-ink);
+  font-size: clamp(17px, 1.7cqi, 21px);
+  line-height: 1.3;
+  font-weight: 560;
+  letter-spacing: -.03em;
+}
+
+.st-projects-page .astra-event-link > span:first-child > span + span {
+  margin-top: 2px;
+  font-size: clamp(13px, 1.45cqi, 15px);
+  color: var(--nv-muted);
+}
+
+.st-projects-page .astra-event-link > span:last-child {
+  padding-inline: 22px;
+  font-weight: 560;
+  background: #1a3ce0;
+  color: white;
+}
+
+@container dashboard (min-width: 520px) {
+  .st-projects-page .astra-event-link::before {
+    content: '';
+    width: 68px;
+    height: 52px;
+    border-radius: 13px;
+    background: #ebe8ff url('/gifts/ticket-orbit.webp') right center / cover;
+  }
+}
+
+.st-dashboard.st-projects-page .st-overview {
+  margin: 5px 0 0;
+  row-gap: 20px;
+}
+
+.st-projects-page .st-overview .st-metric {
+  min-width: 0;
+  padding-inline: clamp(10px, 2cqi, 26px);
+  overflow-wrap: anywhere;
+}
+
+.st-projects-page .st-metric .studio-featured { color: var(--studio-action); }
+.st-projects-page .st-metric .st-value {
+  font-size: clamp(21px, 2.55cqi, 33px);
+  font-weight: 540;
+  letter-spacing: -.045em;
+}
+
+/* Give the actual percentage ring its own track even for a long count. */
+.st-projects-page .st-overview .st-metric:last-child {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-content: start;
+  column-gap: 4px;
+}
+
+.st-projects-page .st-metric:last-child > .st-row { grid-column: 1 / -1; }
+.st-projects-page .st-metric:last-child > .studio-circle {
+  position: static;
+  transform: none;
+  width: clamp(36px, 4.25cqi, 52px);
+  align-self: center;
+  grid-area: 2 / 2 / span 2;
+}
+
+.st-projects-page .st-metric .studio-circle span { grid-area: 1 / 1; position: static; }
+.st-projects-page .st-metric .studio-circle svg { grid-area: 1 / 1; }
+.st-projects-page .st-gift-status { gap: 10px 16px; }
+.st-projects-page .st-gift-status ul { gap: 6px; }
+
+.st-dashboard.st-projects-page .st-panel.st-list {
+  background: transparent;
+  box-shadow: none;
+  border: 0;
+  border-top: 1px solid var(--nv-line);
+  border-radius: 0;
+  overflow: visible;
+}
+
+.st-projects-page .st-tools { padding: clamp(16px, 2cqi, 25px) 0 18px; }
+.st-dashboard.st-projects-page .st-tools h2 {
+  font: 510 clamp(28px, 3.15cqi, 40px)/1.14 var(--font-display);
+  letter-spacing: -.045em;
+}
+
+.st-dashboard.st-projects-page .st-tools h2 em { font-weight: inherit; }
+.st-projects-page .st-tools h2 > span { font-size: 13px; }
+.st-projects-page .st-tools .st-filter :is(.st-search, .u-control) {
+  min-height: 44px;
+  font-size: 14px;
+  padding-inline: 14px;
+}
+
+.st-projects-page .st-filter .st-search input { font-size: 14px; }
+.st-projects-page .st-filter :is(.st-search, .u-control):focus-within {
+  outline: 2px solid var(--studio-action);
+  outline-offset: 2px;
+}
+
+@container dashboard (max-width: 480px) {
+  .st-projects-page .st-filter .st-search input { font-size: 16px; }
+  .st-projects-page .st-tools .st-filter { flex-wrap: wrap; }
+  .st-projects-page .st-tools .st-search { flex: 1 1 164px; }
+  .st-projects-page .st-tools .u-field { flex: 1 0 148px; }
+  .st-projects-page .st-overview .st-metric { padding-inline: 7px; }
+  .st-projects-page .st-overview .st-metric:nth-child(odd) { padding-left: 0; }
+  .st-projects-page .st-overview .st-metric:nth-child(even) { padding-right: 0; }
+  .st-projects-page .st-gift-status { padding-inline: 0; }
+  .st-projects-page .st-gift-status .st-status { padding-inline: 7px; }
+  .st-projects-page .st-refresh { justify-content: space-between; }
+}
+
+/* Use the verified, focusable table rows as the tiles. Keep the column headings
+   available to assistive technology and show data-label beside each value. */
+.st-projects-page .st-table.st-projects { display: block; }
+.st-projects-page .st-projects thead {
+  position: absolute;
+  display: block;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.st-dashboard.st-projects-page .st-projects tbody {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 244px), 1fr));
+  gap: 26px clamp(16px, 1.75cqi, 24px);
+  padding: 0;
+}
+
+.st-dashboard.st-projects-page .st-projects tbody tr {
+  --art-height: clamp(157px, 16.5cqi, 212px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: 5px;
+  padding: 0 0 10px;
+  min-width: 0;
+  border: 0;
+  border-radius: 21px;
+  background: transparent;
+}
+
+.st-dashboard.st-projects-page .st-projects tbody td {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  padding: 0 3px;
+  text-align: end;
+  color: var(--studio-ink);
+  font-weight: 490;
+  overflow-wrap: anywhere;
+}
+
+.st-dashboard.st-projects-page .st-projects tbody td:first-child {
+  padding: 0;
+  text-align: start;
+  margin-bottom: 5px;
+}
+
+.st-projects-page .st-projects .st-project-link {
+  flex-direction: column;
+  align-items: stretch;
+  padding-right: 0;
+  gap: 12px;
+}
+
+.st-dashboard.st-projects-page .st-projects .st-project-icon {
+  position: relative;
+  width: 100%;
+  height: var(--art-height);
+  border-radius: 21px;
+  background: linear-gradient(145deg, #f3f7ff, #dee8fc);
+}
+
+.st-projects-page .st-project-icon[data-kind='STANDARD'],
+.nv-project[data-kind='STANDARD'] {
+  --studio-art: url('/gifts/editions/v5-wax-signature.webp');
+}
+
+.st-projects-page .st-project-icon[data-kind='QR_EVENT'],
+.nv-project[data-kind='QR_EVENT'] {
+  --studio-art: url('/gifts/editions/v3-present-starlight.webp');
+}
+
+.st-dashboard.st-projects-page .st-project-icon[data-kind='QR_EVENT'] {
+  background: linear-gradient(145deg, #e5e9fe, #e9def9);
+}
+
+.st-projects-page .st-project-icon::before {
+  content: '';
+  position: absolute;
+  inset: 17% 15% 10%;
+  background: var(--studio-art) center / contain no-repeat;
+  filter: drop-shadow(0 11px 8px #1e264126);
+}
+
+.st-projects-page .st-project-icon svg {
+  position: absolute;
+  left: 11px;
+  top: 11px;
+  width: 28px;
+  height: 28px;
+  padding: 5px;
+  border-radius: 50%;
+  background: #fffffff0;
+  color: #101b37;
+  stroke-width: 1.7;
+}
+
+.st-projects-page .st-projects .st-project-link > div { padding: 0 28px 0 3px; }
+.st-dashboard.st-projects-page .st-projects .st-project-link strong {
+  font-size: clamp(21px, 2cqi, 26px);
+  font-weight: 510;
+  line-height: 1.2;
+  letter-spacing: -.04em;
+}
+
+.st-projects-page .st-project-link small { font-size: 13px; }
+.st-projects-page .st-project-link .st-form-error { color: color-mix(in srgb, #e63d54 65%, var(--nv-text)); }
+.st-dashboard.st-projects-page .st-projects tbody td[data-label] {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.st-projects-page .st-projects td[data-label]:not([data-label='Status'])::before {
+  content: attr(data-label);
+  color: var(--nv-muted);
+  font-weight: 440;
+  font-size: 13px;
+}
+
+.st-dashboard.st-projects-page .st-projects tbody td[data-label='Status'] {
+  position: absolute;
+  top: 11px;
+  right: 11px;
+  width: auto;
+  padding: 0;
+  grid-area: auto;
+}
+
+.st-projects-page .st-projects td[data-label='Status'] .st-status {
+  min-height: 28px;
+  background: #fffffff2;
+  color: #101b37;
+  box-shadow: 0 2px 6px #191b3d0b;
+  padding-inline: 11px;
+}
+
+.st-dashboard.st-projects-page .st-projects tbody td.st-arrow {
+  position: absolute;
+  right: 3px;
+  top: calc(var(--art-height) + 16px);
+  width: auto;
+  padding: 0;
+  color: var(--nv-muted);
+  pointer-events: none;
+}
+
+.st-dashboard.st-projects-page .st-projects tbody tr:focus-visible {
+  outline: 3px solid var(--studio-action);
+  box-shadow: 0 0 0 2px var(--nv-panel), 0 0 0 5px var(--studio-action);
+}
+
+/* Project detail. The header illustration denotes project kind, never a saved design. */
+.st-dashboard.nv-project .st-banner {
+  min-height: 0;
+  border-radius: 24px;
+  padding: clamp(20px, 3.1cqi, 40px);
+  background: linear-gradient(108deg, var(--nv-fill), color-mix(in srgb, var(--studio-action) 10%, var(--nv-panel)));
+  box-shadow: none;
+}
+
+.st-dashboard.nv-project .st-banner h1 {
+  font: 510 clamp(30px, 4.25cqi, 54px)/1.1 var(--font-display);
+  letter-spacing: -.045em;
+  overflow-wrap: anywhere;
+}
+
+.st-dashboard.nv-project .st-banner .st-state { text-wrap: pretty; }
+.st-dashboard.nv-project .st-banner .st-banner-actions { gap: 10px; margin-top: 17px; }
+.st-dashboard.nv-project .st-banner .st-banner-actions > .st-btn {
+  padding-inline: clamp(13px, 1.5cqi, 21px);
+  font-size: 14px;
+  border-color: var(--nv-line);
+}
+
+@container dashboard (min-width: 575px) {
+  .st-dashboard.nv-project .st-banner::after {
+    content: '';
+    flex: 0 0 23%;
+    height: clamp(112px, 13.5cqi, 168px);
+    margin-left: 5%;
+    pointer-events: none;
+    background: var(--studio-art) center / contain no-repeat;
+    filter: drop-shadow(0 11px 9px #14244f20);
+  }
+}
+
+.st-dashboard.nv-project .st-detail-top { gap: 10px 18px; }
+.st-dashboard.nv-project .st-detail-top .st-refresh { gap: 10px 14px; }
+.st-dashboard.nv-project .st-timeline {
+  padding-block: clamp(14px, 1.8cqi, 22px);
+  box-shadow: none;
+}
+
+.st-dashboard.nv-project .st-timeline li[aria-current] i { background: #1a3ce0; }
+.st-dashboard.nv-project .st-label { font-weight: 620; letter-spacing: .075em; }
+.st-dashboard.nv-project .st-figure { font-weight: 550; letter-spacing: -.04em; }
+.st-dashboard.nv-project .st-facts > .st-panel:first-child {
+  background: linear-gradient(130deg, var(--soft), var(--nv-panel) 80%);
+}
+
+.st-dashboard.nv-project > section > .st-between > h2 {
+  font: 510 clamp(21px, 2.15cqi, 28px)/1.25 var(--font-display);
+  letter-spacing: -.035em;
+  overflow-wrap: anywhere;
+}
+
+.st-dashboard.nv-project > section > .st-between > h2 > span {
+  font-size: .7em;
+  font-weight: 560;
+  letter-spacing: -.015em;
+}
+
+.st-dashboard.nv-project > section > .st-between > div,
+.st-dashboard.nv-project :is(.st-money, .st-qr) > div {
+  min-width: 0;
+  flex-wrap: wrap;
+}
+
+.st-dashboard.nv-project :is(.st-tile, .st-input, .st-note-box) { border-radius: 14px; }
+.st-dashboard.nv-project input.st-input:not([type='checkbox'], [type='radio']) { min-width: 0; }
+.st-dashboard.nv-project :is(#funding, #payouts) { scroll-margin-top: 108px; }
+.st-dashboard.nv-project .st-chart-controls button { min-height: 32px; }
+.st-dashboard.nv-project .st-table td.st-wrap { overflow-wrap: anywhere; }
+
+@container dashboard (max-width: 480px) {
+  .st-dashboard.nv-project .st-banner { border-radius: 19px; padding: 18px 15px; }
+  .st-dashboard.nv-project .st-banner .st-banner-actions > .st-btn { padding-inline: 12px; font-size: 13px; }
+  .st-dashboard.nv-project .st-detail-top .st-refresh { justify-content: start; }
+  .st-dashboard.nv-project .st-timeline li { min-width: 0; font-size: 12px; }
+  .st-dashboard.nv-project .st-timeline li::after { max-width: 100%; }
+  .st-dashboard.nv-project .st-card .st-funding > section { padding-inline: 12px; }
+  .st-dashboard.nv-project .st-money [data-testid='funding-settled'] {
+    grid-template-columns: minmax(0, 1fr) minmax(0, auto);
+    overflow-wrap: anywhere;
+  }
+}
+
+.np-modal:is(.np-wizard, .np-recipients) :is(h2, h3, h4, label[for='wizard-skin']) {
+  font-family: var(--font-display);
+  font-weight: 510;
+  letter-spacing: -.04em;
+}
+
+.np-modal:is(.np-wizard, .np-recipients) .st-btn.st-primary {
+  background: var(--studio-ink);
+  color: var(--studio-paper);
+  font-weight: 580;
+}
+
+:is(.st-dashboard.st-projects-page, .st-dashboard.nv-project, .np-modal.np-wizard, .np-modal.np-recipients)
+  :is(a, button, summary, input, select, textarea):focus-visible {
+  outline: 3px solid var(--studio-action);
+  outline-offset: 2px;
+}
+
+.st-dashboard.st-projects-page .st-search input:focus-visible { outline: none; }
+
+@media (hover: hover) {
+  .st-projects-page .astra-event-link:hover { border-color: var(--studio-action); }
+  .st-projects-page .astra-event-link:hover > span:last-child { background: #172eb6; }
+  .st-projects-page .st-projects tr:is(:hover, :focus-visible) .st-project-link strong,
+  .st-projects-page .st-projects tr:is(:hover, :focus-visible) .st-arrow { color: var(--studio-action); }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .st-projects-page .st-project-icon::before { transition: transform .42s cubic-bezier(.2,.8,.25,1); }
+  .st-projects-page .st-projects tr:hover .st-project-icon::before { transform: scale(1.045); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :is(.st-dashboard.st-projects-page, .st-dashboard.nv-project, .np-modal.np-wizard, .np-modal.np-recipients) * {
+    transition: none !important;
+    animation: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Display headings in the application's serif. */
+/* The parent resolves the token before the Studio body sets its local Inter family. */
+:where(:has(> .st-dashboard:is(.st-projects-page, .nv-project), > .np-modal:is(.np-wizard, .np-recipients))) {
+  --project-title-family: var(--font-display);
+}
+.st-dashboard.st-projects-page .st-banner h1,
+.st-dashboard.st-projects-page .st-tools h2,
+.st-dashboard.nv-project .st-banner h1,
+.st-dashboard:is(.st-projects-page, .nv-project) .st-signin h3,
+.st-dashboard.st-projects-page [data-testid='projects-empty'] > p:first-child,
+.np-modal.np-wizard > h2,
+.np-modal.np-recipients .np-recipients-head > h2 {
+  font-family: var(--project-title-family, var(--font-display));
+  font-weight: 400;
+  min-inline-size: 0;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.st-dashboard.st-projects-page .st-tools h2 > span {
+  font-family: 'Inter Variable', sans-serif;
+  font-weight: 510;
+}
+.st-dashboard.st-projects-page .st-tools h2 em { font-style: italic; }

@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Menu, X } from 'lucide-react';
 import * as Dialog from '@radix-ui/react-dialog';
+import { useLocation } from 'react-router-dom';
 import { useWallet } from '@/hooks/useWallet';
 import { useWalletStore } from '@/stores/useWalletStore';
 import { useNetworkName } from '@/hooks/useNetworkName';
@@ -12,7 +13,9 @@ import { ThemeToggle } from '@/components/ui/ThemeToggle';
 import { useMotionPreference } from '@/components/gift/useMotionPreference';
 import '@/components/ui/header/controls.css';
 import { Brand } from './Brand';
+import { PeopleNav } from './PeopleNav';
 import { Sidebar } from './Sidebar';
+import './shell.css';
 
 export const Header = () => {
   const [open, setOpen] = useState(false);
@@ -24,6 +27,7 @@ export const Header = () => {
   const owner = useWalletStore((s) => (s.connected && !s.accountUnconfirmed ? s.publicKey : ''));
   const { profile } = useLocalProfile(owner);
   const network = useNetworkName();
+  const { pathname } = useLocation();
   // The control group's stylesheet lets a panel move in only when motion is on (the one motion setting).
   const motion = useMotionPreference('recipient').enabled;
   return (
@@ -51,7 +55,7 @@ export const Header = () => {
             </Dialog.Content>
           </Dialog.Portal>
         </Dialog.Root>
-        <Brand decorative />
+        <Brand compact to="/home" />
       </div>
       <div className="nova-network">
         {/* The first thing on every page: no name before the server has said which it is. Its line is held meanwhile. */}
@@ -73,7 +77,8 @@ export const Header = () => {
           connecting={connecting}
           onConnect={connect}
           onDisconnect={disconnect}
-          covered={!!owner && profileOpen}
+          covered={open || (!!owner && profileOpen)}
+          page={pathname}
         />
         {owner && (
           <button type="button" className="nh-me" aria-label="My profile" title={profile.name || 'My profile'} aria-haspopup="dialog" onClick={() => setProfileOpen(true)}>
@@ -81,6 +86,7 @@ export const Header = () => {
           </button>
         )}
       </div>
+      <PeopleNav />
       {owner && profileOpen && (
         <ProfileDialog
           wallet={owner}

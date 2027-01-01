@@ -27,7 +27,7 @@ describe('naming the network from the public settings', () => {
 
   it('says Local simulation in the header and on the gift form in sim, Stellar Testnet on Testnet', async () => {
     mockApi(sim);
-    window.history.pushState({}, '', '/');
+    window.history.pushState({}, '', '/create');
     const { unmount } = render(<App />, { withRouter: false });
     expect(await screen.findByText('Local simulation')).toBeInTheDocument();
     expect(screen.getByTestId('gift-network')).toHaveTextContent('Local simulation ·');

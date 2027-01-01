@@ -13,8 +13,8 @@ import { loadRig } from './support/rig';
 import { snap } from './support/screenshots';
 
 /**
- * The front door: on / a sender writes a gift (amount, recipient email, their
- * name, a note), picks a design and presses Send gift. That makes a
+ * The front door: from the welcome page at / a sender opens Create, writes a gift
+ * (amount, recipient email, their name, a note), picks a design and presses Send gift. That makes a
  * one-recipient STANDARD project, takes one wallet payment and emails the gift.
  * The recipient's link shows the design and the note, then the address step.
  * Also: a second gift left unclaimed past its expiry is taken back (sim: the
@@ -30,9 +30,12 @@ const MAX_FEES = 10_000n;
 /** A design no new sender has unlocked (1000 Aura Points), saved as this browser's default. */
 const LOCKED_DESIGN = { skin: 'obsidian', version: 1, assetVersion: 1, celebration: 'starlight', reveal: 'unfold' };
 
-/** The front door, with the sender's wallet connected (the dev wallet holds the host key). */
+/** The front door as a visitor goes through it, / and then Create, with the sender's wallet connected (the dev wallet holds the host key). */
 async function openFrontDoor(page: Page) {
   await page.goto('/');
+  await expect(page.getByRole('heading', { name: 'Open a little joy.', exact: true, level: 1 })).toBeVisible();
+  await page.getByRole('link', { name: 'Create a gift', exact: true }).click();
+  await expect(page).toHaveURL('/create');
   const connect = page.getByTestId('gift-connect');
   const send = page.getByTestId('gift-send');
   const another = page.getByRole('button', { name: 'Send another gift' });
@@ -258,7 +261,7 @@ test('Front door: send a gift with a design and a note; it is claimed, another e
     }
 
     await test.step('6. a locked design cannot be sent', async () => {
-      await page.goto('/');
+      await page.goto('/create');
       await page.evaluate(
         ([owner, design]) => {
           localStorage.removeItem(`novagift.giftDraft.${owner}`);

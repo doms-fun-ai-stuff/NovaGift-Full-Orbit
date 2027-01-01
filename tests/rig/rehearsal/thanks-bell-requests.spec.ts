@@ -44,7 +44,7 @@ test('Bell requests per minute with one, three and seven tabs', async ({ browser
     page.on('requestfailed', (request) => done(request.url(), request.method(), 0));
   };
   watch(sender.page, 0);
-  await sender.page.goto('/');
+  await sender.page.goto('/create');
   await expect(sender.page.getByTestId('gift-send')).toBeVisible();
   await expect.poll(() => bellUnread(sender.page), { timeout: 15_000 }).toBe(0);
 
@@ -53,7 +53,7 @@ test('Bell requests per minute with one, three and seven tabs', async ({ browser
       const page = await sender.context.newPage();
       if (!ALL_FOCUSED) await page.addInitScript(() => { Document.prototype.hasFocus = () => false; });
       watch(page, pages.length);
-      await page.goto('/');
+      await page.goto('/create');
       await expect(page.getByTestId('gift-send')).toBeVisible();
       pages.push(page);
     }

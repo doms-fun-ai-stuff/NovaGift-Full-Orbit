@@ -95,7 +95,7 @@ describe('the gift page for everyone but the recipient (rules G4, G12; checks B-
     await screen.findByTestId(who === 'signed out' ? 'connect-wallet' : 'bound-gift-other-wallet');
     const page = screen.getByTestId('bound-gift-generic');
     expect(within(page).getByRole('img', { name: 'NovaGift' })).toBeVisible();
-    expect(within(page).getByRole('link', { name: 'NovaGift home' })).toHaveAttribute('href', '/');
+    expect(within(page).getByRole('link', { name: 'NovaGift start page' })).toHaveAttribute('href', '/');
     expect(within(page).getByTestId('bound-gift-what')).toHaveTextContent('On NovaGift people send each other gifts of money, paid to a Stellar wallet.');
     expect(within(page).getByRole('link', { name: 'Get a wallet' })).toHaveAttribute('href', 'https://stellar.org/ecosystem/projects?tag=wallet');
     expect(page).toHaveTextContent('No Stellar wallet yet? Get a wallet for your next gift. This one opens only with the wallet it was sent to.');

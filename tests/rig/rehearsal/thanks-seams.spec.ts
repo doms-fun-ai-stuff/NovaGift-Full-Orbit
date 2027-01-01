@@ -30,7 +30,7 @@ const bodyText = (page: Page) => page.locator('body').innerText();
 /** The sender signs out in a second tab of the same browser, which is then closed. */
 async function signOutInAnotherTab(sender: Sender) {
   const second = await sender.context.newPage();
-  await second.goto('/');
+  await second.goto('/create');
   await walletButton(second, true).click();
   await expect(walletButton(second, false)).toBeVisible();
   await second.close();
@@ -61,7 +61,7 @@ test.describe('Thank-you screens and the account-isolation layer: the seams', ()
 
   test('the bell is open when the sender signs out in another tab', async () => {
     const page = a.page;
-    await page.goto('/');
+    await page.goto('/create');
     await connectHere(page);
     await expect.poll(() => bellUnread(page), { timeout: 10_000 }).toBe(2);
     await openBell(page);
@@ -125,7 +125,7 @@ test.describe('Thank-you screens and the account-isolation layer: the seams', ()
     const rig = loadRig();
     const page = a.page;
     const SECOND = `${NOTE} (second gift)`;
-    await page.goto('/');
+    await page.goto('/create');
     await connectHere(page);
     gifts.push(await sendGift(a, rig, { note: 'For the garden, with love.' }));
     await claimAndThank(rig, gifts[1], SECOND);
@@ -211,7 +211,7 @@ test.describe('Thank-you screens and the account-isolation layer: the seams', ()
 
   test('the wallet leaves in another tab while a gift is on its way at the front door: nothing is paid, and the gift waits for its sender', async () => {
     const page = a.page;
-    await page.goto('/');
+    await page.goto('/create');
     await connectHere(page);
     await openFrontDoor(page);
     const email = inbox('seam');
@@ -271,7 +271,7 @@ test.describe('Thank-you screens and the account-isolation layer: the seams', ()
     await friendbot(rig, other.publicKey());
     const page = c.page;
     try {
-      await page.goto('/');
+      await page.goto('/create');
       await connectHere(page);
       await openFrontDoor(page);
       const email = inbox('switch');
@@ -297,7 +297,7 @@ test.describe('Thank-you screens and the account-isolation layer: the seams', ()
 
       // In a second tab of the same browser the first wallet disconnects and another one connects.
       const second = await c.context.newPage();
-      await second.goto('/');
+      await second.goto('/create');
       await walletButton(second, true).click();
       await expect(walletButton(second, false)).toBeVisible();
       await second.evaluate((secret) => localStorage.setItem('novagift_dev_wallet_secret', secret), other.secret());

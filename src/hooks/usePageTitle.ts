@@ -3,7 +3,8 @@ import { ticketEventsEnabled } from '@/api/tickets';
 
 const APP = 'NovaGift';
 const TITLES: Array<[address: RegExp, title: string]> = [
-  [/^\/$/, 'Create a gift'],
+  [/^\/create$/, 'Create a gift'],
+  [/^\/(welcome)?$/, 'Welcome'], [/^\/home$/, 'Home'],
   [/^\/overview$/, 'Overview'],
   [/^\/open$/, 'Open a gift'],
   [/^\/contacts$/, 'Contacts'],
@@ -11,6 +12,7 @@ const TITLES: Array<[address: RegExp, title: string]> = [
   [/^\/(studio\/)?projects$/, 'Projects'],
   [/^\/(studio\/)?projects\/[^/]+$/, 'Project'],
   [/^\/skins$/, 'Gift Studio'],
+  [/^\/blends$/, 'Blend Collection'],
   [/^\/swap$/, 'Swap'],
   [/^\/guide$/, 'Guide'],
   [/^\/settings$/, 'Settings'],

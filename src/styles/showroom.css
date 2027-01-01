@@ -11,7 +11,7 @@
   --nv-on: #0e1326;
   --nv-ink: #bbbfff;
   --nv-tint: #292d50;
-  /* The width the rail takes from the page: layout/rail.css. */
+  /* What a side navigation would take from the page's width: nothing, since the menu lies over it. */
   --rail: 0px;
   --pad: clamp(22px, 3vw, 56px);
 }
@@ -41,12 +41,6 @@
   padding: 32px var(--pad) 60px;
   max-width: 1690px;
   margin: auto;
-}
-.nova-rail {
-  position: fixed;
-  inset: 0 auto 0 0;
-  width: var(--rail);
-  z-index: 31;
 }
 .nova-brand {
   display: flex;
@@ -314,9 +308,6 @@
   }
 }
 @media (max-width: 990px) {
-  .nova-rail {
-    display: none;
-  }
   /* The network's name on a line of its own under the controls, which leave it no room beside them. */
   .nova-network {
     grid-area: 2 / 1 / auto / -1;

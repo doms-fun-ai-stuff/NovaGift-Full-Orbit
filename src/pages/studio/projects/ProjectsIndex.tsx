@@ -8,6 +8,7 @@ import { NewProjectModal } from '@/components/projects/NewProjectModal';
 import { CircleProgressBar, FeaturedIcon } from '@/components/untitled-ui/StudioControls';
 import '@/components/untitled-ui/fields.css';
 import '@/components/studio/dashboard.css';
+import './astra-projects.css';
 import { useStudioAuthBootstrap } from '@/hooks/useStudioAuthBootstrap';
 import { isWalletAuthError } from '@/lib/wallet/walletAuthCodes';
 import { ConnectWalletPanel } from '@/components/studio/ConnectWalletPanel';
@@ -271,7 +272,7 @@ export default function ProjectsIndex() {
         <p className="text-lg font-semibold text-[var(--nv-text)]">No projects yet</p>
         <p className="mt-1 mb-4">
           A project sends gifts to several people, or gives them out at an event. For one gift to one person, use{' '}
-          <Link to="/" className="underline">Create</Link>.
+          <Link to="/create" className="underline">Create</Link>.
         </p>
         <button
           onClick={() => openWizard()}
@@ -445,7 +446,7 @@ export default function ProjectsIndex() {
                   >
                     <td>
                       <div className="st-project-link">
-                        <span className="st-project-icon" aria-hidden="true">
+                        <span className="st-project-icon" data-kind={p.kind} aria-hidden="true">
                           <KindIcon size={19} />
                         </span>
                         <div>
@@ -536,7 +537,7 @@ export default function ProjectsIndex() {
         <Link
           to="/studio/events"
           data-testid="ticket-events-entry"
-          className="group mb-6 flex items-center justify-between gap-4 rounded-2xl border border-slate-200 bg-white px-5 py-4 transition-colors hover:border-[#1a2bd6]/40 dark:border-slate-700 dark:bg-slate-900/60 dark:hover:border-[#7f8cff]/40"
+          className="astra-event-link group mb-6 flex items-center justify-between gap-4 rounded-2xl border border-slate-200 bg-white px-5 py-4 transition-colors hover:border-[#1a2bd6]/40 dark:border-slate-700 dark:bg-slate-900/60 dark:hover:border-[#7f8cff]/40"
         >
           <span className="min-w-0">
             <span className="block text-sm font-semibold text-slate-900 dark:text-slate-100">Event Mode</span>
