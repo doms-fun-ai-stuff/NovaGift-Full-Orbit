@@ -2,7 +2,7 @@
 
 Two automatic rehearsals play an event from the first form to the last payment and compare the money with the ledger. Both use throwaway wallets and keep every email on this computer. Neither needs a real mailbox or an AI key.
 
-The [Testnet runs](evidence/README.md) were all played with earlier versions, the last of them on the evening of 31 December with the application of `7493070e`. The version with the new look has been tested only in the local simulation. Compared with `7493070e`, git shows no change in this version under `server/`, `prisma/`, `contracts/` and `docker/`, in `package.json` and `package-lock.json`, or in the three claim pages themselves (`BoundGiftPage.tsx`, `ClaimPassPage.tsx` and `QrClaimPage.tsx` in `src/pages/`), but the link **Create a gift of your own** under their receipts now leads to `/create`.
+The version with the new look [ran on Stellar Testnet on 1 January 2027](evidence/TESTNET-RUNS-2027-01-01.md), with automated browsers. It has not met a real wallet extension, real email, a public server or Safari. The other [Testnet runs](evidence/README.md), including those of ticket events and the keepsake, were played with earlier versions. Compared with `7493070e`, git shows no change in this version under `server/`, `prisma/`, `contracts/` and `docker/`, in `package.json` and `package-lock.json`, or in the three claim pages themselves (`BoundGiftPage.tsx`, `ClaimPassPage.tsx` and `QrClaimPage.tsx` in `src/pages/`), but the link **Create a gift of your own** under their receipts now leads to `/create`.
 
 | Command | What it checks | Time |
 | --- | --- | --- |
@@ -106,7 +106,7 @@ The sanitized reports are written to `test-results/studio-simulation.json` and `
 
 ## Short demo
 
-Show the local result, then identify the earlier version used for each Testnet report. Open the transaction links from the README's Testnet evidence and [docs/evidence](evidence/README.md). Point out the operator float, the event deposit, the existing-wallet payment and the new-account payout. Show the duplicate-scan assertion, the reserved slot and the final 6 XLM total. Finish with the five captured email types and the checks still open.
+Show the local result, then identify the version used for each Testnet report. Open the transaction links from the README's Testnet evidence and [docs/evidence](evidence/README.md). Point out the operator float, the event deposit, the existing-wallet payment and the new-account payout. Show the duplicate-scan assertion, the reserved slot and the final 6 XLM total. Finish with the five captured email types and the checks still open.
 
 ## References
 

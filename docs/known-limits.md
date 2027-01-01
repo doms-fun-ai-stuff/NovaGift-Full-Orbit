@@ -4,9 +4,9 @@ Use the [local simulation or Stellar Testnet](RUNNING.md#what-is-real-on-stellar
 
 [Demo](#trying-the-demo) · [Stopping](#stopping-resetting-and-starting-a-copy) · [Sending](#sending) · [Receiving](#receiving) · [Events](#events-and-tickets) · [Payments](#payments-and-taking-money-back) · [Designs](#aura-points-and-designs) · [Usernames](#usernames-and-contacts) · [Emails](#emails) · [Navigation](#the-navigation) · [Operators](#operators) · [Public network](#a-public-network)
 
-The [Testnet runs](evidence/README.md) were all played with earlier versions, the last of them on the evening of 31 December with the application of `7493070e`. The version with the new look has been tested only in the local simulation. Compared with `7493070e`, git shows no change in this version under `server/`, `prisma/`, `contracts/` and `docker/`, in `package.json` and `package-lock.json`, or in the three claim pages themselves (`BoundGiftPage.tsx`, `ClaimPassPage.tsx` and `QrClaimPage.tsx` in `src/pages/`), but the link **Create a gift of your own** under their receipts now leads to `/create`.
+The version with the new look [ran on Stellar Testnet on 1 January 2027](evidence/TESTNET-RUNS-2027-01-01.md), with automated browsers. The other [Testnet runs](evidence/README.md), including those of ticket events and the keepsake, were played with earlier versions. Compared with `7493070e`, git shows no change in this version under `server/`, `prisma/`, `contracts/` and `docker/`, in `package.json` and `package-lock.json`, or in the three claim pages themselves (`BoundGiftPage.tsx`, `ClaimPassPage.tsx` and `QrClaimPage.tsx` in `src/pages/`), but the link **Create a gift of your own** under their receipts now leads to `/create`.
 
-With the new look we have not tried Stellar Testnet, a real wallet extension or a deployment on a public server. Our own tests of it ran in Chromium. Two workflows on GitHub are set to play the three journeys of `npm run demo:verify` and the README's first walk on every push, also on the local simulation: [one](../.github/workflows/studio.yml) in Chromium and [one](../.github/workflows/browsers.yml) in Firefox and in WebKit, the engine of Safari. We have tried the new look in no other browser, and not in Safari itself.
+With the new look we have not tried a real wallet extension, real email or a deployment on a public server, nor ticket events and the keepsake on Stellar Testnet. Our own tests of it ran in Chromium. Two workflows on GitHub are set to play the three journeys of `npm run demo:verify` and the README's first walk on every push, on the local simulation: [one](../.github/workflows/studio.yml) in Chromium and [one](../.github/workflows/browsers.yml) in Firefox and in WebKit, the engine of Safari. We have tried the new look in no other browser, and not in Safari itself.
 
 ## Trying the demo
 
@@ -36,7 +36,7 @@ With the new look we have not tried Stellar Testnet, a real wallet extension or 
 
 ### Starting or resuming a gift
 
-- A gift you have not started to send is not kept: a refresh, or leaving **Create**, clears the form. Once sending has started, this browser keeps it and **Create** offers to continue.
+- A gift you have not started to send is not kept: a refresh, or leaving **Create**, clears the form. That includes the **Gift Studio** tab and its **Use for this gift**: your design is kept, but the amount is 5 XLM again, delivery is by email, the expiry is the default and the note is empty. **Browse Gift Studio** inside the form keeps what you typed. Read the amount and the recipient again before you approve. Once sending has started, this browser keeps it and **Create** offers to continue.
 - **Create** uses the email in the project name, so an address longer than about 90 characters can fail when the project is created. Use **Start over** with a shorter test address or choose **To a wallet** if available.
 - Gifts made with **To a wallet** share the project name **Gift to a wallet**. Open the project and compare the full recipient address.
 - When payment details cannot be read, the first step leaves open whether the gift is paid. Choose **Try again** so NovaGift checks before requesting money.
@@ -323,9 +323,9 @@ With the new look we have not tried Stellar Testnet, a real wallet extension or 
 - The bell reports thank-yous and design unlocks but gives no Studio collection or expiry alerts. Check **Activity** or **Projects**.
 - **Open Now**, **Look up**, **Send invite** and **Delete** stay grey until you enter or select something, and the page does not say so. On an open event the ticket chart takes the keyboard focus without a name for a screen reader.
 - The large headings of most pages use Georgia, a font that is not part of this repository. A device without it shows its own serif, so a heading can look different and break at another place.
-- The same page has two names. The header tab calls it **Clover Passes**. Home and the menu call it **Pass Wallet**. Both lead to `/passes` and appear only with ticket events on. The Pass Wallet opens as a guest page, without the header and the menu. The arrow and the NovaGift signature at the top lead back to Home.
+- **Clover Passes** (`/passes`) appears in the header, on Home and in the menu only with ticket events on. Clover Passes opens as a guest page, without the header and the menu. The arrow and the NovaGift signature at the top lead back to Home.
 - Before 1 January 2027 the gift form stood at `/`. An old bookmark or a browser history entry for `/` now shows Welcome. Choose **Create a gift** there, or open `/create`.
-- In the Pass Wallet the picture of a pass cuts a long name with “…”. The event's name stands in full beside the picture. Open the pass to read the holder's name in full there.
+- In Clover Passes the picture of a pass cuts a long name with “…”. The event's name stands in full beside the picture. Open the pass to read the holder's name in full there.
 - In **Blend Collection** (`/blends`) the bottles are for looking only. None can be chosen for a gift, sent, priced or claimed. Without WebGL 2 the page shows still pictures.
 - If the server's answer to **Activity** is cut off on the way, the page can show a technical sentence from the browser. Choose **Try again** there or reload the page.
 - The new look did not change how a wallet is restored or how a change of account is noticed. The two limits at the top of this section apply as before.

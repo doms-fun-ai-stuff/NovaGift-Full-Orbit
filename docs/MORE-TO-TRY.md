@@ -4,7 +4,7 @@ Start with [how to run](../README.md#quick-start) and [the first walk](../README
 
 ## The same app on Stellar Testnet
 
-The [Testnet runs](evidence/README.md) were all played with earlier versions, the last of them on the evening of 31 December with the application of `7493070e`. The version with the new look has been tested only in the local simulation. Compared with `7493070e`, git shows no change in this version under `server/`, `prisma/`, `contracts/` and `docker/`, in `package.json` and `package-lock.json`, or in the three claim pages themselves (`BoundGiftPage.tsx`, `ClaimPassPage.tsx` and `QrClaimPage.tsx` in `src/pages/`), but the link **Create a gift of your own** under their receipts now leads to `/create`.
+The version with the new look [ran on Stellar Testnet on 1 January 2027](evidence/TESTNET-RUNS-2027-01-01.md), with automated browsers. It has not met a real wallet extension, real email, a public server or Safari. The other [Testnet runs](evidence/README.md), including those of ticket events and the keepsake, were played with earlier versions. Compared with `7493070e`, git shows no change in this version under `server/`, `prisma/`, `contracts/` and `docker/`, in `package.json` and `package-lock.json`, or in the three claim pages themselves (`BoundGiftPage.tsx`, `ClaimPassPage.tsx` and `QrClaimPage.tsx` in `src/pages/`), but the link **Create a gift of your own** under their receipts now leads to `/create`.
 
 Stop the simulation first. Both modes use the same address, so open Testnet in a fresh browser profile.
 
@@ -55,7 +55,7 @@ After confirmation, a personal gift or event ticket allows one private reply. Em
 
 On the optional introduction at `/landing`, **Enter NovaGift** opens Welcome at `/`. On Welcome, choose **Explore NovaGift** for **Home** (`/home`). Under **Who’s it for?** choose **Create a gift** or **Open a gift**. When signed in you can also choose from up to three of your own contacts. Check the address on the form. **All contacts** opens your address book.
 
-The tabs in the header lead to **Home**, **Gift Studio**, **Contacts**, **Activity** and **Studio**. With ticket events on, **Clover Passes** appears after **Contacts**. It opens the same page as **Pass Wallet** on Home and in the menu. The Pass Wallet opens as a guest page, without the header and the menu. The arrow and the NovaGift signature at the top lead back to Home. **Studio** takes you to **Projects**.
+The tabs in the header lead to **Home**, **Gift Studio**, **Contacts**, **Activity** and **Studio**. With ticket events on, **Clover Passes** appears after **Contacts**. Home and the menu lead to the same page under the same name. Clover Passes opens as a guest page, without the header and the menu. The arrow and the NovaGift signature at the top lead back to Home. **Studio** takes you to **Projects**.
 
 On a computer or a phone, use the three-line button named **Open navigation** for **Create**, **Open**, **Guide**, **Settings** and **Overview** (`/overview`), where you can see designs and recent projects. The menu's **Studio** group has **Projects** and **Gift Studio**, with **Events** between them when ticket events are on. Once signed in, type part of a name in **Search projects**. Check the selected name before pressing Enter. With a wallet connected, the button named **Balance** opens **My wallet**. It shows a wallet icon in place of the word when the header is short of room. **Disconnect wallet** disconnects immediately.
 
